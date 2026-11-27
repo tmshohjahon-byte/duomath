@@ -1,0 +1,8 @@
+.env
+.env.local
+.env.*.local
+dist/env.js
+__pycache__/
+*.pyc
+.DS_Store
+node_modules/
