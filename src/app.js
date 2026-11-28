@@ -1,5 +1,6 @@
 const { useState, useEffect, useRef, useCallback } = React;
 import { allUnitsRegistry } from './data/unitsRegistry.js';
+import { VIDEO_DARSLIK_ITEMS, DESMOS_TUTORIAL_ITEMS, ALL_VIDEO_QUIZ_UNITS } from './data/videoLessons.js';
 import { TROPHIES_CATALOG, getCurrentTrophyForGems, getUnlockedTrophiesCount } from './data/trophyCatalog.js';
 import { BackendService } from './services/backendService.js';
 import { sound } from './services/audioService.js';
@@ -7,6 +8,7 @@ import { LessonService } from './services/lessonService.js';
 import { HeartCounter, StreakFlame, Button3D } from './components/UI.js';
 import { TrophyBadgePill } from './components/TrophyBadge.js';
 import { LessonModal } from './components/LessonModal.js';
+import { VideoTutorialView } from './components/VideoTutorialView.js';
 import { AuthScreen } from './components/AuthScreen.js';
 import { TrophiesView } from './components/TrophiesView.js';
 import { RewardClaimModal } from './components/RewardClaimModal.js';
@@ -283,7 +285,8 @@ export function App() {
   const startReviewSession = () => {
     const latest = profileRef.current;
     if (!latest) return;
-    const reviewQuestions = LessonService.buildReviewSession(latest.mistakesBank || [], allUnitsRegistry, 10);
+    const allQuestionUnits = [...allUnitsRegistry, ...ALL_VIDEO_QUIZ_UNITS];
+    const reviewQuestions = LessonService.buildReviewSession(latest.mistakesBank || [], allQuestionUnits, 10);
     if (reviewQuestions.length === 0) {
       setActiveTab("review");
       return;
@@ -428,7 +431,7 @@ export function App() {
           </div>
 
           {/* Navigation Items */}
-          <nav className="space-y-2">
+          <nav className="space-y-1.5">
             <button
               onClick={() => setActiveTab("learn")}
               className={`w-full flex items-center gap-4 px-4 py-3 rounded-2xl font-black text-sm uppercase tracking-wider transition-colors ${
@@ -439,6 +442,30 @@ export function App() {
             >
               <span className="text-xl">🗺️</span>
               <span>O‘quv Xaritasi</span>
+            </button>
+
+            <button
+              onClick={() => setActiveTab("darslik")}
+              className={`w-full flex items-center gap-4 px-4 py-3 rounded-2xl font-black text-sm uppercase tracking-wider transition-colors ${
+                activeTab === "darslik"
+                  ? "bg-[#d7ffb8] text-[#46a302] border-2 border-[#58cc02]"
+                  : "text-gray-500 hover:bg-gray-100"
+              }`}
+            >
+              <span className="text-xl">🎬</span>
+              <span>Darslik</span>
+            </button>
+
+            <button
+              onClick={() => setActiveTab("desmos")}
+              className={`w-full flex items-center gap-4 px-4 py-3 rounded-2xl font-black text-sm uppercase tracking-wider transition-colors ${
+                activeTab === "desmos"
+                  ? "bg-[#ddf4ff] text-[#1cb0f6] border-2 border-[#84d8ff]"
+                  : "text-gray-500 hover:bg-gray-100"
+              }`}
+            >
+              <span className="text-xl">📈</span>
+              <span>Desmos</span>
             </button>
 
             <button
@@ -627,6 +654,26 @@ export function App() {
             />
           )}
 
+          {activeTab === "darslik" && (
+            <VideoTutorialView
+              mode="darslik"
+              items={VIDEO_DARSLIK_ITEMS}
+              completedLessons={profile.completedLessons || []}
+              userId={profile.id}
+              onStartQuiz={startLessonSession}
+            />
+          )}
+
+          {activeTab === "desmos" && (
+            <VideoTutorialView
+              mode="desmos"
+              items={DESMOS_TUTORIAL_ITEMS}
+              completedLessons={profile.completedLessons || []}
+              userId={profile.id}
+              onStartQuiz={startLessonSession}
+            />
+          )}
+
           {activeTab === "glossary" && <GlossaryView units={allUnitsRegistry} />}
 
           {activeTab === "ranking" && (
@@ -651,7 +698,7 @@ export function App() {
           {activeTab === "review" && (
             <ReviewView
               mistakesBank={profile.mistakesBank || []}
-              units={allUnitsRegistry}
+              units={[...allUnitsRegistry, ...ALL_VIDEO_QUIZ_UNITS]}
               onStartReview={startReviewSession}
               onGoToLearn={() => setActiveTab("learn")}
             />
@@ -660,41 +707,55 @@ export function App() {
       </main>
 
       {/* Mobile Bottom Navigation Bar */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t-2 border-gray-200 px-1 py-2 flex justify-around z-20">
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t-2 border-gray-200 px-1.5 py-1.5 flex items-center justify-between overflow-x-auto gap-0.5 z-20">
         <button
           onClick={() => setActiveTab("learn")}
-          className={`flex flex-col items-center py-1 px-1.5 font-black text-[11px] ${activeTab === "learn" ? "text-[#1cb0f6]" : "text-gray-400"}`}
+          className={`shrink-0 min-w-[52px] flex flex-col items-center py-1 px-1.5 font-black text-[10px] ${activeTab === "learn" ? "text-[#1cb0f6]" : "text-gray-400"}`}
         >
-          <span className="text-xl">🗺️</span>
+          <span className="text-lg">🗺️</span>
           <span>Xarita</span>
         </button>
         <button
-          onClick={() => setActiveTab("glossary")}
-          className={`flex flex-col items-center py-1 px-1.5 font-black text-[11px] ${activeTab === "glossary" ? "text-[#1cb0f6]" : "text-gray-400"}`}
+          onClick={() => setActiveTab("darslik")}
+          className={`shrink-0 min-w-[52px] flex flex-col items-center py-1 px-1.5 font-black text-[10px] ${activeTab === "darslik" ? "text-[#58cc02]" : "text-gray-400"}`}
         >
-          <span className="text-xl">📖</span>
+          <span className="text-lg">🎬</span>
+          <span>Darslik</span>
+        </button>
+        <button
+          onClick={() => setActiveTab("desmos")}
+          className={`shrink-0 min-w-[52px] flex flex-col items-center py-1 px-1.5 font-black text-[10px] ${activeTab === "desmos" ? "text-[#1cb0f6]" : "text-gray-400"}`}
+        >
+          <span className="text-lg">📈</span>
+          <span>Desmos</span>
+        </button>
+        <button
+          onClick={() => setActiveTab("glossary")}
+          className={`shrink-0 min-w-[48px] flex flex-col items-center py-1 px-1.5 font-black text-[10px] ${activeTab === "glossary" ? "text-[#1cb0f6]" : "text-gray-400"}`}
+        >
+          <span className="text-lg">📖</span>
           <span>Lug‘at</span>
         </button>
         <button
           onClick={() => setActiveTab("ranking")}
-          className={`flex flex-col items-center py-1 px-1.5 font-black text-[11px] ${activeTab === "ranking" ? "text-[#1cb0f6]" : "text-gray-400"}`}
+          className={`shrink-0 min-w-[52px] flex flex-col items-center py-1 px-1.5 font-black text-[10px] ${activeTab === "ranking" ? "text-[#1cb0f6]" : "text-gray-400"}`}
         >
-          <span className="text-xl">🏆</span>
+          <span className="text-lg">🏆</span>
           <span>Reyting</span>
         </button>
         <button
           onClick={() => setActiveTab("trophies")}
-          className={`flex flex-col items-center py-1 px-1.5 font-black text-[11px] ${activeTab === "trophies" ? "text-amber-600" : "text-gray-400"}`}
+          className={`shrink-0 min-w-[54px] flex flex-col items-center py-1 px-1.5 font-black text-[10px] ${activeTab === "trophies" ? "text-amber-600" : "text-gray-400"}`}
         >
-          <span className="text-xl">🏅</span>
-          <span>Kuboklar</span>
+          <span className="text-lg">🏅</span>
+          <span>Kubok</span>
         </button>
         <button
           onClick={() => {
             if (mistakesCount > 0) sound.playWarningAlarm();
             setActiveTab("review");
           }}
-          className={`relative flex flex-col items-center py-1 px-2 rounded-xl font-black text-[11px] ${
+          className={`shrink-0 min-w-[56px] relative flex flex-col items-center py-1 px-1.5 rounded-xl font-black text-[10px] ${
             mistakesCount > 0
               ? "bg-[#ffdfe0] text-[#cc2929] border border-[#ff4b4b] alert-pulse"
               : activeTab === "review"
@@ -702,7 +763,7 @@ export function App() {
               : "text-gray-400"
           }`}
         >
-          <span className="text-xl">{mistakesCount > 0 ? "🚨" : "🔁"}</span>
+          <span className="text-lg">{mistakesCount > 0 ? "🚨" : "🔁"}</span>
           <span>Review{mistakesCount > 0 ? ` (${mistakesCount})` : ""}</span>
         </button>
       </nav>

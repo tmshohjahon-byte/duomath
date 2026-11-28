@@ -33,7 +33,8 @@ export function LearningPathView({
   onStartLesson
 }) {
   const totalNodes = units.reduce((acc, u) => acc + (u.lessons?.length || 0), 0);
-  const doneCount = completedLessons.length;
+  const pathLessonIds = new Set(units.flatMap(u => (u.lessons || []).map(l => l.id)));
+  const doneCount = completedLessons.filter(id => pathLessonIds.has(id)).length;
 
   return (
     <div className="space-y-10 pb-16">

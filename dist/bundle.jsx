@@ -2682,6 +2682,290 @@ const allUnitsRegistry = [
 
 
 // ==========================================
+// Module: src/data/videoLessons.js
+// ==========================================
+
+const mcPlain = (id, question, math, correctText, distractors, explanation) => ({
+  id,
+  type: EXERCISE_TYPES.SAT_MC,
+  question,
+  math,
+  options: [
+    { id: 'opt_a', label: 'A', text: correctText, correct: true, isPlainText: true },
+    { id: 'opt_b', label: 'B', text: distractors[0], isPlainText: true },
+    { id: 'opt_c', label: 'C', text: distractors[1], isPlainText: true },
+    { id: 'opt_d', label: 'D', text: distractors[2], isPlainText: true }
+  ],
+  explanation
+});
+
+const VIDEO_DARSLIK_ITEMS = [
+  {
+    id: 'vid-linear-1',
+    category: 'darslik',
+    badge: 'SAT Math Asoslari',
+    title: 'Linear Equations and Inequalities: SAT Math Foundations',
+    titleUz: 'Chiziqli tenglamalar, tengsizliklar va algebraik o‘zgaruvchilar',
+    durationLabel: 'Video Darslik #1',
+    youtubeId: 'S_ChsDFgtaw',
+    youtubeUrl: 'https://www.youtube.com/watch?v=S_ChsDFgtaw',
+    embedUrl: 'https://www.youtube.com/embed/S_ChsDFgtaw?rel=0',
+    description:
+      'SAT Math / Algebra asoslari — chiziqli tenglamalarni yechish, chiziqli tengsizliklarda manfiy songa bo‘lganda ishora o‘zgarishi, algebraik o‘zgaruvchini ajratish va yechimlar sonini aniqlash (Linear Equations & Inequalities).',
+    keyNotes: [
+      {
+        title: 'Chiziqli tenglama (ax + b = c)',
+        tex: '3(2x - 4) = 18 \\implies 6x - 12 = 18 \\implies x = 5',
+        note: 'Avval qavslarni oching, o‘xshash hadlarni yig‘ing va noma’lumni bir tomonga ajrating.'
+      },
+      {
+        title: 'Tengsizlikda manfiy son qoidasi',
+        tex: '-3x \\le 12 \\implies x \\ge -4',
+        note: 'Manfiy songa ko‘paytirganda yoki bo‘lganda tengsizlik belgisi teskarisiga aylanadi!'
+      },
+      {
+        title: 'O‘zgaruvchini ajratish (Isolating)',
+        tex: 'P = 2l + 2w \\implies w = \\frac{P - 2l}{2}',
+        note: 'SAT’da ko‘p uchraydi: formuladan bitta harfni boshqalari orqali ifodalang.'
+      },
+      {
+        title: 'Yechimlar soni (0, 1 yoki cheksiz)',
+        tex: 'ax + b = ax + c \\;(b \\ne c) \\implies \\text{Yechim yo‘q}',
+        note: 'Ikki tomonda x koeffitsiyentlari teng, lekin ozod hadlar har xil bo‘lsa yechim bo‘lmaydi.'
+      }
+    ],
+    lesson: {
+      id: 'vid-linear-1',
+      title: 'Darslik Testi: Chiziqli tenglama va tengsizliklar',
+      subtitle: 'Video darslik testi',
+      kind: 'lesson',
+      sessionSize: 7,
+      xp: 25,
+      gemsEarned: 15,
+      questions: [
+        mc(
+          'vid_lin_q1',
+          'Chiziqli tenglamadan x ning qiymatini toping:',
+          '3(2x - 4) + 5 = 4x + 11',
+          'x = 9',
+          ['x = 7', 'x = 6', 'x = 11'],
+          'Qavsni ochamiz: 6x - 12 + 5 = 4x + 11 => 6x - 7 = 4x + 11 => 2x = 18 => x = 9.'
+        ),
+        mc(
+          'vid_lin_q2',
+          'Agar 4x - 7 = 13 bo‘lsa, 8x - 3 ifodaning qiymati nechaga teng?',
+          '4x - 7 = 13 \\implies 8x - 3 = ?',
+          '37',
+          ['33', '40', '27'],
+          '4x = 20 bo‘lgani uchun 8x = 2·(4x) = 40. Shunda 8x - 3 = 40 - 3 = 37.'
+        ),
+        mc(
+          'vid_lin_q3',
+          'Tengsizlikni yeching (ishora qoidasiga e’tibor bering!):',
+          '-4x + 9 \\le 25',
+          'x \\ge -4',
+          ['x \\le -4', 'x \\ge 4', 'x \\le -8'],
+          '-4x <= 16. Ikkala tomonni -4 ga bo‘lganda belgi <= dan >= ga o‘zgaradi: x >= -4.'
+        ),
+        mc(
+          'vid_lin_q4',
+          'Kasrli chiziqli tenglamani yeching:',
+          '\\frac{2x - 1}{3} = \\frac{x + 5}{2}',
+          'x = 17',
+          ['x = 13', 'x = 11', 'x = 19'],
+          'Krest-ko‘paytma: 2(2x - 1) = 3(x + 5) => 4x - 2 = 3x + 15 => x = 17.'
+        ),
+        mc(
+          'vid_lin_q5',
+          'Trapetsiya yuzasi formulasidan b_1 o‘zgaruvchisini ajratib yozing:',
+          'A = \\frac{1}{2}(b_1 + b_2)h',
+          'b_1 = \\frac{2A}{h} - b_2',
+          ['b_1 = \\frac{A}{2h} - b_2', 'b_1 = \\frac{2A - b_2}{h}', 'b_1 = 2Ah - b_2'],
+          'Avval 2 ga ko‘paytiramiz: 2A = (b_1 + b_2)h. So‘ng h ga bo‘lamiz: 2A/h = b_1 + b_2, demak b_1 = 2A/h - b_2.'
+        ),
+        mc(
+          'vid_lin_q6',
+          'Quyidagi tenglama yechimga ega bo‘lmasligi (no solution) uchun k nechaga teng bo‘lishi kerak?',
+          '5x + 8 = kx + 3',
+          'k = 5',
+          ['k = 3', 'k = -5', 'k = 0'],
+          'Yechim bo‘lmasligi uchun x oldidagi koeffitsiyentlar teng (k = 5), ozod hadlar har xil (8 != 3) bo‘lishi kerak.'
+        ),
+        mc(
+          'vid_lin_q7',
+          'Tenglama cheksiz ko‘p yechimga ega bo‘lsa, a + b yig‘indisini toping:',
+          'a(x + 2) + 3 = 6x + b',
+          '21',
+          ['15', '18', '9'],
+          'ax + (2a + 3) = 6x + b. Cheksiz ko‘p yechim uchun a = 6 va b = 2(6) + 3 = 15. Demak a + b = 6 + 15 = 21.'
+        ),
+        mc(
+          'vid_lin_q8',
+          'Taksi chiqish narxi $4 va har kilometr uchun $2.5 oladi. $29 byudjet bilan ko‘pi bilan necha km (x) yurish mumkin?',
+          '2.5x + 4 \\le 29',
+          'x \\le 10',
+          ['x \\le 12', 'x \\le 9', 'x \\ge 10'],
+          '2.5x <= 25 => x <= 10 km.'
+        ),
+        fb(
+          'vid_lin_q9',
+          'Tezlik formulasidan vaqt (t) ni ajratib yozishni yakunlang:',
+          'v = v_0 + at \\implies t = ',
+          '\\frac{v - v_0}{a}',
+          '',
+          ['\\frac{v - v_0}{a}', '\\frac{v + v_0}{a}', 'a(v - v_0)', '\\frac{v}{a} - v_0'],
+          'v - v_0 = at => t = (v - v_0) / a.'
+        )
+      ]
+    }
+  }
+];
+
+const DESMOS_TUTORIAL_ITEMS = [
+  {
+    id: 'desmos-1',
+    category: 'desmos',
+    badge: 'Digital SAT Desmos #1',
+    title: 'Digital SAT Math — Desmos Lesson #1: Solve any Equation!',
+    titleUz: 'Desmos grafik kalkulyatori yordamida har qanday tenglamani yechish',
+    durationLabel: 'Desmos Tutorial #1',
+    youtubeId: 'TFmt1VwZte8',
+    youtubeUrl: 'https://www.youtube.com/watch?v=TFmt1VwZte8',
+    embedUrl: 'https://www.youtube.com/embed/TFmt1VwZte8?rel=0',
+    desmosCalculatorUrl: 'https://www.desmos.com/testing/cb-digital-sat/graphing',
+    description:
+      'Digital SAT Math imtihonida Desmos grafik kalkulyatori yordamida har qanday tenglamani (x ni) grafiklar kesishish nuqtalari orqali tez va xatosiz yechish usuli haqida.',
+    keyNotes: [
+      {
+        title: '1-Oltin qoida: Ikki qatorli kesishish usuli',
+        tex: 'f(x) = g(x) \\implies \\begin{cases} y = f(x) \\\\ y = g(x) \\end{cases}',
+        note: 'Tenglamaning chap tomonini y = ..., o‘ng tomonini y = ... qilib yozing. Kesishgan nuqtaning x-koordinatasi = javob!'
+      },
+      {
+        title: '2-Oltin qoida: Har qanday harfni x ga almashtiring',
+        tex: '3t + 5 = 17 \\longrightarrow y = 3x + 5, \\; y = 17',
+        note: 'Agar tenglamada t, p, k yoki n bo‘lsa, Desmos slayd-bar so‘ramasligi uchun harfni x deb kiriting.'
+      },
+      {
+        title: '3-Oltin qoida: Murakkab tenglamalar ham bir soniyada',
+        tex: '\\frac{x + 2}{x - 1} = 4 \\implies x_{\\text{kesishish}} = 2',
+        note: 'Kvadrat, ildizli, modul va kasrli tenglamalarni qo‘lda yechib vaqt yo‘qotmasdan Desmos’da kesishish nuqtasini bosing.'
+      }
+    ],
+    lesson: {
+      id: 'desmos-1',
+      title: 'Desmos Testi: Grafik Kesishish Orqali Yechish',
+      subtitle: 'Desmos amaliyot testi',
+      kind: 'lesson',
+      sessionSize: 7,
+      xp: 25,
+      gemsEarned: 15,
+      questions: [
+        mc(
+          'desmos_q1',
+          'Desmos’da 5x - 3 = 2x + 9 tenglamani kesishish nuqtasi orqali yechish uchun qaysi ikkita tenglamani kiritish kerak?',
+          '5x - 3 = 2x + 9',
+          'y = 5x - 3 \\text{ va } y = 2x + 9',
+          ['y = 5x - 3 \\text{ va } x = 2y + 9', 'y = 7x + 6 \\text{ va } y = 0', 'x = 5 - 3 \\text{ va } x = 2 + 9'],
+          'Chap tomon uchun y = 5x - 3, o‘ng tomon uchun y = 2x + 9 chiziladi; kesishish nuqtasidagi x qiymat javob bo‘ladi.'
+        ),
+        mc(
+          'desmos_q2',
+          'Desmos’da y = 3x - 4 va y = x + 6 grafiklari (5, 11) nuqtada kesishdi. 3x - 4 = x + 6 tenglamaning yechimi nechaga teng?',
+          '\\text{Kesishish nuqtasi: } (5,\\; 11)',
+          'x = 5',
+          ['x = 11', 'x = 16', 'x = 6'],
+          'Kesishish nuqtasi (x, y) = (5, 11) da birinchi son (x = 5) tenglama yechimi, ikkinchi son (y = 11) esa ikkala tomonning qiymati!'
+        ),
+        mc(
+          'desmos_q3',
+          'SAT testida 2(4p - 1) = 3p + 8 tenglama berilgan. Desmos grafikni xatosiz chizishi uchun nima deb kiritasiz?',
+          '2(4p - 1) = 3p + 8',
+          'y = 2(4x - 1) \\text{ va } y = 3x + 8',
+          ['y = 2(4p - 1) \\text{ va } p = 8', 'p = 2(4x - 1)', 'y = 8p - 2'],
+          'Desmos grafik chizish uchun asosiy o‘zgaruvchi sifatida x ni tushunadi; p o‘rniga x yozish kerak.'
+        ),
+        mc(
+          'desmos_q4',
+          'x^2 - 4x = 5 tenglama uchun Desmos’da y = x^2 - 4x va y = 5 chizilganda (-1, 5) va (5, 5) kesishish nuqtalari chiqdi. Tenglamaning musbat yechimi (x > 0) nechaga teng?',
+          'x^2 - 4x = 5, \\quad x > 0',
+          '5',
+          ['-1', '0', '4'],
+          'Ikkita kesishish nuqtasidan x-koordinatasi musbat bo‘lgani x = 5.'
+        ),
+        mcPlain(
+          'desmos_q5',
+          'Desmos’da tenglama ikki tomonining grafiklari (masalan, y = 3x + 7 va y = 3x - 2) parallel bo‘lib, umuman kesishmasa, bu nimani bildiradi?',
+          'y = 3x + 7 \\quad \\text{va} \\quad y = 3x - 2',
+          'Tenglamaning yechimi yo‘q (0 ta yechim)',
+          [
+            'Cheksiz ko‘p yechim bor',
+            'Yechim x = 0 ga teng',
+            'Desmos noto‘g‘ri hisobladi'
+          ],
+          'Grafiklarning kesishish nuqtasi bo‘lmasa, haqiqiy sonlarda yechim ham bo‘lmaydi.'
+        ),
+        mc(
+          'desmos_q6',
+          'Desmos kesishish usuli bilan \\frac{12}{x - 1} = 3 tenglamaning yechimini toping (y = \\frac{12}{x-1} va y = 3 kesishishi):',
+          '\\frac{12}{x - 1} = 3',
+          'x = 5',
+          ['x = 3', 'x = 4', 'x = 1'],
+          '12 / (x - 1) = 3 => x - 1 = 4 => x = 5. Grafiklar (5, 3) nuqtada kesishadi.'
+        ),
+        mcPlain(
+          'desmos_q7',
+          'Desmos’da y = |2x - 6| va y = 4 grafiklari chizilganda nechta nuqtada kesishadi va x yechimlarining yig‘indisi necha?',
+          '|2x - 6| = 4',
+          '2 ta nuqtada (x = 1 va x = 5), yig‘indi = 6',
+          [
+            '1 ta nuqtada (x = 5), yig‘indi = 5',
+            '2 ta nuqtada (x = -1 va x = 5), yig‘indi = 4',
+            'Kesishmaydi (0 ta yechim)'
+          ],
+          '2x - 6 = 4 => x = 5 va 2x - 6 = -4 => x = 1. Ikkita nuqtada kesishadi, 1 + 5 = 6.'
+        ),
+        mcPlain(
+          'desmos_q8',
+          '\\sqrt{x + 7} = x - 5 tenglamasi uchun Desmos’da y = \\sqrt{x+7} va y = x - 5 chizilsa, nechta kesishish nuqtasi ko‘rinadi (begona ildiz avtomatik chiqib ketadimi)?',
+          '\\sqrt{x + 7} = x - 5',
+          'Ha, faqat 1 ta kesishish nuqtasi (x = 9)',
+          [
+            '2 ta kesishish nuqtasi (x = 2 va x = 9)',
+            'Kesishish nuqtasi yo‘q',
+            '3 ta kesishish nuqtasi'
+          ],
+          'Desmos kvadratga ko‘tarishdagi xatodan (x = 2 begona ildizdan) qochadi — haqiqiy grafik faqat (9, 4) nuqtada kesishadi!'
+        ),
+        fb(
+          'desmos_q9',
+          'y = f(x) va y = g(x) grafiklari (a, b) nuqtada kesishsa, f(x) = g(x) tenglamaning yechimi:',
+          'x = ',
+          'a',
+          '',
+          ['a', 'b', 'a + b', '0'],
+          'Kesishish nuqtasi (a, b) ning birinchi koordinatasi (x = a) tenglamaning yechimidir!'
+        )
+      ]
+    }
+  }
+];
+
+const ALL_VIDEO_QUIZ_UNITS = [
+  {
+    id: 'video_darslik',
+    title: 'Video Darsliklar',
+    lessons: VIDEO_DARSLIK_ITEMS.map(item => item.lesson)
+  },
+  {
+    id: 'video_desmos',
+    title: 'Desmos Tutorials',
+    lessons: DESMOS_TUTORIAL_ITEMS.map(item => item.lesson)
+  }
+];
+
+
+// ==========================================
 // Module: src/components/SafeMath.js
 // ==========================================
 
@@ -3971,6 +4255,234 @@ function LessonModal({
 
 
 // ==========================================
+// Module: src/components/VideoTutorialView.js
+// ==========================================
+
+function getWatchedStorageKey(userId, itemId) {
+  return `duomath_watched_${userId || 'guest'}_${itemId}`;
+}
+
+function VideoTutorialView({
+  mode = 'darslik',
+  items = [],
+  completedLessons = [],
+  userId,
+  onStartQuiz
+}) {
+  const isDesmos = mode === 'desmos';
+  const [watchedMap, setWatchedMap] = useState({});
+
+  useEffect(() => {
+    const initial = {};
+    items.forEach(item => {
+      const isAlreadyDone = completedLessons.includes(item.lesson.id);
+      let storedWatched = false;
+      try {
+        storedWatched = localStorage.getItem(getWatchedStorageKey(userId, item.id)) === '1';
+      } catch {}
+      initial[item.id] = isAlreadyDone || storedWatched;
+    });
+    setWatchedMap(initial);
+  }, [userId, items, completedLessons]);
+
+  const toggleWatched = (itemId) => {
+    setWatchedMap(prev => {
+      const nextVal = !prev[itemId];
+      try {
+        localStorage.setItem(getWatchedStorageKey(userId, itemId), nextVal ? '1' : '0');
+      } catch {}
+      if (nextVal) sound.playPop?.();
+      return { ...prev, [itemId]: nextVal };
+    });
+  };
+
+  return (
+    <div className="space-y-6 pb-16 max-w-4xl mx-auto">
+      {/* Top Banner */}
+      <div
+        className={`rounded-3xl p-5 sm:p-6 text-white shadow-md ${
+          isDesmos
+            ? 'bg-gradient-to-r from-[#1cb0f6] to-[#0284c7]'
+            : 'bg-gradient-to-r from-[#58cc02] to-[#16a34a]'
+        }`}
+      >
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="space-y-1.5">
+            <span className="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-black uppercase tracking-wider">
+              {isDesmos ? '📈 Digital SAT Desmos Bo‘limi' : '🎬 Matematika Video Darsliklar'}
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-black">
+              {isDesmos ? 'Desmos Grafik Kalkulyatori' : 'SAT Math Video Darsliklar'}
+            </h2>
+            <p className="text-xs sm:text-sm font-bold text-white/90 max-w-2xl">
+              {isDesmos
+                ? 'Digital SAT Math imtihonida Desmos yordamida tenglamalarni grafik kesishish nuqtalari orqali soniyalarda yechishni o‘rganing va test bilan mustahkamlang.'
+                : 'Har bir mavzuning video darsligini tomosha qiling, asosiy qoidalarni ko‘rib chiqing va darhol mavzuga oid SAT testini yechib XP & olmos yig‘ing.'}
+            </p>
+          </div>
+          <div className="text-4xl sm:text-5xl opacity-90 shrink-0">
+            {isDesmos ? '🧮' : '🎥'}
+          </div>
+        </div>
+      </div>
+
+      {/* Video Cards List */}
+      {items.map((item) => {
+        const isDone = completedLessons.includes(item.lesson.id);
+        const isWatched = Boolean(watchedMap[item.id]) || isDone;
+
+        return (
+          <div
+            key={item.id}
+            className="bg-white border-2 border-gray-200 rounded-3xl overflow-hidden shadow-sm"
+          >
+            {/* Card Header */}
+            <div className="p-5 sm:p-6 border-b border-gray-100 flex flex-wrap items-start justify-between gap-3">
+              <div className="space-y-1">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span
+                    className={`px-2.5 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider ${
+                      isDesmos
+                        ? 'bg-[#ddf4ff] text-[#1899d6]'
+                        : 'bg-[#d7ffb8] text-[#46a302]'
+                    }`}
+                  >
+                    {item.badge}
+                  </span>
+                  {isDone && (
+                    <span className="px-2.5 py-0.5 rounded-full bg-green-100 text-green-700 text-[11px] font-black">
+                      ✅ Test topshirilgan
+                    </span>
+                  )}
+                </div>
+                <h3 className="text-lg sm:text-xl font-black text-gray-800">
+                  {item.titleUz}
+                </h3>
+                <p className="text-xs font-extrabold text-gray-400">
+                  {item.title}
+                </p>
+                <p className="text-xs sm:text-sm font-bold text-gray-600 pt-1 leading-relaxed">
+                  {item.description}
+                </p>
+              </div>
+            </div>
+
+            {/* Responsive 16:9 YouTube Player */}
+            <div className="bg-black">
+              <div className="relative w-full" style={{ paddingTop: '56.25%' }}>
+                <iframe
+                  src={item.embedUrl}
+                  title={item.title}
+                  className="absolute inset-0 w-full h-full border-0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                  loading="lazy"
+                />
+              </div>
+            </div>
+
+            {/* Helpful External Links Row */}
+            <div className="px-5 sm:px-6 py-3 bg-gray-50 border-b border-gray-100 flex flex-wrap items-center justify-between gap-2">
+              <a
+                href={item.youtubeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-xs font-black text-[#1cb0f6] hover:underline flex items-center gap-1.5"
+              >
+                <span>▶️</span>
+                <span>YouTube’da to‘liq ekranda ochish</span>
+              </a>
+
+              {item.desmosCalculatorUrl && (
+                <a
+                  href={item.desmosCalculatorUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-3 py-1.5 rounded-xl bg-[#ddf4ff] text-[#1899d6] border border-[#84d8ff] text-xs font-black hover:bg-[#cbeeff] transition flex items-center gap-1.5"
+                >
+                  <span>🧮</span>
+                  <span>Rasmiy Digital SAT Desmos Kalkulyatorini Ochish</span>
+                </a>
+              )}
+            </div>
+
+            {/* Key Notes / Cheat-Sheet */}
+            {Array.isArray(item.keyNotes) && item.keyNotes.length > 0 && (
+              <div className="p-5 sm:p-6 space-y-3 border-b border-gray-100">
+                <h4 className="text-xs font-black uppercase tracking-wider text-gray-400">
+                  📌 Videodagi Asosiy Qoidalar
+                </h4>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  {item.keyNotes.map((k, idx) => (
+                    <div
+                      key={idx}
+                      className="p-3.5 rounded-2xl bg-gray-50 border border-gray-200 space-y-1.5"
+                    >
+                      <p className="text-xs font-black text-gray-800">{k.title}</p>
+                      <div className="p-2 bg-white rounded-xl border border-gray-100 overflow-x-auto text-center">
+                        <SafeMath tex={k.tex} className="text-blue-700 text-sm font-extrabold" />
+                      </div>
+                      <p className="text-[11px] font-bold text-gray-600 leading-snug">
+                        {k.note}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Watch & Take Test Action Area */}
+            <div className="p-5 sm:p-6 bg-[#f9fafb] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+              <div className="space-y-1">
+                <p className="text-sm font-black text-gray-800">
+                  {isWatched
+                    ? '🎯 Endi video bo‘yicha testni yeching!'
+                    : '1-qadam: Videoni ko‘rib bo‘lgach, pastdagi tugmani belgilang'}
+                </p>
+                <p className="text-xs font-bold text-gray-500">
+                  {item.lesson.sessionSize} ta amaliy SAT savol • +{item.lesson.xp} XP • +{item.lesson.gemsEarned} 💎
+                </p>
+              </div>
+
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                {!isDone && (
+                  <button
+                    type="button"
+                    onClick={() => toggleWatched(item.id)}
+                    className={`px-4 py-3 rounded-2xl border-2 font-black text-xs sm:text-sm transition flex items-center justify-center gap-2 ${
+                      isWatched
+                        ? 'bg-[#ecfdf3] border-[#58cc02] text-[#15803d]'
+                        : 'bg-white border-gray-300 text-gray-700 hover:bg-gray-50'
+                    }`}
+                  >
+                    <span>{isWatched ? '✅' : '⬜'}</span>
+                    <span>{isWatched ? 'Video ko‘rildi' : 'Videoni ko‘rib bo‘ldim'}</span>
+                  </button>
+                )}
+
+                <Button3D
+                  variant={isDesmos ? 'blue' : 'green'}
+                  size="md"
+                  disabled={!isWatched}
+                  onClick={() => onStartQuiz(item.lesson)}
+                >
+                  {isDone
+                    ? '🔁 Testni qayta yechish'
+                    : isWatched
+                    ? '📝 Testni boshlash'
+                    : '🔒 Avval videoni ko‘ring'}
+                </Button3D>
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+
+// ==========================================
 // Module: src/components/TrophiesView.js
 // ==========================================
 
@@ -4359,7 +4871,8 @@ function LearningPathView({
   onStartLesson
 }) {
   const totalNodes = units.reduce((acc, u) => acc + (u.lessons?.length || 0), 0);
-  const doneCount = completedLessons.length;
+  const pathLessonIds = new Set(units.flatMap(u => (u.lessons || []).map(l => l.id)));
+  const doneCount = completedLessons.filter(id => pathLessonIds.has(id)).length;
 
   return (
     <div className="space-y-10 pb-16">
@@ -5275,7 +5788,8 @@ function App() {
   const startReviewSession = () => {
     const latest = profileRef.current;
     if (!latest) return;
-    const reviewQuestions = LessonService.buildReviewSession(latest.mistakesBank || [], allUnitsRegistry, 10);
+    const allQuestionUnits = [...allUnitsRegistry, ...ALL_VIDEO_QUIZ_UNITS];
+    const reviewQuestions = LessonService.buildReviewSession(latest.mistakesBank || [], allQuestionUnits, 10);
     if (reviewQuestions.length === 0) {
       setActiveTab("review");
       return;
@@ -5420,7 +5934,7 @@ function App() {
           </div>
 
           {/* Navigation Items */}
-          <nav className="space-y-2">
+          <nav className="space-y-1.5">
             <button
               onClick={() => setActiveTab("learn")}
               className={`w-full flex items-center gap-4 px-4 py-3 rounded-2xl font-black text-sm uppercase tracking-wider transition-colors ${
@@ -5431,6 +5945,30 @@ function App() {
             >
               <span className="text-xl">🗺️</span>
               <span>O‘quv Xaritasi</span>
+            </button>
+
+            <button
+              onClick={() => setActiveTab("darslik")}
+              className={`w-full flex items-center gap-4 px-4 py-3 rounded-2xl font-black text-sm uppercase tracking-wider transition-colors ${
+                activeTab === "darslik"
+                  ? "bg-[#d7ffb8] text-[#46a302] border-2 border-[#58cc02]"
+                  : "text-gray-500 hover:bg-gray-100"
+              }`}
+            >
+              <span className="text-xl">🎬</span>
+              <span>Darslik</span>
+            </button>
+
+            <button
+              onClick={() => setActiveTab("desmos")}
+              className={`w-full flex items-center gap-4 px-4 py-3 rounded-2xl font-black text-sm uppercase tracking-wider transition-colors ${
+                activeTab === "desmos"
+                  ? "bg-[#ddf4ff] text-[#1cb0f6] border-2 border-[#84d8ff]"
+                  : "text-gray-500 hover:bg-gray-100"
+              }`}
+            >
+              <span className="text-xl">📈</span>
+              <span>Desmos</span>
             </button>
 
             <button
@@ -5619,6 +6157,26 @@ function App() {
             />
           )}
 
+          {activeTab === "darslik" && (
+            <VideoTutorialView
+              mode="darslik"
+              items={VIDEO_DARSLIK_ITEMS}
+              completedLessons={profile.completedLessons || []}
+              userId={profile.id}
+              onStartQuiz={startLessonSession}
+            />
+          )}
+
+          {activeTab === "desmos" && (
+            <VideoTutorialView
+              mode="desmos"
+              items={DESMOS_TUTORIAL_ITEMS}
+              completedLessons={profile.completedLessons || []}
+              userId={profile.id}
+              onStartQuiz={startLessonSession}
+            />
+          )}
+
           {activeTab === "glossary" && <GlossaryView units={allUnitsRegistry} />}
 
           {activeTab === "ranking" && (
@@ -5643,7 +6201,7 @@ function App() {
           {activeTab === "review" && (
             <ReviewView
               mistakesBank={profile.mistakesBank || []}
-              units={allUnitsRegistry}
+              units={[...allUnitsRegistry, ...ALL_VIDEO_QUIZ_UNITS]}
               onStartReview={startReviewSession}
               onGoToLearn={() => setActiveTab("learn")}
             />
@@ -5652,41 +6210,55 @@ function App() {
       </main>
 
       {/* Mobile Bottom Navigation Bar */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t-2 border-gray-200 px-1 py-2 flex justify-around z-20">
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t-2 border-gray-200 px-1.5 py-1.5 flex items-center justify-between overflow-x-auto gap-0.5 z-20">
         <button
           onClick={() => setActiveTab("learn")}
-          className={`flex flex-col items-center py-1 px-1.5 font-black text-[11px] ${activeTab === "learn" ? "text-[#1cb0f6]" : "text-gray-400"}`}
+          className={`shrink-0 min-w-[52px] flex flex-col items-center py-1 px-1.5 font-black text-[10px] ${activeTab === "learn" ? "text-[#1cb0f6]" : "text-gray-400"}`}
         >
-          <span className="text-xl">🗺️</span>
+          <span className="text-lg">🗺️</span>
           <span>Xarita</span>
         </button>
         <button
-          onClick={() => setActiveTab("glossary")}
-          className={`flex flex-col items-center py-1 px-1.5 font-black text-[11px] ${activeTab === "glossary" ? "text-[#1cb0f6]" : "text-gray-400"}`}
+          onClick={() => setActiveTab("darslik")}
+          className={`shrink-0 min-w-[52px] flex flex-col items-center py-1 px-1.5 font-black text-[10px] ${activeTab === "darslik" ? "text-[#58cc02]" : "text-gray-400"}`}
         >
-          <span className="text-xl">📖</span>
+          <span className="text-lg">🎬</span>
+          <span>Darslik</span>
+        </button>
+        <button
+          onClick={() => setActiveTab("desmos")}
+          className={`shrink-0 min-w-[52px] flex flex-col items-center py-1 px-1.5 font-black text-[10px] ${activeTab === "desmos" ? "text-[#1cb0f6]" : "text-gray-400"}`}
+        >
+          <span className="text-lg">📈</span>
+          <span>Desmos</span>
+        </button>
+        <button
+          onClick={() => setActiveTab("glossary")}
+          className={`shrink-0 min-w-[48px] flex flex-col items-center py-1 px-1.5 font-black text-[10px] ${activeTab === "glossary" ? "text-[#1cb0f6]" : "text-gray-400"}`}
+        >
+          <span className="text-lg">📖</span>
           <span>Lug‘at</span>
         </button>
         <button
           onClick={() => setActiveTab("ranking")}
-          className={`flex flex-col items-center py-1 px-1.5 font-black text-[11px] ${activeTab === "ranking" ? "text-[#1cb0f6]" : "text-gray-400"}`}
+          className={`shrink-0 min-w-[52px] flex flex-col items-center py-1 px-1.5 font-black text-[10px] ${activeTab === "ranking" ? "text-[#1cb0f6]" : "text-gray-400"}`}
         >
-          <span className="text-xl">🏆</span>
+          <span className="text-lg">🏆</span>
           <span>Reyting</span>
         </button>
         <button
           onClick={() => setActiveTab("trophies")}
-          className={`flex flex-col items-center py-1 px-1.5 font-black text-[11px] ${activeTab === "trophies" ? "text-amber-600" : "text-gray-400"}`}
+          className={`shrink-0 min-w-[54px] flex flex-col items-center py-1 px-1.5 font-black text-[10px] ${activeTab === "trophies" ? "text-amber-600" : "text-gray-400"}`}
         >
-          <span className="text-xl">🏅</span>
-          <span>Kuboklar</span>
+          <span className="text-lg">🏅</span>
+          <span>Kubok</span>
         </button>
         <button
           onClick={() => {
             if (mistakesCount > 0) sound.playWarningAlarm();
             setActiveTab("review");
           }}
-          className={`relative flex flex-col items-center py-1 px-2 rounded-xl font-black text-[11px] ${
+          className={`shrink-0 min-w-[56px] relative flex flex-col items-center py-1 px-1.5 rounded-xl font-black text-[10px] ${
             mistakesCount > 0
               ? "bg-[#ffdfe0] text-[#cc2929] border border-[#ff4b4b] alert-pulse"
               : activeTab === "review"
@@ -5694,7 +6266,7 @@ function App() {
               : "text-gray-400"
           }`}
         >
-          <span className="text-xl">{mistakesCount > 0 ? "🚨" : "🔁"}</span>
+          <span className="text-lg">{mistakesCount > 0 ? "🚨" : "🔁"}</span>
           <span>Review{mistakesCount > 0 ? ` (${mistakesCount})` : ""}</span>
         </button>
       </nav>
