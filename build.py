@@ -12,6 +12,7 @@ import json
 
 SRC_FILES = [
     'src/types.js',
+    'src/data/trophyCatalog.js',
     'src/services/audioService.js',
     'src/services/backendService.js',
     'src/services/lessonService.js',
@@ -26,9 +27,12 @@ SRC_FILES = [
     'src/data/unitsRegistry.js',
     'src/components/SafeMath.js',
     'src/components/UI.js',
+    'src/components/TrophyBadge.js',
     'src/components/AuthScreen.js',
     'src/components/Exercises.js',
     'src/components/LessonModal.js',
+    'src/components/TrophiesView.js',
+    'src/components/RewardClaimModal.js',
     'src/components/Views.js',
     'src/app.js'
 ]

@@ -1,9 +1,99 @@
 const { useState, useEffect } = React;
 import { EXERCISE_TYPES } from '../types.js';
 import { MultipleChoiceExercise, FormulaBuilderExercise, GlossaryMatchExercise } from './Exercises.js';
+import { SafeMath } from './SafeMath.js';
 import { ProgressBar, Button3D } from './UI.js';
 import { sound } from '../services/audioService.js';
 import { LessonService } from '../services/lessonService.js';
+
+function WrongExplanationCard({ question, selectedOption }) {
+  if (!question) return null;
+
+  const isMC = question.type === EXERCISE_TYPES.SAT_MC;
+  const isFB = question.type === EXERCISE_TYPES.FORMULA_BUILDER;
+  const isGL = question.type === EXERCISE_TYPES.GLOSSARY_MATCH;
+
+  const correctOpt = isMC ? question.options?.find(o => o.correct) : null;
+  const pickedOpt = isMC && selectedOption !== null ? question.options?.[selectedOption] : null;
+  const completedFormula = isFB
+    ? `${question.formulaPrefix || ""}\\color{#15803d}{\\boxed{${question.formulaSlotCorrect || ""}}}${question.formulaSuffix || ""}`
+    : "";
+
+  return (
+    <div className="mt-5 p-4 sm:p-5 rounded-2xl bg-[#fff8e6] border-2 border-[#ffd43b] text-left space-y-3 shadow-sm">
+      <div className="flex items-center gap-2">
+        <span className="text-xl leading-none">💡</span>
+        <h4 className="font-black text-sm sm:text-base uppercase tracking-wider text-[#b37400]">
+          Misol Tushuntirishi va To‘g‘ri Yechim
+        </h4>
+      </div>
+
+      {isMC && (
+        <div className="space-y-2 text-sm">
+          {question.math && (
+            <div className="p-2.5 bg-white rounded-xl border border-amber-200 flex items-center gap-2 flex-wrap">
+              <span className="text-xs font-black text-gray-500 uppercase">Berilgan:</span>
+              <SafeMath tex={question.math} className="text-blue-700 font-extrabold" />
+            </div>
+          )}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            {pickedOpt && (
+              <div className="p-2.5 bg-[#fff0f0] border border-[#ffb8b8] rounded-xl">
+                <span className="block text-[11px] font-black uppercase text-[#cc2929]">Sizning javobingiz:</span>
+                <div className="font-bold text-[#cc2929] mt-0.5">
+                  {pickedOpt.isPlainText ? pickedOpt.text : <SafeMath tex={pickedOpt.text} />}
+                </div>
+              </div>
+            )}
+            {correctOpt && (
+              <div className="p-2.5 bg-[#ecfdf3] border border-[#86efac] rounded-xl">
+                <span className="block text-[11px] font-black uppercase text-[#15803d]">To‘g‘ri javob:</span>
+                <div className="font-bold text-[#15803d] mt-0.5">
+                  {correctOpt.isPlainText ? correctOpt.text : <SafeMath tex={correctOpt.text} />}
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {isFB && (
+        <div className="space-y-2">
+          {selectedOption && (
+            <p className="text-xs font-bold text-[#cc2929]">
+              Siz tanladingiz: <SafeMath tex={selectedOption} />
+            </p>
+          )}
+          <div className="p-3 bg-[#ecfdf3] border border-[#86efac] rounded-xl flex flex-col items-center">
+            <span className="text-[11px] font-black uppercase text-[#15803d] self-start mb-1">
+              To‘liq to‘g‘ri formula:
+            </span>
+            <SafeMath tex={completedFormula} inline={false} className="text-lg font-extrabold text-[#15803d]" />
+          </div>
+        </div>
+      )}
+
+      {isGL && Array.isArray(question.pairs) && (
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 bg-white p-3 rounded-xl border border-amber-200">
+          {question.pairs.map((p, i) => (
+            <div key={i} className="text-xs font-bold text-gray-700">
+              <span className="text-gray-900 font-black">{p.en}</span> — {p.uz}
+            </div>
+          ))}
+        </div>
+      )}
+
+      {question.explanation && (
+        <div className="p-3 bg-white rounded-xl border border-amber-200">
+          <span className="block text-[11px] font-black uppercase text-[#b37400] mb-0.5">
+            Qadam-baqadam izoh:
+          </span>
+          <p className="text-sm font-bold text-gray-700 leading-relaxed">{question.explanation}</p>
+        </div>
+      )}
+    </div>
+  );
+}
 
 export function LessonModal({
   lesson,
@@ -11,11 +101,13 @@ export function LessonModal({
   poolSize,
   hearts,
   gems = 0,
+  isReviewMode = false,
   onClose,
   onComplete,
   onLoseHeart,
   onRefillHearts,
   onRecordMistake,
+  onReviewCorrect,
   onPlayAnotherRound
 }) {
   // True FIFO Queue for Error Review (Xatolar ustida ishlash)
@@ -60,11 +152,20 @@ export function LessonModal({
     if (isCorrect) {
       sound.playCorrect();
       setAnswerStatus("correct");
+      if (isReviewMode) {
+        onReviewCorrect?.(currentQ);
+      }
     } else {
-      sound.playIncorrect();
+      if (isReviewMode) {
+        sound.playWarningAlarm();
+      } else {
+        sound.playIncorrect();
+      }
       setAnswerStatus("wrong");
-      onRecordMistake?.(currentQ, lesson.id);
-      onLoseHeart();
+      onRecordMistake?.(currentQ, currentQ.lessonId || lesson.id, { missedPair: currentQ.missedPair });
+      if (!isReviewMode) {
+        onLoseHeart();
+      }
     }
   };
 
@@ -86,12 +187,16 @@ export function LessonModal({
       setQueue(nextQueue);
 
       if (nextQueue.length === 0) {
-        setFinished(true);
+        const accuracy = Math.round((stats.correct / Math.max(1, stats.total)) * 100);
+        const baseGems = isReviewMode ? 10 : lesson.kind === "chest" ? 40 : 15;
+        const accuracyBonus = accuracy === 100 ? (lesson.kind === "chest" ? 10 : 5) : 0;
+        const gemsEarned = baseGems + accuracyBonus;
+        setFinished({ accuracy, gemsEarned });
         sound.playFanfare();
         if (window.confetti) {
           window.confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } });
         }
-        onComplete(lesson.id, lesson.xp);
+        onComplete(lesson.id, lesson.xp, { accuracy, gemsEarned, kind: lesson.kind });
         return;
       }
     } else {
@@ -108,7 +213,7 @@ export function LessonModal({
   // Keyboard navigation: 1, 2, 3, 4 for options, Enter for Check/Continue
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if (finished || hearts <= 0) return;
+      if (finished || (!isReviewMode && hearts <= 0)) return;
       if (answerStatus !== null) {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
@@ -133,8 +238,8 @@ export function LessonModal({
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [answerStatus, currentQ, selectedOption, matchedPairs, queue, finished, hearts, isCheckDisabled]);
 
-  // Immediate stop when hearts reach 0 mid-lesson
-  if (!finished && hearts <= 0) {
+  // Immediate stop when hearts reach 0 mid-lesson (not applied in Review drill)
+  if (!finished && !isReviewMode && hearts <= 0) {
     return (
       <div className="fixed inset-0 bg-white z-50 flex flex-col items-center justify-center p-6 text-center animate-fade-in">
         <div className="w-24 h-24 rounded-full bg-[#ffdfe0] border-4 border-[#ffb8b8] text-5xl flex items-center justify-center mb-5 shadow-sm">
@@ -157,7 +262,7 @@ export function LessonModal({
         <div className="w-full max-w-sm space-y-3">
           {onRefillHearts && (
             <Button3D variant="green" size="lg" onClick={handleRefillAndContinue}>
-              {gems >= 20 ? "❤️ Jonlarni to‘ldirish (-20 💎)" : "❤️ Bepul jonlarni tiklash (5 ❤️)"}
+              ❤️ Jonlarni bepul tiklash (5 ❤️)
             </Button3D>
           )}
           <Button3D variant="outline" size="lg" onClick={onClose}>
@@ -170,29 +275,40 @@ export function LessonModal({
 
   // Victory Complete Screen
   if (finished) {
-    const accuracy = Math.round((stats.correct / Math.max(1, stats.total)) * 100);
+    const accuracy = finished?.accuracy ?? Math.round((stats.correct / Math.max(1, stats.total)) * 100);
+    const gemsEarned = finished?.gemsEarned ?? (isReviewMode ? 10 : lesson.kind === "chest" ? 40 : 15);
     return (
       <div className="fixed inset-0 bg-white z-50 flex flex-col items-center justify-center p-6 text-center animate-fade-in">
         <div className="w-24 h-24 rounded-full bg-[#ffc800] text-white text-5xl flex items-center justify-center mb-6 shadow-[0_6px_0_#e6a800]">
           🏆
         </div>
-        <h2 className="text-3xl font-black text-[#58cc02] mb-2">Dars Yakunlandi!</h2>
-        <p className="text-gray-500 font-bold mb-2">Siz {lesson.title} darsidagi {initialTotal} ta mashqni bajardingiz!</p>
+        <h2 className="text-3xl font-black text-[#58cc02] mb-2">
+          {isReviewMode ? "Review Yakunlandi!" : "Dars Yakunlandi!"}
+        </h2>
+        <p className="text-gray-500 font-bold mb-2">
+          {isReviewMode
+            ? `Ajoyib! Siz ${initialTotal} ta xato savolni qayta ishlab tozaladingiz.`
+            : `Siz ${lesson.title} darsidagi ${initialTotal} ta mashqni bajardingiz!`}
+        </p>
         {poolSize > initialTotal && (
-          <p className="text-xs font-extrabold text-[#1cb0f6] bg-blue-50 px-3 py-1 rounded-full mb-6">
+          <p className="text-xs font-extrabold text-[#1cb0f6] bg-blue-50 px-3 py-1 rounded-full mb-5">
             Mavzu hovuzida {poolSize} ta savol bor — keyingisida yangilari tushadi!
           </p>
         )}
 
         {/* Stats Summary */}
-        <div className="flex gap-4 mb-8 w-full max-w-sm justify-center">
-          <div className="flex-1 bg-amber-50 border-2 border-amber-200 p-4 rounded-2xl">
-            <span className="text-xs uppercase font-black text-amber-500">Mukofot</span>
-            <p className="text-2xl font-black text-amber-600">+{lesson.xp} XP</p>
+        <div className="grid grid-cols-3 gap-3 mb-8 w-full max-w-md">
+          <div className="bg-amber-50 border-2 border-amber-200 p-3.5 rounded-2xl">
+            <span className="text-[11px] uppercase font-black text-amber-500">XP</span>
+            <p className="text-xl sm:text-2xl font-black text-amber-600">+{lesson.xp}</p>
           </div>
-          <div className="flex-1 bg-green-50 border-2 border-green-200 p-4 rounded-2xl">
-            <span className="text-xs uppercase font-black text-green-500">Aniqlik</span>
-            <p className="text-2xl font-black text-green-600">{accuracy}%</p>
+          <div className="bg-sky-50 border-2 border-sky-200 p-3.5 rounded-2xl">
+            <span className="text-[11px] uppercase font-black text-[#1cb0f6]">Olmos</span>
+            <p className="text-xl sm:text-2xl font-black text-[#1cb0f6]">+{gemsEarned} 💎</p>
+          </div>
+          <div className="bg-green-50 border-2 border-green-200 p-3.5 rounded-2xl">
+            <span className="text-[11px] uppercase font-black text-green-500">Aniqlik</span>
+            <p className="text-xl sm:text-2xl font-black text-green-600">{accuracy}%</p>
           </div>
         </div>
 
@@ -231,10 +347,16 @@ export function LessonModal({
           {Math.min(initialTotal, solvedCount + 1)} / {initialTotal}
         </span>
 
-        <div className="flex items-center gap-1 font-black text-red-500 text-lg">
-          <span>❤️</span>
-          <span>{hearts}</span>
-        </div>
+        {isReviewMode ? (
+          <span className="text-xs font-black px-2.5 py-1 rounded-xl bg-[#ffdfe0] text-[#cc2929] border border-[#ffb8b8] whitespace-nowrap">
+            🔁 Review
+          </span>
+        ) : (
+          <div className="flex items-center gap-1 font-black text-red-500 text-lg">
+            <span>❤️</span>
+            <span>{hearts}</span>
+          </div>
+        )}
       </div>
 
       {/* Main Exercise Viewport */}
@@ -278,8 +400,15 @@ export function LessonModal({
             question={currentQ}
             matchedPairs={matchedPairs}
             onPairMatched={(pairId) => setMatchedPairs(prev => [...prev, pairId])}
+            onWrongPairMatch={(pairObj) =>
+              onRecordMistake?.(currentQ, currentQ.lessonId || lesson.id, { missedPair: pairObj })
+            }
             answerStatus={answerStatus}
           />
+        )}
+
+        {answerStatus === "wrong" && (
+          <WrongExplanationCard question={currentQ} selectedOption={selectedOption} />
         )}
       </div>
 

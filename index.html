@@ -55,6 +55,14 @@
       animation: duoPulse 2s infinite ease-in-out;
     }
 
+    @keyframes duoAlertPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 75, 75, 0.55); transform: scale(1); }
+      50% { box-shadow: 0 0 0 8px rgba(255, 75, 75, 0); transform: scale(1.015); }
+    }
+    .alert-pulse {
+      animation: duoAlertPulse 1.3s infinite ease-in-out;
+    }
+
     /* Custom scrollbar */
     ::-webkit-scrollbar {
       width: 8px;

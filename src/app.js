@@ -1,35 +1,40 @@
 const { useState, useEffect, useRef, useCallback } = React;
 import { allUnitsRegistry } from './data/unitsRegistry.js';
+import { TROPHIES_CATALOG, getCurrentTrophyForGems, getUnlockedTrophiesCount } from './data/trophyCatalog.js';
 import { BackendService } from './services/backendService.js';
 import { sound } from './services/audioService.js';
 import { LessonService } from './services/lessonService.js';
 import { HeartCounter, StreakFlame, Button3D } from './components/UI.js';
+import { TrophyBadgePill } from './components/TrophyBadge.js';
 import { LessonModal } from './components/LessonModal.js';
 import { AuthScreen } from './components/AuthScreen.js';
-import { LearningPathView, GlossaryView, LeaderboardView } from './components/Views.js';
+import { TrophiesView } from './components/TrophiesView.js';
+import { RewardClaimModal } from './components/RewardClaimModal.js';
+import { LearningPathView, GlossaryView, LeaderboardView, ReviewView } from './components/Views.js';
 
 export function App() {
   const [profile, setProfile] = useState(null);
   const [authLoading, setAuthLoading] = useState(true);
 
   const [leaderboard, setLeaderboard] = useState([]);
+  const [winnersHistory, setWinnersHistory] = useState([]);
   const [leaderboardLoading, setLeaderboardLoading] = useState(false);
   const [leaderboardError, setLeaderboardError] = useState('');
 
-  const [activeTab, setActiveTab] = useState("learn"); // learn, glossary, ranking
-  const [activeSession, setActiveSession] = useState(null); // { lesson, questions, sessionKey }
+  const [promotedTrophy, setPromotedTrophy] = useState(null);
+
+  const [activeTab, setActiveTab] = useState("learn"); // learn, glossary, ranking, trophies, review
+  const [activeSession, setActiveSession] = useState(null);
   const [soundOn, setSoundOn] = useState(true);
 
   const profileRef = useRef(profile);
   profileRef.current = profile;
 
-  const isCloud = BackendService.isCloudConfigured();
-
   useEffect(() => {
     sound.enabled = soundOn;
   }, [soundOn]);
 
-  // Restore session & auto-sync daily streak on load
+  // Restore session & auto-sync daily streak + competition rollover on load
   useEffect(() => {
     let active = true;
     (async () => {
@@ -53,8 +58,17 @@ export function App() {
     setLeaderboardLoading(true);
     setLeaderboardError('');
     try {
-      const entries = await BackendService.getLeaderboard();
+      const latestProf = profileRef.current
+        ? await BackendService.refreshActiveProfile(profileRef.current)
+        : null;
+      if (latestProf) setProfile(latestProf);
+
+      const [entries, winners] = await Promise.all([
+        BackendService.getLeaderboard(),
+        BackendService.getCompetitionWinners()
+      ]);
       setLeaderboard(entries);
+      setWinnersHistory(winners);
     } catch (err) {
       setLeaderboardError(err?.message || "Reytingni yuklab bo‘lmadi.");
     } finally {
@@ -63,12 +77,30 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    if (profile && activeTab === "ranking") {
-      refreshLeaderboard();
-    }
+    if (!profile || activeTab !== "ranking") return;
+    refreshLeaderboard();
+    const intervalId = setInterval(refreshLeaderboard, 20000);
+    const onFocus = () => refreshLeaderboard();
+    window.addEventListener("focus", onFocus);
+    return () => {
+      clearInterval(intervalId);
+      window.removeEventListener("focus", onFocus);
+    };
   }, [profile?.id, activeTab, refreshLeaderboard]);
 
-  const handleLessonComplete = async (lessonId, xpEarned) => {
+  const checkTrophyPromotion = (prevGems, nextGems) => {
+    const oldTrophy = getCurrentTrophyForGems(prevGems);
+    const newTrophy = getCurrentTrophyForGems(nextGems);
+    if (newTrophy && (!oldTrophy || newTrophy.rankIndex > oldTrophy.rankIndex)) {
+      setPromotedTrophy(newTrophy);
+      sound.playPurchase?.();
+      if (typeof window !== 'undefined' && window.confetti) {
+        window.confetti({ particleCount: 110, spread: 75, origin: { y: 0.55 } });
+      }
+    }
+  };
+
+  const handleLessonComplete = async (lessonId, xpEarned, meta = {}) => {
     const latest = profileRef.current;
     if (!latest) return;
 
@@ -82,16 +114,39 @@ export function App() {
       ? [...new Set([...latest.unlockedLessons, nextLessonId])]
       : latest.unlockedLessons;
     const newCompleted = [...new Set([...(latest.completedLessons || []), lessonId])];
+    const gemsEarned = Number(meta?.gemsEarned ?? (meta?.kind === 'chest' ? 40 : 15));
+    const prevGems = Number(latest.gems ?? 0);
+    const nextGems = prevGems + gemsEarned;
 
-    const patch = {
-      xp: latest.xp + xpEarned,
-      gems: latest.gems + 10,
-      unlockedLessons: newUnlocked,
-      completedLessons: newCompleted
-    };
+    checkTrophyPromotion(prevGems, nextGems);
 
-    setProfile(prev => (prev ? { ...prev, ...patch } : prev));
-    await BackendService.updateProfile(latest.id, patch);
+    setProfile(prev =>
+      prev
+        ? {
+            ...prev,
+            xp: prev.xp + xpEarned,
+            weeklyXp: (prev.weeklyXp ?? prev.xp) + xpEarned,
+            monthlyXp: (prev.monthlyXp ?? prev.xp) + xpEarned,
+            gems: nextGems,
+            activeTrophy: getCurrentTrophyForGems(nextGems)?.id || prev.activeTrophy,
+            unlockedLessons: newUnlocked,
+            completedLessons: newCompleted
+          }
+        : prev
+    );
+
+    try {
+      const updated = await BackendService.completeLessonProgress(latest, {
+        xpEarned,
+        gemsEarned,
+        unlockedLessons: newUnlocked,
+        completedLessons: newCompleted
+      });
+      if (updated) setProfile(updated);
+    } catch (err) {
+      console.error('Lesson completion sync failed:', err);
+    }
+
     if (activeTab === "ranking") {
       refreshLeaderboard();
     }
@@ -105,33 +160,96 @@ export function App() {
     await BackendService.updateProfile(latest.id, { hearts: nextHearts });
   };
 
-  const handleRecordMistake = async (question, lessonId) => {
+  const handleRecordMistake = async (question, lessonId, extra = {}) => {
     const latest = profileRef.current;
     if (!latest) return;
-    const nextBank = await BackendService.recordMistake(latest, question, lessonId);
+    const nextBank = await BackendService.recordMistake(latest, question, lessonId, extra);
     setProfile(prev => (prev ? { ...prev, mistakesBank: nextBank } : prev));
+  };
+
+  const handleReviewCorrect = async (reviewQuestion) => {
+    const latest = profileRef.current;
+    if (!latest) return;
+    const nextBank = await BackendService.clearMistake(latest, reviewQuestion);
+    setProfile(prev => (prev ? { ...prev, mistakesBank: nextBank } : prev));
+  };
+
+  const handleReviewComplete = async (_lessonId, xpEarned, meta = {}) => {
+    const latest = profileRef.current;
+    if (!latest || !xpEarned) return;
+    const gemsEarned = Number(meta?.gemsEarned ?? 10);
+    const prevGems = Number(latest.gems ?? 0);
+    const nextGems = prevGems + gemsEarned;
+
+    checkTrophyPromotion(prevGems, nextGems);
+
+    setProfile(prev =>
+      prev
+        ? {
+            ...prev,
+            xp: prev.xp + xpEarned,
+            weeklyXp: (prev.weeklyXp ?? prev.xp) + xpEarned,
+            monthlyXp: (prev.monthlyXp ?? prev.xp) + xpEarned,
+            gems: nextGems,
+            activeTrophy: getCurrentTrophyForGems(nextGems)?.id || prev.activeTrophy
+          }
+        : prev
+    );
+
+    try {
+      const updated = await BackendService.completeLessonProgress(latest, {
+        xpEarned,
+        gemsEarned
+      });
+      if (updated) setProfile(updated);
+    } catch (err) {
+      console.error('Review completion sync failed:', err);
+    }
   };
 
   const handleRefillHearts = async () => {
     const latest = profileRef.current;
     if (!latest || latest.hearts >= 5) return;
 
-    const gemCost = latest.gems >= 20 ? 20 : 0;
-    const patch = {
-      hearts: 5,
-      gems: Math.max(0, latest.gems - gemCost)
-    };
-    setProfile(prev => (prev ? { ...prev, ...patch } : prev));
-    sound.playCorrect();
-    await BackendService.updateProfile(latest.id, patch);
+    const updated = await BackendService.emergencyRefillHearts(latest);
+    if (updated) {
+      setProfile(updated);
+      sound.playCorrect();
+    }
+  };
+
+  const handleChangeAvatar = async (avatar) => {
+    const latest = profileRef.current;
+    if (!latest) return;
+    setProfile(prev => (prev ? { ...prev, avatar } : prev));
+    const updated = await BackendService.updateAvatar(latest, avatar);
+    if (updated) setProfile(updated);
+  };
+
+  const handleAcknowledgeRewards = async () => {
+    const latest = profileRef.current;
+    if (!latest) return;
+    const updated = await BackendService.acknowledgePendingRewards(latest);
+    if (updated) setProfile(updated);
   };
 
   const startLessonSession = async (lesson) => {
     const latest = profileRef.current;
     if (!latest) return;
 
+    const pendingMistakes = (latest.mistakesBank || []).length;
+    if (pendingMistakes >= 10) {
+      sound.playWarningAlarm();
+      alert(`🚨 Review bo‘limida ${pendingMistakes} ta xato yig‘ilib qoldi! Yangi darsga kirishdan oldin Review testini yeching.`);
+      setActiveTab("review");
+      return;
+    }
+    if (pendingMistakes > 0) {
+      sound.playWarningAlarm();
+    }
+
     if ((latest.hearts ?? 5) <= 0) {
-      if (confirm("Jonlaringiz tugagan! Jonlarni 5 ❤️ ga tiklab darsni boshlaymizmi?")) {
+      if (confirm("Jonlaringiz tugagan! Jonlarni 5 ❤️ ga bepul tiklab darsni boshlaymizmi?")) {
         await handleRefillHearts();
       } else {
         return;
@@ -155,18 +273,48 @@ export function App() {
     BackendService.updateProfile(latest.id, { recentQuestions: nextRecent });
 
     setActiveSession({
+      isReview: false,
       lesson,
       questions: sessionQuestions,
       sessionKey: `${lesson.id}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`
     });
   };
 
+  const startReviewSession = () => {
+    const latest = profileRef.current;
+    if (!latest) return;
+    const reviewQuestions = LessonService.buildReviewSession(latest.mistakesBank || [], allUnitsRegistry, 10);
+    if (reviewQuestions.length === 0) {
+      setActiveTab("review");
+      return;
+    }
+
+    const reviewLesson = {
+      id: "review",
+      title: "Xatolar Ustida Ishlash (Review)",
+      xp: Math.max(10, reviewQuestions.length * 3),
+      questions: reviewQuestions
+    };
+
+    setActiveSession({
+      isReview: true,
+      lesson: reviewLesson,
+      questions: reviewQuestions,
+      sessionKey: `review-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`
+    });
+  };
+
   const handleLogout = async () => {
-    await BackendService.logout();
-    setActiveSession(null);
-    setLeaderboard([]);
-    setProfile(null);
-    setActiveTab("learn");
+    try {
+      await BackendService.logout();
+    } finally {
+      setActiveSession(null);
+      setLeaderboard([]);
+      setWinnersHistory([]);
+      setPromotedTrophy(null);
+      setProfile(null);
+      setActiveTab("learn");
+    }
   };
 
   if (authLoading) {
@@ -191,9 +339,55 @@ export function App() {
     );
   }
 
+  const mistakesCount = (profile.mistakesBank || []).length;
+  const gems = Number(profile.gems ?? 0);
+  const currentTrophyObj = getCurrentTrophyForGems(gems);
+  const unlockedTrophiesCount = getUnlockedTrophiesCount(gems);
+
   return (
     <div className="min-h-screen flex flex-col md:flex-row bg-[#ffffff] text-[#4b4b4b]">
-      {/* Active Lesson Modal */}
+      {/* Competition Winner Celebration Modal */}
+      {Array.isArray(profile.pendingRewards) && profile.pendingRewards.length > 0 && !activeSession && (
+        <RewardClaimModal
+          rewards={profile.pendingRewards}
+          onAcknowledge={handleAcknowledgeRewards}
+        />
+      )}
+
+      {/* Automatic Trophy Promotion Celebration Banner/Modal */}
+      {promotedTrophy && !activeSession && (
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 flex items-center justify-center p-4 animate-fade-in">
+          <div className="w-full max-w-sm bg-white rounded-3xl border-4 border-[#58cc02] p-6 text-center shadow-2xl space-y-4">
+            <div className="text-5xl">{promotedTrophy.emoji}</div>
+            <span className="inline-block px-3 py-1 rounded-full bg-green-100 text-[#15803d] text-xs font-black uppercase tracking-wider">
+              🎉 Yangi Kubok Darajasi ({promotedTrophy.rankIndex}/25)
+            </span>
+            <h3 className="text-2xl font-black text-gray-800">{promotedTrophy.name}</h3>
+            <p className="text-xs sm:text-sm font-bold text-gray-500">
+              Olmoslaringiz {promotedTrophy.requiredGems.toLocaleString()} 💎 ga yetdi va kubogingiz avtomatik ravishda ko‘tarildi!
+            </p>
+            <Button3D
+              variant="green"
+              size="lg"
+              onClick={() => {
+                setPromotedTrophy(null);
+                setActiveTab("trophies");
+              }}
+            >
+              🏅 Kuboklar Yo‘lini Ko‘rish
+            </Button3D>
+            <button
+              type="button"
+              onClick={() => setPromotedTrophy(null)}
+              className="text-xs font-black text-gray-400 hover:text-gray-600"
+            >
+              Yopish
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Active Lesson or Review Modal */}
       {activeSession && (
         <LessonModal
           key={activeSession.sessionKey}
@@ -202,12 +396,18 @@ export function App() {
           poolSize={activeSession.lesson.questions.length}
           hearts={profile.hearts}
           gems={profile.gems}
+          isReviewMode={!!activeSession.isReview}
           onClose={() => setActiveSession(null)}
-          onComplete={handleLessonComplete}
+          onComplete={activeSession.isReview ? handleReviewComplete : handleLessonComplete}
           onLoseHeart={handleLoseHeart}
           onRefillHearts={handleRefillHearts}
           onRecordMistake={handleRecordMistake}
-          onPlayAnotherRound={() => startLessonSession(activeSession.lesson)}
+          onReviewCorrect={handleReviewCorrect}
+          onPlayAnotherRound={
+            activeSession.isReview
+              ? ((profile.mistakesBank || []).length > 0 ? startReviewSession : null)
+              : () => startLessonSession(activeSession.lesson)
+          }
         />
       )}
 
@@ -222,7 +422,7 @@ export function App() {
             <div>
               <h1 className="font-black text-2xl tracking-wider text-[#58cc02]">DuoMath</h1>
               <span className="text-xs font-bold text-gray-400 uppercase tracking-widest">
-                {isCloud ? 'Cloud Live' : 'Demo Rejim'}
+                SAT Matematika
               </span>
             </div>
           </div>
@@ -264,20 +464,70 @@ export function App() {
               <span className="text-xl">🏆</span>
               <span>Sinfdoshlar</span>
             </button>
+
+            <button
+              onClick={() => setActiveTab("trophies")}
+              className={`w-full flex items-center justify-between gap-2 px-4 py-3 rounded-2xl font-black text-sm uppercase tracking-wider transition-colors ${
+                activeTab === "trophies"
+                  ? "bg-amber-50 text-amber-600 border-2 border-amber-300"
+                  : "text-gray-500 hover:bg-gray-100"
+              }`}
+            >
+              <span className="flex items-center gap-4">
+                <span className="text-xl">🏅</span>
+                <span>Kuboklar</span>
+              </span>
+              <span className="text-[11px] font-black px-2 py-0.5 rounded-full bg-amber-100 text-amber-700">
+                {unlockedTrophiesCount}/{TROPHIES_CATALOG.length}
+              </span>
+            </button>
+
+            <button
+              onClick={() => {
+                if (mistakesCount > 0) sound.playWarningAlarm();
+                setActiveTab("review");
+              }}
+              className={`w-full flex items-center justify-between gap-2 px-4 py-3 rounded-2xl font-black text-sm uppercase tracking-wider transition-all ${
+                mistakesCount > 0
+                  ? activeTab === "review"
+                    ? "bg-[#ff4b4b] text-white border-2 border-[#cc2929] alert-pulse"
+                    : "bg-[#ffdfe0] text-[#cc2929] border-2 border-[#ff4b4b] alert-pulse"
+                  : activeTab === "review"
+                  ? "bg-[#ddf4ff] text-[#1cb0f6] border-2 border-[#84d8ff]"
+                  : "text-gray-500 hover:bg-gray-100"
+              }`}
+            >
+              <span className="flex items-center gap-4">
+                <span className="text-xl">{mistakesCount > 0 ? "🚨" : "🔁"}</span>
+                <span>Review</span>
+              </span>
+              {mistakesCount > 0 && (
+                <span className={`px-2 py-0.5 rounded-full text-xs font-black ${
+                  activeTab === "review" ? "bg-white text-[#cc2929]" : "bg-[#ff4b4b] text-white"
+                }`}>
+                  {mistakesCount}
+                </span>
+              )}
+            </button>
           </nav>
         </div>
 
         {/* Account Summary & Logout Card in Sidebar */}
-        <div className="p-3.5 bg-gray-50 rounded-2xl border-2 border-gray-200 space-y-3">
+        <div className="p-3.5 bg-gray-50 rounded-2xl border-2 border-gray-200 space-y-2.5">
           <div className="flex items-center gap-2.5">
             <span className="text-2xl shrink-0">{profile.avatar || "🦊"}</span>
             <div className="min-w-0">
               <p className="font-extrabold text-sm text-gray-800 truncate">{profile.name}</p>
               <p className="text-[11px] font-bold text-gray-400 truncate">
-                {profile.xp} XP • {(profile.mistakesBank || []).length} xato yozilgan
+                {profile.xp} XP • {unlockedTrophiesCount} kubok
               </p>
             </div>
           </div>
+          {currentTrophyObj && (
+            <div>
+              <TrophyBadgePill gems={gems} compact />
+            </div>
+          )}
           <Button3D
             variant="outline"
             size="sm"
@@ -294,15 +544,16 @@ export function App() {
         {/* Top Header Bar */}
         <header className="sticky top-0 bg-white/95 backdrop-blur z-20 border-b-2 border-gray-100 px-4 md:px-8 py-3 flex items-center justify-between gap-2">
           {/* Mobile Brand & Profile */}
-          <div className="flex md:hidden items-center gap-2 min-w-0">
+          <div className="flex md:hidden items-center gap-1.5 min-w-0">
             <span className="w-8 h-8 rounded-xl bg-[#58cc02] text-white font-black flex items-center justify-center text-lg shrink-0">∑</span>
             <span className="font-extrabold text-sm text-gray-800 truncate">
               {profile.avatar || "🦊"} {profile.name}
             </span>
+            {currentTrophyObj && <span title={currentTrophyObj.name}>{currentTrophyObj.emoji}</span>}
           </div>
 
           {/* Gamification Stats */}
-          <div className="flex items-center gap-3 sm:gap-5 ml-auto">
+          <div className="flex items-center gap-2.5 sm:gap-5 ml-auto">
             <StreakFlame streak={profile.streak || 1} />
 
             <div className="flex items-center gap-1 font-black text-[#ffc800]" title="Jami XP">
@@ -310,10 +561,15 @@ export function App() {
               <span className="text-sm sm:text-base font-extrabold text-amber-600">{profile.xp}</span>
             </div>
 
-            <div className="flex items-center gap-1.5 font-black text-[#1cb0f6]" title="Gems">
+            <button
+              type="button"
+              onClick={() => setActiveTab("trophies")}
+              className="flex items-center gap-1 font-black text-[#1cb0f6] hover:bg-sky-50 px-2 py-1 rounded-xl transition"
+              title="Olmoslar — Kuboklar Yo‘lini ochish"
+            >
               <span className="text-2xl">💎</span>
-              <span className="text-base font-extrabold">{profile.gems}</span>
-            </div>
+              <span className="text-base font-extrabold">{gems}</span>
+            </button>
 
             <HeartCounter
               hearts={profile.hearts !== undefined ? profile.hearts : 5}
@@ -338,6 +594,28 @@ export function App() {
           </div>
         </header>
 
+        {/* Persistent Annoying Red Alert Banner when Review Mistakes > 0 */}
+        {mistakesCount > 0 && activeTab !== "review" && (
+          <div className="bg-[#ff4b4b] text-white px-4 md:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3 shadow-md">
+            <div className="flex items-center gap-2.5 text-xs sm:text-sm font-black">
+              <span className="text-lg animate-bounce">🚨</span>
+              <span>
+                DIQQAT! Review da {mistakesCount} ta xato yechilmagan! {mistakesCount < 10 ? "0 ga tushmaguncha qizil signal o‘chmaydi." : "10+ xato yig‘ildi — darhol yeching!"}
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                sound.playWarningAlarm();
+                setActiveTab("review");
+              }}
+              className="px-3.5 py-1.5 rounded-xl bg-white text-[#cc2929] font-black text-xs uppercase tracking-wider shadow-sm hover:bg-red-50 transition alert-pulse"
+            >
+              ⚡ Review ni yechish ({mistakesCount})
+            </button>
+          </div>
+        )}
+
         {/* Dynamic Views */}
         <div className="flex-1 px-4 md:px-8 py-6 max-w-4xl mx-auto w-full">
           {activeTab === "learn" && (
@@ -354,38 +632,78 @@ export function App() {
           {activeTab === "ranking" && (
             <LeaderboardView
               entries={leaderboard}
+              winnersHistory={winnersHistory}
               currentUserId={profile.id}
               loading={leaderboardLoading}
               error={leaderboardError}
-              isCloud={isCloud}
               onRefresh={refreshLeaderboard}
+              onOpenTrophies={() => setActiveTab("trophies")}
+            />
+          )}
+
+          {activeTab === "trophies" && (
+            <TrophiesView
+              profile={profile}
+              onChangeAvatar={handleChangeAvatar}
+            />
+          )}
+
+          {activeTab === "review" && (
+            <ReviewView
+              mistakesBank={profile.mistakesBank || []}
+              units={allUnitsRegistry}
+              onStartReview={startReviewSession}
+              onGoToLearn={() => setActiveTab("learn")}
             />
           )}
         </div>
       </main>
 
       {/* Mobile Bottom Navigation Bar */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t-2 border-gray-200 px-6 py-2 flex justify-around z-20">
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t-2 border-gray-200 px-1 py-2 flex justify-around z-20">
         <button
           onClick={() => setActiveTab("learn")}
-          className={`flex flex-col items-center py-1 font-black text-xs ${activeTab === "learn" ? "text-[#1cb0f6]" : "text-gray-400"}`}
+          className={`flex flex-col items-center py-1 px-1.5 font-black text-[11px] ${activeTab === "learn" ? "text-[#1cb0f6]" : "text-gray-400"}`}
         >
           <span className="text-xl">🗺️</span>
           <span>Xarita</span>
         </button>
         <button
           onClick={() => setActiveTab("glossary")}
-          className={`flex flex-col items-center py-1 font-black text-xs ${activeTab === "glossary" ? "text-[#1cb0f6]" : "text-gray-400"}`}
+          className={`flex flex-col items-center py-1 px-1.5 font-black text-[11px] ${activeTab === "glossary" ? "text-[#1cb0f6]" : "text-gray-400"}`}
         >
           <span className="text-xl">📖</span>
           <span>Lug‘at</span>
         </button>
         <button
           onClick={() => setActiveTab("ranking")}
-          className={`flex flex-col items-center py-1 font-black text-xs ${activeTab === "ranking" ? "text-[#1cb0f6]" : "text-gray-400"}`}
+          className={`flex flex-col items-center py-1 px-1.5 font-black text-[11px] ${activeTab === "ranking" ? "text-[#1cb0f6]" : "text-gray-400"}`}
         >
           <span className="text-xl">🏆</span>
           <span>Reyting</span>
+        </button>
+        <button
+          onClick={() => setActiveTab("trophies")}
+          className={`flex flex-col items-center py-1 px-1.5 font-black text-[11px] ${activeTab === "trophies" ? "text-amber-600" : "text-gray-400"}`}
+        >
+          <span className="text-xl">🏅</span>
+          <span>Kuboklar</span>
+        </button>
+        <button
+          onClick={() => {
+            if (mistakesCount > 0) sound.playWarningAlarm();
+            setActiveTab("review");
+          }}
+          className={`relative flex flex-col items-center py-1 px-2 rounded-xl font-black text-[11px] ${
+            mistakesCount > 0
+              ? "bg-[#ffdfe0] text-[#cc2929] border border-[#ff4b4b] alert-pulse"
+              : activeTab === "review"
+              ? "text-[#1cb0f6]"
+              : "text-gray-400"
+          }`}
+        >
+          <span className="text-xl">{mistakesCount > 0 ? "🚨" : "🔁"}</span>
+          <span>Review{mistakesCount > 0 ? ` (${mistakesCount})` : ""}</span>
         </button>
       </nav>
     </div>

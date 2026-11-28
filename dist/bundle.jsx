@@ -31,6 +31,464 @@ const COLORS = {
 
 
 // ==========================================
+// Module: src/data/trophyCatalog.js
+// ==========================================
+// Automatic 25 Uzbek Trophy Tiers (unlocked automatically by Gems), Avatars & Competition Constants
+
+const DEFAULT_AVATARS = ['🦊', '🦁', '🦉', '🐼', '🐨', '🐯', '🚀', '⭐', '🧠', '⚡', '🧙', '🦅', '👑', '🌌'];
+
+const TROPHY_TIERS = {
+  mis: {
+    key: 'mis',
+    label: 'Mis Kuboklari',
+    badgeBg: 'bg-orange-50 border-orange-300 text-orange-800',
+    cardAccent: 'border-orange-200 hover:border-orange-400',
+    glow: 'from-orange-100 to-amber-50',
+    primary: '#c87533',
+    secondary: '#9c4f19',
+    highlight: '#f7b983'
+  },
+  bronza: {
+    key: 'bronza',
+    label: 'Bronza Kuboklari',
+    badgeBg: 'bg-amber-100 border-amber-400 text-amber-900',
+    cardAccent: 'border-amber-200 hover:border-amber-400',
+    glow: 'from-amber-100 to-orange-50',
+    primary: '#b4692c',
+    secondary: '#783f12',
+    highlight: '#e6a56b'
+  },
+  kumush: {
+    key: 'kumush',
+    label: 'Kumush Kuboklari',
+    badgeBg: 'bg-slate-100 border-slate-400 text-slate-800',
+    cardAccent: 'border-slate-300 hover:border-slate-500',
+    glow: 'from-slate-100 to-gray-50',
+    primary: '#94a3b8',
+    secondary: '#475569',
+    highlight: '#f1f5f9'
+  },
+  oltin: {
+    key: 'oltin',
+    label: 'Oltin Kuboklari',
+    badgeBg: 'bg-yellow-100 border-yellow-400 text-yellow-900',
+    cardAccent: 'border-yellow-300 hover:border-yellow-500',
+    glow: 'from-yellow-100 to-amber-50',
+    primary: '#f59e0b',
+    secondary: '#b45309',
+    highlight: '#fef08a'
+  },
+  yoqut: {
+    key: 'yoqut',
+    label: 'Yoqut Kuboklari',
+    badgeBg: 'bg-rose-100 border-rose-400 text-rose-900',
+    cardAccent: 'border-rose-200 hover:border-rose-400',
+    glow: 'from-rose-100 to-red-50',
+    primary: '#e11d48',
+    secondary: '#881337',
+    highlight: '#fda4af'
+  },
+  zumrad: {
+    key: 'zumrad',
+    label: 'Zumrad Kuboklari',
+    badgeBg: 'bg-emerald-100 border-emerald-400 text-emerald-900',
+    cardAccent: 'border-emerald-200 hover:border-emerald-400',
+    glow: 'from-emerald-100 to-green-50',
+    primary: '#10b981',
+    secondary: '#065f46',
+    highlight: '#a7f3d0'
+  },
+  feruza: {
+    key: 'feruza',
+    label: 'Feruza Kubogi',
+    badgeBg: 'bg-cyan-100 border-cyan-400 text-cyan-900',
+    cardAccent: 'border-cyan-200 hover:border-cyan-400',
+    glow: 'from-cyan-100 to-sky-50',
+    primary: '#06b6d4',
+    secondary: '#155e75',
+    highlight: '#a5f3fc'
+  },
+  olmos: {
+    key: 'olmos',
+    label: 'Olmos Kuboklari',
+    badgeBg: 'bg-sky-100 border-sky-400 text-sky-900',
+    cardAccent: 'border-sky-300 hover:border-sky-500',
+    glow: 'from-sky-100 to-indigo-50',
+    primary: '#0ea5e9',
+    secondary: '#1e40af',
+    highlight: '#bae6fd'
+  },
+  afsona: {
+    key: 'afsona',
+    label: 'Afsonaviy Kuboklar',
+    badgeBg: 'bg-purple-100 border-purple-400 text-purple-900',
+    cardAccent: 'border-purple-300 hover:border-purple-500',
+    glow: 'from-purple-100 via-fuchsia-50 to-amber-50',
+    primary: '#9333ea',
+    secondary: '#581c87',
+    highlight: '#f5d0fe'
+  }
+};
+
+const TROPHIES_CATALOG = [
+  // 1. Mis Darajasi (4 ta)
+  {
+    id: 'mis_boshlangich',
+    rankIndex: 1,
+    name: 'Oddiy Mis kubogi',
+    tierKey: 'mis',
+    shape: 'cup',
+    emoji: '🥉',
+    requiredGems: 60,
+    desc: '60 💎 olmos yig‘ilganda avtomatik beriladigan ilk mis kubogi'
+  },
+  {
+    id: 'mis_sayqal',
+    rankIndex: 2,
+    name: 'Sayqallangan Mis',
+    tierKey: 'mis',
+    shape: 'star',
+    emoji: '🪙',
+    requiredGems: 140,
+    desc: 'Yaltiroq ishlangan tirishqoqlik nishoni'
+  },
+  {
+    id: 'mis_qalqon',
+    rankIndex: 3,
+    name: 'Mis Qalqon kubogi',
+    tierKey: 'mis',
+    shape: 'shield',
+    emoji: '🛡️',
+    requiredGems: 240,
+    desc: 'Qiyin misollardan qo‘rqmaydigan o‘quvchi qalqoni'
+  },
+  {
+    id: 'mis_usta',
+    rankIndex: 4,
+    name: 'Katta Mis kubogi',
+    tierKey: 'mis',
+    shape: 'chalice',
+    emoji: '🏺',
+    requiredGems: 360,
+    desc: 'Matematika yo‘lidagi qat’iyat va sabr ramzi'
+  },
+
+  // 2. Bronza Darajasi (4 ta)
+  {
+    id: 'bronza_kichik',
+    rankIndex: 5,
+    name: 'Kichik Bronza kubogi',
+    tierKey: 'bronza',
+    shape: 'cup',
+    emoji: '🥉',
+    requiredGems: 500,
+    desc: 'Mustahkam algebra poydevori egasining ilk bronza yutug‘i'
+  },
+  {
+    id: 'bronza_jangchi',
+    rankIndex: 6,
+    name: 'G‘ayratli Bronza',
+    tierKey: 'bronza',
+    shape: 'shield',
+    emoji: '⚔️',
+    requiredGems: 700,
+    desc: 'Har kuni muntazam mashq qiladigan faol o‘quvchi nishoni'
+  },
+  {
+    id: 'bronza_yulduz',
+    rankIndex: 7,
+    name: 'Bronza Yulduzi',
+    tierKey: 'bronza',
+    shape: 'star',
+    emoji: '🌟',
+    requiredGems: 950,
+    desc: 'Sinfdoshlar orasida ajralib turuvchi porloq nishon'
+  },
+  {
+    id: 'bronza_oliy',
+    rankIndex: 8,
+    name: 'Usta Bronza kubogi',
+    tierKey: 'bronza',
+    shape: 'crown',
+    emoji: '🏅',
+    requiredGems: 1250,
+    desc: 'Asosiy mavzularni zabt etgan ustozona bronza kubok'
+  },
+
+  // 3. Kumush Darajasi (4 ta — asosiy Kumush kubok = 2,000 💎)
+  {
+    id: 'kumush_yulduz',
+    rankIndex: 9,
+    name: 'Kumush Yulduz kubogi',
+    tierKey: 'kumush',
+    shape: 'star',
+    emoji: '🥈',
+    requiredGems: 1600,
+    desc: 'Kumush bosqichga ko‘tarilgan bilimdon belgisi'
+  },
+  {
+    id: 'kumush_asosiy',
+    rankIndex: 10,
+    name: 'Yaltiroq Kumush kubok',
+    tierKey: 'kumush',
+    shape: 'cup',
+    emoji: '🥈',
+    requiredGems: 2000,
+    desc: '2,000 💎 olmosga erishiladigan mashhur Kumush kubok!'
+  },
+  {
+    id: 'kumush_qadah',
+    rankIndex: 11,
+    name: 'Kumush Qadah',
+    tierKey: 'kumush',
+    shape: 'chalice',
+    emoji: '🍸',
+    requiredGems: 2500,
+    desc: 'Yuqori aniqlik va tezkor fikrlash mahorati ramzi'
+  },
+  {
+    id: 'kumush_oliy',
+    rankIndex: 12,
+    name: 'Oliy Kumush kubogi',
+    tierKey: 'kumush',
+    shape: 'crown',
+    emoji: '🩶',
+    requiredGems: 3100,
+    desc: 'Sinf yetakchilari safiga qo‘shilgan o‘quvchi nishoni'
+  },
+
+  // 4. Oltin Darajasi (4 ta)
+  {
+    id: 'oltin_kichik',
+    rankIndex: 13,
+    name: 'Kichik Oltin kubok',
+    tierKey: 'oltin',
+    shape: 'cup',
+    emoji: '🥇',
+    requiredGems: 3800,
+    desc: 'Oltin darajaga qo‘yilgan ilk shohona qadam'
+  },
+  {
+    id: 'oltin_toj',
+    rankIndex: 14,
+    name: 'Sof Oltin toji',
+    tierKey: 'oltin',
+    shape: 'crown',
+    emoji: '👑',
+    requiredGems: 4800,
+    desc: 'Matematika maydonining sof oltin toji'
+  },
+  {
+    id: 'oltin_zafar',
+    rankIndex: 15,
+    name: 'Zafarli Oltin kubogi',
+    tierKey: 'oltin',
+    shape: 'shield',
+    emoji: '🏆',
+    requiredGems: 6000,
+    desc: 'Barcha boblar bo‘yicha yuqori natija ko‘rsatgan g‘olib ramzi'
+  },
+  {
+    id: 'oltin_buyuk',
+    rankIndex: 16,
+    name: 'Buyuk Oltin qadahi',
+    tierKey: 'oltin',
+    shape: 'chalice',
+    emoji: '✨',
+    requiredGems: 7500,
+    desc: 'Eng kuchli o‘quvchilar safida porlaydigan oliy kubok'
+  },
+
+  // 5. Yoqut va Zumrad Darajasi (4 ta)
+  {
+    id: 'yoqut_nishon',
+    rankIndex: 17,
+    name: 'Qizil Yoqut kubogi',
+    tierKey: 'yoqut',
+    shape: 'diamond',
+    emoji: '♦️',
+    requiredGems: 9200,
+    desc: 'Olovli intilish va tuganmas matonat ramzi'
+  },
+  {
+    id: 'yoqut_shohona',
+    rankIndex: 18,
+    name: 'Shohona Yoqut qadahi',
+    tierKey: 'yoqut',
+    shape: 'chalice',
+    emoji: '❤️‍🔥',
+    requiredGems: 11500,
+    desc: 'Haftalik va oylik musobaqalar chempioniga xos noyob kubok'
+  },
+  {
+    id: 'zumrad_yulduz',
+    rankIndex: 19,
+    name: 'Yashil Zumrad kubogi',
+    tierKey: 'zumrad',
+    shape: 'star',
+    emoji: '❇️',
+    requiredGems: 14000,
+    desc: 'Haqiqiy ilm gavhari va donolik nishoni'
+  },
+  {
+    id: 'zumrad_ziyo',
+    rankIndex: 20,
+    name: 'Ziyoli Zumrad qadahi',
+    tierKey: 'zumrad',
+    shape: 'cup',
+    emoji: '💚',
+    requiredGems: 17000,
+    desc: 'Algebra va SAT masalalari bilimdoni faxriy unvoni'
+  },
+
+  // 6. Feruza, Olmos va Afsonaviy Daraja (5 ta)
+  {
+    id: 'feruza_osmon',
+    rankIndex: 21,
+    name: 'Moviy Feruza kubogi',
+    tierKey: 'feruza',
+    shape: 'shield',
+    emoji: '💠',
+    requiredGems: 20500,
+    desc: 'Teran fikr va tiniq mantiq egalari uchun maxsus kubok'
+  },
+  {
+    id: 'olmos_tiniq',
+    rankIndex: 22,
+    name: 'Tiniq Olmos kubogi',
+    tierKey: 'olmos',
+    shape: 'diamond',
+    emoji: '💎',
+    requiredGems: 25000,
+    desc: 'Mukammal aniqlik va porloq aql ramzi'
+  },
+  {
+    id: 'olmos_xorazmiy',
+    rankIndex: 23,
+    name: 'Al-Xorazmiy Kubogi',
+    tierKey: 'olmos',
+    shape: 'crown',
+    emoji: '📜',
+    requiredGems: 32000,
+    desc: 'Algebra asoschisi sharafiga atalgan oliy mukofot'
+  },
+  {
+    id: 'afsona_toj',
+    rankIndex: 24,
+    name: 'Cheksizlik Oltin Toji',
+    tierKey: 'afsona',
+    shape: 'crown',
+    emoji: '🔱',
+    requiredGems: 42000,
+    desc: 'DuoMath tarixidagi eng yorqin rekordlar belgisi'
+  },
+  {
+    id: 'afsona_mutlaq',
+    rankIndex: 25,
+    name: 'Matematika Afsonasi Kubogi',
+    tierKey: 'afsona',
+    shape: 'chalice',
+    emoji: '🌠',
+    requiredGems: 55000,
+    desc: 'Eng oliy, noyob va mutlaq chempionlar kubogi!'
+  }
+];
+
+const COMPETITION_PRIZES = {
+  weekly: [
+    { rank: 1, medal: '🥇', gems: 60, hearts: 0, label: '+60 💎' },
+    { rank: 2, medal: '🥈', gems: 40, hearts: 0, label: '+40 💎' },
+    { rank: 3, medal: '🥉', gems: 20, hearts: 0, label: '+20 💎' },
+    { rank: 4, medal: '💖', gems: 0, hearts: 20, label: '+20 ❤️' },
+    { rank: 5, medal: '💖', gems: 0, hearts: 20, label: '+20 ❤️' }
+  ],
+  monthly: [
+    { rank: 1, medal: '🥇', gems: 200, hearts: 0, label: '+200 💎' },
+    { rank: 2, medal: '🥈', gems: 140, hearts: 0, label: '+140 💎' },
+    { rank: 3, medal: '🥉', gems: 100, hearts: 0, label: '+100 💎' },
+    { rank: 4, medal: '🏅', gems: 60, hearts: 0, label: '+60 💎' },
+    { rank: 5, medal: '🏅', gems: 60, hearts: 0, label: '+60 💎' }
+  ]
+};
+
+function findTrophyById(trophyId) {
+  if (!trophyId) return null;
+  return TROPHIES_CATALOG.find(t => t.id === trophyId) || null;
+}
+
+// Automatically compute the highest unlocked Trophy Rank from accumulated gems (NO buying needed)
+function getCurrentTrophyForGems(gems = 0) {
+  const g = Math.max(0, Number(gems || 0));
+  let best = null;
+  for (const t of TROPHIES_CATALOG) {
+    if (g >= t.requiredGems) {
+      best = t;
+    } else {
+      break;
+    }
+  }
+  return best;
+}
+
+function getNextTrophyForGems(gems = 0) {
+  const g = Math.max(0, Number(gems || 0));
+  return TROPHIES_CATALOG.find(t => g < t.requiredGems) || null;
+}
+
+function getUnlockedTrophiesCount(gems = 0) {
+  const g = Math.max(0, Number(gems || 0));
+  return TROPHIES_CATALOG.filter(t => g >= t.requiredGems).length;
+}
+
+// O'zbekiston vaqti (UTC+5, yozgi/qishki vaqt o'zgarmaydi) bo'yicha hafta va oy hisoblagichlari
+const UZ_OFFSET_MS = 5 * 60 * 60 * 1000;
+
+function getTashkentDateParts(nowMs = Date.now()) {
+  const uz = new Date(nowMs + UZ_OFFSET_MS);
+  const year = uz.getUTCFullYear();
+  const month = uz.getUTCMonth();
+  const date = uz.getUTCDate();
+  const dayOfWeek = uz.getUTCDay();
+
+  const isoDate = new Date(Date.UTC(year, month, date));
+  const isoDay = dayOfWeek === 0 ? 7 : dayOfWeek;
+  isoDate.setUTCDate(isoDate.getUTCDate() + 4 - isoDay);
+  const isoYear = isoDate.getUTCFullYear();
+  const yearStart = new Date(Date.UTC(isoYear, 0, 1));
+  const weekNo = Math.ceil((((isoDate - yearStart) / 86400000) + 1) / 7);
+
+  const isoDateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(date).padStart(2, '0')}`;
+  const weekKey = `${isoYear}-W${String(weekNo).padStart(2, '0')}`;
+  const monthKey = `${year}-${String(month + 1).padStart(2, '0')}`;
+
+  return { year, month, date, dayOfWeek, isoDay, isoDateStr, weekKey, monthKey, uzMs: nowMs + UZ_OFFSET_MS };
+}
+
+function formatCountdownMs(ms) {
+  const safe = Math.max(0, ms);
+  const totalMinutes = Math.floor(safe / 60000);
+  const days = Math.floor(totalMinutes / (60 * 24));
+  const hours = Math.floor((totalMinutes % (60 * 24)) / 60);
+  const mins = totalMinutes % 60;
+  if (days > 0) return `${days} kun ${hours} soat`;
+  if (hours > 0) return `${hours} soat ${mins} daqiqa`;
+  return `${Math.max(1, mins)} daqiqa`;
+}
+
+function getCompetitionCountdowns(nowMs = Date.now()) {
+  const { year, month, date, isoDay, uzMs } = getTashkentDateParts(nowMs);
+  const daysUntilNextMonday = 8 - isoDay;
+  const nextMondayUzMs = Date.UTC(year, month, date + daysUntilNextMonday, 0, 0, 0);
+  const nextMonthUzMs = Date.UTC(year, month + 1, 1, 0, 0, 0);
+
+  return {
+    weeklyRemaining: formatCountdownMs(nextMondayUzMs - uzMs),
+    monthlyRemaining: formatCountdownMs(nextMonthUzMs - uzMs)
+  };
+}
+
+
+// ==========================================
 // Module: src/services/audioService.js
 // ==========================================
 // Web Audio API Synthesizer - Zero External Audio Dependencies
@@ -109,6 +567,52 @@ class SoundFX {
     osc.stop(now + 0.08);
   }
 
+  // Urgent warning alarm for unresolved Review mistakes
+  playWarningAlarm() {
+    if (!this.enabled) return;
+    this.init();
+    if (!this.ctx) return;
+    const now = this.ctx.currentTime;
+    const beeps = [
+      { freq: 880, offset: 0, dur: 0.14 },
+      { freq: 620, offset: 0.17, dur: 0.14 },
+      { freq: 880, offset: 0.34, dur: 0.18 }
+    ];
+    beeps.forEach(({ freq, offset, dur }) => {
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(freq, now + offset);
+      gain.gain.setValueAtTime(0.08, now + offset);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + offset + dur);
+      osc.connect(gain);
+      gain.connect(this.ctx.destination);
+      osc.start(now + offset);
+      osc.stop(now + offset + dur + 0.02);
+    });
+  }
+
+  // Purchase / coin chime
+  playPurchase() {
+    if (!this.enabled) return;
+    this.init();
+    if (!this.ctx) return;
+    const now = this.ctx.currentTime;
+    const notes = [659.25, 987.77, 1318.51];
+    notes.forEach((freq, idx) => {
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now + idx * 0.06);
+      gain.gain.setValueAtTime(0.16, now + idx * 0.06);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.06 + 0.25);
+      osc.connect(gain);
+      gain.connect(this.ctx.destination);
+      osc.start(now + idx * 0.06);
+      osc.stop(now + idx * 0.06 + 0.28);
+    });
+  }
+
   // Lesson victory fanfare
   playFanfare() {
     if (!this.enabled) return;
@@ -144,13 +648,10 @@ const sound = new SoundFX();
 // ==========================================
 // Module: src/services/backendService.js
 // ==========================================
-// Cloud (Supabase Auth + PostgreSQL) & Secure Local Demo Backend Service
-
-const LOCAL_ACCOUNTS_KEY = 'duomath_auth_accounts_v1';
-const LOCAL_PROFILES_KEY = 'duomath_auth_profiles_v1';
-const LOCAL_SESSION_KEY = 'duomath_auth_session_v1';
+// Cloud Backend Service (Supabase Auth + PostgreSQL) — Shared Real-Time Student Database
 
 let supabaseClientCache = null;
+let cloudSchemaUpdatePending = false;
 
 function getEnvConfig() {
   const env = (typeof window !== 'undefined' && window.__ENV__) || {};
@@ -164,40 +665,37 @@ function getEnvConfig() {
 }
 
 function getTodayISODate() {
-  const now = new Date();
-  const y = now.getFullYear();
-  const m = String(now.getMonth() + 1).padStart(2, '0');
-  const d = String(now.getDate()).padStart(2, '0');
-  return `${y}-${m}-${d}`;
+  return getTashkentDateParts().isoDateStr;
 }
 
 function getYesterdayISODate() {
-  const d = new Date();
-  d.setDate(d.getDate() - 1);
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, '0');
-  const day = String(d.getDate()).padStart(2, '0');
-  return `${y}-${m}-${day}`;
+  return getTashkentDateParts(Date.now() - 86400000).isoDateStr;
 }
 
 function computeClientStreak(lastActiveDate, currentStreak) {
   const today = getTodayISODate();
   const yesterday = getYesterdayISODate();
   if (!lastActiveDate) return Math.max(1, Number(currentStreak || 1));
-  if (lastActiveDate === today) return Math.max(1, Number(currentStreak || 1));
+  if (lastActiveDate >= today) return Math.max(1, Number(currentStreak || 1));
   if (lastActiveDate === yesterday) return Math.max(1, Number(currentStreak || 0)) + 1;
   return 1;
 }
 
 function normalizeProfile(raw, emailFallback = '') {
   if (!raw) return null;
+  const baseXp = Number(raw.xp ?? 0);
+  const gems = Number(raw.gems ?? 50);
+  const autoTrophy = getCurrentTrophyForGems(gems);
+
   return {
     id: raw.id,
     name: raw.name || "O'quvchi",
     email: emailFallback || raw.email || '',
     avatar: raw.avatar || '🦊',
-    xp: Number(raw.xp ?? 0),
-    gems: Number(raw.gems ?? 50),
+    xp: baseXp,
+    weeklyXp: Number(raw.weekly_xp ?? raw.weeklyXp ?? baseXp),
+    monthlyXp: Number(raw.monthly_xp ?? raw.monthlyXp ?? baseXp),
+    gems,
     hearts: Number(raw.hearts ?? 5),
     streak: Number(raw.streak ?? 1),
     lastActiveDate: raw.last_active_date || raw.lastActiveDate || getTodayISODate(),
@@ -216,6 +714,12 @@ function normalizeProfile(raw, emailFallback = '') {
       ? raw.mistakes_bank
       : Array.isArray(raw.mistakesBank)
       ? raw.mistakesBank
+      : [],
+    activeTrophy: autoTrophy?.id || raw.active_trophy || null,
+    pendingRewards: Array.isArray(raw.pending_rewards)
+      ? raw.pending_rewards
+      : Array.isArray(raw.pendingRewards)
+      ? raw.pendingRewards
       : []
   };
 }
@@ -226,7 +730,7 @@ function toDbFields(patch) {
   if (patch.avatar !== undefined) db.avatar = patch.avatar;
   if (patch.xp !== undefined) db.xp = Math.max(0, Number(patch.xp));
   if (patch.gems !== undefined) db.gems = Math.max(0, Number(patch.gems));
-  if (patch.hearts !== undefined) db.hearts = Math.min(5, Math.max(0, Number(patch.hearts)));
+  if (patch.hearts !== undefined) db.hearts = Math.min(999, Math.max(0, Number(patch.hearts)));
   if (patch.streak !== undefined) db.streak = Math.max(0, Number(patch.streak));
   if (patch.lastActiveDate !== undefined) db.last_active_date = patch.lastActiveDate;
   if (patch.unlockedLessons !== undefined) db.unlocked_lessons = patch.unlockedLessons;
@@ -236,65 +740,95 @@ function toDbFields(patch) {
   return db;
 }
 
-function randomSalt() {
-  const arr = new Uint8Array(16);
-  if (typeof window !== 'undefined' && window.crypto?.getRandomValues) {
-    window.crypto.getRandomValues(arr);
-  } else {
-    for (let i = 0; i < arr.length; i++) arr[i] = Math.floor(Math.random() * 256);
-  }
-  return Array.from(arr, b => b.toString(16).padStart(2, '0')).join('');
+const AUTH_TIMEOUT_MS = 15000;
+
+function withTimeout(promise, ms = AUTH_TIMEOUT_MS, message = "Server javob bermadi (vaqt tugadi). Internetni tekshirib qayta urining.") {
+  let timerId = null;
+  const timeoutPromise = new Promise((_, reject) => {
+    timerId = setTimeout(() => reject(new Error(message)), ms);
+  });
+  return Promise.race([promise, timeoutPromise]).finally(() => {
+    if (timerId) clearTimeout(timerId);
+  });
 }
 
-async function hashPassword(password, salt) {
-  const input = `${salt}:${password}`;
-  if (typeof window !== 'undefined' && window.crypto?.subtle) {
-    const bytes = new TextEncoder().encode(input);
-    const digest = await window.crypto.subtle.digest('SHA-256', bytes);
-    return Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('');
-  }
-  // Fallback salted hash when crypto.subtle is unavailable on non-HTTPS LAN origins
-  let h1 = 0x811c9dc5;
-  let h2 = 0x9e3779b9;
-  for (let i = 0; i < input.length; i++) {
-    const c = input.charCodeAt(i);
-    h1 = Math.imul(h1 ^ c, 0x01000193);
-    h2 = Math.imul(h2 ^ (c + i), 0x85ebca6b);
-  }
-  return `${(h1 >>> 0).toString(16).padStart(8, '0')}${(h2 >>> 0).toString(16).padStart(8, '0')}`;
-}
-
-function readJsonStorage(key, fallback) {
-  try {
-    const raw = localStorage.getItem(key);
-    return raw ? JSON.parse(raw) : fallback;
-  } catch {
-    return fallback;
-  }
-}
-
-function writeJsonStorage(key, val) {
-  localStorage.setItem(key, JSON.stringify(val));
+function isMissingSchemaObjectError(err) {
+  const code = String(err?.code || '').toUpperCase();
+  const msg = String(err?.message || '').toLowerCase();
+  return (
+    code === 'PGRST202' ||
+    code === 'PGRST204' ||
+    code === 'PGRST205' ||
+    code === '42703' ||
+    code === '42883' ||
+    code === '42P01' ||
+    msg.includes('could not find the function') ||
+    msg.includes('could not find') ||
+    msg.includes('does not exist')
+  );
 }
 
 function translateAuthError(err) {
+  const status = Number(err?.status || err?.statusCode || 0);
+  const code = String(err?.code || '').toLowerCase();
   const msg = String(err?.message || err || '');
   const lower = msg.toLowerCase();
-  if (lower.includes('invalid login credentials')) return "Gmail yoki parol noto‘g‘ri.";
-  if (lower.includes('email not confirmed')) return "Gmail manzilingiz hali tasdiqlanmagan. Pochtani tekshiring.";
-  if (lower.includes('already registered') || lower.includes('user already exists')) {
+
+  if (
+    status === 429 ||
+    code.includes('rate_limit') ||
+    lower.includes('rate limit') ||
+    lower.includes('too many requests') ||
+    lower.includes('for security purposes') ||
+    lower.includes('only request this after')
+  ) {
+    if (code.includes('email') || lower.includes('email rate limit')) {
+      return "Email yuborish limiti vaqtincha to‘ldi (429). Biroz kutib qayta urining yoki Supabase da 'Confirm email' ni o‘chiring.";
+    }
+    const secMatch = lower.match(/after\s+(\d+)\s+second/);
+    if (secMatch) {
+      return `Juda ko‘p urinish (429). Iltimos, ${secMatch[1]} soniya kutib qayta urining.`;
+    }
+    return "Juda ko‘p urinish (429). Iltimos, 1 daqiqacha kutib qayta urining.";
+  }
+
+  if (
+    lower.includes('failed to fetch') ||
+    lower.includes('networkerror') ||
+    lower.includes('network request failed') ||
+    lower.includes('load failed') ||
+    lower.includes('vaqt tugadi') ||
+    lower.includes('timeout') ||
+    lower.includes('timed out') ||
+    err?.name === 'AbortError'
+  ) {
+    return "Internet aloqasi uzildi yoki serverga ulanib bo‘lmadi. Aloqani tekshirib qayta urining.";
+  }
+
+  if (lower.includes('invalid login credentials') || code === 'invalid_credentials') {
+    return "Gmail yoki parol noto‘g‘ri.";
+  }
+  if (lower.includes('email not confirmed') || code === 'email_not_confirmed') {
+    return "Gmail manzilingiz hali tasdiqlanmagan. Pochtani tekshiring.";
+  }
+  if (
+    lower.includes('already registered') ||
+    lower.includes('user already exists') ||
+    code === 'user_already_exists' ||
+    code === 'email_exists'
+  ) {
     return "Bu Gmail manzili allaqachon ro‘yxatdan o‘tgan.";
   }
-  if (lower.includes('password should be at least')) {
+  if (lower.includes('password should be at least') || code === 'weak_password') {
     return "Parol kamida 6 ta belgidan iborat bo‘lishi kerak.";
   }
-  if (lower.includes('unable to validate email')) {
+  if (lower.includes('unable to validate email') || lower.includes('invalid email')) {
     return "To‘g‘ri Gmail/email manzilini kiriting.";
   }
-  if (lower.includes('rate limit') || lower.includes('too many requests')) {
-    return "Juda ko‘p urinish. Biroz kutib qayta urining.";
+  if (lower.includes('signup is disabled') || code === 'signup_disabled') {
+    return "Hozirda yangi ro‘yxatdan o‘tish vaqtincha o‘chirilgan.";
   }
-  return msg || "Kutilmagan xatolik yuz berdi.";
+  return "Tizim xatoligi yuz berdi. Birozdan so‘ng qayta urining.";
 }
 
 function getSupabaseClient() {
@@ -306,6 +840,14 @@ function getSupabaseClient() {
     supabaseClientCache = window.supabase.createClient(url, anonKey);
   }
   return supabaseClientCache;
+}
+
+function requireCloudClient() {
+  const client = getSupabaseClient();
+  if (!client) {
+    throw new Error("Bulutli baza (Supabase) sozlanmagan. Administrator SUPABASE_URL va SUPABASE_ANON_KEY ni ulashi kerak.");
+  }
+  return client;
 }
 
 async function ensureSupabaseProfileRow(client, user, fallbackMeta = {}) {
@@ -355,10 +897,12 @@ async function syncSupabaseDailyStreak(client, user) {
   await ensureSupabaseProfileRow(client, user);
   const { data: rpcRow, error: rpcErr } = await client.rpc('touch_daily_streak');
   if (!rpcErr && rpcRow) {
+    cloudSchemaUpdatePending = rpcRow.weekly_xp === undefined || rpcRow.pending_rewards === undefined;
     return normalizeProfile(rpcRow, user.email || '');
   }
-  // Fallback if SQL RPC hasn't been deployed yet
+
   const row = await ensureSupabaseProfileRow(client, user);
+  cloudSchemaUpdatePending = row.weekly_xp === undefined || row.pending_rewards === undefined;
   const nextStreak = computeClientStreak(row.last_active_date, row.streak);
   const today = getTodayISODate();
   if (row.last_active_date !== today || row.streak !== nextStreak) {
@@ -378,30 +922,22 @@ const BackendService = {
     return Boolean(getSupabaseClient());
   },
 
+  isSchemaUpdatePending() {
+    return Boolean(getSupabaseClient()) && cloudSchemaUpdatePending;
+  },
+
   async getCurrentSessionProfile() {
     const client = getSupabaseClient();
-    if (client) {
-      const { data: { session }, error } = await client.auth.getSession();
-      if (error || !session?.user) return null;
-      return await syncSupabaseDailyStreak(client, session.user);
-    }
+    if (!client) return null;
+    const { data: { session }, error } = await withTimeout(client.auth.getSession());
+    if (error || !session?.user) return null;
+    return await withTimeout(syncSupabaseDailyStreak(client, session.user));
+  },
 
-    // Secure Local Demo Mode fallback (only when .env keys are not provided)
-    const sess = readJsonStorage(LOCAL_SESSION_KEY, null);
-    if (!sess?.userId) return null;
-    const profiles = readJsonStorage(LOCAL_PROFILES_KEY, {});
-    const row = profiles[sess.userId];
-    if (!row) return null;
-
-    const today = getTodayISODate();
-    const nextStreak = computeClientStreak(row.last_active_date, row.streak);
-    if (row.last_active_date !== today || row.streak !== nextStreak) {
-      row.streak = nextStreak;
-      row.last_active_date = today;
-      profiles[sess.userId] = row;
-      writeJsonStorage(LOCAL_PROFILES_KEY, profiles);
-    }
-    return normalizeProfile(row, sess.email || '');
+  async refreshActiveProfile(currentProfile) {
+    if (!currentProfile?.id) return currentProfile;
+    const updated = await this.getCurrentSessionProfile();
+    return updated || currentProfile;
   },
 
   async register({ name, email, password, avatar = '🦊' }) {
@@ -418,69 +954,36 @@ const BackendService = {
       throw new Error("Parol kamida 6 ta belgidan iborat bo‘lishi kerak.");
     }
 
-    const client = getSupabaseClient();
-    if (client) {
-      const { data, error } = await client.auth.signUp({
-        email: cleanEmail,
-        password,
-        options: {
-          data: { name: cleanName, avatar }
-        }
-      });
-      if (error) throw new Error(translateAuthError(error));
-      if (data?.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
-        throw new Error("Bu Gmail manzili allaqachon ro‘yxatdan o‘tgan.");
-      }
-      if (!data?.session || !data?.user) {
-        return { needsEmailConfirmation: true, email: cleanEmail, profile: null };
-      }
-      await ensureSupabaseProfileRow(client, data.user, { name: cleanName, avatar });
-      const profile = await syncSupabaseDailyStreak(client, data.user);
-      return { needsEmailConfirmation: false, profile };
+    const client = requireCloudClient();
+    let signUpRes;
+    try {
+      signUpRes = await withTimeout(
+        client.auth.signUp({
+          email: cleanEmail,
+          password,
+          options: { data: { name: cleanName, avatar } }
+        })
+      );
+    } catch (networkOrTimeoutErr) {
+      throw new Error(translateAuthError(networkOrTimeoutErr));
     }
 
-    // Local Demo Fallback
-    const accounts = readJsonStorage(LOCAL_ACCOUNTS_KEY, {});
-    if (accounts[cleanEmail]) {
+    const { data, error } = signUpRes || {};
+    if (error) throw new Error(translateAuthError(error));
+    if (data?.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
       throw new Error("Bu Gmail manzili allaqachon ro‘yxatdan o‘tgan.");
     }
+    if (!data?.session || !data?.user) {
+      return { needsEmailConfirmation: true, email: cleanEmail, profile: null };
+    }
 
-    const userId = `local_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
-    const salt = randomSalt();
-    const passwordHash = await hashPassword(password, salt);
-
-    accounts[cleanEmail] = {
-      id: userId,
-      email: cleanEmail,
-      name: cleanName,
-      avatar,
-      salt,
-      passwordHash
-    };
-    writeJsonStorage(LOCAL_ACCOUNTS_KEY, accounts);
-
-    const profiles = readJsonStorage(LOCAL_PROFILES_KEY, {});
-    profiles[userId] = {
-      id: userId,
-      name: cleanName,
-      avatar,
-      xp: 0,
-      gems: 50,
-      hearts: 5,
-      streak: 1,
-      last_active_date: getTodayISODate(),
-      unlocked_lessons: ['1-1'],
-      completed_lessons: [],
-      recent_questions: {},
-      mistakes_bank: []
-    };
-    writeJsonStorage(LOCAL_PROFILES_KEY, profiles);
-    writeJsonStorage(LOCAL_SESSION_KEY, { userId, email: cleanEmail });
-
-    return {
-      needsEmailConfirmation: false,
-      profile: normalizeProfile(profiles[userId], cleanEmail)
-    };
+    try {
+      await withTimeout(ensureSupabaseProfileRow(client, data.user, { name: cleanName, avatar }));
+      const profile = await withTimeout(syncSupabaseDailyStreak(client, data.user));
+      return { needsEmailConfirmation: false, profile };
+    } catch (profileErr) {
+      throw new Error(translateAuthError(profileErr));
+    }
   },
 
   async login({ email, password }) {
@@ -492,86 +995,174 @@ const BackendService = {
       throw new Error("Parolni kiriting.");
     }
 
-    const client = getSupabaseClient();
-    if (client) {
-      const { data, error } = await client.auth.signInWithPassword({
-        email: cleanEmail,
-        password
-      });
-      if (error) throw new Error(translateAuthError(error));
-      if (!data?.user) throw new Error("Kirishda xatolik yuz berdi.");
-      return await syncSupabaseDailyStreak(client, data.user);
+    const client = requireCloudClient();
+    let signInRes;
+    try {
+      signInRes = await withTimeout(
+        client.auth.signInWithPassword({ email: cleanEmail, password })
+      );
+    } catch (networkOrTimeoutErr) {
+      throw new Error(translateAuthError(networkOrTimeoutErr));
     }
 
-    // Local Demo Fallback
-    const accounts = readJsonStorage(LOCAL_ACCOUNTS_KEY, {});
-    const account = accounts[cleanEmail];
-    if (!account) {
-      throw new Error("Gmail yoki parol noto‘g‘ri.");
-    }
-    const checkHash = await hashPassword(password, account.salt);
-    if (checkHash !== account.passwordHash) {
-      throw new Error("Gmail yoki parol noto‘g‘ri.");
-    }
+    const { data, error } = signInRes || {};
+    if (error) throw new Error(translateAuthError(error));
+    if (!data?.user) throw new Error("Kirishda xatolik yuz berdi.");
 
-    writeJsonStorage(LOCAL_SESSION_KEY, { userId: account.id, email: cleanEmail });
-    return await this.getCurrentSessionProfile();
+    try {
+      return await withTimeout(syncSupabaseDailyStreak(client, data.user));
+    } catch (profileErr) {
+      throw new Error(translateAuthError(profileErr));
+    }
   },
 
   async logout() {
     const client = getSupabaseClient();
-    if (client) {
-      await client.auth.signOut();
-    } else {
-      localStorage.removeItem(LOCAL_SESSION_KEY);
+    if (!client) return;
+    try {
+      await withTimeout(client.auth.signOut(), 8000);
+    } catch (err) {
+      console.warn('Supabase signOut warning:', err);
     }
   },
 
   async updateProfile(profileId, patch) {
     if (!profileId) return null;
-    const dbPatch = toDbFields(patch);
     const client = getSupabaseClient();
+    if (!client) return null;
 
-    if (client) {
-      const { data, error } = await client
-        .from('profiles')
-        .update(dbPatch)
-        .eq('id', profileId)
-        .select('*')
-        .single();
-      if (error) {
-        console.error('Supabase profile update failed:', error);
-        return null;
-      }
-      return normalizeProfile(data);
+    const { data: { session } } = await client.auth.getSession();
+    const authUserId = session?.user?.id;
+    if (!authUserId || authUserId !== profileId) {
+      console.warn('Blocked profile update: session mismatch');
+      return null;
     }
 
-    const profiles = readJsonStorage(LOCAL_PROFILES_KEY, {});
-    const existing = profiles[profileId];
-    if (!existing) return null;
-    const updated = { ...existing, ...dbPatch };
-    profiles[profileId] = updated;
-    writeJsonStorage(LOCAL_PROFILES_KEY, profiles);
-    const sess = readJsonStorage(LOCAL_SESSION_KEY, null);
-    return normalizeProfile(updated, sess?.email || '');
+    const { data, error } = await client
+      .from('profiles')
+      .update(toDbFields(patch))
+      .eq('id', authUserId)
+      .select('*')
+      .single();
+    if (error) {
+      console.error('Supabase profile update failed:', error);
+      return null;
+    }
+    return normalizeProfile(data);
   },
 
-  async recordMistake(currentProfile, question, lessonId) {
+  async updateAvatar(currentProfile, avatar) {
+    if (!currentProfile?.id || !DEFAULT_AVATARS.includes(avatar)) return currentProfile;
+    const updated = await this.updateProfile(currentProfile.id, { avatar });
+    return updated || { ...currentProfile, avatar };
+  },
+
+  async completeLessonProgress(currentProfile, { xpEarned = 0, gemsEarned = 0, unlockedLessons, completedLessons, recentQuestions }) {
+    if (!currentProfile?.id) return null;
+    const safeXp = Math.max(0, Number(xpEarned || 0));
+    const safeGems = Math.max(0, Number(gemsEarned || 0));
+    const client = requireCloudClient();
+
+    if (!cloudSchemaUpdatePending) {
+      const { data, error } = await withTimeout(
+        client.rpc('award_lesson_progress', {
+          p_xp_delta: safeXp,
+          p_gems_delta: safeGems,
+          p_unlocked_lessons: unlockedLessons ?? null,
+          p_completed_lessons: completedLessons ?? null,
+          p_recent_questions: recentQuestions ?? null
+        })
+      );
+
+      if (!error && data) {
+        return normalizeProfile(data, currentProfile.email);
+      }
+      if (!isMissingSchemaObjectError(error)) {
+        throw new Error(translateAuthError(error));
+      }
+      cloudSchemaUpdatePending = true;
+    }
+
+    const fallbackPatch = {
+      xp: currentProfile.xp + safeXp,
+      gems: currentProfile.gems + safeGems
+    };
+    if (unlockedLessons !== undefined) fallbackPatch.unlockedLessons = unlockedLessons;
+    if (completedLessons !== undefined) fallbackPatch.completedLessons = completedLessons;
+    if (recentQuestions !== undefined) fallbackPatch.recentQuestions = recentQuestions;
+    return await this.updateProfile(currentProfile.id, fallbackPatch);
+  },
+
+  // Free heart recovery so student gems/trophies never decrease mid-lesson
+  async emergencyRefillHearts(currentProfile) {
+    if (!currentProfile?.id) return null;
+    return await this.updateProfile(currentProfile.id, {
+      hearts: Math.max(Number(currentProfile.hearts ?? 0), 5)
+    });
+  },
+
+  async acknowledgePendingRewards(currentProfile) {
+    if (!currentProfile?.id) return currentProfile;
+    const client = getSupabaseClient();
+    if (!client) return { ...currentProfile, pendingRewards: [] };
+
+    if (!cloudSchemaUpdatePending) {
+      const { data, error } = await withTimeout(client.rpc('acknowledge_pending_rewards'));
+      if (!error && data) return normalizeProfile(data, currentProfile.email);
+    }
+    return { ...currentProfile, pendingRewards: [] };
+  },
+
+  async recordMistake(currentProfile, question, lessonId, extra = {}) {
     if (!currentProfile?.id || !question?.id) return currentProfile?.mistakesBank || [];
     const currentList = Array.isArray(currentProfile.mistakesBank) ? currentProfile.mistakesBank : [];
-    const existing = currentList.find(item => item.questionId === question.id);
-    const filtered = currentList.filter(item => item.questionId !== question.id);
 
-    const updatedItem = {
-      questionId: question.id,
-      lessonId,
-      type: question.type,
-      question: question.question || question.prompt || '',
-      count: (existing?.count || 0) + 1,
-      lastWrongAt: new Date().toISOString()
-    };
+    const missedPair = extra?.missedPair || null;
+    const mistakeKey = missedPair
+      ? `gl::${String(missedPair.en || '').toLowerCase().replace(/[^a-z0-9]+/g, '_')}`
+      : (question.reviewKey || question.id);
+
+    const existing = currentList.find(item => item.questionId === mistakeKey);
+    const filtered = currentList.filter(item => item.questionId !== mistakeKey);
+
+    const updatedItem = missedPair
+      ? {
+          questionId: mistakeKey,
+          lessonId,
+          type: 'glossary_term',
+          question: `Lug‘at: «${missedPair.en}» — ${missedPair.uz}`,
+          missedPair: { en: missedPair.en, uz: missedPair.uz },
+          sourceQuestionId: question.id,
+          count: (existing?.count || 0) + 1,
+          lastWrongAt: new Date().toISOString()
+        }
+      : {
+          questionId: mistakeKey,
+          lessonId,
+          type: question.type,
+          question: question.question || question.prompt || '',
+          missedPair: existing?.missedPair || null,
+          count: (existing?.count || 0) + 1,
+          lastWrongAt: new Date().toISOString()
+        };
 
     const nextBank = [updatedItem, ...filtered].slice(0, 100);
+    await this.updateProfile(currentProfile.id, { mistakesBank: nextBank });
+    return nextBank;
+  },
+
+  async clearMistake(currentProfile, questionOrKey) {
+    if (!currentProfile?.id) return currentProfile?.mistakesBank || [];
+    const key =
+      typeof questionOrKey === 'string'
+        ? questionOrKey
+        : questionOrKey?.reviewKey || questionOrKey?.questionId || questionOrKey?.id;
+    if (!key) return currentProfile?.mistakesBank || [];
+
+    const currentList = Array.isArray(currentProfile.mistakesBank) ? currentProfile.mistakesBank : [];
+    const nextBank = currentList.filter(item => item.questionId !== key);
+    if (nextBank.length === currentList.length) return currentList;
+
     await this.updateProfile(currentProfile.id, { mistakesBank: nextBank });
     return nextBank;
   },
@@ -585,35 +1176,77 @@ const BackendService = {
   },
 
   async getLeaderboard() {
-    const client = getSupabaseClient();
-    if (client) {
-      const { data, error } = await client
-        .from('profiles')
-        .select('id, name, avatar, xp, streak, completed_lessons')
-        .order('xp', { ascending: false })
-        .limit(100);
-      if (error) throw new Error("Reytingni yuklashda xatolik: " + error.message);
-      return (data || []).map(row => ({
-        id: row.id,
-        name: row.name || "O'quvchi",
-        avatar: row.avatar || '🦊',
-        xp: Number(row.xp ?? 0),
-        streak: Number(row.streak ?? 1),
-        completedCount: Array.isArray(row.completed_lessons) ? row.completed_lessons.length : 0
-      }));
+    const client = requireCloudClient();
+    let res;
+    try {
+      if (!cloudSchemaUpdatePending) {
+        res = await withTimeout(
+          client
+            .from('profiles')
+            .select('id, name, avatar, xp, weekly_xp, monthly_xp, gems, streak, completed_lessons')
+            .order('xp', { ascending: false })
+            .limit(200)
+        );
+      }
+    } catch (networkErr) {
+      throw new Error(translateAuthError(networkErr));
     }
 
-    const profiles = readJsonStorage(LOCAL_PROFILES_KEY, {});
-    return Object.values(profiles)
-      .map(row => ({
+    let { data, error } = res || {};
+    if (cloudSchemaUpdatePending || (error && isMissingSchemaObjectError(error))) {
+      cloudSchemaUpdatePending = true;
+      const legacyRes = await withTimeout(
+        client
+          .from('profiles')
+          .select('id, name, avatar, xp, gems, streak, completed_lessons')
+          .order('xp', { ascending: false })
+          .limit(200)
+      );
+      data = legacyRes?.data;
+      error = legacyRes?.error;
+    }
+
+    if (error) throw new Error(translateAuthError(error));
+    return (data || []).map(row => {
+      const gems = Number(row.gems ?? 50);
+      const trophy = getCurrentTrophyForGems(gems);
+      return {
         id: row.id,
         name: row.name || "O'quvchi",
         avatar: row.avatar || '🦊',
         xp: Number(row.xp ?? 0),
+        weeklyXp: Number(row.weekly_xp ?? row.xp ?? 0),
+        monthlyXp: Number(row.monthly_xp ?? row.xp ?? 0),
+        gems,
         streak: Number(row.streak ?? 1),
-        completedCount: Array.isArray(row.completed_lessons) ? row.completed_lessons.length : 0
-      }))
-      .sort((a, b) => b.xp - a.xp);
+        completedCount: Array.isArray(row.completed_lessons) ? row.completed_lessons.length : 0,
+        activeTrophy: trophy?.id || null
+      };
+    });
+  },
+
+  async getCompetitionWinners() {
+    const client = getSupabaseClient();
+    if (!client || cloudSchemaUpdatePending) return [];
+    try {
+      const { data, error } = await withTimeout(
+        client
+          .from('competition_winners')
+          .select('id, period_type, period_key, user_id, winner_name, winner_avatar, rank, score_xp, reward_gems, reward_hearts, awarded_at')
+          .order('awarded_at', { ascending: false })
+          .order('rank', { ascending: true })
+          .limit(20)
+      );
+      if (error) {
+        if (isMissingSchemaObjectError(error)) {
+          cloudSchemaUpdatePending = true;
+        }
+        return [];
+      }
+      return data || [];
+    } catch {
+      return [];
+    }
   }
 };
 
@@ -688,6 +1321,123 @@ const LessonService = {
       isCorrect,
       explanation: question.explanation || ""
     };
+  },
+
+  // Lookup a question and its unit/lesson metadata across all units
+  findQuestionById(allUnits, questionId) {
+    for (const unit of allUnits || []) {
+      for (const lesson of unit.lessons || []) {
+        const found = (lesson.questions || []).find(q => q.id === questionId);
+        if (found) {
+          return { question: found, lesson, unit };
+        }
+      }
+    }
+    return null;
+  },
+
+  // Collect all unique glossary pairs for generating Review distractor choices
+  getAllGlossaryPairs(allUnits) {
+    const map = new Map();
+    for (const unit of allUnits || []) {
+      for (const lesson of unit.lessons || []) {
+        for (const q of lesson.questions || []) {
+          if (Array.isArray(q.pairs)) {
+            q.pairs.forEach(p => {
+              const key = String(p.en || '').toLowerCase();
+              if (key && !map.has(key)) {
+                map.set(key, { en: p.en, uz: p.uz });
+              }
+            });
+          }
+        }
+      }
+    }
+    return Array.from(map.values());
+  },
+
+  // Build randomized Review quiz questions from mistakesBank (math + glossary mistakes)
+  buildReviewSession(mistakesBank = [], allUnits = [], maxQuestions = 10) {
+    const allGlossary = this.getAllGlossaryPairs(allUnits);
+    const ordered = [...mistakesBank].slice(0, maxQuestions);
+    const questions = [];
+
+    ordered.forEach((item) => {
+      if (item.type === 'glossary_term' && item.missedPair?.en && item.missedPair?.uz) {
+        const distractors = shuffleArray(
+          allGlossary.filter(p => p.en.toLowerCase() !== item.missedPair.en.toLowerCase())
+        )
+          .slice(0, 3)
+          .map(p => p.uz);
+
+        const rawOpts = [
+          { id: 'opt_a', text: item.missedPair.uz, correct: true, isPlainText: true },
+          ...distractors.map((uz, idx) => ({
+            id: `opt_${idx}`,
+            text: uz,
+            correct: false,
+            isPlainText: true
+          }))
+        ];
+        const shuffledOpts = shuffleArray(rawOpts).map((opt, idx) => ({
+          ...opt,
+          label: OPTION_LABELS[idx] || String(idx + 1)
+        }));
+
+        questions.push({
+          id: item.questionId,
+          reviewKey: item.questionId,
+          lessonId: item.lessonId || 'glossary',
+          mistakeCount: item.count || 1,
+          isReview: true,
+          type: EXERCISE_TYPES.SAT_MC,
+          question: `Lug‘at Review: «${item.missedPair.en}» atamasi o‘zbekchada nimani anglatadi?`,
+          math: null,
+          options: shuffledOpts,
+          explanation: `«${item.missedPair.en}» — o‘zbekchada «${item.missedPair.uz}» degan ma’noni bildiradi.`
+        });
+        return;
+      }
+
+      const found = this.findQuestionById(allUnits, item.questionId);
+      if (!found) return;
+      const q = found.question;
+
+      if (q.type === EXERCISE_TYPES.SAT_MC && Array.isArray(q.options)) {
+        const shuffledOpts = shuffleArray(q.options).map((opt, idx) => ({
+          ...opt,
+          label: OPTION_LABELS[idx] || String(idx + 1)
+        }));
+        questions.push({
+          ...q,
+          options: shuffledOpts,
+          reviewKey: item.questionId,
+          lessonId: item.lessonId || found.lesson?.id,
+          mistakeCount: item.count || 1,
+          isReview: true
+        });
+      } else if (q.type === EXERCISE_TYPES.FORMULA_BUILDER && Array.isArray(q.tokens)) {
+        questions.push({
+          ...q,
+          tokens: shuffleArray(q.tokens),
+          reviewKey: item.questionId,
+          lessonId: item.lessonId || found.lesson?.id,
+          mistakeCount: item.count || 1,
+          isReview: true
+        });
+      } else if (q.type === EXERCISE_TYPES.GLOSSARY_MATCH && Array.isArray(q.pairs)) {
+        questions.push({
+          ...q,
+          pairs: shuffleArray(q.pairs),
+          reviewKey: item.questionId,
+          lessonId: item.lessonId || found.lesson?.id,
+          mistakeCount: item.count || 1,
+          isReview: true
+        });
+      }
+    });
+
+    return shuffleArray(questions);
   },
 
   // Calculate next unlocked lesson
@@ -2073,6 +2823,111 @@ function StreakFlame({ streak = 1 }) {
 
 
 // ==========================================
+// Module: src/components/TrophyBadge.js
+// ==========================================
+
+// Crisp metallic SVG trophies per material tier & shape (Mis -> Afsona)
+function TrophyArt({ tierKey = 'mis', shape = 'cup', size = 'md', locked = false }) {
+  const tier = TROPHY_TIERS[tierKey] || TROPHY_TIERS.mis;
+  const dims = size === 'sm' ? 'w-9 h-9' : size === 'lg' ? 'w-20 h-20' : 'w-14 h-14';
+  const fillMain = locked ? '#d1d5db' : tier.primary;
+  const fillDark = locked ? '#9ca3af' : tier.secondary;
+  const fillLight = locked ? '#f3f4f6' : tier.highlight;
+
+  return (
+    <svg viewBox="0 0 64 64" className={`${dims} shrink-0 drop-shadow-sm`} aria-hidden="true">
+      {!locked && (tierKey === 'olmos' || tierKey === 'afsona' || tierKey === 'oltin' || tierKey === 'kumush') && (
+        <g fill={fillLight} opacity="0.9">
+          <circle cx="11" cy="14" r="2.2" />
+          <circle cx="53" cy="16" r="2" />
+          <circle cx="51" cy="42" r="1.5" />
+        </g>
+      )}
+
+      {shape === 'cup' && (
+        <g>
+          <path d="M16 14 H10 C8 14 7 25 14 29 L18 30" fill="none" stroke={fillDark} strokeWidth="3.5" strokeLinecap="round" />
+          <path d="M48 14 H54 C56 14 57 25 50 29 L46 30" fill="none" stroke={fillDark} strokeWidth="3.5" strokeLinecap="round" />
+          <path d="M16 10 H48 L44 33 C42 40 37 43 32 43 C27 43 22 40 20 33 Z" fill={fillMain} stroke={fillDark} strokeWidth="2.5" strokeLinejoin="round" />
+          <path d="M21 14 H29 L27 34 C24 33 22 30 21 24 Z" fill={fillLight} opacity="0.55" />
+          <rect x="28" y="43" width="8" height="8" rx="1.5" fill={fillDark} />
+          <rect x="20" y="51" width="24" height="6" rx="2.5" fill={fillMain} stroke={fillDark} strokeWidth="2" />
+          <polygon points="32,17 34.4,22 39.8,22.7 35.8,26.5 36.8,31.8 32,29.2 27.2,31.8 28.2,26.5 24.2,22.7 29.6,22" fill={fillLight} />
+        </g>
+      )}
+
+      {shape === 'chalice' && (
+        <g>
+          <path d="M18 11 H46 C46 27 40 37 32 39 C24 37 18 27 18 11 Z" fill={fillMain} stroke={fillDark} strokeWidth="2.5" />
+          <ellipse cx="32" cy="11" rx="14" ry="3.5" fill={fillLight} stroke={fillDark} strokeWidth="2" />
+          <path d="M22 17 C23 26 26 32 29 35" fill="none" stroke={fillLight} strokeWidth="3" strokeLinecap="round" opacity="0.7" />
+          <path d="M29 39 H35 L36 50 H28 Z" fill={fillDark} />
+          <ellipse cx="32" cy="52" rx="12" ry="4" fill={fillMain} stroke={fillDark} strokeWidth="2.2" />
+          <circle cx="32" cy="24" r="5" fill={fillLight} opacity="0.85" />
+        </g>
+      )}
+
+      {shape === 'shield' && (
+        <g>
+          <path d="M32 7 L51 14 V31 C51 43 42 52 32 57 C22 52 13 43 13 31 V14 Z" fill={fillMain} stroke={fillDark} strokeWidth="2.8" strokeLinejoin="round" />
+          <path d="M32 12 L46 17 V31 C46 40 39 47 32 51 Z" fill={fillLight} opacity="0.28" />
+          <polygon points="32,20 35,27 42,27.8 37,32.5 38.2,39.5 32,36 25.8,39.5 27,32.5 22,27.8 29,27" fill={fillLight} stroke={fillDark} strokeWidth="1.2" />
+        </g>
+      )}
+
+      {shape === 'star' && (
+        <g>
+          <circle cx="32" cy="30" r="21" fill={fillMain} stroke={fillDark} strokeWidth="2.8" />
+          <circle cx="32" cy="30" r="16.5" fill={fillLight} opacity="0.25" />
+          <polygon points="32,14 36.6,23.6 47,25 39.4,32.3 41.3,42.6 32,37.7 22.7,42.6 24.6,32.3 17,25 27.4,23.6" fill={fillLight} stroke={fillDark} strokeWidth="1.5" strokeLinejoin="round" />
+          <rect x="23" y="51" width="18" height="6" rx="2.5" fill={fillDark} />
+        </g>
+      )}
+
+      {shape === 'crown' && (
+        <g>
+          <path d="M11 42 L15 19 L25 30 L32 14 L39 30 L49 19 L53 42 Z" fill={fillMain} stroke={fillDark} strokeWidth="2.6" strokeLinejoin="round" />
+          <rect x="12" y="42" width="40" height="9" rx="3" fill={fillDark} />
+          <circle cx="15" cy="17" r="3" fill={fillLight} stroke={fillDark} strokeWidth="1.5" />
+          <circle cx="32" cy="12" r="3.6" fill={fillLight} stroke={fillDark} strokeWidth="1.5" />
+          <circle cx="49" cy="17" r="3" fill={fillLight} stroke={fillDark} strokeWidth="1.5" />
+          <circle cx="32" cy="34" r="3.5" fill={fillLight} />
+        </g>
+      )}
+
+      {shape === 'diamond' && (
+        <g>
+          <polygon points="21,12 43,12 54,26 32,54 10,26" fill={fillMain} stroke={fillDark} strokeWidth="2.6" strokeLinejoin="round" />
+          <polygon points="21,12 43,12 38,26 26,26" fill={fillLight} opacity="0.7" />
+          <polygon points="26,26 38,26 32,54" fill={fillLight} opacity="0.35" />
+          <line x1="10" y1="26" x2="54" y2="26" stroke={fillDark} strokeWidth="1.8" />
+        </g>
+      )}
+    </svg>
+  );
+}
+
+// Compact badge resolved automatically from trophyId OR gems threshold
+function TrophyBadgePill({ trophyId = null, gems = 0, compact = false }) {
+  const trophy = findTrophyById(trophyId) || getCurrentTrophyForGems(gems);
+  if (!trophy) return null;
+  const tier = TROPHY_TIERS[trophy.tierKey] || TROPHY_TIERS.mis;
+
+  return (
+    <span
+      title={`${trophy.name} (${trophy.requiredGems.toLocaleString()} 💎)`}
+      className={`inline-flex items-center gap-1 rounded-full border font-black whitespace-nowrap ${tier.badgeBg} ${
+        compact ? 'px-2 py-0.5 text-[10px]' : 'px-2.5 py-0.5 text-[11px]'
+      }`}
+    >
+      <span>{trophy.emoji}</span>
+      <span className="truncate max-w-[140px]">{trophy.name}</span>
+    </span>
+  );
+}
+
+
+// ==========================================
 // Module: src/components/AuthScreen.js
 // ==========================================
 
@@ -2090,10 +2945,12 @@ function AuthScreen({ onAuthenticated }) {
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [infoMsg, setInfoMsg] = useState('');
+  const inFlightRef = useRef(false);
 
   const isCloud = BackendService.isCloudConfigured();
 
   const switchMode = (nextMode) => {
+    if (submitting || inFlightRef.current) return;
     setMode(nextMode);
     setErrorMsg('');
     setInfoMsg('');
@@ -2101,16 +2958,20 @@ function AuthScreen({ onAuthenticated }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (submitting || inFlightRef.current) return;
+
     setErrorMsg('');
     setInfoMsg('');
+
+    const cleanEmail = email.trim();
+    if (!cleanEmail || !cleanEmail.includes('@') || !cleanEmail.includes('.')) {
+      setErrorMsg("To‘g‘ri Gmail/email manzilini kiriting.");
+      return;
+    }
 
     if (mode === 'register') {
       if (name.trim().length < 2) {
         setErrorMsg("Ism kamida 2 ta harfdan iborat bo‘lishi kerak.");
-        return;
-      }
-      if (!email.trim() || !email.includes('@')) {
-        setErrorMsg("To‘g‘ri Gmail/email manzilini kiriting.");
         return;
       }
       if (password.length < 6) {
@@ -2121,14 +2982,18 @@ function AuthScreen({ onAuthenticated }) {
         setErrorMsg("Parollar mos kelmadi! Ikkala maydonga bir xil parol kiriting.");
         return;
       }
+    } else if (!password) {
+      setErrorMsg("Parolni kiriting.");
+      return;
     }
 
+    inFlightRef.current = true;
     setSubmitting(true);
     try {
       if (mode === 'register') {
         const res = await BackendService.register({
           name,
-          email,
+          email: cleanEmail,
           password,
           avatar
         });
@@ -2143,12 +3008,13 @@ function AuthScreen({ onAuthenticated }) {
         }
         onAuthenticated(res.profile);
       } else {
-        const profile = await BackendService.login({ email, password });
+        const profile = await BackendService.login({ email: cleanEmail, password });
         onAuthenticated(profile);
       }
     } catch (err) {
       setErrorMsg(err?.message || "Tizimga kirishda xatolik yuz berdi.");
     } finally {
+      inFlightRef.current = false;
       setSubmitting(false);
     }
   };
@@ -2170,12 +3036,12 @@ function AuthScreen({ onAuthenticated }) {
             className={`mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-black border ${
               isCloud
                 ? 'bg-green-50 text-green-700 border-green-200'
-                : 'bg-amber-50 text-amber-700 border-amber-200'
+                : 'bg-red-50 text-red-700 border-red-200'
             }`}
           >
-            <span>{isCloud ? '☁️' : '🧪'}</span>
+            <span>{isCloud ? '☁️' : '⚠️'}</span>
             <span>
-              {isCloud ? 'Bulutli baza ulangan (24/7 sinxron)' : 'Mahalliy Demo rejim (.env ulanmagan)'}
+              {isCloud ? 'Bulutli baza ulangan (24/7 sinxron)' : 'Supabase ulanmagan (.env tekshiring)'}
             </span>
           </span>
         </div>
@@ -2184,8 +3050,9 @@ function AuthScreen({ onAuthenticated }) {
         <div className="grid grid-cols-2 gap-2 p-1.5 bg-gray-100 rounded-2xl mb-6">
           <button
             type="button"
+            disabled={submitting}
             onClick={() => switchMode('login')}
-            className={`py-2.5 rounded-xl font-black text-sm transition ${
+            className={`py-2.5 rounded-xl font-black text-sm transition disabled:opacity-60 ${
               mode === 'login'
                 ? 'bg-white text-[#1cb0f6] shadow-sm'
                 : 'text-gray-500 hover:text-gray-700'
@@ -2195,8 +3062,9 @@ function AuthScreen({ onAuthenticated }) {
           </button>
           <button
             type="button"
+            disabled={submitting}
             onClick={() => switchMode('register')}
-            className={`py-2.5 rounded-xl font-black text-sm transition ${
+            className={`py-2.5 rounded-xl font-black text-sm transition disabled:opacity-60 ${
               mode === 'register'
                 ? 'bg-white text-[#58cc02] shadow-sm'
                 : 'text-gray-500 hover:text-gray-700'
@@ -2222,7 +3090,7 @@ function AuthScreen({ onAuthenticated }) {
         )}
 
         {/* Auth Form */}
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} noValidate className="space-y-4">
           {mode === 'register' && (
             <>
               <div>
@@ -2397,7 +3265,11 @@ function MultipleChoiceExercise({
                 {opt.label || idx + 1}
               </span>
               <span className="flex-1">
-                <SafeMath tex={opt.text} />
+                {opt.isPlainText ? (
+                  <span className="text-base font-extrabold leading-snug">{opt.text}</span>
+                ) : (
+                  <SafeMath tex={opt.text} />
+                )}
               </span>
             </button>
           );
@@ -2490,6 +3362,7 @@ function GlossaryMatchExercise({
   question,
   matchedPairs,
   onPairMatched,
+  onWrongPairMatch,
   answerStatus
 }) {
   const [chips] = useState(() => {
@@ -2504,6 +3377,8 @@ function GlossaryMatchExercise({
   });
 
   const [selectedChip, setSelectedChip] = useState(null);
+  const [mismatchHint, setMismatchHint] = useState(null);
+  const reportedWrongRef = React.useRef(new Set());
 
   const handleChipClick = (chip) => {
     if (matchedPairs.includes(chip.pairId) || answerStatus !== null) return;
@@ -2519,13 +3394,33 @@ function GlossaryMatchExercise({
       return;
     }
 
+    // Switching between two chips of the same language isn't a translation error
+    if (selectedChip.lang === chip.lang) {
+      setSelectedChip(chip);
+      return;
+    }
+
     // Match validation
-    if (selectedChip.pairId === chip.pairId && selectedChip.lang !== chip.lang) {
+    if (selectedChip.pairId === chip.pairId) {
       sound.playCorrect();
+      setMismatchHint(null);
       onPairMatched(chip.pairId);
       setSelectedChip(null);
     } else {
       sound.playIncorrect();
+      const enChip = selectedChip.lang === 'en' ? selectedChip : chip;
+      const rightPair = question.pairs.find(p => p.en === enChip.pairId);
+      if (rightPair) {
+        setMismatchHint({
+          en: rightPair.en,
+          uz: rightPair.uz,
+          wrongIds: [selectedChip.id, chip.id]
+        });
+        if (!reportedWrongRef.current.has(rightPair.en)) {
+          reportedWrongRef.current.add(rightPair.en);
+          onWrongPairMatch?.(rightPair);
+        }
+      }
       setSelectedChip(null);
     }
   };
@@ -2541,10 +3436,24 @@ function GlossaryMatchExercise({
         </h3>
       </div>
 
+      {mismatchHint && (
+        <div className="p-3.5 rounded-2xl bg-[#fff0f0] border-2 border-[#ffb8b8] text-sm font-bold text-[#cc2929] flex items-start gap-2.5">
+          <span className="text-lg leading-none">💡</span>
+          <div>
+            <p className="font-black">Mos kelmadi — Review ro‘yxatiga qo‘shildi!</p>
+            <p className="text-xs text-gray-700 mt-0.5">
+              To‘g‘ri tarjima: <span className="font-black text-gray-900">{mismatchHint.en}</span> ={" "}
+              <span className="font-black text-[#58cc02]">{mismatchHint.uz}</span>
+            </p>
+          </div>
+        </div>
+      )}
+
       <div className="grid grid-cols-2 gap-3 pt-2">
         {chips.map(chip => {
           const isMatched = matchedPairs.includes(chip.pairId);
           const isSelected = selectedChip?.id === chip.id;
+          const isWrongFlash = mismatchHint?.wrongIds?.includes(chip.id);
 
           return (
             <button
@@ -2556,6 +3465,8 @@ function GlossaryMatchExercise({
                   ? "opacity-30 border-gray-200 bg-gray-100 text-gray-400 cursor-default shadow-none"
                   : isSelected
                   ? "bg-[#ddf4ff] border-[#84d8ff] shadow-[0_4px_0_#84d8ff] text-[#1899d6]"
+                  : isWrongFlash
+                  ? "bg-[#ffdfe0] border-[#ff4b4b] shadow-[0_4px_0_#ea2b2b] text-[#cc2929]"
                   : "bg-white border-gray-200 shadow-[0_4px_0_#e5e5e5] text-gray-700 hover:bg-gray-50"
               }`}
             >
@@ -2573,17 +3484,108 @@ function GlossaryMatchExercise({
 // Module: src/components/LessonModal.js
 // ==========================================
 
+function WrongExplanationCard({ question, selectedOption }) {
+  if (!question) return null;
+
+  const isMC = question.type === EXERCISE_TYPES.SAT_MC;
+  const isFB = question.type === EXERCISE_TYPES.FORMULA_BUILDER;
+  const isGL = question.type === EXERCISE_TYPES.GLOSSARY_MATCH;
+
+  const correctOpt = isMC ? question.options?.find(o => o.correct) : null;
+  const pickedOpt = isMC && selectedOption !== null ? question.options?.[selectedOption] : null;
+  const completedFormula = isFB
+    ? `${question.formulaPrefix || ""}\\color{#15803d}{\\boxed{${question.formulaSlotCorrect || ""}}}${question.formulaSuffix || ""}`
+    : "";
+
+  return (
+    <div className="mt-5 p-4 sm:p-5 rounded-2xl bg-[#fff8e6] border-2 border-[#ffd43b] text-left space-y-3 shadow-sm">
+      <div className="flex items-center gap-2">
+        <span className="text-xl leading-none">💡</span>
+        <h4 className="font-black text-sm sm:text-base uppercase tracking-wider text-[#b37400]">
+          Misol Tushuntirishi va To‘g‘ri Yechim
+        </h4>
+      </div>
+
+      {isMC && (
+        <div className="space-y-2 text-sm">
+          {question.math && (
+            <div className="p-2.5 bg-white rounded-xl border border-amber-200 flex items-center gap-2 flex-wrap">
+              <span className="text-xs font-black text-gray-500 uppercase">Berilgan:</span>
+              <SafeMath tex={question.math} className="text-blue-700 font-extrabold" />
+            </div>
+          )}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            {pickedOpt && (
+              <div className="p-2.5 bg-[#fff0f0] border border-[#ffb8b8] rounded-xl">
+                <span className="block text-[11px] font-black uppercase text-[#cc2929]">Sizning javobingiz:</span>
+                <div className="font-bold text-[#cc2929] mt-0.5">
+                  {pickedOpt.isPlainText ? pickedOpt.text : <SafeMath tex={pickedOpt.text} />}
+                </div>
+              </div>
+            )}
+            {correctOpt && (
+              <div className="p-2.5 bg-[#ecfdf3] border border-[#86efac] rounded-xl">
+                <span className="block text-[11px] font-black uppercase text-[#15803d]">To‘g‘ri javob:</span>
+                <div className="font-bold text-[#15803d] mt-0.5">
+                  {correctOpt.isPlainText ? correctOpt.text : <SafeMath tex={correctOpt.text} />}
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {isFB && (
+        <div className="space-y-2">
+          {selectedOption && (
+            <p className="text-xs font-bold text-[#cc2929]">
+              Siz tanladingiz: <SafeMath tex={selectedOption} />
+            </p>
+          )}
+          <div className="p-3 bg-[#ecfdf3] border border-[#86efac] rounded-xl flex flex-col items-center">
+            <span className="text-[11px] font-black uppercase text-[#15803d] self-start mb-1">
+              To‘liq to‘g‘ri formula:
+            </span>
+            <SafeMath tex={completedFormula} inline={false} className="text-lg font-extrabold text-[#15803d]" />
+          </div>
+        </div>
+      )}
+
+      {isGL && Array.isArray(question.pairs) && (
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 bg-white p-3 rounded-xl border border-amber-200">
+          {question.pairs.map((p, i) => (
+            <div key={i} className="text-xs font-bold text-gray-700">
+              <span className="text-gray-900 font-black">{p.en}</span> — {p.uz}
+            </div>
+          ))}
+        </div>
+      )}
+
+      {question.explanation && (
+        <div className="p-3 bg-white rounded-xl border border-amber-200">
+          <span className="block text-[11px] font-black uppercase text-[#b37400] mb-0.5">
+            Qadam-baqadam izoh:
+          </span>
+          <p className="text-sm font-bold text-gray-700 leading-relaxed">{question.explanation}</p>
+        </div>
+      )}
+    </div>
+  );
+}
+
 function LessonModal({
   lesson,
   sessionQuestions,
   poolSize,
   hearts,
   gems = 0,
+  isReviewMode = false,
   onClose,
   onComplete,
   onLoseHeart,
   onRefillHearts,
   onRecordMistake,
+  onReviewCorrect,
   onPlayAnotherRound
 }) {
   // True FIFO Queue for Error Review (Xatolar ustida ishlash)
@@ -2628,11 +3630,20 @@ function LessonModal({
     if (isCorrect) {
       sound.playCorrect();
       setAnswerStatus("correct");
+      if (isReviewMode) {
+        onReviewCorrect?.(currentQ);
+      }
     } else {
-      sound.playIncorrect();
+      if (isReviewMode) {
+        sound.playWarningAlarm();
+      } else {
+        sound.playIncorrect();
+      }
       setAnswerStatus("wrong");
-      onRecordMistake?.(currentQ, lesson.id);
-      onLoseHeart();
+      onRecordMistake?.(currentQ, currentQ.lessonId || lesson.id, { missedPair: currentQ.missedPair });
+      if (!isReviewMode) {
+        onLoseHeart();
+      }
     }
   };
 
@@ -2654,12 +3665,16 @@ function LessonModal({
       setQueue(nextQueue);
 
       if (nextQueue.length === 0) {
-        setFinished(true);
+        const accuracy = Math.round((stats.correct / Math.max(1, stats.total)) * 100);
+        const baseGems = isReviewMode ? 10 : lesson.kind === "chest" ? 40 : 15;
+        const accuracyBonus = accuracy === 100 ? (lesson.kind === "chest" ? 10 : 5) : 0;
+        const gemsEarned = baseGems + accuracyBonus;
+        setFinished({ accuracy, gemsEarned });
         sound.playFanfare();
         if (window.confetti) {
           window.confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } });
         }
-        onComplete(lesson.id, lesson.xp);
+        onComplete(lesson.id, lesson.xp, { accuracy, gemsEarned, kind: lesson.kind });
         return;
       }
     } else {
@@ -2676,7 +3691,7 @@ function LessonModal({
   // Keyboard navigation: 1, 2, 3, 4 for options, Enter for Check/Continue
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if (finished || hearts <= 0) return;
+      if (finished || (!isReviewMode && hearts <= 0)) return;
       if (answerStatus !== null) {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
@@ -2701,8 +3716,8 @@ function LessonModal({
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [answerStatus, currentQ, selectedOption, matchedPairs, queue, finished, hearts, isCheckDisabled]);
 
-  // Immediate stop when hearts reach 0 mid-lesson
-  if (!finished && hearts <= 0) {
+  // Immediate stop when hearts reach 0 mid-lesson (not applied in Review drill)
+  if (!finished && !isReviewMode && hearts <= 0) {
     return (
       <div className="fixed inset-0 bg-white z-50 flex flex-col items-center justify-center p-6 text-center animate-fade-in">
         <div className="w-24 h-24 rounded-full bg-[#ffdfe0] border-4 border-[#ffb8b8] text-5xl flex items-center justify-center mb-5 shadow-sm">
@@ -2725,7 +3740,7 @@ function LessonModal({
         <div className="w-full max-w-sm space-y-3">
           {onRefillHearts && (
             <Button3D variant="green" size="lg" onClick={handleRefillAndContinue}>
-              {gems >= 20 ? "❤️ Jonlarni to‘ldirish (-20 💎)" : "❤️ Bepul jonlarni tiklash (5 ❤️)"}
+              ❤️ Jonlarni bepul tiklash (5 ❤️)
             </Button3D>
           )}
           <Button3D variant="outline" size="lg" onClick={onClose}>
@@ -2738,29 +3753,40 @@ function LessonModal({
 
   // Victory Complete Screen
   if (finished) {
-    const accuracy = Math.round((stats.correct / Math.max(1, stats.total)) * 100);
+    const accuracy = finished?.accuracy ?? Math.round((stats.correct / Math.max(1, stats.total)) * 100);
+    const gemsEarned = finished?.gemsEarned ?? (isReviewMode ? 10 : lesson.kind === "chest" ? 40 : 15);
     return (
       <div className="fixed inset-0 bg-white z-50 flex flex-col items-center justify-center p-6 text-center animate-fade-in">
         <div className="w-24 h-24 rounded-full bg-[#ffc800] text-white text-5xl flex items-center justify-center mb-6 shadow-[0_6px_0_#e6a800]">
           🏆
         </div>
-        <h2 className="text-3xl font-black text-[#58cc02] mb-2">Dars Yakunlandi!</h2>
-        <p className="text-gray-500 font-bold mb-2">Siz {lesson.title} darsidagi {initialTotal} ta mashqni bajardingiz!</p>
+        <h2 className="text-3xl font-black text-[#58cc02] mb-2">
+          {isReviewMode ? "Review Yakunlandi!" : "Dars Yakunlandi!"}
+        </h2>
+        <p className="text-gray-500 font-bold mb-2">
+          {isReviewMode
+            ? `Ajoyib! Siz ${initialTotal} ta xato savolni qayta ishlab tozaladingiz.`
+            : `Siz ${lesson.title} darsidagi ${initialTotal} ta mashqni bajardingiz!`}
+        </p>
         {poolSize > initialTotal && (
-          <p className="text-xs font-extrabold text-[#1cb0f6] bg-blue-50 px-3 py-1 rounded-full mb-6">
+          <p className="text-xs font-extrabold text-[#1cb0f6] bg-blue-50 px-3 py-1 rounded-full mb-5">
             Mavzu hovuzida {poolSize} ta savol bor — keyingisida yangilari tushadi!
           </p>
         )}
 
         {/* Stats Summary */}
-        <div className="flex gap-4 mb-8 w-full max-w-sm justify-center">
-          <div className="flex-1 bg-amber-50 border-2 border-amber-200 p-4 rounded-2xl">
-            <span className="text-xs uppercase font-black text-amber-500">Mukofot</span>
-            <p className="text-2xl font-black text-amber-600">+{lesson.xp} XP</p>
+        <div className="grid grid-cols-3 gap-3 mb-8 w-full max-w-md">
+          <div className="bg-amber-50 border-2 border-amber-200 p-3.5 rounded-2xl">
+            <span className="text-[11px] uppercase font-black text-amber-500">XP</span>
+            <p className="text-xl sm:text-2xl font-black text-amber-600">+{lesson.xp}</p>
           </div>
-          <div className="flex-1 bg-green-50 border-2 border-green-200 p-4 rounded-2xl">
-            <span className="text-xs uppercase font-black text-green-500">Aniqlik</span>
-            <p className="text-2xl font-black text-green-600">{accuracy}%</p>
+          <div className="bg-sky-50 border-2 border-sky-200 p-3.5 rounded-2xl">
+            <span className="text-[11px] uppercase font-black text-[#1cb0f6]">Olmos</span>
+            <p className="text-xl sm:text-2xl font-black text-[#1cb0f6]">+{gemsEarned} 💎</p>
+          </div>
+          <div className="bg-green-50 border-2 border-green-200 p-3.5 rounded-2xl">
+            <span className="text-[11px] uppercase font-black text-green-500">Aniqlik</span>
+            <p className="text-xl sm:text-2xl font-black text-green-600">{accuracy}%</p>
           </div>
         </div>
 
@@ -2799,10 +3825,16 @@ function LessonModal({
           {Math.min(initialTotal, solvedCount + 1)} / {initialTotal}
         </span>
 
-        <div className="flex items-center gap-1 font-black text-red-500 text-lg">
-          <span>❤️</span>
-          <span>{hearts}</span>
-        </div>
+        {isReviewMode ? (
+          <span className="text-xs font-black px-2.5 py-1 rounded-xl bg-[#ffdfe0] text-[#cc2929] border border-[#ffb8b8] whitespace-nowrap">
+            🔁 Review
+          </span>
+        ) : (
+          <div className="flex items-center gap-1 font-black text-red-500 text-lg">
+            <span>❤️</span>
+            <span>{hearts}</span>
+          </div>
+        )}
       </div>
 
       {/* Main Exercise Viewport */}
@@ -2846,8 +3878,15 @@ function LessonModal({
             question={currentQ}
             matchedPairs={matchedPairs}
             onPairMatched={(pairId) => setMatchedPairs(prev => [...prev, pairId])}
+            onWrongPairMatch={(pairObj) =>
+              onRecordMistake?.(currentQ, currentQ.lessonId || lesson.id, { missedPair: pairObj })
+            }
             answerStatus={answerStatus}
           />
+        )}
+
+        {answerStatus === "wrong" && (
+          <WrongExplanationCard question={currentQ} selectedOption={selectedOption} />
         )}
       </div>
 
@@ -2913,6 +3952,360 @@ function LessonModal({
             </Button3D>
           )}
         </div>
+      </div>
+    </div>
+  );
+}
+
+
+// ==========================================
+// Module: src/components/TrophiesView.js
+// ==========================================
+
+function TrophiesView({ profile, onChangeAvatar }) {
+  const [tierFilter, setTierFilter] = useState('ALL');
+  const [savingAvatar, setSavingAvatar] = useState(null);
+  const [avatarMsg, setAvatarMsg] = useState('');
+
+  const gems = Number(profile?.gems ?? 0);
+  const currentTrophy = getCurrentTrophyForGems(gems);
+  const nextTrophy = getNextTrophyForGems(gems);
+  const unlockedCount = getUnlockedTrophiesCount(gems);
+
+  const prevThreshold = currentTrophy ? currentTrophy.requiredGems : 0;
+  const progressPct = nextTrophy
+    ? Math.min(100, Math.max(4, Math.round(((gems - prevThreshold) / Math.max(1, nextTrophy.requiredGems - prevThreshold)) * 100)))
+    : 100;
+
+  const tierTabs = [
+    { key: 'ALL', label: `Barchasi (${TROPHIES_CATALOG.length})` },
+    { key: 'mis', label: 'Mis' },
+    { key: 'bronza', label: 'Bronza' },
+    { key: 'kumush', label: 'Kumush' },
+    { key: 'oltin', label: 'Oltin' },
+    { key: 'yoqut', label: 'Yoqut' },
+    { key: 'zumrad', label: 'Zumrad' },
+    { key: 'olmos_afsona', label: 'Olmos & Afsona' }
+  ];
+
+  const filteredTrophies = TROPHIES_CATALOG.filter(t => {
+    if (tierFilter === 'ALL') return true;
+    if (tierFilter === 'olmos_afsona') {
+      return ['feruza', 'olmos', 'afsona'].includes(t.tierKey);
+    }
+    return t.tierKey === tierFilter;
+  });
+
+  const handleAvatarPick = async (av) => {
+    if (!onChangeAvatar || savingAvatar || profile?.avatar === av) return;
+    setSavingAvatar(av);
+    setAvatarMsg('');
+    try {
+      await onChangeAvatar(av);
+      sound.playPop();
+      setAvatarMsg(`✨ Avatar ${av} ga o‘zgartirildi!`);
+    } catch (err) {
+      setAvatarMsg(err?.message || 'Avatarni o‘zgartirib bo‘lmadi.');
+    } finally {
+      setSavingAvatar(null);
+    }
+  };
+
+  return (
+    <div className="space-y-6 pb-16 max-w-4xl mx-auto">
+      {/* Top Automatic Progression Banner */}
+      <div className="bg-gradient-to-br from-[#fffbeb] via-white to-[#eef9ff] border-2 border-[#fde68a] rounded-3xl p-5 sm:p-6 shadow-sm space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-3.5">
+            <div className="w-16 h-16 rounded-2xl bg-white border-2 border-amber-300 flex items-center justify-center shrink-0 shadow-sm">
+              {currentTrophy ? (
+                <TrophyArt tierKey={currentTrophy.tierKey} shape={currentTrophy.shape} size="md" />
+              ) : (
+                <span className="text-3xl">{profile?.avatar || '🦊'}</span>
+              )}
+            </div>
+            <div>
+              <div className="flex items-center gap-2 flex-wrap">
+                <h2 className="text-2xl sm:text-3xl font-black text-gray-800">Kuboklar Yo‘li</h2>
+                {currentTrophy && <TrophyBadgePill gems={gems} />}
+              </div>
+              <p className="text-xs sm:text-sm font-bold text-gray-600 mt-1">
+                {currentTrophy
+                  ? `Sizning joriy unvoningiz: ${currentTrophy.name} (${unlockedCount} / ${TROPHIES_CATALOG.length} pog‘ona)`
+                  : `Hozircha 0 / ${TROPHIES_CATALOG.length} pog‘ona — 60 💎 ga yetishingiz bilan Oddiy Mis kubogi avtomatik beriladi!`}
+              </p>
+              <p className="text-[11px] font-bold text-gray-400 mt-0.5">
+                Olmoslaringiz sarflanmaydi: har bir belgilangan miqdorga yetganingizda kubogingiz avtomatik 1 pog‘ona ko‘tariladi!
+              </p>
+            </div>
+          </div>
+
+          <div className="bg-white border-2 border-[#7dd3fc] rounded-2xl px-4 py-2.5 flex items-center gap-2.5 shadow-sm">
+            <span className="text-2xl">💎</span>
+            <div>
+              <span className="block text-[10px] font-black uppercase text-gray-400 tracking-wider">Yig‘ilgan Olmos</span>
+              <span className="text-xl font-black text-[#1cb0f6]">{gems.toLocaleString()}</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Next Auto-Level-Up Progress Bar */}
+        {nextTrophy ? (
+          <div className="bg-white/95 rounded-2xl p-3.5 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex items-center gap-3 min-w-0">
+              <TrophyArt tierKey={nextTrophy.tierKey} shape={nextTrophy.shape} size="sm" locked />
+              <div className="min-w-0">
+                <p className="text-xs font-black text-gray-800 truncate">
+                  Keyingi pog‘ona ({nextTrophy.rankIndex}/25): {nextTrophy.name} — {nextTrophy.requiredGems.toLocaleString()} 💎
+                </p>
+                <p className="text-[11px] font-bold text-amber-700">
+                  Yana {(nextTrophy.requiredGems - gems).toLocaleString()} 💎 yig‘sangiz avtomatik ko‘tarilasiz!
+                </p>
+              </div>
+            </div>
+            <div className="w-full sm:w-52 bg-gray-200 h-3.5 rounded-full overflow-hidden shrink-0">
+              <div
+                className="bg-gradient-to-r from-[#58cc02] to-[#1cb0f6] h-full rounded-full transition-all duration-300"
+                style={{ width: `${progressPct}%` }}
+              />
+            </div>
+          </div>
+        ) : (
+          <div className="bg-amber-50 rounded-2xl p-3 border border-amber-300 text-xs font-black text-amber-800 text-center">
+            👑 Qoyil! Siz barcha {TROPHIES_CATALOG.length} ta oliy kubok pog‘onasining eng cho‘qqisiga chiqdingiz!
+          </div>
+        )}
+      </div>
+
+      {/* Free Avatar Switcher */}
+      <div className="bg-white rounded-3xl border-2 border-gray-200 p-4 sm:p-5 space-y-3 shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="text-xs font-black uppercase tracking-wider text-gray-500">
+            🎭 Profil Avataringiz (Bepul almashtiring)
+          </h3>
+          {avatarMsg && <span className="text-xs font-black text-[#58cc02]">{avatarMsg}</span>}
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {DEFAULT_AVATARS.map(av => {
+            const isActive = profile?.avatar === av;
+            return (
+              <button
+                key={av}
+                type="button"
+                disabled={isActive || Boolean(savingAvatar)}
+                onClick={() => handleAvatarPick(av)}
+                className={`w-11 h-11 rounded-2xl text-2xl border-2 transition flex items-center justify-center ${
+                  isActive
+                    ? 'border-[#58cc02] bg-[#f0fdf4] scale-105 shadow-xs'
+                    : 'border-gray-200 hover:bg-gray-50'
+                }`}
+              >
+                {av}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Tier Filter Pills */}
+      <div className="flex gap-2 flex-wrap">
+        {tierTabs.map(tab => (
+          <button
+            key={tab.key}
+            type="button"
+            onClick={() => setTierFilter(tab.key)}
+            className={`px-3 py-1.5 rounded-xl text-xs font-black border-2 transition ${
+              tierFilter === tab.key
+                ? 'bg-[#fffbeb] border-[#ffc800] text-amber-700'
+                : 'bg-white border-gray-200 text-gray-500 hover:bg-gray-50'
+            }`}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+
+      {/* 25 Trophy Progression Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {filteredTrophies.map((trophy) => {
+          const tier = TROPHY_TIERS[trophy.tierKey] || TROPHY_TIERS.mis;
+          const isUnlocked = gems >= trophy.requiredGems;
+          const isCurrent = currentTrophy?.id === trophy.id;
+          const pct = Math.min(100, Math.round((gems / trophy.requiredGems) * 100));
+
+          return (
+            <div
+              key={trophy.id}
+              className={`rounded-3xl border-2 p-4 flex flex-col justify-between gap-3 transition shadow-sm bg-gradient-to-b ${
+                isCurrent
+                  ? `${tier.glow} border-[#58cc02] ring-2 ring-[#b8f28b]`
+                  : isUnlocked
+                  ? `${tier.glow} ${tier.cardAccent}`
+                  : 'from-white to-gray-50/80 border-gray-200'
+              }`}
+            >
+              <div>
+                <div className="flex items-start justify-between gap-2 mb-3">
+                  <span className={`text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full border ${tier.badgeBg}`}>
+                    {trophy.rankIndex}-pog‘ona • {tier.label}
+                  </span>
+                  {isCurrent ? (
+                    <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-[#58cc02] text-white">
+                      👑 Joriy daraja
+                    </span>
+                  ) : isUnlocked ? (
+                    <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-green-600 text-white">
+                      ✓ Ochilgan
+                    </span>
+                  ) : (
+                    <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-gray-100 text-gray-500">
+                      🔒 Qulfda
+                    </span>
+                  )}
+                </div>
+
+                <div className="flex items-center gap-3">
+                  <div className="w-16 h-16 rounded-2xl bg-white border-2 border-gray-100 flex items-center justify-center shrink-0 shadow-inner">
+                    <TrophyArt
+                      tierKey={trophy.tierKey}
+                      shape={trophy.shape}
+                      size="md"
+                      locked={!isUnlocked}
+                    />
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="font-black text-base text-gray-800 leading-snug">
+                      {trophy.name}
+                    </h3>
+                    <p className="text-xs font-bold text-gray-500 mt-1 leading-snug">
+                      {trophy.desc}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="space-y-1.5 pt-1">
+                <div className="flex items-center justify-between text-xs font-black">
+                  <span className={isUnlocked ? 'text-[#15803d]' : 'text-[#1cb0f6]'}>
+                    💎 {trophy.requiredGems.toLocaleString()} olmosda ochiladi
+                  </span>
+                  <span className="text-gray-400">{pct}%</span>
+                </div>
+                <div className="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
+                  <div
+                    className={`h-full rounded-full transition-all ${
+                      isUnlocked ? 'bg-[#58cc02]' : 'bg-[#1cb0f6]'
+                    }`}
+                    style={{ width: `${Math.max(4, pct)}%` }}
+                  />
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+
+// ==========================================
+// Module: src/components/RewardClaimModal.js
+// ==========================================
+
+function RewardClaimModal({ rewards = [], onAcknowledge }) {
+  const [claiming, setClaiming] = useState(false);
+
+  useEffect(() => {
+    if (Array.isArray(rewards) && rewards.length > 0) {
+      sound.playFanfare();
+      if (typeof window !== 'undefined' && window.confetti) {
+        window.confetti({ particleCount: 140, spread: 85, origin: { y: 0.55 } });
+      }
+    }
+  }, [rewards?.length]);
+
+  if (!Array.isArray(rewards) || rewards.length === 0) return null;
+
+  const totalGems = rewards.reduce((acc, r) => acc + Number(r.gems || 0), 0);
+  const totalHearts = rewards.reduce((acc, r) => acc + Number(r.hearts || 0), 0);
+
+  const handleClose = async () => {
+    if (claiming) return;
+    setClaiming(true);
+    try {
+      await onAcknowledge?.();
+    } finally {
+      setClaiming(false);
+    }
+  };
+
+  return (
+    <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 animate-fade-in">
+      <div className="w-full max-w-md bg-white rounded-3xl border-4 border-[#ffc800] p-6 sm:p-7 text-center shadow-2xl space-y-5">
+        <div className="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-[#ffd43b] to-[#f59f00] text-white text-5xl flex items-center justify-center shadow-[0_6px_0_#d97706]">
+          🏆
+        </div>
+
+        <div>
+          <span className="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 font-black text-xs uppercase tracking-wider mb-2">
+            Tabriklaymiz, Chempion!
+          </span>
+          <h2 className="text-2xl sm:text-3xl font-black text-gray-800">
+            Musobaqa Sovrini Keldi!
+          </h2>
+          <p className="text-xs sm:text-sm font-bold text-gray-500 mt-1">
+            Quyidagi mukofotlar hisobingizga muvaffaqiyatli qo‘shildi:
+          </p>
+        </div>
+
+        <div className="space-y-2.5 text-left">
+          {rewards.map((r, idx) => {
+            const isMonthly = r.periodType === 'monthly';
+            const medal =
+              r.rank === 1 ? '🥇' : r.rank === 2 ? '🥈' : r.rank === 3 ? '🥉' : '🏅';
+            return (
+              <div
+                key={r.id || idx}
+                className={`p-3.5 rounded-2xl border-2 flex items-center justify-between gap-3 ${
+                  isMonthly ? 'bg-amber-50 border-amber-300' : 'bg-sky-50 border-sky-200'
+                }`}
+              >
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <span className="text-2xl shrink-0">{medal}</span>
+                  <div className="min-w-0">
+                    <p className="font-black text-sm text-gray-800 truncate">
+                      {isMonthly ? '👑 Oylik Musobaqa' : '⚡ Haftalik Liga'} • {r.rank}-o‘rin
+                    </p>
+                    <p className="text-[11px] font-bold text-gray-500">
+                      Davr: {r.periodKey} • {r.scoreXp || 0} XP bilan
+                    </p>
+                  </div>
+                </div>
+                <div className="text-right shrink-0 font-black text-base">
+                  {Number(r.gems || 0) > 0 && (
+                    <span className="text-[#1cb0f6] block">+{r.gems} 💎</span>
+                  )}
+                  {Number(r.hearts || 0) > 0 && (
+                    <span className="text-[#ff4b4b] block">+{r.hearts} ❤️</span>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="bg-gray-50 rounded-2xl p-3 border border-gray-200 text-xs font-black text-gray-600">
+          Jami qo‘shildi:{' '}
+          {totalGems > 0 && <span className="text-[#1cb0f6]">+{totalGems} 💎 Olmos</span>}
+          {totalGems > 0 && totalHearts > 0 && ' va '}
+          {totalHearts > 0 && <span className="text-[#ff4b4b]">+{totalHearts} ❤️ Yurakcha</span>}
+          {' — Olmoslaringiz kubok darajangizni avtomatik ko‘taradi!'}
+        </div>
+
+        <Button3D variant="green" size="lg" disabled={claiming} onClick={handleClose}>
+          {claiming ? 'Tasdiqlanmoqda...' : '🎉 Ajoyib! Qabul qildim'}
+        </Button3D>
       </div>
     </div>
   );
@@ -3164,36 +4557,151 @@ function GlossaryView({ units = [] }) {
   );
 }
 
-// 3. Classmates Leaderboard View (Live from Backend)
+// 3. Classmates Leaderboard & Weekly/Monthly Competitions View
 function LeaderboardView({
   entries = [],
+  winnersHistory = [],
   currentUserId,
   loading = false,
   error = "",
-  isCloud = false,
-  onRefresh
+  onRefresh,
+  onOpenTrophies
 }) {
+  const [leagueTab, setLeagueTab] = useState('weekly'); // 'weekly' | 'monthly' | 'alltime'
+  const countdowns = getCompetitionCountdowns();
+
+  const sortedEntries = React.useMemo(() => {
+    const list = [...entries];
+    if (leagueTab === 'weekly') {
+      list.sort((a, b) => (b.weeklyXp - a.weeklyXp) || (b.xp - a.xp));
+    } else if (leagueTab === 'monthly') {
+      list.sort((a, b) => (b.monthlyXp - a.monthlyXp) || (b.xp - a.xp));
+    } else {
+      list.sort((a, b) => b.xp - a.xp);
+    }
+    return list;
+  }, [entries, leagueTab]);
+
+  const activePrizes =
+    leagueTab === 'weekly'
+      ? COMPETITION_PRIZES.weekly
+      : leagueTab === 'monthly'
+      ? COMPETITION_PRIZES.monthly
+      : null;
+
   return (
-    <div className="space-y-6 max-w-lg mx-auto">
-      <div className="text-center mb-4">
+    <div className="space-y-6 max-w-2xl mx-auto pb-16">
+      {/* Header */}
+      <div className="text-center space-y-2">
         <span className="text-5xl">🏆</span>
-        <h2 className="text-3xl font-black text-gray-800 mt-2">Sinfdoshlar Reytingi</h2>
-        <p className="text-gray-500 font-semibold text-sm mt-1">
-          {isCloud
-            ? "Barcha sinfdoshlar natijasi umumiy bazadan jonli yangilanadi"
-            : "Mahalliy demo rejim — ro‘yxatdan o‘tgan akkauntlar reytingi"}
+        <h2 className="text-3xl font-black text-gray-800">Sinfdoshlar va Musobaqa</h2>
+        <p className="text-gray-500 font-semibold text-sm">
+          Ro‘yxatdan o‘tgan barcha sinfdoshlarning jonli XP natijalari — dars ishlab olmos yuting va kubogingizni ko‘taring!
         </p>
-        {onRefresh && (
-          <button
-            type="button"
-            onClick={onRefresh}
-            disabled={loading}
-            className="mt-3 px-4 py-1.5 rounded-xl bg-white border-2 border-gray-200 hover:bg-gray-50 text-xs font-black text-[#1cb0f6] shadow-sm transition disabled:opacity-50"
-          >
-            {loading ? "Yangilanmoqda..." : "🔄 Reytingni yangilash"}
-          </button>
-        )}
+
+        <div className="flex items-center justify-center gap-2 pt-1 flex-wrap">
+          {onRefresh && (
+            <button
+              type="button"
+              onClick={onRefresh}
+              disabled={loading}
+              className="px-4 py-1.5 rounded-xl bg-white border-2 border-gray-200 hover:bg-gray-50 text-xs font-black text-[#1cb0f6] shadow-sm transition disabled:opacity-50"
+            >
+              {loading ? "Yangilanmoqda..." : "🔄 Reytingni yangilash"}
+            </button>
+          )}
+          {onOpenTrophies && (
+            <button
+              type="button"
+              onClick={onOpenTrophies}
+              className="px-4 py-1.5 rounded-xl bg-amber-50 border-2 border-amber-300 hover:bg-amber-100 text-xs font-black text-amber-700 shadow-sm transition"
+            >
+              🏅 Kuboklar Yo‘li (25 daraja)
+            </button>
+          )}
+        </div>
       </div>
+
+      {/* Competition Tabs */}
+      <div className="grid grid-cols-3 gap-2 p-1.5 bg-gray-100 rounded-2xl">
+        <button
+          type="button"
+          onClick={() => setLeagueTab('weekly')}
+          className={`py-2.5 px-2 rounded-xl font-black text-xs sm:text-sm transition ${
+            leagueTab === 'weekly'
+              ? 'bg-white text-[#1cb0f6] shadow-sm'
+              : 'text-gray-500 hover:text-gray-800'
+          }`}
+        >
+          ⚡ Haftalik Liga
+        </button>
+        <button
+          type="button"
+          onClick={() => setLeagueTab('monthly')}
+          className={`py-2.5 px-2 rounded-xl font-black text-xs sm:text-sm transition ${
+            leagueTab === 'monthly'
+              ? 'bg-white text-amber-600 shadow-sm'
+              : 'text-gray-500 hover:text-gray-800'
+          }`}
+        >
+          👑 Oylik Musobaqa
+        </button>
+        <button
+          type="button"
+          onClick={() => setLeagueTab('alltime')}
+          className={`py-2.5 px-2 rounded-xl font-black text-xs sm:text-sm transition ${
+            leagueTab === 'alltime'
+              ? 'bg-white text-[#58cc02] shadow-sm'
+              : 'text-gray-500 hover:text-gray-800'
+          }`}
+        >
+          🏅 Barcha Vaqt
+        </button>
+      </div>
+
+      {/* Active Competition Countdown & Prize Banner */}
+      {activePrizes && (
+        <div
+          className={`rounded-3xl border-2 p-4 sm:p-5 space-y-3 shadow-sm ${
+            leagueTab === 'monthly'
+              ? 'bg-gradient-to-br from-amber-50 via-white to-yellow-50 border-amber-300'
+              : 'bg-gradient-to-br from-sky-50 via-white to-indigo-50 border-sky-200'
+          }`}
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 className={`font-black text-base sm:text-lg ${leagueTab === 'monthly' ? 'text-amber-800' : 'text-sky-900'}`}>
+                {leagueTab === 'monthly' ? '👑 Oylik Katta Musobaqa Sovrinlari' : '⚡ Haftalik Liga Sovrinlari'}
+              </h3>
+              <p className="text-xs font-bold text-gray-500">
+                {leagueTab === 'monthly'
+                  ? 'Har oyning 1-sanasida Top-5 g‘oliblar avtomatik taqdirlanadi!'
+                  : 'Har dushanba 00:00 da Top-5 g‘oliblarga sovrin tushadi!'}
+              </p>
+            </div>
+            <span className="px-3 py-1 rounded-xl bg-white border border-gray-200 text-xs font-black text-gray-700 shadow-xs">
+              ⏳ Tugashiga: {leagueTab === 'monthly' ? countdowns.monthlyRemaining : countdowns.weeklyRemaining}
+            </span>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+            {activePrizes.map(p => (
+              <div
+                key={p.rank}
+                className="bg-white/95 rounded-2xl border border-gray-200 px-2.5 py-2 text-center shadow-xs"
+              >
+                <span className="text-lg block leading-none mb-1">{p.medal}</span>
+                <span className="block text-[10px] font-black uppercase text-gray-400">
+                  {p.rank}-o‘rin
+                </span>
+                <span className={`block text-xs font-black mt-0.5 ${p.hearts > 0 ? 'text-[#ff4b4b]' : 'text-[#1cb0f6]'}`}>
+                  {p.label}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {error && (
         <div className="p-4 rounded-2xl bg-[#ffdfe0] border-2 border-[#ffb8b8] text-[#cc2929] text-sm font-bold text-center">
@@ -3201,43 +4709,275 @@ function LeaderboardView({
         </div>
       )}
 
-      {loading && entries.length === 0 ? (
+      {/* Rankings Table */}
+      {loading && sortedEntries.length === 0 ? (
         <div className="bg-white rounded-3xl border-2 border-gray-100 p-8 text-center text-gray-400 font-bold">
           Sinfdoshlar ro‘yxati yuklanmoqda...
         </div>
-      ) : entries.length === 0 ? (
+      ) : sortedEntries.length === 0 ? (
         <div className="bg-white rounded-3xl border-2 border-gray-100 p-8 text-center text-gray-400 font-bold">
           Hozircha reytingda o‘quvchilar yo‘q. Dars ishlab birinchi o‘rinni egallang!
         </div>
       ) : (
         <div className="bg-white rounded-3xl border-2 border-gray-100 overflow-hidden divide-y-2 divide-gray-100 shadow-sm">
-          {entries.map((user, idx) => {
+          {sortedEntries.map((user, idx) => {
             const isMe = user.id === currentUserId;
+            const displayedXp =
+              leagueTab === 'weekly'
+                ? user.weeklyXp
+                : leagueTab === 'monthly'
+                ? user.monthlyXp
+                : user.xp;
+            const prizeForSlot = activePrizes && idx < 5 && displayedXp > 0 ? activePrizes[idx] : null;
+
             return (
               <div
                 key={user.id || `${user.name}-${idx}`}
-                className={`flex items-center gap-4 px-5 py-4 transition ${
-                  isMe ? "bg-[#ddf4ff]" : "hover:bg-gray-50"
+                className={`flex items-center gap-3 sm:gap-4 px-4 sm:px-5 py-4 transition ${
+                  isMe ? "bg-[#ddf4ff]" : idx < 5 && activePrizes && displayedXp > 0 ? "bg-amber-50/20 hover:bg-gray-50" : "hover:bg-gray-50"
                 }`}
               >
-                <span className={`w-8 text-center font-black text-lg ${idx < 3 ? "text-amber-500" : "text-gray-400"}`}>
+                <span className={`w-7 text-center font-black text-lg shrink-0 ${idx < 3 ? "text-amber-500" : "text-gray-400"}`}>
                   {idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : idx + 1}
                 </span>
+
                 <span className="text-3xl shrink-0">{user.avatar || "🦊"}</span>
+
                 <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-1.5 flex-wrap">
                     <p className="font-black text-gray-800 truncate">{user.name}</p>
                     {isMe && (
                       <span className="text-[10px] font-black uppercase bg-[#1cb0f6] text-white px-2 py-0.5 rounded-full">
                         Siz
                       </span>
                     )}
+                    {user.activeTrophy && <TrophyBadgePill trophyId={user.activeTrophy} gems={user.gems} compact />}
                   </div>
-                  <p className="text-xs font-bold text-gray-400">
-                    {user.streak || 1} kunlik streak 🔥 • {user.completedCount || 0} dars
+                  <p className="text-xs font-bold text-gray-400 mt-0.5">
+                    {user.streak || 1} kunlik streak 🔥 • {user.completedCount || 0} dars • 💎 {user.gems ?? 50}
                   </p>
                 </div>
-                <span className="font-black text-[#1cb0f6] whitespace-nowrap">{user.xp} XP</span>
+
+                <div className="text-right shrink-0">
+                  <span className={`font-black whitespace-nowrap block ${
+                    leagueTab === 'monthly' ? 'text-amber-600' : leagueTab === 'alltime' ? 'text-[#58cc02]' : 'text-[#1cb0f6]'
+                  }`}>
+                    {displayedXp} XP
+                  </span>
+                  {prizeForSlot && (
+                    <span className={`text-[10px] font-black px-2 py-0.5 rounded-full inline-block mt-0.5 ${
+                      prizeForSlot.hearts > 0
+                        ? 'bg-red-100 text-[#cc2929]'
+                        : 'bg-sky-100 text-[#0284c7]'
+                    }`}>
+                      🎁 {prizeForSlot.label}
+                    </span>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
+
+      {/* Past Winners Hall of Fame */}
+      {winnersHistory.length > 0 && (
+        <div className="bg-white rounded-3xl border-2 border-gray-200 p-5 space-y-3 shadow-sm">
+          <h3 className="text-sm font-black uppercase tracking-wider text-gray-500">
+            🏅 O‘tgan Musobaqalar G‘oliblari
+          </h3>
+          <div className="space-y-2">
+            {winnersHistory.slice(0, 10).map((w, i) => (
+              <div
+                key={w.id || i}
+                className="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl bg-gray-50 border border-gray-100 text-xs"
+              >
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <span className="text-base">{w.rank === 1 ? '🥇' : w.rank === 2 ? '🥈' : w.rank === 3 ? '🥉' : '🏅'}</span>
+                  <span className="text-lg">{w.winner_avatar || '🦊'}</span>
+                  <div className="min-w-0">
+                    <p className="font-black text-gray-800 truncate">{w.winner_name}</p>
+                    <p className="text-[11px] font-bold text-gray-400">
+                      {w.period_type === 'monthly' ? '👑 Oylik' : '⚡ Haftalik'} ({w.period_key}) • {w.score_xp} XP
+                    </p>
+                  </div>
+                </div>
+                <span className={`font-black whitespace-nowrap ${w.reward_hearts > 0 ? 'text-[#ff4b4b]' : 'text-[#1cb0f6]'}`}>
+                  {w.reward_gems > 0 ? `+${w.reward_gems} 💎` : `+${w.reward_hearts} ❤️`}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// 4. Review & Mistakes Practice View (Stays RED with alert badge until all mistakes are cleared)
+function ReviewView({
+  mistakesBank = [],
+  units = [],
+  onStartReview,
+  onGoToLearn
+}) {
+  const [expandedId, setExpandedId] = useState(null);
+  const count = mistakesBank.length;
+  const hasMistakes = count > 0;
+  const reviewGoalTarget = Math.min(10, Math.max(count, 1));
+
+  return (
+    <div className="space-y-6 max-w-2xl mx-auto pb-16">
+      {/* Urgent Red Status Banner when any unresolved mistakes exist */}
+      {hasMistakes ? (
+        <div className="p-6 rounded-3xl bg-[#fff0f0] border-4 border-[#ff4b4b] alert-pulse shadow-md space-y-4">
+          <div className="flex items-start justify-between gap-4 flex-wrap">
+            <div className="flex items-start gap-3">
+              <span className="text-4xl leading-none">🚨</span>
+              <div>
+                <span className="inline-block text-[11px] font-black uppercase tracking-widest bg-[#ff4b4b] text-white px-2.5 py-0.5 rounded-full mb-1">
+                  Qizil Signal • Yechilmagan Xatolar
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-black text-[#cc2929]">
+                  Review: {count} ta xato kutmoqda!
+                </h2>
+                <p className="text-sm font-bold text-[#991b1b] mt-1">
+                  {count >= 10
+                    ? "⛔ 10+ xato yig‘ilib qoldi! Yangi darslarga o‘tishdan oldin Review testini yechib xatolarni kamaytiring."
+                    : "Lug‘at yoki misollardan qilingan har bir xato shu yerda turadi. Barcha xatolar (0 tagacha) to‘g‘ri yechilmaguncha qizil signal o‘chmaydi!"}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-white/90 rounded-2xl p-3 border-2 border-[#ffb8b8] flex flex-wrap items-center justify-between gap-3">
+            <div className="text-xs font-black text-[#b91c1c]">
+              🎯 Navbatdagi Review mashqi: {reviewGoalTarget} ta savol (xato qilsangiz yana qayta tushadi)
+            </div>
+            <button
+              type="button"
+              onClick={onStartReview}
+              className="px-5 py-3 rounded-2xl bg-[#ff4b4b] hover:bg-[#ff6161] text-white font-black text-sm uppercase tracking-wider shadow-[0_4px_0_#cc2929] active:translate-y-1 active:shadow-none transition"
+            >
+              🚨 Review Testni Boshlash ({reviewGoalTarget})
+            </button>
+          </div>
+        </div>
+      ) : (
+        <div className="p-8 rounded-3xl bg-[#f0fdf4] border-2 border-[#86efac] text-center space-y-4 shadow-sm">
+          <div className="w-16 h-16 mx-auto rounded-full bg-[#58cc02] text-white text-3xl flex items-center justify-center shadow-[0_4px_0_#46a302]">
+            ✓
+          </div>
+          <h2 className="text-2xl sm:text-3xl font-black text-[#15803d]">
+            Review Toza! (0 ta xato)
+          </h2>
+          <p className="text-sm font-bold text-gray-600 max-w-md mx-auto">
+            Sizda hozircha yechilmagan xato savollar yo‘q. Darslarda yoki lug‘at mashqlarida xato qilsangiz, ular avtomatik shu yerga tushadi.
+          </p>
+          {onGoToLearn && (
+            <button
+              type="button"
+              onClick={onGoToLearn}
+              className="px-6 py-3 rounded-2xl bg-[#58cc02] hover:bg-[#61e002] text-white font-black text-sm uppercase tracking-wider shadow-[0_4px_0_#46a302] active:translate-y-1 active:shadow-none transition"
+            >
+              🗺️ O‘quv Xaritasiga Qaytish
+            </button>
+          )}
+        </div>
+      )}
+
+      {/* List of Unresolved Mistakes with Expandable Explanations */}
+      {hasMistakes && (
+        <div className="space-y-3">
+          <h3 className="text-sm font-black uppercase tracking-wider text-gray-500 px-1">
+            Xato qilingan mavzular va savollar ({count})
+          </h3>
+
+          {mistakesBank.map((item) => {
+            const isGlossary = item.type === 'glossary_term' || item.type === 'glossary_match';
+            const found = !isGlossary && typeof LessonService !== 'undefined'
+              ? LessonService.findQuestionById(units, item.questionId)
+              : null;
+            const qObj = found?.question;
+            const isOpen = expandedId === item.questionId;
+
+            return (
+              <div
+                key={item.questionId}
+                className="bg-white rounded-2xl border-2 border-[#ffc9c9] p-4 shadow-sm space-y-3"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div className="space-y-1 min-w-0">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className={`text-[11px] font-black px-2 py-0.5 rounded-lg ${
+                        isGlossary
+                          ? "bg-purple-50 text-[#a559d9] border border-purple-200"
+                          : "bg-red-50 text-[#cc2929] border border-red-200"
+                      }`}>
+                        {isGlossary ? "📖 Lug‘at" : "📐 Misol"}
+                      </span>
+                      {item.lessonId && (
+                        <span className="text-[11px] font-extrabold text-gray-400">
+                          Dars: {item.lessonId}
+                        </span>
+                      )}
+                      <span className="text-[11px] font-black text-[#ff4b4b]">
+                        • {item.count || 1} marta xato
+                      </span>
+                    </div>
+                    <p className="font-extrabold text-gray-800 text-sm sm:text-base">
+                      {item.question || qObj?.question || "Takrorlash savoli"}
+                    </p>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => setExpandedId(isOpen ? null : item.questionId)}
+                    className="shrink-0 px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-xs font-black text-[#b37400] transition"
+                  >
+                    {isOpen ? "Yopish" : "💡 Tushuntirish"}
+                  </button>
+                </div>
+
+                {isOpen && (
+                  <div className="p-3.5 rounded-xl bg-[#fff8e6] border border-[#ffd43b] text-xs sm:text-sm space-y-1.5">
+                    {item.missedPair ? (
+                      <p className="font-bold text-gray-800">
+                        To‘g‘ri tarjima: <span className="font-black">{item.missedPair.en}</span> —{" "}
+                        <span className="font-black text-[#15803d]">{item.missedPair.uz}</span>
+                      </p>
+                    ) : qObj ? (
+                      <>
+                        {qObj.math && (
+                          <div className="py-1">
+                            <SafeMath tex={qObj.math} className="text-blue-700 font-extrabold" />
+                          </div>
+                        )}
+                        {qObj.options && (
+                          <p className="font-bold text-[#15803d]">
+                            To‘g‘ri javob:{" "}
+                            <SafeMath tex={(qObj.options.find(o => o.correct) || {}).text || ""} />
+                          </p>
+                        )}
+                        {qObj.formulaSlotCorrect && (
+                          <p className="font-bold text-[#15803d]">
+                            To‘g‘ri formula:{" "}
+                            <SafeMath
+                              tex={`${qObj.formulaPrefix || ""}${qObj.formulaSlotCorrect}${qObj.formulaSuffix || ""}`}
+                            />
+                          </p>
+                        )}
+                        {qObj.explanation && (
+                          <p className="font-bold text-gray-700">{qObj.explanation}</p>
+                        )}
+                      </>
+                    ) : (
+                      <p className="font-bold text-gray-600">
+                        Review testni boshlab ushbu savolni qayta ishlang.
+                      </p>
+                    )}
+                  </div>
+                )}
               </div>
             );
           })}
@@ -3257,23 +4997,24 @@ function App() {
   const [authLoading, setAuthLoading] = useState(true);
 
   const [leaderboard, setLeaderboard] = useState([]);
+  const [winnersHistory, setWinnersHistory] = useState([]);
   const [leaderboardLoading, setLeaderboardLoading] = useState(false);
   const [leaderboardError, setLeaderboardError] = useState('');
 
-  const [activeTab, setActiveTab] = useState("learn"); // learn, glossary, ranking
-  const [activeSession, setActiveSession] = useState(null); // { lesson, questions, sessionKey }
+  const [promotedTrophy, setPromotedTrophy] = useState(null);
+
+  const [activeTab, setActiveTab] = useState("learn"); // learn, glossary, ranking, trophies, review
+  const [activeSession, setActiveSession] = useState(null);
   const [soundOn, setSoundOn] = useState(true);
 
   const profileRef = useRef(profile);
   profileRef.current = profile;
 
-  const isCloud = BackendService.isCloudConfigured();
-
   useEffect(() => {
     sound.enabled = soundOn;
   }, [soundOn]);
 
-  // Restore session & auto-sync daily streak on load
+  // Restore session & auto-sync daily streak + competition rollover on load
   useEffect(() => {
     let active = true;
     (async () => {
@@ -3297,8 +5038,17 @@ function App() {
     setLeaderboardLoading(true);
     setLeaderboardError('');
     try {
-      const entries = await BackendService.getLeaderboard();
+      const latestProf = profileRef.current
+        ? await BackendService.refreshActiveProfile(profileRef.current)
+        : null;
+      if (latestProf) setProfile(latestProf);
+
+      const [entries, winners] = await Promise.all([
+        BackendService.getLeaderboard(),
+        BackendService.getCompetitionWinners()
+      ]);
       setLeaderboard(entries);
+      setWinnersHistory(winners);
     } catch (err) {
       setLeaderboardError(err?.message || "Reytingni yuklab bo‘lmadi.");
     } finally {
@@ -3307,12 +5057,30 @@ function App() {
   }, []);
 
   useEffect(() => {
-    if (profile && activeTab === "ranking") {
-      refreshLeaderboard();
-    }
+    if (!profile || activeTab !== "ranking") return;
+    refreshLeaderboard();
+    const intervalId = setInterval(refreshLeaderboard, 20000);
+    const onFocus = () => refreshLeaderboard();
+    window.addEventListener("focus", onFocus);
+    return () => {
+      clearInterval(intervalId);
+      window.removeEventListener("focus", onFocus);
+    };
   }, [profile?.id, activeTab, refreshLeaderboard]);
 
-  const handleLessonComplete = async (lessonId, xpEarned) => {
+  const checkTrophyPromotion = (prevGems, nextGems) => {
+    const oldTrophy = getCurrentTrophyForGems(prevGems);
+    const newTrophy = getCurrentTrophyForGems(nextGems);
+    if (newTrophy && (!oldTrophy || newTrophy.rankIndex > oldTrophy.rankIndex)) {
+      setPromotedTrophy(newTrophy);
+      sound.playPurchase?.();
+      if (typeof window !== 'undefined' && window.confetti) {
+        window.confetti({ particleCount: 110, spread: 75, origin: { y: 0.55 } });
+      }
+    }
+  };
+
+  const handleLessonComplete = async (lessonId, xpEarned, meta = {}) => {
     const latest = profileRef.current;
     if (!latest) return;
 
@@ -3326,16 +5094,39 @@ function App() {
       ? [...new Set([...latest.unlockedLessons, nextLessonId])]
       : latest.unlockedLessons;
     const newCompleted = [...new Set([...(latest.completedLessons || []), lessonId])];
+    const gemsEarned = Number(meta?.gemsEarned ?? (meta?.kind === 'chest' ? 40 : 15));
+    const prevGems = Number(latest.gems ?? 0);
+    const nextGems = prevGems + gemsEarned;
 
-    const patch = {
-      xp: latest.xp + xpEarned,
-      gems: latest.gems + 10,
-      unlockedLessons: newUnlocked,
-      completedLessons: newCompleted
-    };
+    checkTrophyPromotion(prevGems, nextGems);
 
-    setProfile(prev => (prev ? { ...prev, ...patch } : prev));
-    await BackendService.updateProfile(latest.id, patch);
+    setProfile(prev =>
+      prev
+        ? {
+            ...prev,
+            xp: prev.xp + xpEarned,
+            weeklyXp: (prev.weeklyXp ?? prev.xp) + xpEarned,
+            monthlyXp: (prev.monthlyXp ?? prev.xp) + xpEarned,
+            gems: nextGems,
+            activeTrophy: getCurrentTrophyForGems(nextGems)?.id || prev.activeTrophy,
+            unlockedLessons: newUnlocked,
+            completedLessons: newCompleted
+          }
+        : prev
+    );
+
+    try {
+      const updated = await BackendService.completeLessonProgress(latest, {
+        xpEarned,
+        gemsEarned,
+        unlockedLessons: newUnlocked,
+        completedLessons: newCompleted
+      });
+      if (updated) setProfile(updated);
+    } catch (err) {
+      console.error('Lesson completion sync failed:', err);
+    }
+
     if (activeTab === "ranking") {
       refreshLeaderboard();
     }
@@ -3349,33 +5140,96 @@ function App() {
     await BackendService.updateProfile(latest.id, { hearts: nextHearts });
   };
 
-  const handleRecordMistake = async (question, lessonId) => {
+  const handleRecordMistake = async (question, lessonId, extra = {}) => {
     const latest = profileRef.current;
     if (!latest) return;
-    const nextBank = await BackendService.recordMistake(latest, question, lessonId);
+    const nextBank = await BackendService.recordMistake(latest, question, lessonId, extra);
     setProfile(prev => (prev ? { ...prev, mistakesBank: nextBank } : prev));
+  };
+
+  const handleReviewCorrect = async (reviewQuestion) => {
+    const latest = profileRef.current;
+    if (!latest) return;
+    const nextBank = await BackendService.clearMistake(latest, reviewQuestion);
+    setProfile(prev => (prev ? { ...prev, mistakesBank: nextBank } : prev));
+  };
+
+  const handleReviewComplete = async (_lessonId, xpEarned, meta = {}) => {
+    const latest = profileRef.current;
+    if (!latest || !xpEarned) return;
+    const gemsEarned = Number(meta?.gemsEarned ?? 10);
+    const prevGems = Number(latest.gems ?? 0);
+    const nextGems = prevGems + gemsEarned;
+
+    checkTrophyPromotion(prevGems, nextGems);
+
+    setProfile(prev =>
+      prev
+        ? {
+            ...prev,
+            xp: prev.xp + xpEarned,
+            weeklyXp: (prev.weeklyXp ?? prev.xp) + xpEarned,
+            monthlyXp: (prev.monthlyXp ?? prev.xp) + xpEarned,
+            gems: nextGems,
+            activeTrophy: getCurrentTrophyForGems(nextGems)?.id || prev.activeTrophy
+          }
+        : prev
+    );
+
+    try {
+      const updated = await BackendService.completeLessonProgress(latest, {
+        xpEarned,
+        gemsEarned
+      });
+      if (updated) setProfile(updated);
+    } catch (err) {
+      console.error('Review completion sync failed:', err);
+    }
   };
 
   const handleRefillHearts = async () => {
     const latest = profileRef.current;
     if (!latest || latest.hearts >= 5) return;
 
-    const gemCost = latest.gems >= 20 ? 20 : 0;
-    const patch = {
-      hearts: 5,
-      gems: Math.max(0, latest.gems - gemCost)
-    };
-    setProfile(prev => (prev ? { ...prev, ...patch } : prev));
-    sound.playCorrect();
-    await BackendService.updateProfile(latest.id, patch);
+    const updated = await BackendService.emergencyRefillHearts(latest);
+    if (updated) {
+      setProfile(updated);
+      sound.playCorrect();
+    }
+  };
+
+  const handleChangeAvatar = async (avatar) => {
+    const latest = profileRef.current;
+    if (!latest) return;
+    setProfile(prev => (prev ? { ...prev, avatar } : prev));
+    const updated = await BackendService.updateAvatar(latest, avatar);
+    if (updated) setProfile(updated);
+  };
+
+  const handleAcknowledgeRewards = async () => {
+    const latest = profileRef.current;
+    if (!latest) return;
+    const updated = await BackendService.acknowledgePendingRewards(latest);
+    if (updated) setProfile(updated);
   };
 
   const startLessonSession = async (lesson) => {
     const latest = profileRef.current;
     if (!latest) return;
 
+    const pendingMistakes = (latest.mistakesBank || []).length;
+    if (pendingMistakes >= 10) {
+      sound.playWarningAlarm();
+      alert(`🚨 Review bo‘limida ${pendingMistakes} ta xato yig‘ilib qoldi! Yangi darsga kirishdan oldin Review testini yeching.`);
+      setActiveTab("review");
+      return;
+    }
+    if (pendingMistakes > 0) {
+      sound.playWarningAlarm();
+    }
+
     if ((latest.hearts ?? 5) <= 0) {
-      if (confirm("Jonlaringiz tugagan! Jonlarni 5 ❤️ ga tiklab darsni boshlaymizmi?")) {
+      if (confirm("Jonlaringiz tugagan! Jonlarni 5 ❤️ ga bepul tiklab darsni boshlaymizmi?")) {
         await handleRefillHearts();
       } else {
         return;
@@ -3399,18 +5253,48 @@ function App() {
     BackendService.updateProfile(latest.id, { recentQuestions: nextRecent });
 
     setActiveSession({
+      isReview: false,
       lesson,
       questions: sessionQuestions,
       sessionKey: `${lesson.id}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`
     });
   };
 
+  const startReviewSession = () => {
+    const latest = profileRef.current;
+    if (!latest) return;
+    const reviewQuestions = LessonService.buildReviewSession(latest.mistakesBank || [], allUnitsRegistry, 10);
+    if (reviewQuestions.length === 0) {
+      setActiveTab("review");
+      return;
+    }
+
+    const reviewLesson = {
+      id: "review",
+      title: "Xatolar Ustida Ishlash (Review)",
+      xp: Math.max(10, reviewQuestions.length * 3),
+      questions: reviewQuestions
+    };
+
+    setActiveSession({
+      isReview: true,
+      lesson: reviewLesson,
+      questions: reviewQuestions,
+      sessionKey: `review-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`
+    });
+  };
+
   const handleLogout = async () => {
-    await BackendService.logout();
-    setActiveSession(null);
-    setLeaderboard([]);
-    setProfile(null);
-    setActiveTab("learn");
+    try {
+      await BackendService.logout();
+    } finally {
+      setActiveSession(null);
+      setLeaderboard([]);
+      setWinnersHistory([]);
+      setPromotedTrophy(null);
+      setProfile(null);
+      setActiveTab("learn");
+    }
   };
 
   if (authLoading) {
@@ -3435,9 +5319,55 @@ function App() {
     );
   }
 
+  const mistakesCount = (profile.mistakesBank || []).length;
+  const gems = Number(profile.gems ?? 0);
+  const currentTrophyObj = getCurrentTrophyForGems(gems);
+  const unlockedTrophiesCount = getUnlockedTrophiesCount(gems);
+
   return (
     <div className="min-h-screen flex flex-col md:flex-row bg-[#ffffff] text-[#4b4b4b]">
-      {/* Active Lesson Modal */}
+      {/* Competition Winner Celebration Modal */}
+      {Array.isArray(profile.pendingRewards) && profile.pendingRewards.length > 0 && !activeSession && (
+        <RewardClaimModal
+          rewards={profile.pendingRewards}
+          onAcknowledge={handleAcknowledgeRewards}
+        />
+      )}
+
+      {/* Automatic Trophy Promotion Celebration Banner/Modal */}
+      {promotedTrophy && !activeSession && (
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 flex items-center justify-center p-4 animate-fade-in">
+          <div className="w-full max-w-sm bg-white rounded-3xl border-4 border-[#58cc02] p-6 text-center shadow-2xl space-y-4">
+            <div className="text-5xl">{promotedTrophy.emoji}</div>
+            <span className="inline-block px-3 py-1 rounded-full bg-green-100 text-[#15803d] text-xs font-black uppercase tracking-wider">
+              🎉 Yangi Kubok Darajasi ({promotedTrophy.rankIndex}/25)
+            </span>
+            <h3 className="text-2xl font-black text-gray-800">{promotedTrophy.name}</h3>
+            <p className="text-xs sm:text-sm font-bold text-gray-500">
+              Olmoslaringiz {promotedTrophy.requiredGems.toLocaleString()} 💎 ga yetdi va kubogingiz avtomatik ravishda ko‘tarildi!
+            </p>
+            <Button3D
+              variant="green"
+              size="lg"
+              onClick={() => {
+                setPromotedTrophy(null);
+                setActiveTab("trophies");
+              }}
+            >
+              🏅 Kuboklar Yo‘lini Ko‘rish
+            </Button3D>
+            <button
+              type="button"
+              onClick={() => setPromotedTrophy(null)}
+              className="text-xs font-black text-gray-400 hover:text-gray-600"
+            >
+              Yopish
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Active Lesson or Review Modal */}
       {activeSession && (
         <LessonModal
           key={activeSession.sessionKey}
@@ -3446,12 +5376,18 @@ function App() {
           poolSize={activeSession.lesson.questions.length}
           hearts={profile.hearts}
           gems={profile.gems}
+          isReviewMode={!!activeSession.isReview}
           onClose={() => setActiveSession(null)}
-          onComplete={handleLessonComplete}
+          onComplete={activeSession.isReview ? handleReviewComplete : handleLessonComplete}
           onLoseHeart={handleLoseHeart}
           onRefillHearts={handleRefillHearts}
           onRecordMistake={handleRecordMistake}
-          onPlayAnotherRound={() => startLessonSession(activeSession.lesson)}
+          onReviewCorrect={handleReviewCorrect}
+          onPlayAnotherRound={
+            activeSession.isReview
+              ? ((profile.mistakesBank || []).length > 0 ? startReviewSession : null)
+              : () => startLessonSession(activeSession.lesson)
+          }
         />
       )}
 
@@ -3466,7 +5402,7 @@ function App() {
             <div>
               <h1 className="font-black text-2xl tracking-wider text-[#58cc02]">DuoMath</h1>
               <span className="text-xs font-bold text-gray-400 uppercase tracking-widest">
-                {isCloud ? 'Cloud Live' : 'Demo Rejim'}
+                SAT Matematika
               </span>
             </div>
           </div>
@@ -3508,20 +5444,70 @@ function App() {
               <span className="text-xl">🏆</span>
               <span>Sinfdoshlar</span>
             </button>
+
+            <button
+              onClick={() => setActiveTab("trophies")}
+              className={`w-full flex items-center justify-between gap-2 px-4 py-3 rounded-2xl font-black text-sm uppercase tracking-wider transition-colors ${
+                activeTab === "trophies"
+                  ? "bg-amber-50 text-amber-600 border-2 border-amber-300"
+                  : "text-gray-500 hover:bg-gray-100"
+              }`}
+            >
+              <span className="flex items-center gap-4">
+                <span className="text-xl">🏅</span>
+                <span>Kuboklar</span>
+              </span>
+              <span className="text-[11px] font-black px-2 py-0.5 rounded-full bg-amber-100 text-amber-700">
+                {unlockedTrophiesCount}/{TROPHIES_CATALOG.length}
+              </span>
+            </button>
+
+            <button
+              onClick={() => {
+                if (mistakesCount > 0) sound.playWarningAlarm();
+                setActiveTab("review");
+              }}
+              className={`w-full flex items-center justify-between gap-2 px-4 py-3 rounded-2xl font-black text-sm uppercase tracking-wider transition-all ${
+                mistakesCount > 0
+                  ? activeTab === "review"
+                    ? "bg-[#ff4b4b] text-white border-2 border-[#cc2929] alert-pulse"
+                    : "bg-[#ffdfe0] text-[#cc2929] border-2 border-[#ff4b4b] alert-pulse"
+                  : activeTab === "review"
+                  ? "bg-[#ddf4ff] text-[#1cb0f6] border-2 border-[#84d8ff]"
+                  : "text-gray-500 hover:bg-gray-100"
+              }`}
+            >
+              <span className="flex items-center gap-4">
+                <span className="text-xl">{mistakesCount > 0 ? "🚨" : "🔁"}</span>
+                <span>Review</span>
+              </span>
+              {mistakesCount > 0 && (
+                <span className={`px-2 py-0.5 rounded-full text-xs font-black ${
+                  activeTab === "review" ? "bg-white text-[#cc2929]" : "bg-[#ff4b4b] text-white"
+                }`}>
+                  {mistakesCount}
+                </span>
+              )}
+            </button>
           </nav>
         </div>
 
         {/* Account Summary & Logout Card in Sidebar */}
-        <div className="p-3.5 bg-gray-50 rounded-2xl border-2 border-gray-200 space-y-3">
+        <div className="p-3.5 bg-gray-50 rounded-2xl border-2 border-gray-200 space-y-2.5">
           <div className="flex items-center gap-2.5">
             <span className="text-2xl shrink-0">{profile.avatar || "🦊"}</span>
             <div className="min-w-0">
               <p className="font-extrabold text-sm text-gray-800 truncate">{profile.name}</p>
               <p className="text-[11px] font-bold text-gray-400 truncate">
-                {profile.xp} XP • {(profile.mistakesBank || []).length} xato yozilgan
+                {profile.xp} XP • {unlockedTrophiesCount} kubok
               </p>
             </div>
           </div>
+          {currentTrophyObj && (
+            <div>
+              <TrophyBadgePill gems={gems} compact />
+            </div>
+          )}
           <Button3D
             variant="outline"
             size="sm"
@@ -3538,15 +5524,16 @@ function App() {
         {/* Top Header Bar */}
         <header className="sticky top-0 bg-white/95 backdrop-blur z-20 border-b-2 border-gray-100 px-4 md:px-8 py-3 flex items-center justify-between gap-2">
           {/* Mobile Brand & Profile */}
-          <div className="flex md:hidden items-center gap-2 min-w-0">
+          <div className="flex md:hidden items-center gap-1.5 min-w-0">
             <span className="w-8 h-8 rounded-xl bg-[#58cc02] text-white font-black flex items-center justify-center text-lg shrink-0">∑</span>
             <span className="font-extrabold text-sm text-gray-800 truncate">
               {profile.avatar || "🦊"} {profile.name}
             </span>
+            {currentTrophyObj && <span title={currentTrophyObj.name}>{currentTrophyObj.emoji}</span>}
           </div>
 
           {/* Gamification Stats */}
-          <div className="flex items-center gap-3 sm:gap-5 ml-auto">
+          <div className="flex items-center gap-2.5 sm:gap-5 ml-auto">
             <StreakFlame streak={profile.streak || 1} />
 
             <div className="flex items-center gap-1 font-black text-[#ffc800]" title="Jami XP">
@@ -3554,10 +5541,15 @@ function App() {
               <span className="text-sm sm:text-base font-extrabold text-amber-600">{profile.xp}</span>
             </div>
 
-            <div className="flex items-center gap-1.5 font-black text-[#1cb0f6]" title="Gems">
+            <button
+              type="button"
+              onClick={() => setActiveTab("trophies")}
+              className="flex items-center gap-1 font-black text-[#1cb0f6] hover:bg-sky-50 px-2 py-1 rounded-xl transition"
+              title="Olmoslar — Kuboklar Yo‘lini ochish"
+            >
               <span className="text-2xl">💎</span>
-              <span className="text-base font-extrabold">{profile.gems}</span>
-            </div>
+              <span className="text-base font-extrabold">{gems}</span>
+            </button>
 
             <HeartCounter
               hearts={profile.hearts !== undefined ? profile.hearts : 5}
@@ -3582,6 +5574,28 @@ function App() {
           </div>
         </header>
 
+        {/* Persistent Annoying Red Alert Banner when Review Mistakes > 0 */}
+        {mistakesCount > 0 && activeTab !== "review" && (
+          <div className="bg-[#ff4b4b] text-white px-4 md:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3 shadow-md">
+            <div className="flex items-center gap-2.5 text-xs sm:text-sm font-black">
+              <span className="text-lg animate-bounce">🚨</span>
+              <span>
+                DIQQAT! Review da {mistakesCount} ta xato yechilmagan! {mistakesCount < 10 ? "0 ga tushmaguncha qizil signal o‘chmaydi." : "10+ xato yig‘ildi — darhol yeching!"}
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                sound.playWarningAlarm();
+                setActiveTab("review");
+              }}
+              className="px-3.5 py-1.5 rounded-xl bg-white text-[#cc2929] font-black text-xs uppercase tracking-wider shadow-sm hover:bg-red-50 transition alert-pulse"
+            >
+              ⚡ Review ni yechish ({mistakesCount})
+            </button>
+          </div>
+        )}
+
         {/* Dynamic Views */}
         <div className="flex-1 px-4 md:px-8 py-6 max-w-4xl mx-auto w-full">
           {activeTab === "learn" && (
@@ -3598,38 +5612,78 @@ function App() {
           {activeTab === "ranking" && (
             <LeaderboardView
               entries={leaderboard}
+              winnersHistory={winnersHistory}
               currentUserId={profile.id}
               loading={leaderboardLoading}
               error={leaderboardError}
-              isCloud={isCloud}
               onRefresh={refreshLeaderboard}
+              onOpenTrophies={() => setActiveTab("trophies")}
+            />
+          )}
+
+          {activeTab === "trophies" && (
+            <TrophiesView
+              profile={profile}
+              onChangeAvatar={handleChangeAvatar}
+            />
+          )}
+
+          {activeTab === "review" && (
+            <ReviewView
+              mistakesBank={profile.mistakesBank || []}
+              units={allUnitsRegistry}
+              onStartReview={startReviewSession}
+              onGoToLearn={() => setActiveTab("learn")}
             />
           )}
         </div>
       </main>
 
       {/* Mobile Bottom Navigation Bar */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t-2 border-gray-200 px-6 py-2 flex justify-around z-20">
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t-2 border-gray-200 px-1 py-2 flex justify-around z-20">
         <button
           onClick={() => setActiveTab("learn")}
-          className={`flex flex-col items-center py-1 font-black text-xs ${activeTab === "learn" ? "text-[#1cb0f6]" : "text-gray-400"}`}
+          className={`flex flex-col items-center py-1 px-1.5 font-black text-[11px] ${activeTab === "learn" ? "text-[#1cb0f6]" : "text-gray-400"}`}
         >
           <span className="text-xl">🗺️</span>
           <span>Xarita</span>
         </button>
         <button
           onClick={() => setActiveTab("glossary")}
-          className={`flex flex-col items-center py-1 font-black text-xs ${activeTab === "glossary" ? "text-[#1cb0f6]" : "text-gray-400"}`}
+          className={`flex flex-col items-center py-1 px-1.5 font-black text-[11px] ${activeTab === "glossary" ? "text-[#1cb0f6]" : "text-gray-400"}`}
         >
           <span className="text-xl">📖</span>
           <span>Lug‘at</span>
         </button>
         <button
           onClick={() => setActiveTab("ranking")}
-          className={`flex flex-col items-center py-1 font-black text-xs ${activeTab === "ranking" ? "text-[#1cb0f6]" : "text-gray-400"}`}
+          className={`flex flex-col items-center py-1 px-1.5 font-black text-[11px] ${activeTab === "ranking" ? "text-[#1cb0f6]" : "text-gray-400"}`}
         >
           <span className="text-xl">🏆</span>
           <span>Reyting</span>
+        </button>
+        <button
+          onClick={() => setActiveTab("trophies")}
+          className={`flex flex-col items-center py-1 px-1.5 font-black text-[11px] ${activeTab === "trophies" ? "text-amber-600" : "text-gray-400"}`}
+        >
+          <span className="text-xl">🏅</span>
+          <span>Kuboklar</span>
+        </button>
+        <button
+          onClick={() => {
+            if (mistakesCount > 0) sound.playWarningAlarm();
+            setActiveTab("review");
+          }}
+          className={`relative flex flex-col items-center py-1 px-2 rounded-xl font-black text-[11px] ${
+            mistakesCount > 0
+              ? "bg-[#ffdfe0] text-[#cc2929] border border-[#ff4b4b] alert-pulse"
+              : activeTab === "review"
+              ? "text-[#1cb0f6]"
+              : "text-gray-400"
+          }`}
+        >
+          <span className="text-xl">{mistakesCount > 0 ? "🚨" : "🔁"}</span>
+          <span>Review{mistakesCount > 0 ? ` (${mistakesCount})` : ""}</span>
         </button>
       </nav>
     </div>

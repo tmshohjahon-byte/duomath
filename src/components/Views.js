@@ -1,4 +1,6 @@
 const { useState } = React;
+import { COMPETITION_PRIZES, getCompetitionCountdowns } from '../data/trophyCatalog.js';
+import { TrophyBadgePill } from './TrophyBadge.js';
 
 const UNIT_NODE_THEMES = {
   green: {
@@ -241,36 +243,151 @@ export function GlossaryView({ units = [] }) {
   );
 }
 
-// 3. Classmates Leaderboard View (Live from Backend)
+// 3. Classmates Leaderboard & Weekly/Monthly Competitions View
 export function LeaderboardView({
   entries = [],
+  winnersHistory = [],
   currentUserId,
   loading = false,
   error = "",
-  isCloud = false,
-  onRefresh
+  onRefresh,
+  onOpenTrophies
 }) {
+  const [leagueTab, setLeagueTab] = useState('weekly'); // 'weekly' | 'monthly' | 'alltime'
+  const countdowns = getCompetitionCountdowns();
+
+  const sortedEntries = React.useMemo(() => {
+    const list = [...entries];
+    if (leagueTab === 'weekly') {
+      list.sort((a, b) => (b.weeklyXp - a.weeklyXp) || (b.xp - a.xp));
+    } else if (leagueTab === 'monthly') {
+      list.sort((a, b) => (b.monthlyXp - a.monthlyXp) || (b.xp - a.xp));
+    } else {
+      list.sort((a, b) => b.xp - a.xp);
+    }
+    return list;
+  }, [entries, leagueTab]);
+
+  const activePrizes =
+    leagueTab === 'weekly'
+      ? COMPETITION_PRIZES.weekly
+      : leagueTab === 'monthly'
+      ? COMPETITION_PRIZES.monthly
+      : null;
+
   return (
-    <div className="space-y-6 max-w-lg mx-auto">
-      <div className="text-center mb-4">
+    <div className="space-y-6 max-w-2xl mx-auto pb-16">
+      {/* Header */}
+      <div className="text-center space-y-2">
         <span className="text-5xl">🏆</span>
-        <h2 className="text-3xl font-black text-gray-800 mt-2">Sinfdoshlar Reytingi</h2>
-        <p className="text-gray-500 font-semibold text-sm mt-1">
-          {isCloud
-            ? "Barcha sinfdoshlar natijasi umumiy bazadan jonli yangilanadi"
-            : "Mahalliy demo rejim — ro‘yxatdan o‘tgan akkauntlar reytingi"}
+        <h2 className="text-3xl font-black text-gray-800">Sinfdoshlar va Musobaqa</h2>
+        <p className="text-gray-500 font-semibold text-sm">
+          Ro‘yxatdan o‘tgan barcha sinfdoshlarning jonli XP natijalari — dars ishlab olmos yuting va kubogingizni ko‘taring!
         </p>
-        {onRefresh && (
-          <button
-            type="button"
-            onClick={onRefresh}
-            disabled={loading}
-            className="mt-3 px-4 py-1.5 rounded-xl bg-white border-2 border-gray-200 hover:bg-gray-50 text-xs font-black text-[#1cb0f6] shadow-sm transition disabled:opacity-50"
-          >
-            {loading ? "Yangilanmoqda..." : "🔄 Reytingni yangilash"}
-          </button>
-        )}
+
+        <div className="flex items-center justify-center gap-2 pt-1 flex-wrap">
+          {onRefresh && (
+            <button
+              type="button"
+              onClick={onRefresh}
+              disabled={loading}
+              className="px-4 py-1.5 rounded-xl bg-white border-2 border-gray-200 hover:bg-gray-50 text-xs font-black text-[#1cb0f6] shadow-sm transition disabled:opacity-50"
+            >
+              {loading ? "Yangilanmoqda..." : "🔄 Reytingni yangilash"}
+            </button>
+          )}
+          {onOpenTrophies && (
+            <button
+              type="button"
+              onClick={onOpenTrophies}
+              className="px-4 py-1.5 rounded-xl bg-amber-50 border-2 border-amber-300 hover:bg-amber-100 text-xs font-black text-amber-700 shadow-sm transition"
+            >
+              🏅 Kuboklar Yo‘li (25 daraja)
+            </button>
+          )}
+        </div>
       </div>
+
+      {/* Competition Tabs */}
+      <div className="grid grid-cols-3 gap-2 p-1.5 bg-gray-100 rounded-2xl">
+        <button
+          type="button"
+          onClick={() => setLeagueTab('weekly')}
+          className={`py-2.5 px-2 rounded-xl font-black text-xs sm:text-sm transition ${
+            leagueTab === 'weekly'
+              ? 'bg-white text-[#1cb0f6] shadow-sm'
+              : 'text-gray-500 hover:text-gray-800'
+          }`}
+        >
+          ⚡ Haftalik Liga
+        </button>
+        <button
+          type="button"
+          onClick={() => setLeagueTab('monthly')}
+          className={`py-2.5 px-2 rounded-xl font-black text-xs sm:text-sm transition ${
+            leagueTab === 'monthly'
+              ? 'bg-white text-amber-600 shadow-sm'
+              : 'text-gray-500 hover:text-gray-800'
+          }`}
+        >
+          👑 Oylik Musobaqa
+        </button>
+        <button
+          type="button"
+          onClick={() => setLeagueTab('alltime')}
+          className={`py-2.5 px-2 rounded-xl font-black text-xs sm:text-sm transition ${
+            leagueTab === 'alltime'
+              ? 'bg-white text-[#58cc02] shadow-sm'
+              : 'text-gray-500 hover:text-gray-800'
+          }`}
+        >
+          🏅 Barcha Vaqt
+        </button>
+      </div>
+
+      {/* Active Competition Countdown & Prize Banner */}
+      {activePrizes && (
+        <div
+          className={`rounded-3xl border-2 p-4 sm:p-5 space-y-3 shadow-sm ${
+            leagueTab === 'monthly'
+              ? 'bg-gradient-to-br from-amber-50 via-white to-yellow-50 border-amber-300'
+              : 'bg-gradient-to-br from-sky-50 via-white to-indigo-50 border-sky-200'
+          }`}
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 className={`font-black text-base sm:text-lg ${leagueTab === 'monthly' ? 'text-amber-800' : 'text-sky-900'}`}>
+                {leagueTab === 'monthly' ? '👑 Oylik Katta Musobaqa Sovrinlari' : '⚡ Haftalik Liga Sovrinlari'}
+              </h3>
+              <p className="text-xs font-bold text-gray-500">
+                {leagueTab === 'monthly'
+                  ? 'Har oyning 1-sanasida Top-5 g‘oliblar avtomatik taqdirlanadi!'
+                  : 'Har dushanba 00:00 da Top-5 g‘oliblarga sovrin tushadi!'}
+              </p>
+            </div>
+            <span className="px-3 py-1 rounded-xl bg-white border border-gray-200 text-xs font-black text-gray-700 shadow-xs">
+              ⏳ Tugashiga: {leagueTab === 'monthly' ? countdowns.monthlyRemaining : countdowns.weeklyRemaining}
+            </span>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+            {activePrizes.map(p => (
+              <div
+                key={p.rank}
+                className="bg-white/95 rounded-2xl border border-gray-200 px-2.5 py-2 text-center shadow-xs"
+              >
+                <span className="text-lg block leading-none mb-1">{p.medal}</span>
+                <span className="block text-[10px] font-black uppercase text-gray-400">
+                  {p.rank}-o‘rin
+                </span>
+                <span className={`block text-xs font-black mt-0.5 ${p.hearts > 0 ? 'text-[#ff4b4b]' : 'text-[#1cb0f6]'}`}>
+                  {p.label}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {error && (
         <div className="p-4 rounded-2xl bg-[#ffdfe0] border-2 border-[#ffb8b8] text-[#cc2929] text-sm font-bold text-center">
@@ -278,43 +395,275 @@ export function LeaderboardView({
         </div>
       )}
 
-      {loading && entries.length === 0 ? (
+      {/* Rankings Table */}
+      {loading && sortedEntries.length === 0 ? (
         <div className="bg-white rounded-3xl border-2 border-gray-100 p-8 text-center text-gray-400 font-bold">
           Sinfdoshlar ro‘yxati yuklanmoqda...
         </div>
-      ) : entries.length === 0 ? (
+      ) : sortedEntries.length === 0 ? (
         <div className="bg-white rounded-3xl border-2 border-gray-100 p-8 text-center text-gray-400 font-bold">
           Hozircha reytingda o‘quvchilar yo‘q. Dars ishlab birinchi o‘rinni egallang!
         </div>
       ) : (
         <div className="bg-white rounded-3xl border-2 border-gray-100 overflow-hidden divide-y-2 divide-gray-100 shadow-sm">
-          {entries.map((user, idx) => {
+          {sortedEntries.map((user, idx) => {
             const isMe = user.id === currentUserId;
+            const displayedXp =
+              leagueTab === 'weekly'
+                ? user.weeklyXp
+                : leagueTab === 'monthly'
+                ? user.monthlyXp
+                : user.xp;
+            const prizeForSlot = activePrizes && idx < 5 && displayedXp > 0 ? activePrizes[idx] : null;
+
             return (
               <div
                 key={user.id || `${user.name}-${idx}`}
-                className={`flex items-center gap-4 px-5 py-4 transition ${
-                  isMe ? "bg-[#ddf4ff]" : "hover:bg-gray-50"
+                className={`flex items-center gap-3 sm:gap-4 px-4 sm:px-5 py-4 transition ${
+                  isMe ? "bg-[#ddf4ff]" : idx < 5 && activePrizes && displayedXp > 0 ? "bg-amber-50/20 hover:bg-gray-50" : "hover:bg-gray-50"
                 }`}
               >
-                <span className={`w-8 text-center font-black text-lg ${idx < 3 ? "text-amber-500" : "text-gray-400"}`}>
+                <span className={`w-7 text-center font-black text-lg shrink-0 ${idx < 3 ? "text-amber-500" : "text-gray-400"}`}>
                   {idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : idx + 1}
                 </span>
+
                 <span className="text-3xl shrink-0">{user.avatar || "🦊"}</span>
+
                 <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-1.5 flex-wrap">
                     <p className="font-black text-gray-800 truncate">{user.name}</p>
                     {isMe && (
                       <span className="text-[10px] font-black uppercase bg-[#1cb0f6] text-white px-2 py-0.5 rounded-full">
                         Siz
                       </span>
                     )}
+                    {user.activeTrophy && <TrophyBadgePill trophyId={user.activeTrophy} gems={user.gems} compact />}
                   </div>
-                  <p className="text-xs font-bold text-gray-400">
-                    {user.streak || 1} kunlik streak 🔥 • {user.completedCount || 0} dars
+                  <p className="text-xs font-bold text-gray-400 mt-0.5">
+                    {user.streak || 1} kunlik streak 🔥 • {user.completedCount || 0} dars • 💎 {user.gems ?? 50}
                   </p>
                 </div>
-                <span className="font-black text-[#1cb0f6] whitespace-nowrap">{user.xp} XP</span>
+
+                <div className="text-right shrink-0">
+                  <span className={`font-black whitespace-nowrap block ${
+                    leagueTab === 'monthly' ? 'text-amber-600' : leagueTab === 'alltime' ? 'text-[#58cc02]' : 'text-[#1cb0f6]'
+                  }`}>
+                    {displayedXp} XP
+                  </span>
+                  {prizeForSlot && (
+                    <span className={`text-[10px] font-black px-2 py-0.5 rounded-full inline-block mt-0.5 ${
+                      prizeForSlot.hearts > 0
+                        ? 'bg-red-100 text-[#cc2929]'
+                        : 'bg-sky-100 text-[#0284c7]'
+                    }`}>
+                      🎁 {prizeForSlot.label}
+                    </span>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
+
+      {/* Past Winners Hall of Fame */}
+      {winnersHistory.length > 0 && (
+        <div className="bg-white rounded-3xl border-2 border-gray-200 p-5 space-y-3 shadow-sm">
+          <h3 className="text-sm font-black uppercase tracking-wider text-gray-500">
+            🏅 O‘tgan Musobaqalar G‘oliblari
+          </h3>
+          <div className="space-y-2">
+            {winnersHistory.slice(0, 10).map((w, i) => (
+              <div
+                key={w.id || i}
+                className="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl bg-gray-50 border border-gray-100 text-xs"
+              >
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <span className="text-base">{w.rank === 1 ? '🥇' : w.rank === 2 ? '🥈' : w.rank === 3 ? '🥉' : '🏅'}</span>
+                  <span className="text-lg">{w.winner_avatar || '🦊'}</span>
+                  <div className="min-w-0">
+                    <p className="font-black text-gray-800 truncate">{w.winner_name}</p>
+                    <p className="text-[11px] font-bold text-gray-400">
+                      {w.period_type === 'monthly' ? '👑 Oylik' : '⚡ Haftalik'} ({w.period_key}) • {w.score_xp} XP
+                    </p>
+                  </div>
+                </div>
+                <span className={`font-black whitespace-nowrap ${w.reward_hearts > 0 ? 'text-[#ff4b4b]' : 'text-[#1cb0f6]'}`}>
+                  {w.reward_gems > 0 ? `+${w.reward_gems} 💎` : `+${w.reward_hearts} ❤️`}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// 4. Review & Mistakes Practice View (Stays RED with alert badge until all mistakes are cleared)
+export function ReviewView({
+  mistakesBank = [],
+  units = [],
+  onStartReview,
+  onGoToLearn
+}) {
+  const [expandedId, setExpandedId] = useState(null);
+  const count = mistakesBank.length;
+  const hasMistakes = count > 0;
+  const reviewGoalTarget = Math.min(10, Math.max(count, 1));
+
+  return (
+    <div className="space-y-6 max-w-2xl mx-auto pb-16">
+      {/* Urgent Red Status Banner when any unresolved mistakes exist */}
+      {hasMistakes ? (
+        <div className="p-6 rounded-3xl bg-[#fff0f0] border-4 border-[#ff4b4b] alert-pulse shadow-md space-y-4">
+          <div className="flex items-start justify-between gap-4 flex-wrap">
+            <div className="flex items-start gap-3">
+              <span className="text-4xl leading-none">🚨</span>
+              <div>
+                <span className="inline-block text-[11px] font-black uppercase tracking-widest bg-[#ff4b4b] text-white px-2.5 py-0.5 rounded-full mb-1">
+                  Qizil Signal • Yechilmagan Xatolar
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-black text-[#cc2929]">
+                  Review: {count} ta xato kutmoqda!
+                </h2>
+                <p className="text-sm font-bold text-[#991b1b] mt-1">
+                  {count >= 10
+                    ? "⛔ 10+ xato yig‘ilib qoldi! Yangi darslarga o‘tishdan oldin Review testini yechib xatolarni kamaytiring."
+                    : "Lug‘at yoki misollardan qilingan har bir xato shu yerda turadi. Barcha xatolar (0 tagacha) to‘g‘ri yechilmaguncha qizil signal o‘chmaydi!"}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-white/90 rounded-2xl p-3 border-2 border-[#ffb8b8] flex flex-wrap items-center justify-between gap-3">
+            <div className="text-xs font-black text-[#b91c1c]">
+              🎯 Navbatdagi Review mashqi: {reviewGoalTarget} ta savol (xato qilsangiz yana qayta tushadi)
+            </div>
+            <button
+              type="button"
+              onClick={onStartReview}
+              className="px-5 py-3 rounded-2xl bg-[#ff4b4b] hover:bg-[#ff6161] text-white font-black text-sm uppercase tracking-wider shadow-[0_4px_0_#cc2929] active:translate-y-1 active:shadow-none transition"
+            >
+              🚨 Review Testni Boshlash ({reviewGoalTarget})
+            </button>
+          </div>
+        </div>
+      ) : (
+        <div className="p-8 rounded-3xl bg-[#f0fdf4] border-2 border-[#86efac] text-center space-y-4 shadow-sm">
+          <div className="w-16 h-16 mx-auto rounded-full bg-[#58cc02] text-white text-3xl flex items-center justify-center shadow-[0_4px_0_#46a302]">
+            ✓
+          </div>
+          <h2 className="text-2xl sm:text-3xl font-black text-[#15803d]">
+            Review Toza! (0 ta xato)
+          </h2>
+          <p className="text-sm font-bold text-gray-600 max-w-md mx-auto">
+            Sizda hozircha yechilmagan xato savollar yo‘q. Darslarda yoki lug‘at mashqlarida xato qilsangiz, ular avtomatik shu yerga tushadi.
+          </p>
+          {onGoToLearn && (
+            <button
+              type="button"
+              onClick={onGoToLearn}
+              className="px-6 py-3 rounded-2xl bg-[#58cc02] hover:bg-[#61e002] text-white font-black text-sm uppercase tracking-wider shadow-[0_4px_0_#46a302] active:translate-y-1 active:shadow-none transition"
+            >
+              🗺️ O‘quv Xaritasiga Qaytish
+            </button>
+          )}
+        </div>
+      )}
+
+      {/* List of Unresolved Mistakes with Expandable Explanations */}
+      {hasMistakes && (
+        <div className="space-y-3">
+          <h3 className="text-sm font-black uppercase tracking-wider text-gray-500 px-1">
+            Xato qilingan mavzular va savollar ({count})
+          </h3>
+
+          {mistakesBank.map((item) => {
+            const isGlossary = item.type === 'glossary_term' || item.type === 'glossary_match';
+            const found = !isGlossary && typeof LessonService !== 'undefined'
+              ? LessonService.findQuestionById(units, item.questionId)
+              : null;
+            const qObj = found?.question;
+            const isOpen = expandedId === item.questionId;
+
+            return (
+              <div
+                key={item.questionId}
+                className="bg-white rounded-2xl border-2 border-[#ffc9c9] p-4 shadow-sm space-y-3"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div className="space-y-1 min-w-0">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className={`text-[11px] font-black px-2 py-0.5 rounded-lg ${
+                        isGlossary
+                          ? "bg-purple-50 text-[#a559d9] border border-purple-200"
+                          : "bg-red-50 text-[#cc2929] border border-red-200"
+                      }`}>
+                        {isGlossary ? "📖 Lug‘at" : "📐 Misol"}
+                      </span>
+                      {item.lessonId && (
+                        <span className="text-[11px] font-extrabold text-gray-400">
+                          Dars: {item.lessonId}
+                        </span>
+                      )}
+                      <span className="text-[11px] font-black text-[#ff4b4b]">
+                        • {item.count || 1} marta xato
+                      </span>
+                    </div>
+                    <p className="font-extrabold text-gray-800 text-sm sm:text-base">
+                      {item.question || qObj?.question || "Takrorlash savoli"}
+                    </p>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => setExpandedId(isOpen ? null : item.questionId)}
+                    className="shrink-0 px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-xs font-black text-[#b37400] transition"
+                  >
+                    {isOpen ? "Yopish" : "💡 Tushuntirish"}
+                  </button>
+                </div>
+
+                {isOpen && (
+                  <div className="p-3.5 rounded-xl bg-[#fff8e6] border border-[#ffd43b] text-xs sm:text-sm space-y-1.5">
+                    {item.missedPair ? (
+                      <p className="font-bold text-gray-800">
+                        To‘g‘ri tarjima: <span className="font-black">{item.missedPair.en}</span> —{" "}
+                        <span className="font-black text-[#15803d]">{item.missedPair.uz}</span>
+                      </p>
+                    ) : qObj ? (
+                      <>
+                        {qObj.math && (
+                          <div className="py-1">
+                            <SafeMath tex={qObj.math} className="text-blue-700 font-extrabold" />
+                          </div>
+                        )}
+                        {qObj.options && (
+                          <p className="font-bold text-[#15803d]">
+                            To‘g‘ri javob:{" "}
+                            <SafeMath tex={(qObj.options.find(o => o.correct) || {}).text || ""} />
+                          </p>
+                        )}
+                        {qObj.formulaSlotCorrect && (
+                          <p className="font-bold text-[#15803d]">
+                            To‘g‘ri formula:{" "}
+                            <SafeMath
+                              tex={`${qObj.formulaPrefix || ""}${qObj.formulaSlotCorrect}${qObj.formulaSuffix || ""}`}
+                            />
+                          </p>
+                        )}
+                        {qObj.explanation && (
+                          <p className="font-bold text-gray-700">{qObj.explanation}</p>
+                        )}
+                      </>
+                    ) : (
+                      <p className="font-bold text-gray-600">
+                        Review testni boshlab ushbu savolni qayta ishlang.
+                      </p>
+                    )}
+                  </div>
+                )}
               </div>
             );
           })}

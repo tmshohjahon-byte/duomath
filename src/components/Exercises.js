@@ -51,7 +51,11 @@ export function MultipleChoiceExercise({
                 {opt.label || idx + 1}
               </span>
               <span className="flex-1">
-                <SafeMath tex={opt.text} />
+                {opt.isPlainText ? (
+                  <span className="text-base font-extrabold leading-snug">{opt.text}</span>
+                ) : (
+                  <SafeMath tex={opt.text} />
+                )}
               </span>
             </button>
           );
@@ -144,6 +148,7 @@ export function GlossaryMatchExercise({
   question,
   matchedPairs,
   onPairMatched,
+  onWrongPairMatch,
   answerStatus
 }) {
   const [chips] = useState(() => {
@@ -158,6 +163,8 @@ export function GlossaryMatchExercise({
   });
 
   const [selectedChip, setSelectedChip] = useState(null);
+  const [mismatchHint, setMismatchHint] = useState(null);
+  const reportedWrongRef = React.useRef(new Set());
 
   const handleChipClick = (chip) => {
     if (matchedPairs.includes(chip.pairId) || answerStatus !== null) return;
@@ -173,13 +180,33 @@ export function GlossaryMatchExercise({
       return;
     }
 
+    // Switching between two chips of the same language isn't a translation error
+    if (selectedChip.lang === chip.lang) {
+      setSelectedChip(chip);
+      return;
+    }
+
     // Match validation
-    if (selectedChip.pairId === chip.pairId && selectedChip.lang !== chip.lang) {
+    if (selectedChip.pairId === chip.pairId) {
       sound.playCorrect();
+      setMismatchHint(null);
       onPairMatched(chip.pairId);
       setSelectedChip(null);
     } else {
       sound.playIncorrect();
+      const enChip = selectedChip.lang === 'en' ? selectedChip : chip;
+      const rightPair = question.pairs.find(p => p.en === enChip.pairId);
+      if (rightPair) {
+        setMismatchHint({
+          en: rightPair.en,
+          uz: rightPair.uz,
+          wrongIds: [selectedChip.id, chip.id]
+        });
+        if (!reportedWrongRef.current.has(rightPair.en)) {
+          reportedWrongRef.current.add(rightPair.en);
+          onWrongPairMatch?.(rightPair);
+        }
+      }
       setSelectedChip(null);
     }
   };
@@ -195,10 +222,24 @@ export function GlossaryMatchExercise({
         </h3>
       </div>
 
+      {mismatchHint && (
+        <div className="p-3.5 rounded-2xl bg-[#fff0f0] border-2 border-[#ffb8b8] text-sm font-bold text-[#cc2929] flex items-start gap-2.5">
+          <span className="text-lg leading-none">💡</span>
+          <div>
+            <p className="font-black">Mos kelmadi — Review ro‘yxatiga qo‘shildi!</p>
+            <p className="text-xs text-gray-700 mt-0.5">
+              To‘g‘ri tarjima: <span className="font-black text-gray-900">{mismatchHint.en}</span> ={" "}
+              <span className="font-black text-[#58cc02]">{mismatchHint.uz}</span>
+            </p>
+          </div>
+        </div>
+      )}
+
       <div className="grid grid-cols-2 gap-3 pt-2">
         {chips.map(chip => {
           const isMatched = matchedPairs.includes(chip.pairId);
           const isSelected = selectedChip?.id === chip.id;
+          const isWrongFlash = mismatchHint?.wrongIds?.includes(chip.id);
 
           return (
             <button
@@ -210,6 +251,8 @@ export function GlossaryMatchExercise({
                   ? "opacity-30 border-gray-200 bg-gray-100 text-gray-400 cursor-default shadow-none"
                   : isSelected
                   ? "bg-[#ddf4ff] border-[#84d8ff] shadow-[0_4px_0_#84d8ff] text-[#1899d6]"
+                  : isWrongFlash
+                  ? "bg-[#ffdfe0] border-[#ff4b4b] shadow-[0_4px_0_#ea2b2b] text-[#cc2929]"
                   : "bg-white border-gray-200 shadow-[0_4px_0_#e5e5e5] text-gray-700 hover:bg-gray-50"
               }`}
             >

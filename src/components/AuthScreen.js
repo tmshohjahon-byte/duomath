@@ -1,4 +1,4 @@
-const { useState } = React;
+const { useState, useRef } = React;
 import { Button3D } from './UI.js';
 import { BackendService } from '../services/backendService.js';
 
@@ -16,10 +16,12 @@ export function AuthScreen({ onAuthenticated }) {
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [infoMsg, setInfoMsg] = useState('');
+  const inFlightRef = useRef(false);
 
   const isCloud = BackendService.isCloudConfigured();
 
   const switchMode = (nextMode) => {
+    if (submitting || inFlightRef.current) return;
     setMode(nextMode);
     setErrorMsg('');
     setInfoMsg('');
@@ -27,16 +29,20 @@ export function AuthScreen({ onAuthenticated }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (submitting || inFlightRef.current) return;
+
     setErrorMsg('');
     setInfoMsg('');
+
+    const cleanEmail = email.trim();
+    if (!cleanEmail || !cleanEmail.includes('@') || !cleanEmail.includes('.')) {
+      setErrorMsg("To‘g‘ri Gmail/email manzilini kiriting.");
+      return;
+    }
 
     if (mode === 'register') {
       if (name.trim().length < 2) {
         setErrorMsg("Ism kamida 2 ta harfdan iborat bo‘lishi kerak.");
-        return;
-      }
-      if (!email.trim() || !email.includes('@')) {
-        setErrorMsg("To‘g‘ri Gmail/email manzilini kiriting.");
         return;
       }
       if (password.length < 6) {
@@ -47,14 +53,18 @@ export function AuthScreen({ onAuthenticated }) {
         setErrorMsg("Parollar mos kelmadi! Ikkala maydonga bir xil parol kiriting.");
         return;
       }
+    } else if (!password) {
+      setErrorMsg("Parolni kiriting.");
+      return;
     }
 
+    inFlightRef.current = true;
     setSubmitting(true);
     try {
       if (mode === 'register') {
         const res = await BackendService.register({
           name,
-          email,
+          email: cleanEmail,
           password,
           avatar
         });
@@ -69,12 +79,13 @@ export function AuthScreen({ onAuthenticated }) {
         }
         onAuthenticated(res.profile);
       } else {
-        const profile = await BackendService.login({ email, password });
+        const profile = await BackendService.login({ email: cleanEmail, password });
         onAuthenticated(profile);
       }
     } catch (err) {
       setErrorMsg(err?.message || "Tizimga kirishda xatolik yuz berdi.");
     } finally {
+      inFlightRef.current = false;
       setSubmitting(false);
     }
   };
@@ -96,12 +107,12 @@ export function AuthScreen({ onAuthenticated }) {
             className={`mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-black border ${
               isCloud
                 ? 'bg-green-50 text-green-700 border-green-200'
-                : 'bg-amber-50 text-amber-700 border-amber-200'
+                : 'bg-red-50 text-red-700 border-red-200'
             }`}
           >
-            <span>{isCloud ? '☁️' : '🧪'}</span>
+            <span>{isCloud ? '☁️' : '⚠️'}</span>
             <span>
-              {isCloud ? 'Bulutli baza ulangan (24/7 sinxron)' : 'Mahalliy Demo rejim (.env ulanmagan)'}
+              {isCloud ? 'Bulutli baza ulangan (24/7 sinxron)' : 'Supabase ulanmagan (.env tekshiring)'}
             </span>
           </span>
         </div>
@@ -110,8 +121,9 @@ export function AuthScreen({ onAuthenticated }) {
         <div className="grid grid-cols-2 gap-2 p-1.5 bg-gray-100 rounded-2xl mb-6">
           <button
             type="button"
+            disabled={submitting}
             onClick={() => switchMode('login')}
-            className={`py-2.5 rounded-xl font-black text-sm transition ${
+            className={`py-2.5 rounded-xl font-black text-sm transition disabled:opacity-60 ${
               mode === 'login'
                 ? 'bg-white text-[#1cb0f6] shadow-sm'
                 : 'text-gray-500 hover:text-gray-700'
@@ -121,8 +133,9 @@ export function AuthScreen({ onAuthenticated }) {
           </button>
           <button
             type="button"
+            disabled={submitting}
             onClick={() => switchMode('register')}
-            className={`py-2.5 rounded-xl font-black text-sm transition ${
+            className={`py-2.5 rounded-xl font-black text-sm transition disabled:opacity-60 ${
               mode === 'register'
                 ? 'bg-white text-[#58cc02] shadow-sm'
                 : 'text-gray-500 hover:text-gray-700'
@@ -148,7 +161,7 @@ export function AuthScreen({ onAuthenticated }) {
         )}
 
         {/* Auth Form */}
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} noValidate className="space-y-4">
           {mode === 'register' && (
             <>
               <div>
