@@ -6072,33 +6072,33 @@ function App() {
       {/* Main Content Area */}
       <main className="flex-1 min-w-0 flex flex-col pb-20 md:pb-8">
         {/* Top Header Bar */}
-        <header className="sticky top-0 bg-white/95 backdrop-blur z-20 border-b-2 border-gray-100 px-4 md:px-8 py-3 flex items-center justify-between gap-2">
+        <header className="sticky top-0 bg-white/95 backdrop-blur z-20 border-b-2 border-gray-100 px-3 sm:px-4 md:px-8 py-2.5 sm:py-3 flex items-center justify-between gap-2">
           {/* Mobile Brand & Profile */}
-          <div className="flex md:hidden items-center gap-1.5 min-w-0">
-            <span className="w-8 h-8 rounded-xl bg-[#58cc02] text-white font-black flex items-center justify-center text-lg shrink-0">∑</span>
-            <span className="font-extrabold text-sm text-gray-800 truncate">
+          <div className="flex md:hidden items-center gap-1.5 min-w-0 flex-1">
+            <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-[#58cc02] text-white font-black flex items-center justify-center text-base sm:text-lg shrink-0">∑</span>
+            <span className="font-extrabold text-xs sm:text-sm text-gray-800 truncate">
               {profile.avatar || "🦊"} {profile.name}
             </span>
-            {currentTrophyObj && <span title={currentTrophyObj.name}>{currentTrophyObj.emoji}</span>}
+            {currentTrophyObj && <span className="shrink-0" title={currentTrophyObj.name}>{currentTrophyObj.emoji}</span>}
           </div>
 
           {/* Gamification Stats */}
-          <div className="flex items-center gap-2.5 sm:gap-5 ml-auto">
+          <div className="flex items-center gap-1.5 sm:gap-4 md:gap-5 ml-auto shrink-0">
             <StreakFlame streak={profile.streak || 1} />
 
-            <div className="flex items-center gap-1 font-black text-[#ffc800]" title="Jami XP">
-              <span className="text-xl">⚡</span>
-              <span className="text-sm sm:text-base font-extrabold text-amber-600">{profile.xp}</span>
+            <div className="flex items-center gap-0.5 sm:gap-1 font-black text-[#ffc800]" title="Jami XP">
+              <span className="text-base sm:text-xl">⚡</span>
+              <span className="text-xs sm:text-base font-extrabold text-amber-600">{profile.xp}</span>
             </div>
 
             <button
               type="button"
               onClick={() => setActiveTab("trophies")}
-              className="flex items-center gap-1 font-black text-[#1cb0f6] hover:bg-sky-50 px-2 py-1 rounded-xl transition"
+              className="flex items-center gap-0.5 sm:gap-1 font-black text-[#1cb0f6] hover:bg-sky-50 px-1 sm:px-2 py-1 rounded-xl transition"
               title="Olmoslar — Kuboklar Yo‘lini ochish"
             >
-              <span className="text-2xl">💎</span>
-              <span className="text-base font-extrabold">{gems}</span>
+              <span className="text-lg sm:text-2xl">💎</span>
+              <span className="text-xs sm:text-base font-extrabold">{gems}</span>
             </button>
 
             <HeartCounter
@@ -6108,7 +6108,7 @@ function App() {
 
             <button
               onClick={() => setSoundOn(!soundOn)}
-              className="p-2 rounded-xl text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition"
+              className="p-1 sm:p-2 rounded-xl text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition text-sm sm:text-base"
               title={soundOn ? "Ovozni o‘chirish" : "Ovozni yoqish"}
             >
               {soundOn ? "🔊" : "🔇"}
@@ -6116,7 +6116,7 @@ function App() {
 
             <button
               onClick={handleLogout}
-              className="md:hidden px-2.5 py-1.5 rounded-xl text-xs font-black text-red-500 bg-red-50 border border-red-200"
+              className="md:hidden px-2 py-1 rounded-xl text-[11px] font-black text-red-500 bg-red-50 border border-red-200 shrink-0"
               title="Chiqish"
             >
               Chiqish
