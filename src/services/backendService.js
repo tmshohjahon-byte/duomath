@@ -134,7 +134,7 @@ function translateAuthError(err) {
     lower.includes('only request this after')
   ) {
     if (code.includes('email') || lower.includes('email rate limit')) {
-      return "Email yuborish limiti vaqtincha to‘ldi (429). Biroz kutib qayta urining yoki Supabase da 'Confirm email' ni o‘chiring.";
+      return "Email yuborish limiti vaqtincha to‘ldi (soatiga 2 ta xat cheklovi). Admin Supabase’da 'Confirm email' ni o‘chirib qo‘ysa, hamma cheklovsiz kiradi!";
     }
     const secMatch = lower.match(/after\s+(\d+)\s+second/);
     if (secMatch) {
@@ -160,7 +160,7 @@ function translateAuthError(err) {
     return "Gmail yoki parol noto‘g‘ri.";
   }
   if (lower.includes('email not confirmed') || code === 'email_not_confirmed') {
-    return "Gmail manzilingiz hali tasdiqlanmagan. Pochtani tekshiring.";
+    return "Gmail manzilingiz hali tasdiqlanmagan. Pochtani tekshiring yoki admin tasdiqlashni yoqib/o‘chirib qo‘ysin.";
   }
   if (
     lower.includes('already registered') ||
@@ -168,16 +168,25 @@ function translateAuthError(err) {
     code === 'user_already_exists' ||
     code === 'email_exists'
   ) {
-    return "Bu Gmail manzili allaqachon ro‘yxatdan o‘tgan.";
+    return "Bu Gmail manzili allaqachon ro‘yxatdan o‘tgan. 'Kirish' bo‘limidan kiring.";
   }
   if (lower.includes('password should be at least') || code === 'weak_password') {
     return "Parol kamida 6 ta belgidan iborat bo‘lishi kerak.";
   }
-  if (lower.includes('unable to validate email') || lower.includes('invalid email')) {
-    return "To‘g‘ri Gmail/email manzilini kiriting.";
+  if (
+    code === 'email_address_invalid' ||
+    code === 'email_address_not_authorized' ||
+    lower.includes('unable to validate email') ||
+    lower.includes('invalid email') ||
+    /email\s+address.*invalid/i.test(msg)
+  ) {
+    return "Bu Gmail manzili tizim tomonidan qabul qilinmadi (test/soxta yoki xato manzil). O‘zingizning haqiqiy ishlaydigan Gmail manzilingizni kiriting!";
   }
   if (lower.includes('signup is disabled') || code === 'signup_disabled') {
     return "Hozirda yangi ro‘yxatdan o‘tish vaqtincha o‘chirilgan.";
+  }
+  if (code === 'validation_failed') {
+    return "Kiritilgan ma’lumotlar formati noto‘g‘ri. Gmail va parolni tekshiring.";
   }
   return "Tizim xatoligi yuz berdi. Birozdan so‘ng qayta urining.";
 }
@@ -312,7 +321,10 @@ export const BackendService = {
         client.auth.signUp({
           email: cleanEmail,
           password,
-          options: { data: { name: cleanName, avatar } }
+          options: {
+            emailRedirectTo: typeof window !== 'undefined' ? window.location.origin : undefined,
+            data: { name: cleanName, avatar }
+          }
         })
       );
     } catch (networkOrTimeoutErr) {
