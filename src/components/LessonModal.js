@@ -102,6 +102,8 @@ export function LessonModal({
   hearts,
   gems = 0,
   isReviewMode = false,
+  raceOutcome = null,
+  onOpenLeaderboard = null,
   onClose,
   onComplete,
   onLoseHeart,
@@ -297,7 +299,7 @@ export function LessonModal({
         )}
 
         {/* Stats Summary */}
-        <div className="grid grid-cols-3 gap-3 mb-8 w-full max-w-md">
+        <div className="grid grid-cols-3 gap-3 mb-5 w-full max-w-md">
           <div className="bg-amber-50 border-2 border-amber-200 p-3.5 rounded-2xl">
             <span className="text-[11px] uppercase font-black text-amber-500">XP</span>
             <p className="text-xl sm:text-2xl font-black text-amber-600">+{lesson.xp}</p>
@@ -311,6 +313,63 @@ export function LessonModal({
             <p className="text-xl sm:text-2xl font-black text-green-600">{accuracy}%</p>
           </div>
         </div>
+
+        {/* Live Leaderboard Race Motivation Feedback */}
+        {raceOutcome && raceOutcome.totalCount > 1 && (
+          <div
+            className={`w-full max-w-md mb-6 p-4 rounded-2xl border-2 text-left space-y-1.5 ${
+              raceOutcome.overtaken?.length > 0
+                ? 'bg-[#f0fdf4] border-[#86efac]'
+                : 'bg-[#eef9ff] border-[#84d8ff]'
+            }`}
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[11px] font-black uppercase tracking-wider text-gray-500">
+                🏁 Haftalik Liga Poygasi
+              </span>
+              <span className="text-xs font-black px-2 py-0.5 rounded-full bg-white border border-gray-200 text-gray-700">
+                #{raceOutcome.newRank}-o‘rin
+              </span>
+            </div>
+
+            {raceOutcome.overtaken && raceOutcome.overtaken.length > 0 ? (
+              <p className="text-sm font-black text-[#15803d]">
+                🚀 Qoyil! Siz {raceOutcome.overtaken.slice(0, 2).map(u => `${u.avatar} ${u.name}`).join(', ')}
+                {raceOutcome.overtaken.length > 2 ? ` va yana ${raceOutcome.overtaken.length - 2} kishi` : ''}dan o‘zib ketib,{' '}
+                {raceOutcome.newRank}-o‘ringa ko‘tarildingiz!
+              </p>
+            ) : raceOutcome.newRank === 1 ? (
+              <p className="text-sm font-black text-[#15803d]">
+                👑 Siz 1-o‘rindasiz!
+                {raceOutcome.secondPlace
+                  ? ` ${raceOutcome.secondPlace.avatar} ${raceOutcome.secondPlace.name} dan +${raceOutcome.secondPlace.xpLead} XP oldindasiz!`
+                  : ''}
+              </p>
+            ) : (
+              <p className="text-sm font-black text-[#0369a1]">
+                📊 Siz hozir {raceOutcome.newRank}-o‘rindasiz — poygada faol oldinga intilyapsiz!
+              </p>
+            )}
+
+            {raceOutcome.nextTarget && (
+              <p className="text-xs font-bold text-gray-600">
+                🎯 Keyingi o‘rin ({raceOutcome.nextTarget.rank}-o‘rin — {raceOutcome.nextTarget.avatar}{' '}
+                {raceOutcome.nextTarget.name}) uchun yana{' '}
+                <span className="font-black text-[#1cb0f6]">{raceOutcome.nextTarget.xpNeeded} XP</span> kerak!
+              </p>
+            )}
+
+            {onOpenLeaderboard && (
+              <button
+                type="button"
+                onClick={onOpenLeaderboard}
+                className="text-xs font-black text-[#1cb0f6] hover:underline pt-0.5 inline-block"
+              >
+                🏆 Umumiy reytingni ko‘rish →
+              </button>
+            )}
+          </div>
+        )}
 
         <div className="w-full max-w-sm space-y-3">
           {onPlayAnotherRound && (

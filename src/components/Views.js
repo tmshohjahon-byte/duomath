@@ -1,5 +1,6 @@
 const { useState } = React;
 import { COMPETITION_PRIZES, getCompetitionCountdowns } from '../data/trophyCatalog.js';
+import { RivalService, PACE_OPTIONS } from '../services/rivalService.js';
 import { TrophyBadgePill } from './TrophyBadge.js';
 
 const UNIT_NODE_THEMES = {
@@ -252,22 +253,24 @@ export function LeaderboardView({
   loading = false,
   error = "",
   onRefresh,
-  onOpenTrophies
+  onOpenTrophies,
+  rivalSettings = { enabled: true, pace: 'medium' },
+  onChangeRivalSettings
 }) {
   const [leagueTab, setLeagueTab] = useState('weekly'); // 'weekly' | 'monthly' | 'alltime'
+  const [showRivalConfig, setShowRivalConfig] = useState(false);
   const countdowns = getCompetitionCountdowns();
 
   const sortedEntries = React.useMemo(() => {
-    const list = [...entries];
-    if (leagueTab === 'weekly') {
-      list.sort((a, b) => (b.weeklyXp - a.weeklyXp) || (b.xp - a.xp));
-    } else if (leagueTab === 'monthly') {
-      list.sort((a, b) => (b.monthlyXp - a.monthlyXp) || (b.xp - a.xp));
-    } else {
-      list.sort((a, b) => b.xp - a.xp);
-    }
-    return list;
+    return RivalService.sortByLeague(entries, leagueTab);
   }, [entries, leagueTab]);
+
+  const raceInsight = React.useMemo(() => {
+    return RivalService.getRaceStandingsInsight(sortedEntries, currentUserId, leagueTab);
+  }, [sortedEntries, currentUserId, leagueTab]);
+
+  const activePace = PACE_OPTIONS[rivalSettings?.pace] || PACE_OPTIONS.medium;
+  const rivalsEnabled = rivalSettings?.enabled !== false;
 
   const activePrizes =
     leagueTab === 'weekly'
@@ -283,7 +286,7 @@ export function LeaderboardView({
         <span className="text-5xl">🏆</span>
         <h2 className="text-3xl font-black text-gray-800">Sinfdoshlar va Musobaqa</h2>
         <p className="text-gray-500 font-semibold text-sm">
-          Ro‘yxatdan o‘tgan barcha sinfdoshlarning jonli XP natijalari — dars ishlab olmos yuting va kubogingizni ko‘taring!
+          Haqiqiy sinfdoshlar va jonli sun’iy raqiblar bilan poyga — dars ishlab o‘zib keting va kubogingizni ko‘taring!
         </p>
 
         <div className="flex items-center justify-center gap-2 pt-1 flex-wrap">
@@ -306,8 +309,88 @@ export function LeaderboardView({
               🏅 Kuboklar Yo‘li (25 daraja)
             </button>
           )}
+          {onChangeRivalSettings && (
+            <button
+              type="button"
+              onClick={() => setShowRivalConfig(prev => !prev)}
+              className={`px-4 py-1.5 rounded-xl border-2 text-xs font-black shadow-sm transition ${
+                rivalsEnabled
+                  ? 'bg-emerald-50 border-emerald-300 text-emerald-700 hover:bg-emerald-100'
+                  : 'bg-gray-50 border-gray-200 text-gray-500 hover:bg-gray-100'
+              }`}
+            >
+              ⚙️ Raqiblar: {rivalsEnabled ? `${activePace.label}` : 'O‘chirilgan'}
+            </button>
+          )}
         </div>
       </div>
+
+      {/* Collapsible AI Rivals Settings Panel */}
+      {showRivalConfig && onChangeRivalSettings && (
+        <div className="bg-white rounded-3xl border-2 border-emerald-200 p-4 sm:p-5 space-y-3 shadow-sm animate-fade-in">
+          <div className="flex items-center justify-between gap-3 flex-wrap">
+            <div>
+              <h3 className="font-black text-sm sm:text-base text-gray-800 flex items-center gap-2">
+                <span>🤖</span>
+                <span>Sun’iy Raqiblar Poygasi Sozlamalari</span>
+              </h3>
+              <p className="text-xs font-bold text-gray-500 mt-0.5">
+                Raqiblar xuddi siz kabi 5 ta ❤️ yurak limiti bilan kun davomida bosqichma-bosqich ishlaydi (haqiqiy bazaga yozilmaydi).
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() =>
+                onChangeRivalSettings({
+                  ...rivalSettings,
+                  enabled: !rivalsEnabled
+                })
+              }
+              className={`px-3.5 py-2 rounded-xl font-black text-xs transition border-2 ${
+                rivalsEnabled
+                  ? 'bg-[#58cc02] text-white border-[#46a302]'
+                  : 'bg-gray-100 text-gray-600 border-gray-300'
+              }`}
+            >
+              {rivalsEnabled ? '✓ Yoqilgan' : '✕ O‘chirilgan'}
+            </button>
+          </div>
+
+          {rivalsEnabled && (
+            <div className="space-y-2 pt-1 border-t border-gray-100">
+              <p className="text-[11px] font-black uppercase tracking-wider text-gray-400">
+                Raqiblar tezligi / qiyinlik darajasi:
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                {Object.values(PACE_OPTIONS).map(opt => {
+                  const selected = activePace.key === opt.key;
+                  return (
+                    <button
+                      key={opt.key}
+                      type="button"
+                      onClick={() =>
+                        onChangeRivalSettings({
+                          ...rivalSettings,
+                          enabled: true,
+                          pace: opt.key
+                        })
+                      }
+                      className={`p-2.5 rounded-2xl border-2 text-left transition ${
+                        selected
+                          ? 'bg-[#ddf4ff] border-[#1cb0f6] text-[#0369a1]'
+                          : 'bg-gray-50 border-gray-200 text-gray-600 hover:bg-gray-100'
+                      }`}
+                    >
+                      <span className="block font-black text-xs sm:text-sm">{opt.label}</span>
+                      <span className="block text-[11px] font-bold opacity-80 mt-0.5">{opt.description}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Competition Tabs */}
       <div className="grid grid-cols-3 gap-2 p-1.5 bg-gray-100 rounded-2xl">
@@ -396,6 +479,74 @@ export function LeaderboardView({
         </div>
       )}
 
+      {/* Personal Race Motivation Card ("O'zib ketish" tracker) */}
+      {raceInsight && raceInsight.totalCount > 1 && (
+        <div
+          className={`rounded-3xl border-2 p-4 sm:p-5 shadow-sm space-y-2.5 ${
+            raceInsight.myRank === 1
+              ? 'bg-gradient-to-r from-[#f0fdf4] via-white to-[#ecfdf5] border-[#86efac]'
+              : 'bg-gradient-to-r from-[#eef9ff] via-white to-[#fffbeb] border-[#84d8ff]'
+          }`}
+        >
+          <div className="flex items-center justify-between gap-3 flex-wrap">
+            <div className="flex items-center gap-2.5">
+              <span className="text-2xl">{raceInsight.myRank === 1 ? '👑' : '🏁'}</span>
+              <div>
+                <p className="font-black text-sm sm:text-base text-gray-800">
+                  Siz hozir {raceInsight.myRank}-o‘rindasiz{' '}
+                  <span className="text-xs font-extrabold text-gray-400">
+                    ({raceInsight.totalCount} ishtirokchi ichida)
+                  </span>
+                </p>
+                {raceInsight.aboveEntry ? (
+                  <p className="text-xs sm:text-sm font-bold text-[#0369a1]">
+                    🎯 Keyingi o‘ringa ({raceInsight.aboveRank}-o‘rin —{' '}
+                    <span className="font-black">{raceInsight.aboveEntry.avatar} {raceInsight.aboveEntry.name}</span>) chiqish uchun yana{' '}
+                    <span className="font-black text-[#1cb0f6]">{raceInsight.xpToOvertake} XP</span> kerak (~{Math.max(1, Math.ceil(raceInsight.xpToOvertake / 15))} ta dars)!
+                  </p>
+                ) : raceInsight.belowEntry ? (
+                  <p className="text-xs sm:text-sm font-bold text-[#15803d]">
+                    🔥 Peshqadamlik sizda! Eng yaqin raqib{' '}
+                    <span className="font-black">{raceInsight.belowEntry.avatar} {raceInsight.belowEntry.name}</span> dan{' '}
+                    <span className="font-black">+{raceInsight.xpLeadOverBelow} XP</span> oldindasiz!
+                  </p>
+                ) : null}
+              </div>
+            </div>
+
+            {raceInsight.myRank === 1 && rivalsEnabled && activePace.key !== 'hard' && onChangeRivalSettings && (
+              <button
+                type="button"
+                onClick={() => onChangeRivalSettings({ ...rivalSettings, enabled: true, pace: 'hard' })}
+                className="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 border border-amber-300 text-xs font-black text-amber-800 transition shrink-0"
+              >
+                🔥 Qiyin tempga o‘tish
+              </button>
+            )}
+          </div>
+
+          {raceInsight.aboveEntry && (
+            <div className="space-y-1">
+              <div className="w-full bg-gray-200 h-2.5 rounded-full overflow-hidden">
+                <div
+                  className="bg-gradient-to-r from-[#1cb0f6] to-[#58cc02] h-full rounded-full transition-all duration-500"
+                  style={{
+                    width: `${Math.min(
+                      96,
+                      Math.max(6, Math.round((raceInsight.myXp / Math.max(1, raceInsight.aboveXp || 1)) * 100))
+                    )}%`
+                  }}
+                />
+              </div>
+              <div className="flex justify-between text-[10px] font-black text-gray-400">
+                <span>Siz: {raceInsight.myXp} XP</span>
+                <span>{raceInsight.aboveEntry.name}: {raceInsight.aboveXp} XP</span>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
       {/* Rankings Table */}
       {loading && sortedEntries.length === 0 ? (
         <div className="bg-white rounded-3xl border-2 border-gray-100 p-8 text-center text-gray-400 font-bold">
@@ -438,10 +589,36 @@ export function LeaderboardView({
                         Siz
                       </span>
                     )}
+                    {user.isRival && (
+                      <span
+                        className={`text-[10px] font-black px-2 py-0.5 rounded-full ${
+                          user.isActiveNow
+                            ? 'bg-emerald-100 text-emerald-700'
+                            : 'bg-gray-100 text-gray-500'
+                        }`}
+                        title={user.title || "Sun'iy raqib"}
+                      >
+                        {user.isActiveNow ? '🟢 Darsda' : '🤖 Raqib'}
+                      </span>
+                    )}
                     {user.activeTrophy && <TrophyBadgePill trophyId={user.activeTrophy} gems={user.gems} compact />}
                   </div>
                   <p className="text-xs font-bold text-gray-400 mt-0.5">
-                    {user.streak || 1} kunlik streak 🔥 • {user.completedCount || 0} dars • 💎 {user.gems ?? 50}
+                    {user.streak || 1} kunlik streak 🔥 • {user.completedCount || 0} dars •{' '}
+                    {user.isRival ? (
+                      <>
+                        ❤️ {user.heartsLeft ?? 5}/5
+                        {user.todayXp > 0
+                          ? ` • Bugun +${user.todayXp} XP`
+                          : user.heartsLeft === 0
+                          ? ' • Bugun yuragi tugadi'
+                          : user.restedToday
+                          ? ' • Bugun dam oldi'
+                          : ''}
+                      </>
+                    ) : (
+                      <>💎 {user.gems ?? 50}</>
+                    )}
                   </p>
                 </div>
 

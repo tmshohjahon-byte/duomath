@@ -1,10 +1,11 @@
-const { useState, useEffect, useRef, useCallback } = React;
+const { useState, useEffect, useRef, useCallback, useMemo } = React;
 import { allUnitsRegistry } from './data/unitsRegistry.js';
 import { VIDEO_DARSLIK_ITEMS, DESMOS_TUTORIAL_ITEMS, ALL_VIDEO_QUIZ_UNITS } from './data/videoLessons.js';
 import { TROPHIES_CATALOG, getCurrentTrophyForGems, getUnlockedTrophiesCount } from './data/trophyCatalog.js';
 import { BackendService } from './services/backendService.js';
 import { sound } from './services/audioService.js';
 import { LessonService } from './services/lessonService.js';
+import { RivalService } from './services/rivalService.js';
 import { HeartCounter, StreakFlame, Button3D } from './components/UI.js';
 import { TrophyBadgePill } from './components/TrophyBadge.js';
 import { LessonModal } from './components/LessonModal.js';
@@ -18,10 +19,14 @@ export function App() {
   const [profile, setProfile] = useState(null);
   const [authLoading, setAuthLoading] = useState(true);
 
-  const [leaderboard, setLeaderboard] = useState([]);
+  const [realLeaderboard, setRealLeaderboard] = useState([]);
   const [winnersHistory, setWinnersHistory] = useState([]);
   const [leaderboardLoading, setLeaderboardLoading] = useState(false);
   const [leaderboardError, setLeaderboardError] = useState('');
+
+  const [rivalSettings, setRivalSettings] = useState(() => RivalService.loadSettings());
+  const [rivalTick, setRivalTick] = useState(0);
+  const [lastRaceOutcome, setLastRaceOutcome] = useState(null);
 
   const [promotedTrophy, setPromotedTrophy] = useState(null);
 
@@ -31,6 +36,15 @@ export function App() {
 
   const profileRef = useRef(profile);
   profileRef.current = profile;
+
+  const leaderboard = useMemo(
+    () => RivalService.mergeLeaderboard(realLeaderboard, profile, rivalSettings),
+    [realLeaderboard, profile, rivalSettings, rivalTick]
+  );
+
+  const handleChangeRivalSettings = useCallback((nextSettings) => {
+    setRivalSettings(RivalService.saveSettings(nextSettings));
+  }, []);
 
   useEffect(() => {
     sound.enabled = soundOn;
@@ -69,14 +83,38 @@ export function App() {
         BackendService.getLeaderboard(),
         BackendService.getCompetitionWinners()
       ]);
-      setLeaderboard(entries);
+      setRealLeaderboard(entries);
       setWinnersHistory(winners);
+      setRivalTick(t => t + 1);
     } catch (err) {
       setLeaderboardError(err?.message || "Reytingni yuklab bo‘lmadi.");
     } finally {
       setLeaderboardLoading(false);
     }
   }, []);
+
+  // Preload real leaderboard quietly on login so lesson victory screen has live classmate comparisons
+  useEffect(() => {
+    if (!profile?.id) return;
+    let active = true;
+    BackendService.getLeaderboard()
+      .then(entries => {
+        if (active && Array.isArray(entries)) {
+          setRealLeaderboard(entries);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [profile?.id]);
+
+  // Keep rival hourly sessions ticking smoothly every 60s
+  useEffect(() => {
+    if (!profile?.id || !rivalSettings.enabled) return;
+    const tickTimer = setInterval(() => setRivalTick(t => t + 1), 60000);
+    return () => clearInterval(tickTimer);
+  }, [profile?.id, rivalSettings.enabled]);
 
   useEffect(() => {
     if (!profile || activeTab !== "ranking") return;
@@ -122,20 +160,26 @@ export function App() {
 
     checkTrophyPromotion(prevGems, nextGems);
 
-    setProfile(prev =>
-      prev
-        ? {
-            ...prev,
-            xp: prev.xp + xpEarned,
-            weeklyXp: (prev.weeklyXp ?? prev.xp) + xpEarned,
-            monthlyXp: (prev.monthlyXp ?? prev.xp) + xpEarned,
-            gems: nextGems,
-            activeTrophy: getCurrentTrophyForGems(nextGems)?.id || prev.activeTrophy,
-            unlockedLessons: newUnlocked,
-            completedLessons: newCompleted
-          }
-        : prev
-    );
+    const nextOptimistic = {
+      ...latest,
+      xp: latest.xp + xpEarned,
+      weeklyXp: (latest.weeklyXp ?? latest.xp) + xpEarned,
+      monthlyXp: (latest.monthlyXp ?? latest.xp) + xpEarned,
+      gems: nextGems,
+      activeTrophy: getCurrentTrophyForGems(nextGems)?.id || latest.activeTrophy,
+      unlockedLessons: newUnlocked,
+      completedLessons: newCompleted
+    };
+
+    const outcome = RivalService.evaluateLessonRaceOutcome({
+      realEntries: realLeaderboard,
+      prevProfile: latest,
+      nextProfile: nextOptimistic,
+      settings: rivalSettings,
+      leagueTab: 'weekly'
+    });
+    setLastRaceOutcome(outcome);
+    setProfile(nextOptimistic);
 
     try {
       const updated = await BackendService.completeLessonProgress(latest, {
@@ -185,18 +229,24 @@ export function App() {
 
     checkTrophyPromotion(prevGems, nextGems);
 
-    setProfile(prev =>
-      prev
-        ? {
-            ...prev,
-            xp: prev.xp + xpEarned,
-            weeklyXp: (prev.weeklyXp ?? prev.xp) + xpEarned,
-            monthlyXp: (prev.monthlyXp ?? prev.xp) + xpEarned,
-            gems: nextGems,
-            activeTrophy: getCurrentTrophyForGems(nextGems)?.id || prev.activeTrophy
-          }
-        : prev
-    );
+    const nextOptimistic = {
+      ...latest,
+      xp: latest.xp + xpEarned,
+      weeklyXp: (latest.weeklyXp ?? latest.xp) + xpEarned,
+      monthlyXp: (latest.monthlyXp ?? latest.xp) + xpEarned,
+      gems: nextGems,
+      activeTrophy: getCurrentTrophyForGems(nextGems)?.id || latest.activeTrophy
+    };
+
+    const outcome = RivalService.evaluateLessonRaceOutcome({
+      realEntries: realLeaderboard,
+      prevProfile: latest,
+      nextProfile: nextOptimistic,
+      settings: rivalSettings,
+      leagueTab: 'weekly'
+    });
+    setLastRaceOutcome(outcome);
+    setProfile(nextOptimistic);
 
     try {
       const updated = await BackendService.completeLessonProgress(latest, {
@@ -274,6 +324,7 @@ export function App() {
     setProfile(prev => (prev ? { ...prev, recentQuestions: nextRecent } : prev));
     BackendService.updateProfile(latest.id, { recentQuestions: nextRecent });
 
+    setLastRaceOutcome(null);
     setActiveSession({
       isReview: false,
       lesson,
@@ -299,6 +350,7 @@ export function App() {
       questions: reviewQuestions
     };
 
+    setLastRaceOutcome(null);
     setActiveSession({
       isReview: true,
       lesson: reviewLesson,
@@ -312,7 +364,8 @@ export function App() {
       await BackendService.logout();
     } finally {
       setActiveSession(null);
-      setLeaderboard([]);
+      setLastRaceOutcome(null);
+      setRealLeaderboard([]);
       setWinnersHistory([]);
       setPromotedTrophy(null);
       setProfile(null);
@@ -400,7 +453,16 @@ export function App() {
           hearts={profile.hearts}
           gems={profile.gems}
           isReviewMode={!!activeSession.isReview}
-          onClose={() => setActiveSession(null)}
+          raceOutcome={lastRaceOutcome}
+          onOpenLeaderboard={() => {
+            setActiveSession(null);
+            setLastRaceOutcome(null);
+            setActiveTab("ranking");
+          }}
+          onClose={() => {
+            setActiveSession(null);
+            setLastRaceOutcome(null);
+          }}
           onComplete={activeSession.isReview ? handleReviewComplete : handleLessonComplete}
           onLoseHeart={handleLoseHeart}
           onRefillHearts={handleRefillHearts}
@@ -685,6 +747,8 @@ export function App() {
               error={leaderboardError}
               onRefresh={refreshLeaderboard}
               onOpenTrophies={() => setActiveTab("trophies")}
+              rivalSettings={rivalSettings}
+              onChangeRivalSettings={handleChangeRivalSettings}
             />
           )}
 

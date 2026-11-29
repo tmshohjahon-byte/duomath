@@ -16,6 +16,7 @@ SRC_FILES = [
     'src/services/audioService.js',
     'src/services/backendService.js',
     'src/services/lessonService.js',
+    'src/services/rivalService.js',
     'src/data/questionHelpers.js',
     'src/data/unit1.js',
     'src/data/unit2.js',
