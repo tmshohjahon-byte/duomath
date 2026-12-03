@@ -1978,6 +1978,213 @@ const RivalService = {
 
 
 // ==========================================
+// Module: src/services/worldService.js
+// ==========================================
+// Multi-World Progression, Gate/Jump Exam Builder & Lazy Bundle Loader
+
+let world2LoadPromise = null;
+
+const WORLD1_INFO = {
+  id: 1,
+  badge: '1-DUNYO',
+  title: 'Matematika Part 1',
+  subtitle: 'Algebra Asoslari & Boshlang‘ich Ko‘paytirish',
+  totalLessons: 45
+};
+
+const WORLD2_INFO = {
+  id: 2,
+  badge: '2-DUNYO',
+  title: 'Matematika Part 2',
+  subtitle: 'Kublar, Kvadratlar Ayirmasi, Chuqur Ajratish & Kasrlar',
+  totalLessons: 30,
+  firstLessonId: '8-1',
+  unitsPreview: [
+    'Unit 8: Ikkihadning Kubi (a ± b)³',
+    'Unit 9: Kvadratlar Ayirmasi a² - b²',
+    'Unit 10: Kublar Yig‘indisi & Ayirmasi a³ ± b³',
+    'Unit 11: Murakkab Soddalashtirish & Guruhlash',
+    'Unit 12: Algebraik Kasrlar Bilan Amallar'
+  ]
+};
+
+const EXAM_OPTION_LABELS = ['A', 'B', 'C', 'D'];
+
+const WorldService = {
+  isWorld2Unlocked(profile) {
+    if (!profile) return false;
+    const unlocked = Array.isArray(profile.unlockedLessons) ? profile.unlockedLessons : [];
+    const completed = Array.isArray(profile.completedLessons) ? profile.completedLessons : [];
+    return (
+      unlocked.includes('w2-unlock') ||
+      unlocked.includes('8-1') ||
+      completed.includes('w1-gate') ||
+      completed.includes('w1-jump')
+    );
+  },
+
+  hasWorld2Mistakes(profile) {
+    const bank = Array.isArray(profile?.mistakesBank) ? profile.mistakesBank : [];
+    return bank.some(item => /^(8|9|10|11|12)-/.test(String(item?.lessonId || '')));
+  },
+
+  getWorld1Stats(world1Units = [], profile = null) {
+    const lessonIds = world1Units.flatMap(u => (u.lessons || []).map(l => l.id));
+    const lessonSet = new Set(lessonIds);
+    const completed = Array.isArray(profile?.completedLessons) ? profile.completedLessons : [];
+    const doneCount = completed.filter(id => lessonSet.has(id)).length;
+    const totalCount = lessonIds.length;
+    return {
+      totalCount,
+      doneCount,
+      remainingCount: Math.max(0, totalCount - doneCount),
+      allLessonsDone: totalCount > 0 && doneCount >= totalCount
+    };
+  },
+
+  getWorld2Stats(world2Units = [], profile = null) {
+    const lessonIds = world2Units.flatMap(u => (u.lessons || []).map(l => l.id));
+    const lessonSet = new Set(lessonIds);
+    const completed = Array.isArray(profile?.completedLessons) ? profile.completedLessons : [];
+    const doneCount = completed.filter(id => lessonSet.has(id)).length;
+    return {
+      totalCount: lessonIds.length || WORLD2_INFO.totalLessons,
+      doneCount
+    };
+  },
+
+  getLoadedWorld2Units() {
+    if (typeof window !== 'undefined' && Array.isArray(window.__DUOMATH_WORLD2_UNITS__)) {
+      return window.__DUOMATH_WORLD2_UNITS__;
+    }
+    return null;
+  },
+
+  async loadWorld2Units() {
+    const cached = this.getLoadedWorld2Units();
+    if (cached) return cached;
+    if (typeof document === 'undefined') return [];
+
+    if (!world2LoadPromise) {
+      world2LoadPromise = new Promise((resolve, reject) => {
+        const existing = document.querySelector('script[data-duomath-world="2"]');
+        if (existing && window.__DUOMATH_WORLD2_UNITS__) {
+          resolve(window.__DUOMATH_WORLD2_UNITS__);
+          return;
+        }
+
+        const script = document.createElement('script');
+        script.src = 'dist/world2.js';
+        script.async = true;
+        script.dataset.duomathWorld = '2';
+
+        const timer = setTimeout(() => {
+          world2LoadPromise = null;
+          reject(new Error("2-Dunyo faylini yuklash vaqti tugadi. Internetni tekshirib qayta urining."));
+        }, 15000);
+
+        script.onload = () => {
+          clearTimeout(timer);
+          if (Array.isArray(window.__DUOMATH_WORLD2_UNITS__)) {
+            resolve(window.__DUOMATH_WORLD2_UNITS__);
+          } else {
+            world2LoadPromise = null;
+            reject(new Error("2-Dunyo ma’lumotlari topilmadi."));
+          }
+        };
+
+        script.onerror = () => {
+          clearTimeout(timer);
+          world2LoadPromise = null;
+          script.remove();
+          reject(new Error("2-Dunyo fayli (dist/world2.js) yuklanmadi. Qayta urinib ko‘ring."));
+        };
+
+        document.body.appendChild(script);
+      });
+    }
+
+    return world2LoadPromise;
+  },
+
+  prepareExamQuestions(rawList) {
+    return shuffleArray(rawList).map(q => {
+      if (q.type === EXERCISE_TYPES.SAT_MC && Array.isArray(q.options)) {
+        const shuffledOpts = shuffleArray(q.options).map((opt, idx) => ({
+          ...opt,
+          label: EXAM_OPTION_LABELS[idx] || String(idx + 1)
+        }));
+        return { ...q, options: shuffledOpts };
+      }
+      if (q.type === EXERCISE_TYPES.FORMULA_BUILDER && Array.isArray(q.tokens)) {
+        return { ...q, tokens: shuffleArray(q.tokens) };
+      }
+      return { ...q };
+    });
+  },
+
+  buildWorld1ExamSession(world1Units = [], mode = 'jump') {
+    const picked = [];
+    const seenIds = new Set();
+
+    // Pick at least 1 strong non-glossary question from each of Units 1–7
+    world1Units.forEach(unit => {
+      const pool = (unit.lessons || [])
+        .flatMap(l => l.questions || [])
+        .filter(q => q.type === EXERCISE_TYPES.SAT_MC || q.type === EXERCISE_TYPES.FORMULA_BUILDER);
+      if (pool.length > 0) {
+        const chosen = shuffleArray(pool)[0];
+        picked.push(chosen);
+        seenIds.add(chosen.id);
+      }
+    });
+
+    // Top up to 10 questions cleanly across all of World 1 (favoring harder Units 4–7)
+    const remainingPool = shuffleArray(
+      world1Units
+        .flatMap((u, idx) =>
+          (u.lessons || []).flatMap(l =>
+            (l.questions || []).map(q => ({ q, weight: idx }))
+          )
+        )
+        .filter(item =>
+          !seenIds.has(item.q.id) &&
+          (item.q.type === EXERCISE_TYPES.SAT_MC || item.q.type === EXERCISE_TYPES.FORMULA_BUILDER)
+        )
+    );
+
+    for (const item of remainingPool) {
+      if (picked.length >= 10) break;
+      seenIds.add(item.q.id);
+      picked.push(item.q);
+    }
+
+    const questions = this.prepareExamQuestions(picked);
+    const isJump = mode === 'jump';
+
+    const lesson = {
+      id: isJump ? 'w1-jump' : 'w1-gate',
+      title: isJump
+        ? '2-Dunyoga Sakrash Testi (10/10)'
+        : '1-Dunyo Yakuniy Sinovi',
+      kind: 'chest',
+      xp: isJump ? 80 : 100,
+      gemsReward: isJump ? 50 : 60,
+      examMode: mode,
+      passRequired: isJump ? questions.length : Math.min(questions.length, 8),
+      questions
+    };
+
+    return {
+      lesson,
+      questions,
+      examMode: mode
+    };
+  }
+};
+
+
+// ==========================================
 // Module: src/data/questionHelpers.js
 // ==========================================
 
@@ -4385,6 +4592,7 @@ function LessonModal({
   isReviewMode = false,
   raceOutcome = null,
   onOpenLeaderboard = null,
+  onOpenWorld2 = null,
   onClose,
   onComplete,
   onLoseHeart,
@@ -4393,6 +4601,10 @@ function LessonModal({
   onReviewCorrect,
   onPlayAnotherRound
 }) {
+  const examMode = lesson?.examMode || null; // 'gate' | 'jump' | null
+  const isExamMode = examMode === 'gate' || examMode === 'jump';
+  const isJumpStrict = examMode === 'jump';
+
   // True FIFO Queue for Error Review (Xatolar ustida ishlash)
   const [queue, setQueue] = useState(() => [...(sessionQuestions || lesson.questions)]);
   const [stepCount, setStepCount] = useState(0);
@@ -4400,14 +4612,16 @@ function LessonModal({
   const [matchedPairs, setMatchedPairs] = useState([]);
   const [answerStatus, setAnswerStatus] = useState(null); // null, 'correct', 'wrong'
   const [finished, setFinished] = useState(false);
+  const [examFailed, setExamFailed] = useState(null);
   const [stats, setStats] = useState({ correct: 0, total: 0 });
 
   const currentQ = queue[0];
   const initialTotal = (sessionQuestions || lesson.questions).length;
   const solvedCount = initialTotal - queue.length;
+  const answeredThisStep = answerStatus === 'correct' || (isExamMode && answerStatus === 'wrong');
   const progressPercent = Math.min(
     100,
-    Math.round(((solvedCount + (answerStatus === 'correct' ? 1 : 0)) / initialTotal) * 100)
+    Math.round(((solvedCount + (answeredThisStep ? 1 : 0)) / Math.max(1, initialTotal)) * 100)
   );
 
   const isCheckDisabled =
@@ -4445,9 +4659,11 @@ function LessonModal({
         sound.playIncorrect();
       }
       setAnswerStatus("wrong");
-      onRecordMistake?.(currentQ, currentQ.lessonId || lesson.id, { missedPair: currentQ.missedPair });
-      if (!isReviewMode) {
-        onLoseHeart();
+      if (!isExamMode) {
+        onRecordMistake?.(currentQ, currentQ.lessonId || lesson.id, { missedPair: currentQ.missedPair });
+        if (!isReviewMode) {
+          onLoseHeart();
+        }
       }
     }
   };
@@ -4465,7 +4681,48 @@ function LessonModal({
 
   // Continue to next question or complete
   const handleContinue = () => {
-    if (answerStatus === "correct") {
+    if (isExamMode) {
+      if (isJumpStrict && answerStatus === "wrong") {
+        setExamFailed({
+          reason: "jump_mistake",
+          correct: stats.correct,
+          total: initialTotal,
+          required: initialTotal
+        });
+        return;
+      }
+
+      const nextQueue = queue.slice(1);
+      setQueue(nextQueue);
+
+      if (nextQueue.length === 0) {
+        const required = lesson.passRequired || Math.min(initialTotal, 8);
+        if (stats.correct < required) {
+          setExamFailed({
+            reason: "gate_score",
+            correct: stats.correct,
+            total: initialTotal,
+            required
+          });
+          return;
+        }
+        const accuracy = Math.round((stats.correct / Math.max(1, initialTotal)) * 100);
+        const gemsEarned = Number(lesson.gemsReward ?? 50);
+        setFinished({ accuracy, gemsEarned, passedExam: true });
+        sound.playFanfare();
+        if (window.confetti) {
+          window.confetti({ particleCount: 150, spread: 90, origin: { y: 0.6 } });
+        }
+        onComplete(lesson.id, lesson.xp, {
+          accuracy,
+          gemsEarned,
+          kind: lesson.kind,
+          passedExam: true,
+          examMode
+        });
+        return;
+      }
+    } else if (answerStatus === "correct") {
       const nextQueue = queue.slice(1);
       setQueue(nextQueue);
 
@@ -4496,7 +4753,7 @@ function LessonModal({
   // Keyboard navigation: 1, 2, 3, 4 for options, Enter for Check/Continue
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if (finished || (!isReviewMode && hearts <= 0)) return;
+      if (finished || examFailed || (!isReviewMode && !isExamMode && hearts <= 0)) return;
       if (answerStatus !== null) {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
@@ -4519,10 +4776,10 @@ function LessonModal({
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [answerStatus, currentQ, selectedOption, matchedPairs, queue, finished, hearts, isCheckDisabled]);
+  }, [answerStatus, currentQ, selectedOption, matchedPairs, queue, finished, examFailed, hearts, isCheckDisabled, isExamMode]);
 
-  // Immediate stop when hearts reach 0 mid-lesson (not applied in Review drill)
-  if (!finished && !isReviewMode && hearts <= 0) {
+  // Immediate stop when hearts reach 0 mid-lesson (not applied in Review or Gate/Jump exams)
+  if (!finished && !examFailed && !isReviewMode && !isExamMode && hearts <= 0) {
     return (
       <div className="fixed inset-0 bg-white z-50 flex flex-col items-center justify-center p-6 text-center animate-fade-in">
         <div className="w-24 h-24 rounded-full bg-[#ffdfe0] border-4 border-[#ffb8b8] text-5xl flex items-center justify-center mb-5 shadow-sm">
@@ -4556,20 +4813,77 @@ function LessonModal({
     );
   }
 
+  // Exam Failed Screen (Strict 10/10 Jump Test or 80%+ Gate Exam)
+  if (examFailed) {
+    const isJumpFail = examFailed.reason === "jump_mistake";
+    return (
+      <div className="fixed inset-0 bg-white z-50 flex flex-col items-center justify-center p-6 text-center animate-fade-in">
+        <div className="w-24 h-24 rounded-full bg-[#ffdfe0] border-4 border-[#ffb8b8] text-5xl flex items-center justify-center mb-5 shadow-sm">
+          {isJumpFail ? "⚡" : "🛡️"}
+        </div>
+        <span className="text-xs font-black uppercase tracking-widest bg-[#ffdfe0] text-[#cc2929] px-3 py-1 rounded-full mb-3">
+          {isJumpFail ? "10/10 Sakrash Sharti Bajarilmadi" : "Yakuniy Sinovdan O‘tilmadi"}
+        </span>
+        <h2 className="text-3xl font-black text-gray-800 mb-2">
+          {isJumpFail ? "Xato ketdi — sakrash to‘xtatildi!" : "Biroz kamlik qildi!"}
+        </h2>
+        <p className="text-gray-600 font-bold max-w-md mb-6">
+          {isJumpFail
+            ? `Sakrash imtihonida 2-Dunyoni ochish uchun 10 ta savolning barchasini (10/10 — 0 xato) to‘g‘ri yechish shart. Siz ${examFailed.correct} ta to‘g‘ri javobdan keyin xato qildingiz.`
+            : `2-Dunyoni ochish uchun kamida ${examFailed.required}/${examFailed.total} to‘g‘ri javob kerak. Sizning natijangiz: ${examFailed.correct}/${examFailed.total}. Avvalgi darslarni takrorlab yana urinib ko‘ring!`}
+        </p>
+
+        <div className="bg-gray-50 border-2 border-gray-200 rounded-2xl px-6 py-4 mb-6 flex items-center gap-6">
+          <div>
+            <span className="block text-[10px] font-black uppercase text-gray-400">Sizning natija</span>
+            <span className="text-2xl font-black text-[#ff4b4b]">
+              {examFailed.correct} / {examFailed.total}
+            </span>
+          </div>
+          <div className="h-8 w-0.5 bg-gray-200" />
+          <div>
+            <span className="block text-[10px] font-black uppercase text-gray-400">Talab qilinadi</span>
+            <span className="text-2xl font-black text-[#58cc02]">
+              {examFailed.required} / {examFailed.total}
+            </span>
+          </div>
+        </div>
+
+        <div className="w-full max-w-sm space-y-3">
+          {onPlayAnotherRound && (
+            <Button3D variant="blue" size="lg" onClick={onPlayAnotherRound}>
+              🔄 Yangi 10 savol bilan qayta urinish
+            </Button3D>
+          )}
+          <Button3D variant="outline" size="lg" onClick={onClose}>
+            🗺️ 1-Dunyo darslariga qaytish
+          </Button3D>
+        </div>
+      </div>
+    );
+  }
+
   // Victory Complete Screen
   if (finished) {
     const accuracy = finished?.accuracy ?? Math.round((stats.correct / Math.max(1, stats.total)) * 100);
     const gemsEarned = finished?.gemsEarned ?? (isReviewMode ? 10 : lesson.kind === "chest" ? 40 : 15);
+    const unlockedNewWorld = Boolean(finished?.passedExam);
     return (
       <div className="fixed inset-0 bg-white z-50 flex flex-col items-center justify-center p-6 text-center animate-fade-in">
         <div className="w-24 h-24 rounded-full bg-[#ffc800] text-white text-5xl flex items-center justify-center mb-6 shadow-[0_6px_0_#e6a800]">
-          🏆
+          {unlockedNewWorld ? "🚀" : "🏆"}
         </div>
         <h2 className="text-3xl font-black text-[#58cc02] mb-2">
-          {isReviewMode ? "Review Yakunlandi!" : "Dars Yakunlandi!"}
+          {unlockedNewWorld
+            ? "Tabriklaymiz! 2-Dunyo Ochildi!"
+            : isReviewMode
+            ? "Review Yakunlandi!"
+            : "Dars Yakunlandi!"}
         </h2>
         <p className="text-gray-500 font-bold mb-2">
-          {isReviewMode
+          {unlockedNewWorld
+            ? "Siz 1-Dunyo sinovini muvaffaqiyatli topshirdingiz! Endi Matematika Part 2 (2-Dunyo) siz uchun to‘liq ochiq."
+            : isReviewMode
             ? `Ajoyib! Siz ${initialTotal} ta xato savolni qayta ishlab tozaladingiz.`
             : `Siz ${lesson.title} darsidagi ${initialTotal} ta mashqni bajardingiz!`}
         </p>
@@ -4653,12 +4967,17 @@ function LessonModal({
         )}
 
         <div className="w-full max-w-sm space-y-3">
-          {onPlayAnotherRound && (
+          {unlockedNewWorld && onOpenWorld2 && (
+            <Button3D variant="green" size="lg" onClick={onOpenWorld2}>
+              🚀 2-Dunyoga (Part 2) O‘tish
+            </Button3D>
+          )}
+          {!unlockedNewWorld && onPlayAnotherRound && (
             <Button3D variant="blue" size="lg" onClick={onPlayAnotherRound}>
               🔄 Yana {initialTotal} ta yangi savol
             </Button3D>
           )}
-          <Button3D variant="green" size="lg" onClick={onClose}>
+          <Button3D variant={unlockedNewWorld ? "outline" : "green"} size="lg" onClick={onClose}>
             Davom Etish
           </Button3D>
         </div>
@@ -4690,6 +5009,14 @@ function LessonModal({
         {isReviewMode ? (
           <span className="text-xs font-black px-2.5 py-1 rounded-xl bg-[#ffdfe0] text-[#cc2929] border border-[#ffb8b8] whitespace-nowrap">
             🔁 Review
+          </span>
+        ) : isExamMode ? (
+          <span className={`text-xs font-black px-2.5 py-1 rounded-xl border whitespace-nowrap ${
+            isJumpStrict
+              ? 'bg-purple-50 text-purple-700 border-purple-200'
+              : 'bg-amber-50 text-amber-700 border-amber-300'
+          }`}>
+            {isJumpStrict ? '⚡ 10/10 Shart' : '🏆 Sinov: ≥8/10'}
           </span>
         ) : (
           <div className="flex items-center gap-1 font-black text-red-500 text-lg">
@@ -4784,7 +5111,13 @@ function LessonModal({
                   ✕
                 </span>
                 <div>
-                  <p className="font-black text-xl text-[#ff4b4b]">Xato javob! Dars oxirida qayta chiqadi.</p>
+                  <p className="font-black text-xl text-[#ff4b4b]">
+                    {isJumpStrict
+                      ? "Xato ketdi! Sakrash testi uchun 10/10 shart."
+                      : isExamMode
+                      ? "Xato javob! Keyingi imtihon savoliga o‘tamiz."
+                      : "Xato javob! Dars oxirida qayta chiqadi."}
+                  </p>
                   {currentQ?.explanation && (
                     <p className="text-xs font-bold text-gray-700 mt-0.5">{currentQ.explanation}</p>
                   )}
@@ -4810,7 +5143,7 @@ function LessonModal({
               onClick={handleContinue}
               className="ml-auto shrink-0"
             >
-              Davom Etish
+              {isJumpStrict && answerStatus === "wrong" ? "Natijani ko‘rish" : "Davom Etish"}
             </Button3D>
           )}
         </div>
@@ -5429,143 +5762,405 @@ const UNIT_NODE_THEMES = {
   }
 };
 
-// 1. Learning Path View with Dense Duolingo Zigzag Nodes
+// 1. Learning Path View with World Switcher, Gate Exam, 10/10 Jump Ahead & Dense Zigzag Nodes
 function LearningPathView({
   units,
   unlockedLessons = [],
   completedLessons = [],
-  onStartLesson
+  onStartLesson,
+  activeWorld = 1,
+  onSelectWorld,
+  world1Stats = { doneCount: 0, totalCount: 45, remainingCount: 45, allLessonsDone: false },
+  world2Stats = { doneCount: 0, totalCount: 30 },
+  world2Unlocked = false,
+  world2Loading = false,
+  world2Error = "",
+  onStartGateExam,
+  onStartJumpExam
 }) {
   const totalNodes = units.reduce((acc, u) => acc + (u.lessons?.length || 0), 0);
   const pathLessonIds = new Set(units.flatMap(u => (u.lessons || []).map(l => l.id)));
   const doneCount = completedLessons.filter(id => pathLessonIds.has(id)).length;
+  const isWorld2View = activeWorld === 2;
 
   return (
-    <div className="space-y-10 pb-16">
-      {/* Top Path Progress Bar */}
-      <div className="bg-gray-50 border-2 border-gray-200 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
-          <span className="text-2xl">🧭</span>
-          <div>
-            <p className="text-xs font-black uppercase tracking-wider text-gray-500">
-              Umumiy Yo‘lak: {doneCount} / {totalNodes} dars tugallandi
+    <div className="space-y-8 pb-16">
+      {/* Dual-World Switcher Banner */}
+      {onSelectWorld && (
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button
+            type="button"
+            onClick={() => onSelectWorld(1)}
+            className={`text-left p-4 rounded-2xl border-2 transition shadow-sm ${
+              activeWorld === 1
+                ? 'bg-[#f0fdf4] border-[#58cc02] ring-2 ring-[#bbf7d0]'
+                : 'bg-white border-gray-200 hover:border-gray-300'
+            }`}
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full bg-[#58cc02] text-white">
+                {WORLD1_INFO.badge}
+              </span>
+              <span className="text-xs font-black text-[#15803d]">
+                {world1Stats.doneCount} / {world1Stats.totalCount} dars
+              </span>
+            </div>
+            <h3 className="font-black text-base text-gray-800 mt-2">
+              🌍 {WORLD1_INFO.title}
+            </h3>
+            <p className="text-[11px] font-bold text-gray-500 mt-0.5">
+              {WORLD1_INFO.subtitle}
             </p>
-            <p className="text-[11px] font-bold text-gray-400">
-              Darslar bosqichma-bosqich ochiladi • Har tugmada mavzudan random savollar tushadi
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onSelectWorld(2)}
+            className={`text-left p-4 rounded-2xl border-2 transition shadow-sm ${
+              activeWorld === 2
+                ? world2Unlocked
+                  ? 'bg-[#f5f3ff] border-[#a855f7] ring-2 ring-[#ddd6fe]'
+                  : 'bg-amber-50 border-amber-400 ring-2 ring-amber-200'
+                : world2Unlocked
+                ? 'bg-white border-purple-200 hover:border-purple-400'
+                : 'bg-gray-50 border-gray-200 hover:border-amber-300'
+            }`}
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span className={`text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full ${
+                world2Unlocked ? 'bg-[#7c3aed] text-white' : 'bg-gray-300 text-gray-700'
+              }`}>
+                {WORLD2_INFO.badge}
+              </span>
+              <span className={`text-xs font-black ${world2Unlocked ? 'text-purple-700' : 'text-amber-700'}`}>
+                {world2Unlocked
+                  ? `🔓 ${world2Stats.doneCount} / ${world2Stats.totalCount} dars`
+                  : '🔒 Qulflangan'}
+              </span>
+            </div>
+            <h3 className="font-black text-base text-gray-800 mt-2">
+              {world2Unlocked ? '🚀' : '🔒'} {WORLD2_INFO.title}
+            </h3>
+            <p className="text-[11px] font-bold text-gray-500 mt-0.5">
+              {WORLD2_INFO.subtitle}
             </p>
-          </div>
+          </button>
         </div>
-      </div>
+      )}
 
-      {units.map((unit, uIdx) => {
-        const theme = UNIT_NODE_THEMES[unit.color] || UNIT_NODE_THEMES.green;
-        const unitCompletedCount = unit.lessons.filter(l => completedLessons.includes(l.id)).length;
-        // Find the active "BOSHLASH" node index
-        const firstIncompleteUnlockedIdx = unit.lessons.findIndex(
-          l => unlockedLessons.includes(l.id) && !completedLessons.includes(l.id)
-        );
+      {/* World 2 Locked Gate Portal */}
+      {isWorld2View && !world2Unlocked && (
+        <div className="bg-gradient-to-br from-purple-50 via-white to-amber-50 border-2 border-purple-200 rounded-3xl p-6 sm:p-8 shadow-md space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+            <div className="w-16 h-16 rounded-2xl bg-purple-100 border-2 border-purple-300 flex items-center justify-center text-4xl shrink-0">
+              🔒
+            </div>
+            <div>
+              <span className="inline-block text-[10px] font-black uppercase tracking-widest bg-purple-600 text-white px-2.5 py-0.5 rounded-full mb-1">
+                2-Dunyo Darvozasi • Matematika Part 2
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-black text-gray-800">
+                2-Dunyoni Ochish Uchun Sinovdan O‘ting!
+              </h2>
+              <p className="text-xs sm:text-sm font-bold text-gray-600 mt-1">
+                2-Dunyoda sizni Part 2 kitobining eng muhim 5 ta Unit (30 dars, 300 ta test) kutmoqda. Uni ochishning 2 ta yo‘li bor:
+              </p>
+            </div>
+          </div>
 
-        return (
-          <div key={unit.id} className="relative">
-            {/* Unit Header Card */}
-            <div className={`${unit.bannerBg} text-white p-5 sm:p-6 rounded-3xl shadow-md mb-8 relative overflow-hidden`}>
-              <div className="relative z-10 flex justify-between items-center gap-4">
-                <div className="flex-1">
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <span className="uppercase text-xs font-black tracking-widest opacity-85">
-                      {unit.title}
-                    </span>
-                    <span className="bg-white/20 px-2.5 py-0.5 rounded-full text-[11px] font-black">
-                      {unitCompletedCount} / {unit.lessons.length} bosqich
-                    </span>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-white/80 rounded-2xl p-4 border border-purple-100">
+            {WORLD2_INFO.unitsPreview.map((title, i) => (
+              <div key={i} className="flex items-center gap-2 text-xs font-extrabold text-gray-700">
+                <span className="text-purple-500">📘</span>
+                <span>{title}</span>
+              </div>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {/* Path A: Complete all 45 lessons + Final Gate Exam */}
+            <div className="bg-white rounded-2xl border-2 border-[#86efac] p-5 flex flex-col justify-between space-y-4">
+              <div>
+                <span className="text-[11px] font-black uppercase text-[#15803d] tracking-wider">
+                  1-yo‘l • Bosqichma-bosqich
+                </span>
+                <h3 className="font-black text-lg text-gray-800 mt-1">
+                  45 ta dars + Yakuniy Sinov
+                </h3>
+                <p className="text-xs font-bold text-gray-500 mt-1">
+                  1-Dunyodagi barcha 45 ta darsni tugatib, yakuniy imtihondan kamida 8/10 oling (o‘ta olmasangiz qayta topshirish mumkin).
+                </p>
+                <div className="mt-3">
+                  <div className="flex justify-between text-[11px] font-black text-gray-500 mb-1">
+                    <span>1-Dunyo jarayoni</span>
+                    <span>{world1Stats.doneCount} / {world1Stats.totalCount}</span>
                   </div>
-                  <h2 className="text-xl sm:text-2xl font-black mt-1">{unit.titleUz}</h2>
-                  <p className="text-xs sm:text-sm font-semibold opacity-90 mt-1 max-w-lg">{unit.desc}</p>
-                </div>
-                <div className="hidden sm:block text-5xl opacity-40 shrink-0">
-                  {uIdx === 0 ? "📐" : uIdx === 1 ? "⚖️" : uIdx === 2 ? "⚡" : uIdx === 3 ? "🧊" : uIdx === 4 ? "➕" : uIdx === 5 ? "✖️" : "🏆"}
+                  <div className="w-full h-2.5 bg-gray-100 rounded-full overflow-hidden">
+                    <div
+                      className="h-full bg-[#58cc02] rounded-full transition-all"
+                      style={{
+                        width: `${Math.min(100, Math.round((world1Stats.doneCount / Math.max(1, world1Stats.totalCount)) * 100))}%`
+                      }}
+                    />
+                  </div>
                 </div>
               </div>
+
+              {world1Stats.allLessonsDone && onStartGateExam ? (
+                <button
+                  type="button"
+                  onClick={onStartGateExam}
+                  className="w-full py-3 px-4 rounded-2xl bg-[#58cc02] hover:bg-[#61e002] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-[0_4px_0_#46a302] active:translate-y-1 active:shadow-none transition"
+                >
+                  🏆 Yakuniy Sinovni Topshirish (8/10)
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => onSelectWorld(1)}
+                  className="w-full py-3 px-4 rounded-2xl bg-green-50 hover:bg-green-100 text-[#15803d] border-2 border-[#86efac] font-black text-xs sm:text-sm transition"
+                >
+                  🗺️ 1-Dunyoga qaytish ({world1Stats.remainingCount} dars qoldi)
+                </button>
+              )}
             </div>
 
-            {/* Smooth Duolingo Sine-Wave Zigzag Lesson Nodes Path */}
-            <div className="flex flex-col items-center space-y-5">
-              {unit.lessons.map((lesson, lIdx) => {
-                const isCompleted = completedLessons.includes(lesson.id);
-                const isUnlocked = unlockedLessons.includes(lesson.id) && !lesson.locked;
-                const isCurrent = lIdx === firstIncompleteUnlockedIdx;
-                const isChest = lesson.kind === "chest";
-                const sessionCount = lesson.sessionSize || 7;
+            {/* Path B: Strict 10/10 Jump Ahead Test */}
+            <div className="bg-white rounded-2xl border-2 border-purple-300 p-5 flex flex-col justify-between space-y-4">
+              <div>
+                <span className="text-[11px] font-black uppercase text-purple-700 tracking-wider">
+                  2-yo‘l • Tezkor Sakrash
+                </span>
+                <h3 className="font-black text-lg text-gray-800 mt-1">
+                  ⚡ 10/10 Test Bilan Sakrash
+                </h3>
+                <p className="text-xs font-bold text-gray-500 mt-1">
+                  Agar 1-Dunyo mavzularini allaqachon yaxshi bilsangiz, 7 ta Unitdan aralash 10 ta savol yeching.{' '}
+                  <span className="text-purple-700 font-black">Qat’iy shart: 10/10 (0 ta xato)!</span>
+                </p>
+              </div>
 
-                // Smooth 8-step zigzag sine wave offsets
-                const offsetClasses = [
-                  "translate-x-0",
-                  "translate-x-10 sm:translate-x-14",
-                  "translate-x-16 sm:translate-x-24",
-                  "translate-x-10 sm:translate-x-14",
-                  "translate-x-0",
-                  "-translate-x-10 sm:-translate-x-14",
-                  "-translate-x-16 sm:-translate-x-24",
-                  "-translate-x-10 sm:-translate-x-14"
-                ][lIdx % 8];
-
-                const nodeStyle = !isUnlocked
-                  ? "bg-gray-200 shadow-[0_6px_0_#cfcfcf] text-gray-400 cursor-not-allowed"
-                  : isChest
-                  ? "bg-[#ffc800] shadow-[0_6px_0_#e6a800] hover:bg-[#ffd433] text-white" + (isCompleted ? " ring-4 ring-[#fff3c4]" : "")
-                  : isCompleted
-                  ? theme.completed
-                  : theme.active;
-
-                const icon = !isUnlocked
-                  ? "🔒"
-                  : isChest
-                  ? (isCompleted ? "👑" : "🏆")
-                  : isCompleted
-                  ? "✓"
-                  : lesson.kind === "glossary"
-                  ? "📖"
-                  : lesson.kind === "sprint"
-                  ? "⚡"
-                  : "⭐";
-
-                return (
-                  <div key={lesson.id} className={`flex flex-col items-center relative ${offsetClasses}`}>
-                    {isCurrent && (
-                      <div className={`absolute -top-9 bg-white border-2 border-gray-200 px-3 py-1 rounded-xl shadow-md text-[11px] font-black uppercase tracking-wider animate-bounce z-10 ${isChest ? "text-[#e6a800]" : theme.badgeText}`}>
-                        BOSHLASH
-                      </div>
-                    )}
-
-                    <button
-                      disabled={!isUnlocked}
-                      onClick={() => onStartLesson(lesson)}
-                      className={`w-[74px] h-[74px] sm:w-20 sm:h-20 rounded-full flex flex-col items-center justify-center font-black transition-transform active:translate-y-1.5 active:shadow-none ${nodeStyle} ${isCurrent ? "pulse-node" : ""}`}
-                    >
-                      <span className="text-2xl leading-none">{icon}</span>
-                      <span className="text-[10px] uppercase tracking-wider font-extrabold mt-1">
-                        {isUnlocked ? `+${lesson.xp} XP` : lesson.id}
-                      </span>
-                    </button>
-
-                    <span className="text-xs font-extrabold text-gray-700 mt-2 text-center max-w-[175px] leading-snug">
-                      {lesson.title}
-                    </span>
-                    <span className="text-[10px] font-bold text-gray-400 mt-0.5">
-                      {lesson.subtitle} • {sessionCount} / {lesson.questions?.length || 0} savol
-                    </span>
-                  </div>
-                );
-              })}
+              {onStartJumpExam && (
+                <button
+                  type="button"
+                  onClick={onStartJumpExam}
+                  className="w-full py-3 px-4 rounded-2xl bg-[#7c3aed] hover:bg-[#6d28d9] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-[0_4px_0_#5b21b6] active:translate-y-1 active:shadow-none transition"
+                >
+                  ⚡ Hozir 10/10 Sakrash Testi
+                </button>
+              )}
             </div>
           </div>
-        );
-      })}
+        </div>
+      )}
+
+      {/* World 2 Dynamic Loading / Error State */}
+      {isWorld2View && world2Unlocked && world2Loading && (
+        <div className="bg-white border-2 border-purple-200 rounded-3xl p-10 text-center space-y-3 shadow-sm">
+          <div className="w-12 h-12 mx-auto rounded-2xl bg-[#7c3aed] text-white font-black text-2xl flex items-center justify-center animate-bounce">
+            🚀
+          </div>
+          <p className="font-black text-lg text-gray-800">2-Dunyo (300 ta masala) yuklanmoqda...</p>
+          <p className="text-xs font-bold text-gray-400">
+            Alohida fayl faqat siz kirganingizda yuklanadi — bu sayt tezligini saqlab qoladi!
+          </p>
+        </div>
+      )}
+
+      {isWorld2View && world2Unlocked && !world2Loading && world2Error && (
+        <div className="bg-[#ffdfe0] border-2 border-[#ffb8b8] rounded-3xl p-6 text-center space-y-3">
+          <p className="font-black text-[#cc2929]">{world2Error}</p>
+          <button
+            type="button"
+            onClick={() => onSelectWorld && onSelectWorld(2, true)}
+            className="px-5 py-2.5 rounded-2xl bg-[#ff4b4b] text-white font-black text-xs uppercase tracking-wider"
+          >
+            🔄 Qayta yuklash
+          </button>
+        </div>
+      )}
+
+      {/* Active World Progress Bar & Learning Units */}
+      {(!isWorld2View || (world2Unlocked && !world2Loading && !world2Error)) && (
+        <>
+          <div className="bg-gray-50 border-2 border-gray-200 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <span className="text-2xl">{isWorld2View ? '🚀' : '🧭'}</span>
+              <div>
+                <p className="text-xs font-black uppercase tracking-wider text-gray-500">
+                  {isWorld2View ? '2-Dunyo Yo‘lagi' : '1-Dunyo Yo‘lagi'}: {doneCount} / {totalNodes} dars tugallandi
+                </p>
+                <p className="text-[11px] font-bold text-gray-400">
+                  Darslar bosqichma-bosqich ochiladi • Har tugmada mavzudan random savollar tushadi
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {units.map((unit, uIdx) => {
+            const theme = UNIT_NODE_THEMES[unit.color] || UNIT_NODE_THEMES.green;
+            const unitCompletedCount = unit.lessons.filter(l => completedLessons.includes(l.id)).length;
+            const firstIncompleteUnlockedIdx = unit.lessons.findIndex(
+              l => unlockedLessons.includes(l.id) && !completedLessons.includes(l.id)
+            );
+
+            return (
+              <div key={unit.id} className="relative">
+                {/* Unit Header Card */}
+                <div className={`${unit.bannerBg} text-white p-5 sm:p-6 rounded-3xl shadow-md mb-8 relative overflow-hidden`}>
+                  <div className="relative z-10 flex justify-between items-center gap-4">
+                    <div className="flex-1">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className="uppercase text-xs font-black tracking-widest opacity-85">
+                          {unit.title}
+                        </span>
+                        <span className="bg-white/20 px-2.5 py-0.5 rounded-full text-[11px] font-black">
+                          {unitCompletedCount} / {unit.lessons.length} bosqich
+                        </span>
+                      </div>
+                      <h2 className="text-xl sm:text-2xl font-black mt-1">{unit.titleUz}</h2>
+                      <p className="text-xs sm:text-sm font-semibold opacity-90 mt-1 max-w-lg">{unit.desc}</p>
+                    </div>
+                    <div className="hidden sm:block text-5xl opacity-40 shrink-0">
+                      {isWorld2View
+                        ? (uIdx === 0 ? "🧊" : uIdx === 1 ? "⬛" : uIdx === 2 ? "💎" : uIdx === 3 ? "🧩" : "➗")
+                        : (uIdx === 0 ? "📐" : uIdx === 1 ? "⚖️" : uIdx === 2 ? "⚡" : uIdx === 3 ? "🧊" : uIdx === 4 ? "➕" : uIdx === 5 ? "✖️" : "🏆")}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Smooth Duolingo Sine-Wave Zigzag Lesson Nodes Path */}
+                <div className="flex flex-col items-center space-y-5">
+                  {unit.lessons.map((lesson, lIdx) => {
+                    const isCompleted = completedLessons.includes(lesson.id);
+                    const isUnlocked = unlockedLessons.includes(lesson.id) && !lesson.locked;
+                    const isCurrent = lIdx === firstIncompleteUnlockedIdx;
+                    const isChest = lesson.kind === "chest";
+                    const sessionCount = lesson.sessionSize || 7;
+
+                    const offsetClasses = [
+                      "translate-x-0",
+                      "translate-x-10 sm:translate-x-14",
+                      "translate-x-16 sm:translate-x-24",
+                      "translate-x-10 sm:translate-x-14",
+                      "translate-x-0",
+                      "-translate-x-10 sm:-translate-x-14",
+                      "-translate-x-16 sm:-translate-x-24",
+                      "-translate-x-10 sm:-translate-x-14"
+                    ][lIdx % 8];
+
+                    const nodeStyle = !isUnlocked
+                      ? "bg-gray-200 shadow-[0_6px_0_#cfcfcf] text-gray-400 cursor-not-allowed"
+                      : isChest
+                      ? "bg-[#ffc800] shadow-[0_6px_0_#e6a800] hover:bg-[#ffd433] text-white" + (isCompleted ? " ring-4 ring-[#fff3c4]" : "")
+                      : isCompleted
+                      ? theme.completed
+                      : theme.active;
+
+                    const icon = !isUnlocked
+                      ? "🔒"
+                      : isChest
+                      ? (isCompleted ? "👑" : "🏆")
+                      : isCompleted
+                      ? "✓"
+                      : lesson.kind === "glossary"
+                      ? "📖"
+                      : lesson.kind === "sprint"
+                      ? "⚡"
+                      : "⭐";
+
+                    return (
+                      <div key={lesson.id} className={`flex flex-col items-center relative ${offsetClasses}`}>
+                        {isCurrent && (
+                          <div className={`absolute -top-9 bg-white border-2 border-gray-200 px-3 py-1 rounded-xl shadow-md text-[11px] font-black uppercase tracking-wider animate-bounce z-10 ${isChest ? "text-[#e6a800]" : theme.badgeText}`}>
+                            BOSHLASH
+                          </div>
+                        )}
+
+                        <button
+                          disabled={!isUnlocked}
+                          onClick={() => onStartLesson(lesson)}
+                          className={`w-[74px] h-[74px] sm:w-20 sm:h-20 rounded-full flex flex-col items-center justify-center font-black transition-transform active:translate-y-1.5 active:shadow-none ${nodeStyle} ${isCurrent ? "pulse-node" : ""}`}
+                        >
+                          <span className="text-2xl leading-none">{icon}</span>
+                          <span className="text-[10px] uppercase tracking-wider font-extrabold mt-1">
+                            {isUnlocked ? `+${lesson.xp} XP` : lesson.id}
+                          </span>
+                        </button>
+
+                        <span className="text-xs font-extrabold text-gray-700 mt-2 text-center max-w-[175px] leading-snug">
+                          {lesson.title}
+                        </span>
+                        <span className="text-[10px] font-bold text-gray-400 mt-0.5">
+                          {lesson.subtitle} • {sessionCount} / {lesson.questions?.length || 0} savol
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })}
+
+          {/* World 1 Bottom Finish Gate Card */}
+          {!isWorld2View && onSelectWorld && (
+            <div className="bg-gradient-to-br from-purple-50 via-white to-amber-50 border-2 border-purple-300 rounded-3xl p-6 text-center space-y-4 shadow-sm">
+              <div className="text-4xl">{world2Unlocked ? '🚀' : '🏰'}</div>
+              <div>
+                <h3 className="text-xl sm:text-2xl font-black text-gray-800">
+                  {world2Unlocked
+                    ? "2-Dunyo (Matematika Part 2) Ochiq!"
+                    : "1-Dunyo Darvozasi → 2-Dunyoga O‘tish"}
+                </h3>
+                <p className="text-xs sm:text-sm font-bold text-gray-500 max-w-lg mx-auto mt-1">
+                  {world2Unlocked
+                    ? "Siz 2-Dunyoni muvaffaqiyatli ochgansiz. Part 2 mavzulari va 300 ta testga o‘tishingiz mumkin!"
+                    : world1Stats.allLessonsDone
+                    ? "Barcha 45 ta dars tugadi! Endi Yakuniy Sinovdan kamida 8/10 olib 2-Dunyoni oching!"
+                    : `Barcha 45 ta darsni tugating (yana ${world1Stats.remainingCount} ta qoldi) yoki mavzularni bilsangiz 10/10 Sakrash Testi bilan 2-Dunyoni darhol oching!`}
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center justify-center gap-3">
+                {world2Unlocked ? (
+                  <button
+                    type="button"
+                    onClick={() => onSelectWorld(2)}
+                    className="px-6 py-3 rounded-2xl bg-[#7c3aed] hover:bg-[#6d28d9] text-white font-black text-sm uppercase tracking-wider shadow-[0_4px_0_#5b21b6] active:translate-y-1 active:shadow-none transition"
+                  >
+                    🚀 2-Dunyoga O‘tish
+                  </button>
+                ) : (
+                  <>
+                    {world1Stats.allLessonsDone && onStartGateExam && (
+                      <button
+                        type="button"
+                        onClick={onStartGateExam}
+                        className="px-5 py-3 rounded-2xl bg-[#58cc02] hover:bg-[#61e002] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-[0_4px_0_#46a302] active:translate-y-1 active:shadow-none transition"
+                      >
+                        🏆 1-Dunyo Yakuniy Sinovi (8/10)
+                      </button>
+                    )}
+                    {onStartJumpExam && (
+                      <button
+                        type="button"
+                        onClick={onStartJumpExam}
+                        className="px-5 py-3 rounded-2xl bg-[#7c3aed] hover:bg-[#6d28d9] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-[0_4px_0_#5b21b6] active:translate-y-1 active:shadow-none transition"
+                      >
+                        ⚡ 10/10 Test Bilan Sakrash
+                      </button>
+                    )}
+                  </>
+                )}
+              </div>
+            </div>
+          )}
+        </>
+      )}
     </div>
   );
 }
 
-// 2. Math Glossary & Reference View (dynamically gathers all glossary pairs across Units 1-7)
+// 2. Math Glossary & Reference View (dynamically gathers all glossary pairs across loaded Worlds)
 function GlossaryView({ units = [] }) {
   const [search, setSearch] = useState("");
   const [selectedUnit, setSelectedUnit] = useState("ALL");
@@ -5599,14 +6194,19 @@ function GlossaryView({ units = [] }) {
     return matchesUnit && matchesSearch;
   });
 
-  const unitTabs = ["ALL", "Unit 1", "Unit 2", "Unit 3", "Unit 4", "Unit 5", "Unit 6", "Unit 7"];
+  const unitTabs = React.useMemo(
+    () => ["ALL", ...units.map(u => `Unit ${u.id}`)],
+    [units]
+  );
 
   return (
     <div className="space-y-6">
       <div className="flex justify-between items-center mb-4">
         <div>
           <h2 className="text-3xl font-black text-gray-800">Matematik Lug‘at</h2>
-          <p className="text-gray-500 font-semibold">Kitobdagi barcha 7 bo‘lim bo‘yicha {glossaryItems.length} ta termin</p>
+          <p className="text-gray-500 font-semibold">
+            Kitobdagi {units.length} ta bo‘lim bo‘yicha {glossaryItems.length} ta termin
+          </p>
         </div>
         <span className="text-4xl">📖</span>
       </div>
@@ -6272,6 +6872,11 @@ function App() {
   const [rivalTick, setRivalTick] = useState(0);
   const [lastRaceOutcome, setLastRaceOutcome] = useState(null);
 
+  const [activeWorld, setActiveWorld] = useState(1);
+  const [world2Units, setWorld2Units] = useState(() => WorldService.getLoadedWorld2Units() || []);
+  const [world2Loading, setWorld2Loading] = useState(false);
+  const [world2Error, setWorld2Error] = useState('');
+
   const [promotedTrophy, setPromotedTrophy] = useState(null);
 
   const [activeTab, setActiveTab] = useState("learn"); // learn, glossary, ranking, trophies, review
@@ -6280,6 +6885,39 @@ function App() {
 
   const profileRef = useRef(profile);
   profileRef.current = profile;
+
+  const world2Unlocked = WorldService.isWorld2Unlocked(profile);
+  const world1Stats = useMemo(() => WorldService.getWorld1Stats(allUnitsRegistry, profile), [profile]);
+  const world2Stats = useMemo(() => WorldService.getWorld2Stats(world2Units, profile), [world2Units, profile]);
+  const allLoadedUnits = useMemo(() => [...allUnitsRegistry, ...world2Units], [world2Units]);
+
+  const ensureWorld2Loaded = useCallback(async () => {
+    const cached = WorldService.getLoadedWorld2Units();
+    if (cached && cached.length > 0) {
+      setWorld2Units(cached);
+      setWorld2Error('');
+      return cached;
+    }
+    setWorld2Loading(true);
+    setWorld2Error('');
+    try {
+      const units = await WorldService.loadWorld2Units();
+      setWorld2Units(units);
+      return units;
+    } catch (err) {
+      setWorld2Error(err?.message || "2-Dunyo yuklanmadi.");
+      return [];
+    } finally {
+      setWorld2Loading(false);
+    }
+  }, []);
+
+  const handleSelectWorld = useCallback((targetWorld) => {
+    setActiveWorld(targetWorld);
+    if (targetWorld === 2 && WorldService.isWorld2Unlocked(profileRef.current)) {
+      ensureWorld2Loaded();
+    }
+  }, [ensureWorld2Loaded]);
 
   const leaderboard = useMemo(
     () => RivalService.mergeLeaderboard(realLeaderboard, profile, rivalSettings),
@@ -6360,6 +6998,14 @@ function App() {
     return () => clearInterval(tickTimer);
   }, [profile?.id, rivalSettings.enabled]);
 
+  // Load World 2 silently ONLY if already unlocked (for Glossary/Review) or if user has World 2 mistakes
+  useEffect(() => {
+    if (!profile?.id) return;
+    if (WorldService.isWorld2Unlocked(profile) || WorldService.hasWorld2Mistakes(profile)) {
+      ensureWorld2Loaded();
+    }
+  }, [profile?.id, world2Unlocked, ensureWorld2Loaded]);
+
   useEffect(() => {
     if (!profile || activeTab !== "ranking") return;
     refreshLeaderboard();
@@ -6388,15 +7034,23 @@ function App() {
     const latest = profileRef.current;
     if (!latest) return;
 
-    const nextLessonId = LessonService.getNextLessonId(
-      allUnitsRegistry,
-      lessonId,
-      latest.unlockedLessons
-    );
+    let newUnlocked = [...(latest.unlockedLessons || ['1-1'])];
 
-    const newUnlocked = nextLessonId
-      ? [...new Set([...latest.unlockedLessons, nextLessonId])]
-      : latest.unlockedLessons;
+    if (meta?.passedExam && (lessonId === 'w1-gate' || lessonId === 'w1-jump')) {
+      newUnlocked = [...new Set([...newUnlocked, 'w2-unlock', WORLD2_INFO.firstLessonId])];
+      ensureWorld2Loaded();
+    } else {
+      const inWorld2 = world2Units.some(u => (u.lessons || []).some(l => l.id === lessonId));
+      const nextLessonId = LessonService.getNextLessonId(
+        inWorld2 ? world2Units : allUnitsRegistry,
+        lessonId,
+        latest.unlockedLessons
+      );
+      if (nextLessonId) {
+        newUnlocked = [...new Set([...newUnlocked, nextLessonId])];
+      }
+    }
+
     const newCompleted = [...new Set([...(latest.completedLessons || []), lessonId])];
     const gemsEarned = Number(meta?.gemsEarned ?? (meta?.kind === 'chest' ? 40 : 15));
     const prevGems = Number(latest.gems ?? 0);
@@ -6577,10 +7231,28 @@ function App() {
     });
   };
 
+  const startWorld1ExamSession = (mode = 'jump') => {
+    const latest = profileRef.current;
+    if (!latest) return;
+    if (mode === 'gate' && !WorldService.getWorld1Stats(allUnitsRegistry, latest).allLessonsDone) {
+      alert("Yakuniy sinovni topshirish uchun avval 1-Dunyodagi barcha 45 ta darsni tugating (yoki 10/10 Sakrash Testini tanlang).");
+      return;
+    }
+
+    const exam = WorldService.buildWorld1ExamSession(allUnitsRegistry, mode);
+    setLastRaceOutcome(null);
+    setActiveSession({
+      isReview: false,
+      lesson: exam.lesson,
+      questions: exam.questions,
+      sessionKey: `${exam.lesson.id}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`
+    });
+  };
+
   const startReviewSession = () => {
     const latest = profileRef.current;
     if (!latest) return;
-    const allQuestionUnits = [...allUnitsRegistry, ...ALL_VIDEO_QUIZ_UNITS];
+    const allQuestionUnits = [...allLoadedUnits, ...ALL_VIDEO_QUIZ_UNITS];
     const reviewQuestions = LessonService.buildReviewSession(latest.mistakesBank || [], allQuestionUnits, 10);
     if (reviewQuestions.length === 0) {
       setActiveTab("review");
@@ -6612,6 +7284,7 @@ function App() {
       setRealLeaderboard([]);
       setWinnersHistory([]);
       setPromotedTrophy(null);
+      setActiveWorld(1);
       setProfile(null);
       setActiveTab("learn");
     }
@@ -6703,6 +7376,13 @@ function App() {
             setLastRaceOutcome(null);
             setActiveTab("ranking");
           }}
+          onOpenWorld2={() => {
+            setActiveSession(null);
+            setLastRaceOutcome(null);
+            setActiveTab("learn");
+            setActiveWorld(2);
+            ensureWorld2Loaded();
+          }}
           onClose={() => {
             setActiveSession(null);
             setLastRaceOutcome(null);
@@ -6715,6 +7395,8 @@ function App() {
           onPlayAnotherRound={
             activeSession.isReview
               ? ((profile.mistakesBank || []).length > 0 ? startReviewSession : null)
+              : activeSession.lesson?.examMode
+              ? () => startWorld1ExamSession(activeSession.lesson.examMode)
               : () => startLessonSession(activeSession.lesson)
           }
         />
@@ -6953,10 +7635,19 @@ function App() {
         <div className="flex-1 px-4 md:px-8 py-6 max-w-4xl mx-auto w-full">
           {activeTab === "learn" && (
             <LearningPathView
-              units={allUnitsRegistry}
+              units={activeWorld === 2 ? world2Units : allUnitsRegistry}
               unlockedLessons={profile.unlockedLessons || ["1-1"]}
               completedLessons={profile.completedLessons || []}
               onStartLesson={startLessonSession}
+              activeWorld={activeWorld}
+              onSelectWorld={handleSelectWorld}
+              world1Stats={world1Stats}
+              world2Stats={world2Stats}
+              world2Unlocked={world2Unlocked}
+              world2Loading={world2Loading}
+              world2Error={world2Error}
+              onStartGateExam={() => startWorld1ExamSession('gate')}
+              onStartJumpExam={() => startWorld1ExamSession('jump')}
             />
           )}
 
@@ -6980,7 +7671,7 @@ function App() {
             />
           )}
 
-          {activeTab === "glossary" && <GlossaryView units={allUnitsRegistry} />}
+          {activeTab === "glossary" && <GlossaryView units={allLoadedUnits} />}
 
           {activeTab === "ranking" && (
             <LeaderboardView
@@ -7006,7 +7697,7 @@ function App() {
           {activeTab === "review" && (
             <ReviewView
               mistakesBank={profile.mistakesBank || []}
-              units={[...allUnitsRegistry, ...ALL_VIDEO_QUIZ_UNITS]}
+              units={[...allLoadedUnits, ...ALL_VIDEO_QUIZ_UNITS]}
               onStartReview={startReviewSession}
               onGoToLearn={() => setActiveTab("learn")}
             />

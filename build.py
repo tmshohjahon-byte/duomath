@@ -17,6 +17,7 @@ SRC_FILES = [
     'src/services/backendService.js',
     'src/services/lessonService.js',
     'src/services/rivalService.js',
+    'src/services/worldService.js',
     'src/data/questionHelpers.js',
     'src/data/unit1.js',
     'src/data/unit2.js',
@@ -38,6 +39,17 @@ SRC_FILES = [
     'src/components/RewardClaimModal.js',
     'src/components/Views.js',
     'src/app.js'
+]
+
+WORLD2_FILES = [
+    'src/types.js',
+    'src/data/questionHelpers.js',
+    'src/data/world2/unit8.js',
+    'src/data/world2/unit9.js',
+    'src/data/world2/unit10.js',
+    'src/data/world2/unit11.js',
+    'src/data/world2/unit12.js',
+    'src/data/world2/world2Registry.js'
 ]
 
 def load_dotenv(path='.env'):
@@ -74,6 +86,42 @@ def write_env_bundle():
         f.write(f"window.__ENV__ = {json.dumps(payload, ensure_ascii=False)};\n")
     print("Successfully generated dist/env.js")
 
+def strip_es_module_syntax(code):
+    code = re.sub(r'import\s+.*?from\s+[\'\"][^\'\"]+[\'\"];?\n?', '', code)
+    code = re.sub(r'const\s+\{[^\}]+\}\s*=\s*React;?\n?', '', code)
+    code = re.sub(r'export\s+default\s+', '', code)
+    code = re.sub(r'export\s+(const|let|var|function|class)', r'\1', code)
+    return code
+
+def build_world2_bundle():
+    parts = [
+        '// ==========================================',
+        '// DuoMath World 2 Lazy-Loaded Data Bundle',
+        '// Generated automatically by build.py',
+        '// ==========================================',
+        '(function () {',
+        "  'use strict';"
+    ]
+    for rel_path in WORLD2_FILES:
+        if not os.path.exists(rel_path):
+            print(f"Warning: World 2 file not found: {rel_path}")
+            continue
+        with open(rel_path, 'r', encoding='utf-8') as f:
+            code = strip_es_module_syntax(f.read())
+        parts.append(f'\n// --- {rel_path} ---\n' + code)
+
+    parts.append('''
+  if (typeof window !== 'undefined') {
+    window.__DUOMATH_WORLD2_UNITS__ = world2Units;
+  }
+})();
+''')
+    os.makedirs('dist', exist_ok=True)
+    out_path = 'dist/world2.js'
+    with open(out_path, 'w', encoding='utf-8') as f:
+        f.write('\n'.join(parts))
+    print(f"Successfully generated {out_path} ({os.path.getsize(out_path):,} bytes)")
+
 def bundle():
     combined = [
         '// ==========================================',
@@ -88,15 +136,7 @@ def bundle():
             print(f"Warning: File not found: {rel_path}")
             continue
         with open(rel_path, 'r', encoding='utf-8') as f:
-            code = f.read()
-
-        # Strip ES module imports
-        code = re.sub(r'import\s+.*?from\s+[\'\"][^\'\"]+[\'\"];?\n?', '', code)
-        # Strip React destructurings (already defined at top)
-        code = re.sub(r'const\s+\{[^\}]+\}\s*=\s*React;?\n?', '', code)
-        # Strip export statements
-        code = re.sub(r'export\s+default\s+', '', code)
-        code = re.sub(r'export\s+(const|let|var|function|class)', r'\1', code)
+            code = strip_es_module_syntax(f.read())
         
         combined.append(f'\n// ==========================================\n// Module: {rel_path}\n// ==========================================\n' + code)
 
@@ -117,6 +157,7 @@ if (rootElement) {
         f.write('\n'.join(combined))
     
     print(f"Successfully generated {out_path} ({os.path.getsize(out_path):,} bytes)")
+    build_world2_bundle()
 
 if __name__ == '__main__':
     bundle()

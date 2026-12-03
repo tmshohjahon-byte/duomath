@@ -6,6 +6,7 @@ import { BackendService } from './services/backendService.js';
 import { sound } from './services/audioService.js';
 import { LessonService } from './services/lessonService.js';
 import { RivalService } from './services/rivalService.js';
+import { WorldService, WORLD2_INFO } from './services/worldService.js';
 import { HeartCounter, StreakFlame, Button3D } from './components/UI.js';
 import { TrophyBadgePill } from './components/TrophyBadge.js';
 import { LessonModal } from './components/LessonModal.js';
@@ -28,6 +29,11 @@ export function App() {
   const [rivalTick, setRivalTick] = useState(0);
   const [lastRaceOutcome, setLastRaceOutcome] = useState(null);
 
+  const [activeWorld, setActiveWorld] = useState(1);
+  const [world2Units, setWorld2Units] = useState(() => WorldService.getLoadedWorld2Units() || []);
+  const [world2Loading, setWorld2Loading] = useState(false);
+  const [world2Error, setWorld2Error] = useState('');
+
   const [promotedTrophy, setPromotedTrophy] = useState(null);
 
   const [activeTab, setActiveTab] = useState("learn"); // learn, glossary, ranking, trophies, review
@@ -36,6 +42,39 @@ export function App() {
 
   const profileRef = useRef(profile);
   profileRef.current = profile;
+
+  const world2Unlocked = WorldService.isWorld2Unlocked(profile);
+  const world1Stats = useMemo(() => WorldService.getWorld1Stats(allUnitsRegistry, profile), [profile]);
+  const world2Stats = useMemo(() => WorldService.getWorld2Stats(world2Units, profile), [world2Units, profile]);
+  const allLoadedUnits = useMemo(() => [...allUnitsRegistry, ...world2Units], [world2Units]);
+
+  const ensureWorld2Loaded = useCallback(async () => {
+    const cached = WorldService.getLoadedWorld2Units();
+    if (cached && cached.length > 0) {
+      setWorld2Units(cached);
+      setWorld2Error('');
+      return cached;
+    }
+    setWorld2Loading(true);
+    setWorld2Error('');
+    try {
+      const units = await WorldService.loadWorld2Units();
+      setWorld2Units(units);
+      return units;
+    } catch (err) {
+      setWorld2Error(err?.message || "2-Dunyo yuklanmadi.");
+      return [];
+    } finally {
+      setWorld2Loading(false);
+    }
+  }, []);
+
+  const handleSelectWorld = useCallback((targetWorld) => {
+    setActiveWorld(targetWorld);
+    if (targetWorld === 2 && WorldService.isWorld2Unlocked(profileRef.current)) {
+      ensureWorld2Loaded();
+    }
+  }, [ensureWorld2Loaded]);
 
   const leaderboard = useMemo(
     () => RivalService.mergeLeaderboard(realLeaderboard, profile, rivalSettings),
@@ -116,6 +155,14 @@ export function App() {
     return () => clearInterval(tickTimer);
   }, [profile?.id, rivalSettings.enabled]);
 
+  // Load World 2 silently ONLY if already unlocked (for Glossary/Review) or if user has World 2 mistakes
+  useEffect(() => {
+    if (!profile?.id) return;
+    if (WorldService.isWorld2Unlocked(profile) || WorldService.hasWorld2Mistakes(profile)) {
+      ensureWorld2Loaded();
+    }
+  }, [profile?.id, world2Unlocked, ensureWorld2Loaded]);
+
   useEffect(() => {
     if (!profile || activeTab !== "ranking") return;
     refreshLeaderboard();
@@ -144,15 +191,23 @@ export function App() {
     const latest = profileRef.current;
     if (!latest) return;
 
-    const nextLessonId = LessonService.getNextLessonId(
-      allUnitsRegistry,
-      lessonId,
-      latest.unlockedLessons
-    );
+    let newUnlocked = [...(latest.unlockedLessons || ['1-1'])];
 
-    const newUnlocked = nextLessonId
-      ? [...new Set([...latest.unlockedLessons, nextLessonId])]
-      : latest.unlockedLessons;
+    if (meta?.passedExam && (lessonId === 'w1-gate' || lessonId === 'w1-jump')) {
+      newUnlocked = [...new Set([...newUnlocked, 'w2-unlock', WORLD2_INFO.firstLessonId])];
+      ensureWorld2Loaded();
+    } else {
+      const inWorld2 = world2Units.some(u => (u.lessons || []).some(l => l.id === lessonId));
+      const nextLessonId = LessonService.getNextLessonId(
+        inWorld2 ? world2Units : allUnitsRegistry,
+        lessonId,
+        latest.unlockedLessons
+      );
+      if (nextLessonId) {
+        newUnlocked = [...new Set([...newUnlocked, nextLessonId])];
+      }
+    }
+
     const newCompleted = [...new Set([...(latest.completedLessons || []), lessonId])];
     const gemsEarned = Number(meta?.gemsEarned ?? (meta?.kind === 'chest' ? 40 : 15));
     const prevGems = Number(latest.gems ?? 0);
@@ -333,10 +388,28 @@ export function App() {
     });
   };
 
+  const startWorld1ExamSession = (mode = 'jump') => {
+    const latest = profileRef.current;
+    if (!latest) return;
+    if (mode === 'gate' && !WorldService.getWorld1Stats(allUnitsRegistry, latest).allLessonsDone) {
+      alert("Yakuniy sinovni topshirish uchun avval 1-Dunyodagi barcha 45 ta darsni tugating (yoki 10/10 Sakrash Testini tanlang).");
+      return;
+    }
+
+    const exam = WorldService.buildWorld1ExamSession(allUnitsRegistry, mode);
+    setLastRaceOutcome(null);
+    setActiveSession({
+      isReview: false,
+      lesson: exam.lesson,
+      questions: exam.questions,
+      sessionKey: `${exam.lesson.id}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`
+    });
+  };
+
   const startReviewSession = () => {
     const latest = profileRef.current;
     if (!latest) return;
-    const allQuestionUnits = [...allUnitsRegistry, ...ALL_VIDEO_QUIZ_UNITS];
+    const allQuestionUnits = [...allLoadedUnits, ...ALL_VIDEO_QUIZ_UNITS];
     const reviewQuestions = LessonService.buildReviewSession(latest.mistakesBank || [], allQuestionUnits, 10);
     if (reviewQuestions.length === 0) {
       setActiveTab("review");
@@ -368,6 +441,7 @@ export function App() {
       setRealLeaderboard([]);
       setWinnersHistory([]);
       setPromotedTrophy(null);
+      setActiveWorld(1);
       setProfile(null);
       setActiveTab("learn");
     }
@@ -459,6 +533,13 @@ export function App() {
             setLastRaceOutcome(null);
             setActiveTab("ranking");
           }}
+          onOpenWorld2={() => {
+            setActiveSession(null);
+            setLastRaceOutcome(null);
+            setActiveTab("learn");
+            setActiveWorld(2);
+            ensureWorld2Loaded();
+          }}
           onClose={() => {
             setActiveSession(null);
             setLastRaceOutcome(null);
@@ -471,6 +552,8 @@ export function App() {
           onPlayAnotherRound={
             activeSession.isReview
               ? ((profile.mistakesBank || []).length > 0 ? startReviewSession : null)
+              : activeSession.lesson?.examMode
+              ? () => startWorld1ExamSession(activeSession.lesson.examMode)
               : () => startLessonSession(activeSession.lesson)
           }
         />
@@ -709,10 +792,19 @@ export function App() {
         <div className="flex-1 px-4 md:px-8 py-6 max-w-4xl mx-auto w-full">
           {activeTab === "learn" && (
             <LearningPathView
-              units={allUnitsRegistry}
+              units={activeWorld === 2 ? world2Units : allUnitsRegistry}
               unlockedLessons={profile.unlockedLessons || ["1-1"]}
               completedLessons={profile.completedLessons || []}
               onStartLesson={startLessonSession}
+              activeWorld={activeWorld}
+              onSelectWorld={handleSelectWorld}
+              world1Stats={world1Stats}
+              world2Stats={world2Stats}
+              world2Unlocked={world2Unlocked}
+              world2Loading={world2Loading}
+              world2Error={world2Error}
+              onStartGateExam={() => startWorld1ExamSession('gate')}
+              onStartJumpExam={() => startWorld1ExamSession('jump')}
             />
           )}
 
@@ -736,7 +828,7 @@ export function App() {
             />
           )}
 
-          {activeTab === "glossary" && <GlossaryView units={allUnitsRegistry} />}
+          {activeTab === "glossary" && <GlossaryView units={allLoadedUnits} />}
 
           {activeTab === "ranking" && (
             <LeaderboardView
@@ -762,7 +854,7 @@ export function App() {
           {activeTab === "review" && (
             <ReviewView
               mistakesBank={profile.mistakesBank || []}
-              units={[...allUnitsRegistry, ...ALL_VIDEO_QUIZ_UNITS]}
+              units={[...allLoadedUnits, ...ALL_VIDEO_QUIZ_UNITS]}
               onStartReview={startReviewSession}
               onGoToLearn={() => setActiveTab("learn")}
             />

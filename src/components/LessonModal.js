@@ -104,6 +104,7 @@ export function LessonModal({
   isReviewMode = false,
   raceOutcome = null,
   onOpenLeaderboard = null,
+  onOpenWorld2 = null,
   onClose,
   onComplete,
   onLoseHeart,
@@ -112,6 +113,10 @@ export function LessonModal({
   onReviewCorrect,
   onPlayAnotherRound
 }) {
+  const examMode = lesson?.examMode || null; // 'gate' | 'jump' | null
+  const isExamMode = examMode === 'gate' || examMode === 'jump';
+  const isJumpStrict = examMode === 'jump';
+
   // True FIFO Queue for Error Review (Xatolar ustida ishlash)
   const [queue, setQueue] = useState(() => [...(sessionQuestions || lesson.questions)]);
   const [stepCount, setStepCount] = useState(0);
@@ -119,14 +124,16 @@ export function LessonModal({
   const [matchedPairs, setMatchedPairs] = useState([]);
   const [answerStatus, setAnswerStatus] = useState(null); // null, 'correct', 'wrong'
   const [finished, setFinished] = useState(false);
+  const [examFailed, setExamFailed] = useState(null);
   const [stats, setStats] = useState({ correct: 0, total: 0 });
 
   const currentQ = queue[0];
   const initialTotal = (sessionQuestions || lesson.questions).length;
   const solvedCount = initialTotal - queue.length;
+  const answeredThisStep = answerStatus === 'correct' || (isExamMode && answerStatus === 'wrong');
   const progressPercent = Math.min(
     100,
-    Math.round(((solvedCount + (answerStatus === 'correct' ? 1 : 0)) / initialTotal) * 100)
+    Math.round(((solvedCount + (answeredThisStep ? 1 : 0)) / Math.max(1, initialTotal)) * 100)
   );
 
   const isCheckDisabled =
@@ -164,9 +171,11 @@ export function LessonModal({
         sound.playIncorrect();
       }
       setAnswerStatus("wrong");
-      onRecordMistake?.(currentQ, currentQ.lessonId || lesson.id, { missedPair: currentQ.missedPair });
-      if (!isReviewMode) {
-        onLoseHeart();
+      if (!isExamMode) {
+        onRecordMistake?.(currentQ, currentQ.lessonId || lesson.id, { missedPair: currentQ.missedPair });
+        if (!isReviewMode) {
+          onLoseHeart();
+        }
       }
     }
   };
@@ -184,7 +193,48 @@ export function LessonModal({
 
   // Continue to next question or complete
   const handleContinue = () => {
-    if (answerStatus === "correct") {
+    if (isExamMode) {
+      if (isJumpStrict && answerStatus === "wrong") {
+        setExamFailed({
+          reason: "jump_mistake",
+          correct: stats.correct,
+          total: initialTotal,
+          required: initialTotal
+        });
+        return;
+      }
+
+      const nextQueue = queue.slice(1);
+      setQueue(nextQueue);
+
+      if (nextQueue.length === 0) {
+        const required = lesson.passRequired || Math.min(initialTotal, 8);
+        if (stats.correct < required) {
+          setExamFailed({
+            reason: "gate_score",
+            correct: stats.correct,
+            total: initialTotal,
+            required
+          });
+          return;
+        }
+        const accuracy = Math.round((stats.correct / Math.max(1, initialTotal)) * 100);
+        const gemsEarned = Number(lesson.gemsReward ?? 50);
+        setFinished({ accuracy, gemsEarned, passedExam: true });
+        sound.playFanfare();
+        if (window.confetti) {
+          window.confetti({ particleCount: 150, spread: 90, origin: { y: 0.6 } });
+        }
+        onComplete(lesson.id, lesson.xp, {
+          accuracy,
+          gemsEarned,
+          kind: lesson.kind,
+          passedExam: true,
+          examMode
+        });
+        return;
+      }
+    } else if (answerStatus === "correct") {
       const nextQueue = queue.slice(1);
       setQueue(nextQueue);
 
@@ -215,7 +265,7 @@ export function LessonModal({
   // Keyboard navigation: 1, 2, 3, 4 for options, Enter for Check/Continue
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if (finished || (!isReviewMode && hearts <= 0)) return;
+      if (finished || examFailed || (!isReviewMode && !isExamMode && hearts <= 0)) return;
       if (answerStatus !== null) {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
@@ -238,10 +288,10 @@ export function LessonModal({
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [answerStatus, currentQ, selectedOption, matchedPairs, queue, finished, hearts, isCheckDisabled]);
+  }, [answerStatus, currentQ, selectedOption, matchedPairs, queue, finished, examFailed, hearts, isCheckDisabled, isExamMode]);
 
-  // Immediate stop when hearts reach 0 mid-lesson (not applied in Review drill)
-  if (!finished && !isReviewMode && hearts <= 0) {
+  // Immediate stop when hearts reach 0 mid-lesson (not applied in Review or Gate/Jump exams)
+  if (!finished && !examFailed && !isReviewMode && !isExamMode && hearts <= 0) {
     return (
       <div className="fixed inset-0 bg-white z-50 flex flex-col items-center justify-center p-6 text-center animate-fade-in">
         <div className="w-24 h-24 rounded-full bg-[#ffdfe0] border-4 border-[#ffb8b8] text-5xl flex items-center justify-center mb-5 shadow-sm">
@@ -275,20 +325,77 @@ export function LessonModal({
     );
   }
 
+  // Exam Failed Screen (Strict 10/10 Jump Test or 80%+ Gate Exam)
+  if (examFailed) {
+    const isJumpFail = examFailed.reason === "jump_mistake";
+    return (
+      <div className="fixed inset-0 bg-white z-50 flex flex-col items-center justify-center p-6 text-center animate-fade-in">
+        <div className="w-24 h-24 rounded-full bg-[#ffdfe0] border-4 border-[#ffb8b8] text-5xl flex items-center justify-center mb-5 shadow-sm">
+          {isJumpFail ? "⚡" : "🛡️"}
+        </div>
+        <span className="text-xs font-black uppercase tracking-widest bg-[#ffdfe0] text-[#cc2929] px-3 py-1 rounded-full mb-3">
+          {isJumpFail ? "10/10 Sakrash Sharti Bajarilmadi" : "Yakuniy Sinovdan O‘tilmadi"}
+        </span>
+        <h2 className="text-3xl font-black text-gray-800 mb-2">
+          {isJumpFail ? "Xato ketdi — sakrash to‘xtatildi!" : "Biroz kamlik qildi!"}
+        </h2>
+        <p className="text-gray-600 font-bold max-w-md mb-6">
+          {isJumpFail
+            ? `Sakrash imtihonida 2-Dunyoni ochish uchun 10 ta savolning barchasini (10/10 — 0 xato) to‘g‘ri yechish shart. Siz ${examFailed.correct} ta to‘g‘ri javobdan keyin xato qildingiz.`
+            : `2-Dunyoni ochish uchun kamida ${examFailed.required}/${examFailed.total} to‘g‘ri javob kerak. Sizning natijangiz: ${examFailed.correct}/${examFailed.total}. Avvalgi darslarni takrorlab yana urinib ko‘ring!`}
+        </p>
+
+        <div className="bg-gray-50 border-2 border-gray-200 rounded-2xl px-6 py-4 mb-6 flex items-center gap-6">
+          <div>
+            <span className="block text-[10px] font-black uppercase text-gray-400">Sizning natija</span>
+            <span className="text-2xl font-black text-[#ff4b4b]">
+              {examFailed.correct} / {examFailed.total}
+            </span>
+          </div>
+          <div className="h-8 w-0.5 bg-gray-200" />
+          <div>
+            <span className="block text-[10px] font-black uppercase text-gray-400">Talab qilinadi</span>
+            <span className="text-2xl font-black text-[#58cc02]">
+              {examFailed.required} / {examFailed.total}
+            </span>
+          </div>
+        </div>
+
+        <div className="w-full max-w-sm space-y-3">
+          {onPlayAnotherRound && (
+            <Button3D variant="blue" size="lg" onClick={onPlayAnotherRound}>
+              🔄 Yangi 10 savol bilan qayta urinish
+            </Button3D>
+          )}
+          <Button3D variant="outline" size="lg" onClick={onClose}>
+            🗺️ 1-Dunyo darslariga qaytish
+          </Button3D>
+        </div>
+      </div>
+    );
+  }
+
   // Victory Complete Screen
   if (finished) {
     const accuracy = finished?.accuracy ?? Math.round((stats.correct / Math.max(1, stats.total)) * 100);
     const gemsEarned = finished?.gemsEarned ?? (isReviewMode ? 10 : lesson.kind === "chest" ? 40 : 15);
+    const unlockedNewWorld = Boolean(finished?.passedExam);
     return (
       <div className="fixed inset-0 bg-white z-50 flex flex-col items-center justify-center p-6 text-center animate-fade-in">
         <div className="w-24 h-24 rounded-full bg-[#ffc800] text-white text-5xl flex items-center justify-center mb-6 shadow-[0_6px_0_#e6a800]">
-          🏆
+          {unlockedNewWorld ? "🚀" : "🏆"}
         </div>
         <h2 className="text-3xl font-black text-[#58cc02] mb-2">
-          {isReviewMode ? "Review Yakunlandi!" : "Dars Yakunlandi!"}
+          {unlockedNewWorld
+            ? "Tabriklaymiz! 2-Dunyo Ochildi!"
+            : isReviewMode
+            ? "Review Yakunlandi!"
+            : "Dars Yakunlandi!"}
         </h2>
         <p className="text-gray-500 font-bold mb-2">
-          {isReviewMode
+          {unlockedNewWorld
+            ? "Siz 1-Dunyo sinovini muvaffaqiyatli topshirdingiz! Endi Matematika Part 2 (2-Dunyo) siz uchun to‘liq ochiq."
+            : isReviewMode
             ? `Ajoyib! Siz ${initialTotal} ta xato savolni qayta ishlab tozaladingiz.`
             : `Siz ${lesson.title} darsidagi ${initialTotal} ta mashqni bajardingiz!`}
         </p>
@@ -372,12 +479,17 @@ export function LessonModal({
         )}
 
         <div className="w-full max-w-sm space-y-3">
-          {onPlayAnotherRound && (
+          {unlockedNewWorld && onOpenWorld2 && (
+            <Button3D variant="green" size="lg" onClick={onOpenWorld2}>
+              🚀 2-Dunyoga (Part 2) O‘tish
+            </Button3D>
+          )}
+          {!unlockedNewWorld && onPlayAnotherRound && (
             <Button3D variant="blue" size="lg" onClick={onPlayAnotherRound}>
               🔄 Yana {initialTotal} ta yangi savol
             </Button3D>
           )}
-          <Button3D variant="green" size="lg" onClick={onClose}>
+          <Button3D variant={unlockedNewWorld ? "outline" : "green"} size="lg" onClick={onClose}>
             Davom Etish
           </Button3D>
         </div>
@@ -409,6 +521,14 @@ export function LessonModal({
         {isReviewMode ? (
           <span className="text-xs font-black px-2.5 py-1 rounded-xl bg-[#ffdfe0] text-[#cc2929] border border-[#ffb8b8] whitespace-nowrap">
             🔁 Review
+          </span>
+        ) : isExamMode ? (
+          <span className={`text-xs font-black px-2.5 py-1 rounded-xl border whitespace-nowrap ${
+            isJumpStrict
+              ? 'bg-purple-50 text-purple-700 border-purple-200'
+              : 'bg-amber-50 text-amber-700 border-amber-300'
+          }`}>
+            {isJumpStrict ? '⚡ 10/10 Shart' : '🏆 Sinov: ≥8/10'}
           </span>
         ) : (
           <div className="flex items-center gap-1 font-black text-red-500 text-lg">
@@ -503,7 +623,13 @@ export function LessonModal({
                   ✕
                 </span>
                 <div>
-                  <p className="font-black text-xl text-[#ff4b4b]">Xato javob! Dars oxirida qayta chiqadi.</p>
+                  <p className="font-black text-xl text-[#ff4b4b]">
+                    {isJumpStrict
+                      ? "Xato ketdi! Sakrash testi uchun 10/10 shart."
+                      : isExamMode
+                      ? "Xato javob! Keyingi imtihon savoliga o‘tamiz."
+                      : "Xato javob! Dars oxirida qayta chiqadi."}
+                  </p>
                   {currentQ?.explanation && (
                     <p className="text-xs font-bold text-gray-700 mt-0.5">{currentQ.explanation}</p>
                   )}
@@ -529,7 +655,7 @@ export function LessonModal({
               onClick={handleContinue}
               className="ml-auto shrink-0"
             >
-              Davom Etish
+              {isJumpStrict && answerStatus === "wrong" ? "Natijani ko‘rish" : "Davom Etish"}
             </Button3D>
           )}
         </div>
