@@ -1,9 +1,23 @@
 // Multi-World Progression, Gate/Jump Exam Builder & Lazy Bundle Loader
 import { EXERCISE_TYPES } from '../types.js';
+import { getTashkentDateParts } from '../data/trophyCatalog.js';
 import { shuffleArray } from './lessonService.js';
 
 let world2LoadPromise = null;
 let pro30LoadPromise = null;
+const WEEKLY_EXAM_STORAGE_KEY = 'duomath_weekly_exam_attempts_v1';
+const WEEKLY_EXAM_DURATION_MS = 5 * 60 * 60 * 1000; // 5 soat ochiq oyna
+
+function formatExamCountdownMs(ms) {
+  const safe = Math.max(0, ms);
+  const totalMinutes = Math.floor(safe / 60000);
+  const days = Math.floor(totalMinutes / (60 * 24));
+  const hours = Math.floor((totalMinutes % (60 * 24)) / 60);
+  const mins = totalMinutes % 60;
+  if (days > 0) return `${days} kun ${hours} soat ${mins} daqiqa`;
+  if (hours > 0) return `${hours} soat ${mins} daqiqa`;
+  return `${Math.max(1, mins)} daqiqa`;
+}
 
 export const WORLD1_INFO = {
   id: 1,
@@ -31,9 +45,9 @@ export const WORLD2_INFO = {
 
 export const PRO30_INFO = {
   id: 3,
-  badge: 'PRO ARENA',
-  title: '9 AB Pro & Kitob Sinovi',
-  subtitle: '30 ta qiyin test • Foiz, 30-60-90 & Kasrlar',
+  badge: 'HAFTALIK • 5 SOAT',
+  title: '9 AB Pro Haftalik Imtihon',
+  subtitle: 'Har yakshanba 19:00–00:00 (5 soat) • Anti-Cheat faol',
   totalLessons: 4
 };
 
@@ -71,6 +85,74 @@ export const WorldService = {
       totalCount: lessonIds.length || PRO30_INFO.totalLessons,
       doneCount
     };
+  },
+
+  // Haftalik 5 soatlik imtihon oynasi (Toshkent vaqti bilan har yakshanba 19:00 dan 00:00 gacha)
+  getWeeklyExamWindowStatus(nowMs = Date.now()) {
+    const { year, month, date, isoDay, weekKey, uzMs } = getTashkentDateParts(nowMs);
+    const daysUntilNextMonday = 8 - isoDay;
+    const nextMondayUzMs = Date.UTC(year, month, date + daysUntilNextMonday, 0, 0, 0);
+    const windowStartUzMs = nextMondayUzMs - WEEKLY_EXAM_DURATION_MS; // Sunday 19:00 UTC+5
+
+    const isOpen = uzMs >= windowStartUzMs && uzMs < nextMondayUzMs;
+    const opensInMs = Math.max(0, windowStartUzMs - uzMs);
+    const closesInMs = Math.max(0, nextMondayUzMs - uzMs);
+
+    return {
+      isOpen,
+      weekKey,
+      windowLabel: 'Har yakshanba 19:00 – 00:00 (Toshkent vaqti • 5 soat)',
+      opensInMs,
+      opensInText: formatExamCountdownMs(opensInMs),
+      closesInMs,
+      closesInText: formatExamCountdownMs(closesInMs)
+    };
+  },
+
+  loadWeeklyExamAttempts() {
+    try {
+      if (typeof window === 'undefined' || !window.localStorage) return {};
+      const raw = window.localStorage.getItem(WEEKLY_EXAM_STORAGE_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch {
+      return {};
+    }
+  },
+
+  getWeeklyExamMarkerId(weekKey, lessonId, status = 'kicked') {
+    return `wexam_${status}_${weekKey}_${lessonId}`;
+  },
+
+  getWeeklyExamLessonLock(profile, weekKey, lessonId) {
+    const completed = Array.isArray(profile?.completedLessons) ? profile.completedLessons : [];
+    if (completed.includes(this.getWeeklyExamMarkerId(weekKey, lessonId, 'kicked'))) {
+      return { status: 'kicked', reason: 'Sayt/tabdan chiqqani uchun chetlatilgan' };
+    }
+    if (completed.includes(this.getWeeklyExamMarkerId(weekKey, lessonId, 'done'))) {
+      return { status: 'completed', reason: 'Ushbu haftada topshirilgan' };
+    }
+    const attempts = this.loadWeeklyExamAttempts();
+    const userKey = `${profile?.id || 'local'}:${weekKey}:${lessonId}`;
+    return attempts[userKey] || null;
+  },
+
+  recordWeeklyExamAttempt(profileId, weekKey, lessonId, payload = {}) {
+    const attempts = this.loadWeeklyExamAttempts();
+    const userKey = `${profileId || 'local'}:${weekKey}:${lessonId}`;
+    attempts[userKey] = {
+      ...payload,
+      weekKey,
+      lessonId,
+      recordedAt: new Date().toISOString()
+    };
+    try {
+      if (typeof window !== 'undefined' && window.localStorage) {
+        window.localStorage.setItem(WEEKLY_EXAM_STORAGE_KEY, JSON.stringify(attempts));
+      }
+    } catch {
+      // Ignore quota errors
+    }
+    return attempts;
   },
 
   getLoadedPro30Units() {

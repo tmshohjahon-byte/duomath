@@ -264,9 +264,9 @@ export const pro30Units = [
   {
     id: 13,
     worldId: 3,
-    title: "9 AB Pro & Kitob Sinovi (30 Qiyin Test)",
+    title: "Haftalik 5 Soatlik Pro Imtihon (30 Test)",
     titleUz: "Foizlar, Maxsus Uchburchaklar & Kitob Kasrlari",
-    desc: "Ketma-ket foizlar, teskari foiz, 30°-60°-90° va Pifagor geometriyasi hamda Part 1–2 kitobidagi eng qiyin kasrlar (Hamisha ochiq!)",
+    desc: "Har hafta yakunida atigi 5 soat ochiladi! Sayt/tabdan chiqib ketilsa imtihondan darhol chiqarib yuboriladi (Anti-Cheat).",
     color: "yellow",
     bannerBg: "bg-gradient-to-r from-[#f59e0b] via-[#ea580c] to-[#dc2626]",
     lessons: [
@@ -276,6 +276,8 @@ export const pro30Units = [
         subtitle: "Katta Marafon • 30/30",
         kind: "chest",
         alwaysUnlocked: true,
+        weeklyGated: true,
+        antiCheat: true,
         sessionSize: 30,
         xp: 120,
         questions: allPro30Questions
@@ -286,6 +288,8 @@ export const pro30Units = [
         subtitle: "1-qism • 10 savol",
         kind: "sprint",
         alwaysUnlocked: true,
+        weeklyGated: true,
+        antiCheat: true,
         sessionSize: 10,
         xp: 35,
         questions: proPart1Questions
@@ -296,6 +300,8 @@ export const pro30Units = [
         subtitle: "2-qism • 10 savol",
         kind: "sprint",
         alwaysUnlocked: true,
+        weeklyGated: true,
+        antiCheat: true,
         sessionSize: 10,
         xp: 35,
         questions: proPart2Questions
@@ -306,6 +312,8 @@ export const pro30Units = [
         subtitle: "3-qism • 10 savol",
         kind: "lesson",
         alwaysUnlocked: true,
+        weeklyGated: true,
+        antiCheat: true,
         sessionSize: 10,
         xp: 35,
         questions: proPart3Questions

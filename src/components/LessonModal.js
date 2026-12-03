@@ -1,4 +1,4 @@
-const { useState, useEffect } = React;
+const { useState, useEffect, useRef } = React;
 import { EXERCISE_TYPES } from '../types.js';
 import { MultipleChoiceExercise, FormulaBuilderExercise, GlossaryMatchExercise } from './Exercises.js';
 import { SafeMath } from './SafeMath.js';
@@ -111,11 +111,13 @@ export function LessonModal({
   onRefillHearts,
   onRecordMistake,
   onReviewCorrect,
-  onPlayAnotherRound
+  onPlayAnotherRound,
+  onAntiCheatKick = null
 }) {
   const examMode = lesson?.examMode || null; // 'gate' | 'jump' | null
   const isExamMode = examMode === 'gate' || examMode === 'jump';
   const isJumpStrict = examMode === 'jump';
+  const isAntiCheat = Boolean(lesson?.antiCheat);
 
   // True FIFO Queue for Error Review (Xatolar ustida ishlash)
   const [queue, setQueue] = useState(() => [...(sessionQuestions || lesson.questions)]);
@@ -125,7 +127,65 @@ export function LessonModal({
   const [answerStatus, setAnswerStatus] = useState(null); // null, 'correct', 'wrong'
   const [finished, setFinished] = useState(false);
   const [examFailed, setExamFailed] = useState(null);
+  const [antiCheatArmed, setAntiCheatArmed] = useState(!isAntiCheat);
+  const [kickedOut, setKickedOut] = useState(null);
+  const [showInDomExitConfirm, setShowInDomExitConfirm] = useState(false);
   const [stats, setStats] = useState({ correct: 0, total: 0 });
+
+  const statsRef = useRef(stats);
+  statsRef.current = stats;
+
+  // Anti-Cheat watcher: immediately expels user from exam if they leave the page/tab/app
+  useEffect(() => {
+    if (!isAntiCheat || !antiCheatArmed || finished || examFailed || kickedOut) return;
+
+    let blurTimer = null;
+    const triggerKick = (reasonLabel) => {
+      if (blurTimer) clearTimeout(blurTimer);
+      setShowInDomExitConfirm(false);
+      sound.playWarningAlarm();
+      setKickedOut(prev => {
+        if (prev) return prev;
+        const payload = {
+          reason: reasonLabel,
+          answeredCount: statsRef.current.total,
+          correctCount: statsRef.current.correct
+        };
+        onAntiCheatKick?.(lesson.id, payload);
+        return payload;
+      });
+    };
+
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'hidden') {
+        triggerKick("Boshqa tabga yoki boshqa ilovaga o‘tdingiz");
+      }
+    };
+
+    const onWindowBlur = () => {
+      if (blurTimer) clearTimeout(blurTimer);
+      blurTimer = setTimeout(() => {
+        if (!document.hasFocus() || document.visibilityState === 'hidden') {
+          triggerKick("Imtihon oynasidan chiqib ketdingiz");
+        }
+      }, 150);
+    };
+
+    const onPageHide = () => {
+      triggerKick("Sahifadan chiqib ketdingiz");
+    };
+
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    window.addEventListener('blur', onWindowBlur);
+    window.addEventListener('pagehide', onPageHide);
+
+    return () => {
+      if (blurTimer) clearTimeout(blurTimer);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      window.removeEventListener('blur', onWindowBlur);
+      window.removeEventListener('pagehide', onPageHide);
+    };
+  }, [isAntiCheat, antiCheatArmed, finished, examFailed, kickedOut, lesson?.id, onAntiCheatKick]);
 
   const currentQ = queue[0];
   const initialTotal = (sessionQuestions || lesson.questions).length;
@@ -265,7 +325,7 @@ export function LessonModal({
   // Keyboard navigation: 1, 2, 3, 4 for options, Enter for Check/Continue
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if (finished || examFailed || (!isReviewMode && !isExamMode && hearts <= 0)) return;
+      if (finished || examFailed || kickedOut || !antiCheatArmed || (!isReviewMode && !isExamMode && hearts <= 0)) return;
       if (answerStatus !== null) {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
@@ -288,7 +348,89 @@ export function LessonModal({
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [answerStatus, currentQ, selectedOption, matchedPairs, queue, finished, examFailed, hearts, isCheckDisabled, isExamMode]);
+  }, [answerStatus, currentQ, selectedOption, matchedPairs, queue, finished, examFailed, kickedOut, antiCheatArmed, hearts, isCheckDisabled, isExamMode]);
+
+  // Pre-Exam Anti-Cheat Rules Confirmation Screen
+  if (isAntiCheat && !antiCheatArmed && !kickedOut && !finished) {
+    return (
+      <div className="fixed inset-0 bg-white z-50 flex flex-col items-center justify-center p-6 text-center animate-fade-in">
+        <div className="w-20 h-20 rounded-2xl bg-amber-100 border-4 border-amber-300 text-4xl flex items-center justify-center mb-5 shadow-sm">
+          🛡️
+        </div>
+        <span className="text-xs font-black uppercase tracking-widest bg-red-100 text-[#cc2929] px-3 py-1 rounded-full mb-3">
+          Qat’iy Nazorat • Anti-Cheat Faol
+        </span>
+        <h2 className="text-2xl sm:text-3xl font-black text-gray-800 mb-2">
+          {lesson.title}
+        </h2>
+        <p className="text-sm font-bold text-gray-500 max-w-md mb-5">
+          Haftalik 5 soatlik imtihon qoidalari bilan tanishing — boshlangandan so‘ng saytdan chiqish taqiqlanadi:
+        </p>
+
+        <div className="w-full max-w-md bg-red-50 border-2 border-red-200 rounded-2xl p-4 text-left space-y-2.5 mb-6 text-xs sm:text-sm font-bold text-gray-700">
+          <p className="flex items-start gap-2">
+            <span className="shrink-0">🚫</span>
+            <span>Boshqa tabga o‘tsangiz, brauzerni minimallashtirsangiz yoki ChatGPT / Telegram / Kalkulyator kabi ilovaga chiqsangiz — <strong>testdan darhol chiqarilasiz!</strong></span>
+          </p>
+          <p className="flex items-start gap-2">
+            <span className="shrink-0">🔒</span>
+            <span>Chiqarib yuborilgan taqdirda ushbu haftalik 5 soatlik urinishingiz yopiladi va qayta kira olmaysiz.</span>
+          </p>
+          <p className="flex items-start gap-2">
+            <span className="shrink-0">📝</span>
+            <span>Jami {initialTotal} ta qiyin savol. Tayyor bo‘lsangiz boshlang!</span>
+          </p>
+        </div>
+
+        <div className="w-full max-w-sm space-y-3">
+          <Button3D variant="green" size="lg" onClick={() => setAntiCheatArmed(true)}>
+            🛡️ Tushundim — Imtihonni Boshlash
+          </Button3D>
+          <Button3D variant="outline" size="lg" onClick={onClose}>
+            ← Orqaga qaytish
+          </Button3D>
+        </div>
+      </div>
+    );
+  }
+
+  // Anti-Cheat Expelled / Disqualified Screen
+  if (kickedOut) {
+    return (
+      <div className="fixed inset-0 bg-white z-50 flex flex-col items-center justify-center p-6 text-center animate-fade-in">
+        <div className="w-24 h-24 rounded-full bg-[#ffdfe0] border-4 border-[#ff4b4b] text-5xl flex items-center justify-center mb-5 shadow-md animate-bounce">
+          🚨
+        </div>
+        <span className="text-xs font-black uppercase tracking-widest bg-[#ff4b4b] text-white px-3 py-1 rounded-full mb-3">
+          Anti-Cheating • Test To‘xtatildi
+        </span>
+        <h2 className="text-3xl font-black text-[#cc2929] mb-2">
+          Imtihondan Chiqarildingiz!
+        </h2>
+        <p className="text-gray-600 font-bold max-w-md mb-5">
+          Sabab: <span className="text-gray-900 font-black">{kickedOut.reason}</span>. Imtihon vaqtida saytdan chiqish taqiqlanganligi sababli bu haftalik urinishingiz bekor qilindi.
+        </p>
+
+        <div className="bg-gray-50 border-2 border-gray-200 rounded-2xl px-6 py-4 mb-6 flex items-center gap-6">
+          <div>
+            <span className="block text-[10px] font-black uppercase text-gray-400">Ishlangan</span>
+            <span className="text-2xl font-black text-gray-700">{kickedOut.answeredCount} / {initialTotal}</span>
+          </div>
+          <div className="h-8 w-0.5 bg-gray-200" />
+          <div>
+            <span className="block text-[10px] font-black uppercase text-gray-400">Olingan XP</span>
+            <span className="text-2xl font-black text-[#ff4b4b]">0 XP</span>
+          </div>
+        </div>
+
+        <div className="w-full max-w-sm">
+          <Button3D variant="red" size="lg" onClick={onClose}>
+            🗺️ Asosiy sahifaga qaytish
+          </Button3D>
+        </div>
+      </div>
+    );
+  }
 
   // Immediate stop when hearts reach 0 mid-lesson (not applied in Review or Gate/Jump exams)
   if (!finished && !examFailed && !isReviewMode && !isExamMode && hearts <= 0) {
@@ -500,10 +642,12 @@ export function LessonModal({
   return (
     <div className="fixed inset-0 bg-white z-50 flex flex-col justify-between">
       {/* Top Bar with Progress & Hearts */}
-      <div className="max-w-3xl w-full mx-auto px-4 py-4 flex items-center gap-4">
+      <div className="max-w-3xl w-full mx-auto px-4 py-4 flex items-center gap-4 relative">
         <button
           onClick={() => {
-            if (confirm("Darsdan chiqmoqchimisiz? Joriy natijalar saqlanmaydi.")) {
+            if (isAntiCheat) {
+              setShowInDomExitConfirm(true);
+            } else if (confirm("Darsdan chiqmoqchimisiz? Joriy natijalar saqlanmaydi.")) {
               onClose();
             }
           }}
@@ -512,11 +656,52 @@ export function LessonModal({
           ✕
         </button>
 
+        {showInDomExitConfirm && (
+          <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+            <div className="bg-white rounded-3xl border-2 border-red-200 max-w-sm w-full p-6 text-center space-y-4 shadow-2xl">
+              <div className="text-3xl">⚠️</div>
+              <h3 className="text-lg font-black text-gray-800">Imtihondan chiqmoqchimisiz?</h3>
+              <p className="text-xs font-bold text-gray-500">
+                Diqqat! Imtihon boshlangandan keyin tark etsangiz, bu haftalik urinishingiz bekor qilinadi va qayta kira olmaysiz!
+              </p>
+              <div className="flex gap-2">
+                <Button3D variant="outline" size="sm" onClick={() => setShowInDomExitConfirm(false)} className="flex-1">
+                  Davom etish
+                </Button3D>
+                <Button3D
+                  variant="red"
+                  size="sm"
+                  onClick={() => {
+                    onAntiCheatKick?.(lesson.id, {
+                      reason: "Imtihondan muddatidan oldin chiqib ketdingiz",
+                      answeredCount: statsRef.current.total,
+                      correctCount: statsRef.current.correct
+                    });
+                    onClose();
+                  }}
+                  className="flex-1"
+                >
+                  Ha, chiqish
+                </Button3D>
+              </div>
+            </div>
+          </div>
+        )}
+
         <ProgressBar percent={progressPercent} />
 
         <span className="text-xs font-black text-gray-400 whitespace-nowrap">
           {Math.min(initialTotal, solvedCount + 1)} / {initialTotal}
         </span>
+
+        {isAntiCheat && (
+          <span
+            className="hidden sm:inline-block text-[10px] font-black px-2 py-1 rounded-xl bg-red-50 text-[#cc2929] border border-red-200 whitespace-nowrap"
+            title="Sayt/oynadan chiqsangiz imtihon bekor qilinadi"
+          >
+            🛡️ Anti-Cheat
+          </span>
+        )}
 
         {isReviewMode ? (
           <span className="text-xs font-black px-2.5 py-1 rounded-xl bg-[#ffdfe0] text-[#cc2929] border border-[#ffb8b8] whitespace-nowrap">

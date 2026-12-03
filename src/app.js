@@ -37,6 +37,7 @@ export function App() {
   const [pro30Units, setPro30Units] = useState(() => WorldService.getLoadedPro30Units() || []);
   const [pro30Loading, setPro30Loading] = useState(false);
   const [pro30Error, setPro30Error] = useState('');
+  const [examWindowTick, setExamWindowTick] = useState(0);
 
   const [promotedTrophy, setPromotedTrophy] = useState(null);
 
@@ -47,6 +48,7 @@ export function App() {
   const profileRef = useRef(profile);
   profileRef.current = profile;
 
+  const weeklyExamWindow = useMemo(() => WorldService.getWeeklyExamWindowStatus(), [examWindowTick]);
   const world2Unlocked = WorldService.isWorld2Unlocked(profile);
   const world1Stats = useMemo(() => WorldService.getWorld1Stats(allUnitsRegistry, profile), [profile]);
   const world2Stats = useMemo(() => WorldService.getWorld2Stats(world2Units, profile), [world2Units, profile]);
@@ -99,7 +101,7 @@ export function App() {
     setActiveWorld(targetWorld);
     if (targetWorld === 2 && WorldService.isWorld2Unlocked(profileRef.current)) {
       ensureWorld2Loaded();
-    } else if (targetWorld === 3) {
+    } else if (targetWorld === 3 && WorldService.getWeeklyExamWindowStatus().isOpen) {
       ensurePro30Loaded();
     }
   }, [ensureWorld2Loaded, ensurePro30Loaded]);
@@ -176,10 +178,15 @@ export function App() {
     };
   }, [profile?.id]);
 
-  // Keep rival hourly sessions ticking smoothly every 60s
+  // Keep rival hourly sessions & weekly 5h exam countdown ticking every 60s
   useEffect(() => {
-    if (!profile?.id || !rivalSettings.enabled) return;
-    const tickTimer = setInterval(() => setRivalTick(t => t + 1), 60000);
+    if (!profile?.id) return;
+    const tickTimer = setInterval(() => {
+      setExamWindowTick(t => t + 1);
+      if (rivalSettings.enabled) {
+        setRivalTick(t => t + 1);
+      }
+    }, 30000);
     return () => clearInterval(tickTimer);
   }, [profile?.id, rivalSettings.enabled]);
 
@@ -242,7 +249,17 @@ export function App() {
       }
     }
 
-    const newCompleted = [...new Set([...(latest.completedLessons || []), lessonId])];
+    const newCompletedList = [lessonId];
+    if (lessonId.startsWith('pro-')) {
+      const win = WorldService.getWeeklyExamWindowStatus();
+      WorldService.recordWeeklyExamAttempt(latest.id, win.weekKey, lessonId, {
+        status: 'completed',
+        accuracy: meta?.accuracy ?? 100
+      });
+      newCompletedList.push(WorldService.getWeeklyExamMarkerId(win.weekKey, lessonId, 'done'));
+    }
+
+    const newCompleted = [...new Set([...(latest.completedLessons || []), ...newCompletedList])];
     const gemsEarned = Number(meta?.gemsEarned ?? (meta?.kind === 'chest' ? 40 : 15));
     const prevGems = Number(latest.gems ?? 0);
     const nextGems = prevGems + gemsEarned;
@@ -284,6 +301,28 @@ export function App() {
 
     if (activeTab === "ranking") {
       refreshLeaderboard();
+    }
+  };
+
+  const handleAntiCheatKick = async (lessonId, payload = {}) => {
+    const latest = profileRef.current;
+    if (!latest || !lessonId) return;
+    const win = WorldService.getWeeklyExamWindowStatus();
+    WorldService.recordWeeklyExamAttempt(latest.id, win.weekKey, lessonId, {
+      status: 'kicked',
+      ...payload
+    });
+    const kickedMarker = WorldService.getWeeklyExamMarkerId(win.weekKey, lessonId, 'kicked');
+    const nextCompleted = [...new Set([...(latest.completedLessons || []), kickedMarker])];
+    setProfile(prev => (prev ? { ...prev, completedLessons: nextCompleted } : prev));
+    try {
+      await BackendService.completeLessonProgress(latest, {
+        xpEarned: 0,
+        gemsEarned: 0,
+        completedLessons: nextCompleted
+      });
+    } catch (err) {
+      console.error('Anti-cheat lock sync failed:', err);
     }
   };
 
@@ -377,6 +416,23 @@ export function App() {
   const startLessonSession = async (lesson) => {
     const latest = profileRef.current;
     if (!latest) return;
+
+    if (lesson?.weeklyGated) {
+      const win = WorldService.getWeeklyExamWindowStatus();
+      if (!win.isOpen) {
+        alert(`⏳ Ushbu haftalik imtihon hozir yopiq! Ochilishiga: ${win.opensInText} (${win.windowLabel}).`);
+        return;
+      }
+      const lock = WorldService.getWeeklyExamLessonLock(latest, win.weekKey, lesson.id);
+      if (lock?.status === 'kicked') {
+        alert("🚨 Anti-Cheat: Sayt/oynadan chiqilgani uchun bu haftalik urinishingiz yopilgan!");
+        return;
+      }
+      if (lock?.status === 'completed') {
+        alert("✅ Siz bu haftalik imtihonni allaqachon topshirgansiz! Keyingi hafta yana ochiladi.");
+        return;
+      }
+    }
 
     const pendingMistakes = (latest.mistakesBank || []).length;
     if (pendingMistakes >= 10) {
@@ -579,6 +635,7 @@ export function App() {
             setLastRaceOutcome(null);
           }}
           onComplete={activeSession.isReview ? handleReviewComplete : handleLessonComplete}
+          onAntiCheatKick={handleAntiCheatKick}
           onLoseHeart={handleLoseHeart}
           onRefillHearts={handleRefillHearts}
           onRecordMistake={handleRecordMistake}
@@ -840,6 +897,10 @@ export function App() {
               world2Error={world2Error}
               pro30Loading={pro30Loading}
               pro30Error={pro30Error}
+              weeklyExamWindow={weeklyExamWindow}
+              getWeeklyExamLock={(lessonId) =>
+                WorldService.getWeeklyExamLessonLock(profile, weeklyExamWindow.weekKey, lessonId)
+              }
               onStartGateExam={() => startWorld1ExamSession('gate')}
               onStartJumpExam={() => startWorld1ExamSession('jump')}
             />

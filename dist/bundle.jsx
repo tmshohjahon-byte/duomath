@@ -1984,6 +1984,19 @@ const RivalService = {
 
 let world2LoadPromise = null;
 let pro30LoadPromise = null;
+const WEEKLY_EXAM_STORAGE_KEY = 'duomath_weekly_exam_attempts_v1';
+const WEEKLY_EXAM_DURATION_MS = 5 * 60 * 60 * 1000; // 5 soat ochiq oyna
+
+function formatExamCountdownMs(ms) {
+  const safe = Math.max(0, ms);
+  const totalMinutes = Math.floor(safe / 60000);
+  const days = Math.floor(totalMinutes / (60 * 24));
+  const hours = Math.floor((totalMinutes % (60 * 24)) / 60);
+  const mins = totalMinutes % 60;
+  if (days > 0) return `${days} kun ${hours} soat ${mins} daqiqa`;
+  if (hours > 0) return `${hours} soat ${mins} daqiqa`;
+  return `${Math.max(1, mins)} daqiqa`;
+}
 
 const WORLD1_INFO = {
   id: 1,
@@ -2011,9 +2024,9 @@ const WORLD2_INFO = {
 
 const PRO30_INFO = {
   id: 3,
-  badge: 'PRO ARENA',
-  title: '9 AB Pro & Kitob Sinovi',
-  subtitle: '30 ta qiyin test • Foiz, 30-60-90 & Kasrlar',
+  badge: 'HAFTALIK • 5 SOAT',
+  title: '9 AB Pro Haftalik Imtihon',
+  subtitle: 'Har yakshanba 19:00–00:00 (5 soat) • Anti-Cheat faol',
   totalLessons: 4
 };
 
@@ -2051,6 +2064,74 @@ const WorldService = {
       totalCount: lessonIds.length || PRO30_INFO.totalLessons,
       doneCount
     };
+  },
+
+  // Haftalik 5 soatlik imtihon oynasi (Toshkent vaqti bilan har yakshanba 19:00 dan 00:00 gacha)
+  getWeeklyExamWindowStatus(nowMs = Date.now()) {
+    const { year, month, date, isoDay, weekKey, uzMs } = getTashkentDateParts(nowMs);
+    const daysUntilNextMonday = 8 - isoDay;
+    const nextMondayUzMs = Date.UTC(year, month, date + daysUntilNextMonday, 0, 0, 0);
+    const windowStartUzMs = nextMondayUzMs - WEEKLY_EXAM_DURATION_MS; // Sunday 19:00 UTC+5
+
+    const isOpen = uzMs >= windowStartUzMs && uzMs < nextMondayUzMs;
+    const opensInMs = Math.max(0, windowStartUzMs - uzMs);
+    const closesInMs = Math.max(0, nextMondayUzMs - uzMs);
+
+    return {
+      isOpen,
+      weekKey,
+      windowLabel: 'Har yakshanba 19:00 – 00:00 (Toshkent vaqti • 5 soat)',
+      opensInMs,
+      opensInText: formatExamCountdownMs(opensInMs),
+      closesInMs,
+      closesInText: formatExamCountdownMs(closesInMs)
+    };
+  },
+
+  loadWeeklyExamAttempts() {
+    try {
+      if (typeof window === 'undefined' || !window.localStorage) return {};
+      const raw = window.localStorage.getItem(WEEKLY_EXAM_STORAGE_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch {
+      return {};
+    }
+  },
+
+  getWeeklyExamMarkerId(weekKey, lessonId, status = 'kicked') {
+    return `wexam_${status}_${weekKey}_${lessonId}`;
+  },
+
+  getWeeklyExamLessonLock(profile, weekKey, lessonId) {
+    const completed = Array.isArray(profile?.completedLessons) ? profile.completedLessons : [];
+    if (completed.includes(this.getWeeklyExamMarkerId(weekKey, lessonId, 'kicked'))) {
+      return { status: 'kicked', reason: 'Sayt/tabdan chiqqani uchun chetlatilgan' };
+    }
+    if (completed.includes(this.getWeeklyExamMarkerId(weekKey, lessonId, 'done'))) {
+      return { status: 'completed', reason: 'Ushbu haftada topshirilgan' };
+    }
+    const attempts = this.loadWeeklyExamAttempts();
+    const userKey = `${profile?.id || 'local'}:${weekKey}:${lessonId}`;
+    return attempts[userKey] || null;
+  },
+
+  recordWeeklyExamAttempt(profileId, weekKey, lessonId, payload = {}) {
+    const attempts = this.loadWeeklyExamAttempts();
+    const userKey = `${profileId || 'local'}:${weekKey}:${lessonId}`;
+    attempts[userKey] = {
+      ...payload,
+      weekKey,
+      lessonId,
+      recordedAt: new Date().toISOString()
+    };
+    try {
+      if (typeof window !== 'undefined' && window.localStorage) {
+        window.localStorage.setItem(WEEKLY_EXAM_STORAGE_KEY, JSON.stringify(attempts));
+      }
+    } catch {
+      // Ignore quota errors
+    }
+    return attempts;
   },
 
   getLoadedPro30Units() {
@@ -4678,11 +4759,13 @@ function LessonModal({
   onRefillHearts,
   onRecordMistake,
   onReviewCorrect,
-  onPlayAnotherRound
+  onPlayAnotherRound,
+  onAntiCheatKick = null
 }) {
   const examMode = lesson?.examMode || null; // 'gate' | 'jump' | null
   const isExamMode = examMode === 'gate' || examMode === 'jump';
   const isJumpStrict = examMode === 'jump';
+  const isAntiCheat = Boolean(lesson?.antiCheat);
 
   // True FIFO Queue for Error Review (Xatolar ustida ishlash)
   const [queue, setQueue] = useState(() => [...(sessionQuestions || lesson.questions)]);
@@ -4692,7 +4775,65 @@ function LessonModal({
   const [answerStatus, setAnswerStatus] = useState(null); // null, 'correct', 'wrong'
   const [finished, setFinished] = useState(false);
   const [examFailed, setExamFailed] = useState(null);
+  const [antiCheatArmed, setAntiCheatArmed] = useState(!isAntiCheat);
+  const [kickedOut, setKickedOut] = useState(null);
+  const [showInDomExitConfirm, setShowInDomExitConfirm] = useState(false);
   const [stats, setStats] = useState({ correct: 0, total: 0 });
+
+  const statsRef = useRef(stats);
+  statsRef.current = stats;
+
+  // Anti-Cheat watcher: immediately expels user from exam if they leave the page/tab/app
+  useEffect(() => {
+    if (!isAntiCheat || !antiCheatArmed || finished || examFailed || kickedOut) return;
+
+    let blurTimer = null;
+    const triggerKick = (reasonLabel) => {
+      if (blurTimer) clearTimeout(blurTimer);
+      setShowInDomExitConfirm(false);
+      sound.playWarningAlarm();
+      setKickedOut(prev => {
+        if (prev) return prev;
+        const payload = {
+          reason: reasonLabel,
+          answeredCount: statsRef.current.total,
+          correctCount: statsRef.current.correct
+        };
+        onAntiCheatKick?.(lesson.id, payload);
+        return payload;
+      });
+    };
+
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'hidden') {
+        triggerKick("Boshqa tabga yoki boshqa ilovaga o‘tdingiz");
+      }
+    };
+
+    const onWindowBlur = () => {
+      if (blurTimer) clearTimeout(blurTimer);
+      blurTimer = setTimeout(() => {
+        if (!document.hasFocus() || document.visibilityState === 'hidden') {
+          triggerKick("Imtihon oynasidan chiqib ketdingiz");
+        }
+      }, 150);
+    };
+
+    const onPageHide = () => {
+      triggerKick("Sahifadan chiqib ketdingiz");
+    };
+
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    window.addEventListener('blur', onWindowBlur);
+    window.addEventListener('pagehide', onPageHide);
+
+    return () => {
+      if (blurTimer) clearTimeout(blurTimer);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      window.removeEventListener('blur', onWindowBlur);
+      window.removeEventListener('pagehide', onPageHide);
+    };
+  }, [isAntiCheat, antiCheatArmed, finished, examFailed, kickedOut, lesson?.id, onAntiCheatKick]);
 
   const currentQ = queue[0];
   const initialTotal = (sessionQuestions || lesson.questions).length;
@@ -4832,7 +4973,7 @@ function LessonModal({
   // Keyboard navigation: 1, 2, 3, 4 for options, Enter for Check/Continue
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if (finished || examFailed || (!isReviewMode && !isExamMode && hearts <= 0)) return;
+      if (finished || examFailed || kickedOut || !antiCheatArmed || (!isReviewMode && !isExamMode && hearts <= 0)) return;
       if (answerStatus !== null) {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
@@ -4855,7 +4996,89 @@ function LessonModal({
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [answerStatus, currentQ, selectedOption, matchedPairs, queue, finished, examFailed, hearts, isCheckDisabled, isExamMode]);
+  }, [answerStatus, currentQ, selectedOption, matchedPairs, queue, finished, examFailed, kickedOut, antiCheatArmed, hearts, isCheckDisabled, isExamMode]);
+
+  // Pre-Exam Anti-Cheat Rules Confirmation Screen
+  if (isAntiCheat && !antiCheatArmed && !kickedOut && !finished) {
+    return (
+      <div className="fixed inset-0 bg-white z-50 flex flex-col items-center justify-center p-6 text-center animate-fade-in">
+        <div className="w-20 h-20 rounded-2xl bg-amber-100 border-4 border-amber-300 text-4xl flex items-center justify-center mb-5 shadow-sm">
+          🛡️
+        </div>
+        <span className="text-xs font-black uppercase tracking-widest bg-red-100 text-[#cc2929] px-3 py-1 rounded-full mb-3">
+          Qat’iy Nazorat • Anti-Cheat Faol
+        </span>
+        <h2 className="text-2xl sm:text-3xl font-black text-gray-800 mb-2">
+          {lesson.title}
+        </h2>
+        <p className="text-sm font-bold text-gray-500 max-w-md mb-5">
+          Haftalik 5 soatlik imtihon qoidalari bilan tanishing — boshlangandan so‘ng saytdan chiqish taqiqlanadi:
+        </p>
+
+        <div className="w-full max-w-md bg-red-50 border-2 border-red-200 rounded-2xl p-4 text-left space-y-2.5 mb-6 text-xs sm:text-sm font-bold text-gray-700">
+          <p className="flex items-start gap-2">
+            <span className="shrink-0">🚫</span>
+            <span>Boshqa tabga o‘tsangiz, brauzerni minimallashtirsangiz yoki ChatGPT / Telegram / Kalkulyator kabi ilovaga chiqsangiz — <strong>testdan darhol chiqarilasiz!</strong></span>
+          </p>
+          <p className="flex items-start gap-2">
+            <span className="shrink-0">🔒</span>
+            <span>Chiqarib yuborilgan taqdirda ushbu haftalik 5 soatlik urinishingiz yopiladi va qayta kira olmaysiz.</span>
+          </p>
+          <p className="flex items-start gap-2">
+            <span className="shrink-0">📝</span>
+            <span>Jami {initialTotal} ta qiyin savol. Tayyor bo‘lsangiz boshlang!</span>
+          </p>
+        </div>
+
+        <div className="w-full max-w-sm space-y-3">
+          <Button3D variant="green" size="lg" onClick={() => setAntiCheatArmed(true)}>
+            🛡️ Tushundim — Imtihonni Boshlash
+          </Button3D>
+          <Button3D variant="outline" size="lg" onClick={onClose}>
+            ← Orqaga qaytish
+          </Button3D>
+        </div>
+      </div>
+    );
+  }
+
+  // Anti-Cheat Expelled / Disqualified Screen
+  if (kickedOut) {
+    return (
+      <div className="fixed inset-0 bg-white z-50 flex flex-col items-center justify-center p-6 text-center animate-fade-in">
+        <div className="w-24 h-24 rounded-full bg-[#ffdfe0] border-4 border-[#ff4b4b] text-5xl flex items-center justify-center mb-5 shadow-md animate-bounce">
+          🚨
+        </div>
+        <span className="text-xs font-black uppercase tracking-widest bg-[#ff4b4b] text-white px-3 py-1 rounded-full mb-3">
+          Anti-Cheating • Test To‘xtatildi
+        </span>
+        <h2 className="text-3xl font-black text-[#cc2929] mb-2">
+          Imtihondan Chiqarildingiz!
+        </h2>
+        <p className="text-gray-600 font-bold max-w-md mb-5">
+          Sabab: <span className="text-gray-900 font-black">{kickedOut.reason}</span>. Imtihon vaqtida saytdan chiqish taqiqlanganligi sababli bu haftalik urinishingiz bekor qilindi.
+        </p>
+
+        <div className="bg-gray-50 border-2 border-gray-200 rounded-2xl px-6 py-4 mb-6 flex items-center gap-6">
+          <div>
+            <span className="block text-[10px] font-black uppercase text-gray-400">Ishlangan</span>
+            <span className="text-2xl font-black text-gray-700">{kickedOut.answeredCount} / {initialTotal}</span>
+          </div>
+          <div className="h-8 w-0.5 bg-gray-200" />
+          <div>
+            <span className="block text-[10px] font-black uppercase text-gray-400">Olingan XP</span>
+            <span className="text-2xl font-black text-[#ff4b4b]">0 XP</span>
+          </div>
+        </div>
+
+        <div className="w-full max-w-sm">
+          <Button3D variant="red" size="lg" onClick={onClose}>
+            🗺️ Asosiy sahifaga qaytish
+          </Button3D>
+        </div>
+      </div>
+    );
+  }
 
   // Immediate stop when hearts reach 0 mid-lesson (not applied in Review or Gate/Jump exams)
   if (!finished && !examFailed && !isReviewMode && !isExamMode && hearts <= 0) {
@@ -5067,10 +5290,12 @@ function LessonModal({
   return (
     <div className="fixed inset-0 bg-white z-50 flex flex-col justify-between">
       {/* Top Bar with Progress & Hearts */}
-      <div className="max-w-3xl w-full mx-auto px-4 py-4 flex items-center gap-4">
+      <div className="max-w-3xl w-full mx-auto px-4 py-4 flex items-center gap-4 relative">
         <button
           onClick={() => {
-            if (confirm("Darsdan chiqmoqchimisiz? Joriy natijalar saqlanmaydi.")) {
+            if (isAntiCheat) {
+              setShowInDomExitConfirm(true);
+            } else if (confirm("Darsdan chiqmoqchimisiz? Joriy natijalar saqlanmaydi.")) {
               onClose();
             }
           }}
@@ -5079,11 +5304,52 @@ function LessonModal({
           ✕
         </button>
 
+        {showInDomExitConfirm && (
+          <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+            <div className="bg-white rounded-3xl border-2 border-red-200 max-w-sm w-full p-6 text-center space-y-4 shadow-2xl">
+              <div className="text-3xl">⚠️</div>
+              <h3 className="text-lg font-black text-gray-800">Imtihondan chiqmoqchimisiz?</h3>
+              <p className="text-xs font-bold text-gray-500">
+                Diqqat! Imtihon boshlangandan keyin tark etsangiz, bu haftalik urinishingiz bekor qilinadi va qayta kira olmaysiz!
+              </p>
+              <div className="flex gap-2">
+                <Button3D variant="outline" size="sm" onClick={() => setShowInDomExitConfirm(false)} className="flex-1">
+                  Davom etish
+                </Button3D>
+                <Button3D
+                  variant="red"
+                  size="sm"
+                  onClick={() => {
+                    onAntiCheatKick?.(lesson.id, {
+                      reason: "Imtihondan muddatidan oldin chiqib ketdingiz",
+                      answeredCount: statsRef.current.total,
+                      correctCount: statsRef.current.correct
+                    });
+                    onClose();
+                  }}
+                  className="flex-1"
+                >
+                  Ha, chiqish
+                </Button3D>
+              </div>
+            </div>
+          </div>
+        )}
+
         <ProgressBar percent={progressPercent} />
 
         <span className="text-xs font-black text-gray-400 whitespace-nowrap">
           {Math.min(initialTotal, solvedCount + 1)} / {initialTotal}
         </span>
+
+        {isAntiCheat && (
+          <span
+            className="hidden sm:inline-block text-[10px] font-black px-2 py-1 rounded-xl bg-red-50 text-[#cc2929] border border-red-200 whitespace-nowrap"
+            title="Sayt/oynadan chiqsangiz imtihon bekor qilinadi"
+          >
+            🛡️ Anti-Cheat
+          </span>
+        )}
 
         {isReviewMode ? (
           <span className="text-xs font-black px-2.5 py-1 rounded-xl bg-[#ffdfe0] text-[#cc2929] border border-[#ffb8b8] whitespace-nowrap">
@@ -5857,6 +6123,8 @@ function LearningPathView({
   world2Error = "",
   pro30Loading = false,
   pro30Error = "",
+  weeklyExamWindow = null,
+  getWeeklyExamLock = null,
   onStartGateExam,
   onStartJumpExam
 }) {
@@ -5865,6 +6133,7 @@ function LearningPathView({
   const doneCount = completedLessons.filter(id => pathLessonIds.has(id)).length;
   const isWorld2View = activeWorld === 2;
   const isPro30View = activeWorld === 3;
+  const activeWeeklyWindow = weeklyExamWindow || WorldService.getWeeklyExamWindowStatus();
 
   return (
     <div className="space-y-8 pb-16">
@@ -5934,20 +6203,30 @@ function LearningPathView({
             onClick={() => onSelectWorld(3)}
             className={`text-left p-4 rounded-2xl border-2 transition shadow-sm ${
               activeWorld === 3
-                ? 'bg-gradient-to-br from-amber-50 to-orange-50 border-orange-500 ring-2 ring-orange-200'
+                ? activeWeeklyWindow.isOpen
+                  ? 'bg-gradient-to-br from-emerald-50 to-amber-50 border-emerald-500 ring-2 ring-emerald-200'
+                  : 'bg-gradient-to-br from-amber-50 to-orange-50 border-orange-400 ring-2 ring-orange-200'
+                : activeWeeklyWindow.isOpen
+                ? 'bg-emerald-50/40 border-emerald-300 hover:border-emerald-500'
                 : 'bg-white border-orange-200 hover:border-orange-400'
             }`}
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full bg-gradient-to-r from-amber-500 to-red-500 text-white">
+              <span className={`text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full text-white ${
+                activeWeeklyWindow.isOpen
+                  ? 'bg-[#58cc02]'
+                  : 'bg-gradient-to-r from-amber-500 to-red-500'
+              }`}>
                 {PRO30_INFO.badge}
               </span>
-              <span className="text-xs font-black text-orange-600">
-                🔓 {pro30Stats.doneCount} / {pro30Stats.totalCount}
+              <span className={`text-[11px] font-black ${activeWeeklyWindow.isOpen ? 'text-[#15803d]' : 'text-orange-600'}`}>
+                {activeWeeklyWindow.isOpen
+                  ? `🟢 OCHIQ • ${activeWeeklyWindow.closesInText}`
+                  : `⏳ ${activeWeeklyWindow.opensInText}`}
               </span>
             </div>
             <h3 className="font-black text-base text-gray-800 mt-2">
-              🏆 {PRO30_INFO.title}
+              {activeWeeklyWindow.isOpen ? '🏆' : '⏳'} {PRO30_INFO.title}
             </h3>
             <p className="text-[11px] font-bold text-gray-500 mt-0.5">
               {PRO30_INFO.subtitle}
@@ -6098,8 +6377,69 @@ function LearningPathView({
         </div>
       )}
 
-      {/* Pro 30 Loading / Error State */}
-      {isPro30View && pro30Loading && (
+      {/* Weekly Pro Exam Locked Countdown Portal (when 1-week timer hasn't entered the 5-hour Sunday window) */}
+      {isPro30View && !activeWeeklyWindow.isOpen && (
+        <div className="bg-gradient-to-br from-amber-50 via-white to-red-50 border-2 border-orange-300 rounded-3xl p-6 sm:p-8 shadow-md space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+            <div className="w-16 h-16 rounded-2xl bg-orange-100 border-2 border-orange-300 flex items-center justify-center text-4xl shrink-0">
+              ⏳
+            </div>
+            <div>
+              <span className="inline-block text-[10px] font-black uppercase tracking-widest bg-gradient-to-r from-amber-500 to-red-500 text-white px-2.5 py-0.5 rounded-full mb-1">
+                1 Haftalik Sikl • 5 Soatlik Katta Imtihon
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-black text-gray-800">
+                Haftalik 30 Savollik Imtihon Hali Ochilmadi!
+              </h2>
+              <p className="text-xs sm:text-sm font-bold text-gray-600 mt-1">
+                Haftalik reyting sikli yakuniga yetganda imtihon atigi <strong>5 soatga</strong> ochiladi — barcha o‘quvchilar bir vaqtda kuch sinashadi.
+              </p>
+            </div>
+          </div>
+
+          <div className="bg-white rounded-2xl border-2 border-orange-200 p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+              <span className="text-[11px] font-black uppercase tracking-wider text-gray-400 block">
+                Imtihon ochilishiga qoldi:
+              </span>
+              <span className="text-2xl sm:text-3xl font-black text-orange-600">
+                ⏳ {activeWeeklyWindow.opensInText}
+              </span>
+            </div>
+            <div className="text-left sm:text-right">
+              <span className="text-[11px] font-black uppercase tracking-wider text-gray-400 block">
+                Ochilish vaqti (Toshkent UTC+5)
+              </span>
+              <span className="text-xs sm:text-sm font-black text-gray-800">
+                🗓️ {activeWeeklyWindow.windowLabel}
+              </span>
+            </div>
+          </div>
+
+          <div className="bg-red-50 border-2 border-red-200 rounded-2xl p-4 space-y-1.5">
+            <h3 className="text-sm font-black text-[#cc2929] flex items-center gap-2">
+              <span>🛡️</span>
+              <span>Qat’iy Anti-Cheating Qoidasi (Esda tuting!)</span>
+            </h3>
+            <p className="text-xs font-bold text-gray-700 leading-relaxed">
+              Imtihon ochilgach testni boshlaganingizdan keyin <strong>sayt ichidan chiqib ketsangiz</strong> (boshqa tab ochish, Google/ChatGPT ga o‘tish, Telegram yoki boshqa ilovani ochish), tizim sizni <strong>darhol testdan chiqarib yuboradi</strong> va bu haftalik imkoniyatingiz bekor qilinadi!
+            </p>
+          </div>
+
+          <div className="flex flex-wrap gap-3">
+            <button
+              type="button"
+              onClick={() => onSelectWorld(1)}
+              className="px-6 py-3 rounded-2xl bg-[#58cc02] hover:bg-[#61e002] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-[0_4px_0_#46a302] active:translate-y-1 active:shadow-none transition"
+            >
+              🌱 Ungacha Algebra Asoslarida Tayyorlanish
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Pro 30 Loading / Error State (only when the 5-hour window is open) */}
+      {isPro30View && activeWeeklyWindow.isOpen && pro30Loading && (
         <div className="bg-white border-2 border-orange-200 rounded-3xl p-10 text-center space-y-3 shadow-sm">
           <div className="w-12 h-12 mx-auto rounded-2xl bg-orange-500 text-white font-black text-2xl flex items-center justify-center animate-bounce">
             🏆
@@ -6111,7 +6451,7 @@ function LearningPathView({
         </div>
       )}
 
-      {isPro30View && !pro30Loading && pro30Error && (
+      {isPro30View && activeWeeklyWindow.isOpen && !pro30Loading && pro30Error && (
         <div className="bg-[#ffdfe0] border-2 border-[#ffb8b8] rounded-3xl p-6 text-center space-y-3">
           <p className="font-black text-[#cc2929]">{pro30Error}</p>
           <button
@@ -6127,18 +6467,26 @@ function LearningPathView({
       {/* Active Stage Progress Bar & Learning Units */}
       {((!isWorld2View && !isPro30View) ||
         (isWorld2View && world2Unlocked && !world2Loading && !world2Error) ||
-        (isPro30View && !pro30Loading && !pro30Error)) && (
+        (isPro30View && activeWeeklyWindow.isOpen && !pro30Loading && !pro30Error)) && (
         <>
-          <div className="bg-gray-50 border-2 border-gray-200 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div className={`border-2 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 ${
+            isPro30View
+              ? 'bg-emerald-50 border-emerald-300'
+              : 'bg-gray-50 border-gray-200'
+          }`}>
             <div className="flex items-center gap-3">
-              <span className="text-2xl">{isPro30View ? '🏆' : isWorld2View ? '🔥' : '🧭'}</span>
+              <span className="text-2xl">{isPro30View ? '🟢' : isWorld2View ? '🔥' : '🧭'}</span>
               <div>
-                <p className="text-xs font-black uppercase tracking-wider text-gray-500">
-                  {isPro30View ? PRO30_INFO.title : isWorld2View ? WORLD2_INFO.title : WORLD1_INFO.title}: {doneCount} / {totalNodes} bosqich tugallandi
-                </p>
-                <p className="text-[11px] font-bold text-gray-400">
+                <p className={`text-xs font-black uppercase tracking-wider ${
+                  isPro30View ? 'text-[#15803d]' : 'text-gray-500'
+                }`}>
                   {isPro30View
-                    ? 'Barcha bo‘limlar ochiq • To‘liq 30 savollik marafon yoki 10 tadan bo‘lib ishlang!'
+                    ? `IMTIHON OCHIQ! Yopilishiga: ${activeWeeklyWindow.closesInText} qoldi`
+                    : `${isWorld2View ? WORLD2_INFO.title : WORLD1_INFO.title}: ${doneCount} / ${totalNodes} bosqich tugallandi`}
+                </p>
+                <p className="text-[11px] font-bold text-gray-500">
+                  {isPro30View
+                    ? '🛡️ Anti-Cheat faol: sayt/oynadan chiqsangiz testdan darhol chiqarilasiz!'
                     : 'Darslar bosqichma-bosqich ochiladi • Har tugmada mavzudan random savollar tushadi'}
                 </p>
               </div>
@@ -6148,9 +6496,11 @@ function LearningPathView({
           {units.map((unit, uIdx) => {
             const theme = UNIT_NODE_THEMES[unit.color] || UNIT_NODE_THEMES.green;
             const unitCompletedCount = unit.lessons.filter(l => completedLessons.includes(l.id)).length;
-            const firstIncompleteUnlockedIdx = unit.lessons.findIndex(
-              l => (l.alwaysUnlocked || unlockedLessons.includes(l.id)) && !completedLessons.includes(l.id)
-            );
+            const firstIncompleteUnlockedIdx = unit.lessons.findIndex((l) => {
+              const wl = l.weeklyGated && getWeeklyExamLock ? getWeeklyExamLock(l.id) : null;
+              if (wl?.status === 'kicked' || wl?.status === 'completed') return false;
+              return (l.alwaysUnlocked || unlockedLessons.includes(l.id)) && !completedLessons.includes(l.id);
+            });
 
             return (
               <div key={unit.id} className="relative">
@@ -6182,9 +6532,16 @@ function LearningPathView({
                 {/* Smooth Duolingo Sine-Wave Zigzag Lesson Nodes Path */}
                 <div className="flex flex-col items-center space-y-5">
                   {unit.lessons.map((lesson, lIdx) => {
-                    const isCompleted = completedLessons.includes(lesson.id);
-                    const isUnlocked = (lesson.alwaysUnlocked || unlockedLessons.includes(lesson.id)) && !lesson.locked;
-                    const isCurrent = lIdx === firstIncompleteUnlockedIdx;
+                    const weeklyLock = lesson.weeklyGated && getWeeklyExamLock ? getWeeklyExamLock(lesson.id) : null;
+                    const isKickedThisWeek = weeklyLock?.status === 'kicked';
+                    const isDoneThisWeek = weeklyLock?.status === 'completed';
+                    const isCompleted = completedLessons.includes(lesson.id) || isDoneThisWeek;
+                    const isUnlocked =
+                      !isKickedThisWeek &&
+                      !isDoneThisWeek &&
+                      (lesson.alwaysUnlocked || unlockedLessons.includes(lesson.id)) &&
+                      !lesson.locked;
+                    const isCurrent = lIdx === firstIncompleteUnlockedIdx && isUnlocked;
                     const isChest = lesson.kind === "chest";
                     const sessionCount = lesson.sessionSize || 7;
 
@@ -6199,7 +6556,11 @@ function LearningPathView({
                       "-translate-x-10 sm:-translate-x-14"
                     ][lIdx % 8];
 
-                    const nodeStyle = !isUnlocked
+                    const nodeStyle = isKickedThisWeek
+                      ? "bg-[#ffdfe0] shadow-[0_6px_0_#ffb8b8] text-[#cc2929] cursor-not-allowed border-2 border-[#ff4b4b]"
+                      : isDoneThisWeek
+                      ? theme.completed + " cursor-not-allowed opacity-90"
+                      : !isUnlocked
                       ? "bg-gray-200 shadow-[0_6px_0_#cfcfcf] text-gray-400 cursor-not-allowed"
                       : isChest
                       ? "bg-[#ffc800] shadow-[0_6px_0_#e6a800] hover:bg-[#ffd433] text-white" + (isCompleted ? " ring-4 ring-[#fff3c4]" : "")
@@ -6207,7 +6568,11 @@ function LearningPathView({
                       ? theme.completed
                       : theme.active;
 
-                    const icon = !isUnlocked
+                    const icon = isKickedThisWeek
+                      ? "🚫"
+                      : isDoneThisWeek
+                      ? "✓"
+                      : !isUnlocked
                       ? "🔒"
                       : isChest
                       ? (isCompleted ? "👑" : "🏆")
@@ -6234,7 +6599,13 @@ function LearningPathView({
                         >
                           <span className="text-2xl leading-none">{icon}</span>
                           <span className="text-[10px] uppercase tracking-wider font-extrabold mt-1">
-                            {isUnlocked ? `+${lesson.xp} XP` : lesson.id}
+                            {isKickedThisWeek
+                              ? "Chetlatilgan"
+                              : isDoneThisWeek
+                              ? "Topshirildi"
+                              : isUnlocked
+                              ? `+${lesson.xp} XP`
+                              : lesson.id}
                           </span>
                         </button>
 
@@ -7030,6 +7401,7 @@ function App() {
   const [pro30Units, setPro30Units] = useState(() => WorldService.getLoadedPro30Units() || []);
   const [pro30Loading, setPro30Loading] = useState(false);
   const [pro30Error, setPro30Error] = useState('');
+  const [examWindowTick, setExamWindowTick] = useState(0);
 
   const [promotedTrophy, setPromotedTrophy] = useState(null);
 
@@ -7040,6 +7412,7 @@ function App() {
   const profileRef = useRef(profile);
   profileRef.current = profile;
 
+  const weeklyExamWindow = useMemo(() => WorldService.getWeeklyExamWindowStatus(), [examWindowTick]);
   const world2Unlocked = WorldService.isWorld2Unlocked(profile);
   const world1Stats = useMemo(() => WorldService.getWorld1Stats(allUnitsRegistry, profile), [profile]);
   const world2Stats = useMemo(() => WorldService.getWorld2Stats(world2Units, profile), [world2Units, profile]);
@@ -7092,7 +7465,7 @@ function App() {
     setActiveWorld(targetWorld);
     if (targetWorld === 2 && WorldService.isWorld2Unlocked(profileRef.current)) {
       ensureWorld2Loaded();
-    } else if (targetWorld === 3) {
+    } else if (targetWorld === 3 && WorldService.getWeeklyExamWindowStatus().isOpen) {
       ensurePro30Loaded();
     }
   }, [ensureWorld2Loaded, ensurePro30Loaded]);
@@ -7169,10 +7542,15 @@ function App() {
     };
   }, [profile?.id]);
 
-  // Keep rival hourly sessions ticking smoothly every 60s
+  // Keep rival hourly sessions & weekly 5h exam countdown ticking every 60s
   useEffect(() => {
-    if (!profile?.id || !rivalSettings.enabled) return;
-    const tickTimer = setInterval(() => setRivalTick(t => t + 1), 60000);
+    if (!profile?.id) return;
+    const tickTimer = setInterval(() => {
+      setExamWindowTick(t => t + 1);
+      if (rivalSettings.enabled) {
+        setRivalTick(t => t + 1);
+      }
+    }, 30000);
     return () => clearInterval(tickTimer);
   }, [profile?.id, rivalSettings.enabled]);
 
@@ -7235,7 +7613,17 @@ function App() {
       }
     }
 
-    const newCompleted = [...new Set([...(latest.completedLessons || []), lessonId])];
+    const newCompletedList = [lessonId];
+    if (lessonId.startsWith('pro-')) {
+      const win = WorldService.getWeeklyExamWindowStatus();
+      WorldService.recordWeeklyExamAttempt(latest.id, win.weekKey, lessonId, {
+        status: 'completed',
+        accuracy: meta?.accuracy ?? 100
+      });
+      newCompletedList.push(WorldService.getWeeklyExamMarkerId(win.weekKey, lessonId, 'done'));
+    }
+
+    const newCompleted = [...new Set([...(latest.completedLessons || []), ...newCompletedList])];
     const gemsEarned = Number(meta?.gemsEarned ?? (meta?.kind === 'chest' ? 40 : 15));
     const prevGems = Number(latest.gems ?? 0);
     const nextGems = prevGems + gemsEarned;
@@ -7277,6 +7665,28 @@ function App() {
 
     if (activeTab === "ranking") {
       refreshLeaderboard();
+    }
+  };
+
+  const handleAntiCheatKick = async (lessonId, payload = {}) => {
+    const latest = profileRef.current;
+    if (!latest || !lessonId) return;
+    const win = WorldService.getWeeklyExamWindowStatus();
+    WorldService.recordWeeklyExamAttempt(latest.id, win.weekKey, lessonId, {
+      status: 'kicked',
+      ...payload
+    });
+    const kickedMarker = WorldService.getWeeklyExamMarkerId(win.weekKey, lessonId, 'kicked');
+    const nextCompleted = [...new Set([...(latest.completedLessons || []), kickedMarker])];
+    setProfile(prev => (prev ? { ...prev, completedLessons: nextCompleted } : prev));
+    try {
+      await BackendService.completeLessonProgress(latest, {
+        xpEarned: 0,
+        gemsEarned: 0,
+        completedLessons: nextCompleted
+      });
+    } catch (err) {
+      console.error('Anti-cheat lock sync failed:', err);
     }
   };
 
@@ -7370,6 +7780,23 @@ function App() {
   const startLessonSession = async (lesson) => {
     const latest = profileRef.current;
     if (!latest) return;
+
+    if (lesson?.weeklyGated) {
+      const win = WorldService.getWeeklyExamWindowStatus();
+      if (!win.isOpen) {
+        alert(`⏳ Ushbu haftalik imtihon hozir yopiq! Ochilishiga: ${win.opensInText} (${win.windowLabel}).`);
+        return;
+      }
+      const lock = WorldService.getWeeklyExamLessonLock(latest, win.weekKey, lesson.id);
+      if (lock?.status === 'kicked') {
+        alert("🚨 Anti-Cheat: Sayt/oynadan chiqilgani uchun bu haftalik urinishingiz yopilgan!");
+        return;
+      }
+      if (lock?.status === 'completed') {
+        alert("✅ Siz bu haftalik imtihonni allaqachon topshirgansiz! Keyingi hafta yana ochiladi.");
+        return;
+      }
+    }
 
     const pendingMistakes = (latest.mistakesBank || []).length;
     if (pendingMistakes >= 10) {
@@ -7572,6 +7999,7 @@ function App() {
             setLastRaceOutcome(null);
           }}
           onComplete={activeSession.isReview ? handleReviewComplete : handleLessonComplete}
+          onAntiCheatKick={handleAntiCheatKick}
           onLoseHeart={handleLoseHeart}
           onRefillHearts={handleRefillHearts}
           onRecordMistake={handleRecordMistake}
@@ -7833,6 +8261,10 @@ function App() {
               world2Error={world2Error}
               pro30Loading={pro30Loading}
               pro30Error={pro30Error}
+              weeklyExamWindow={weeklyExamWindow}
+              getWeeklyExamLock={(lessonId) =>
+                WorldService.getWeeklyExamLessonLock(profile, weeklyExamWindow.weekKey, lessonId)
+              }
               onStartGateExam={() => startWorld1ExamSession('gate')}
               onStartJumpExam={() => startWorld1ExamSession('jump')}
             />

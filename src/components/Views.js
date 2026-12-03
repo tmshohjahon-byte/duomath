@@ -1,6 +1,6 @@
 const { useState } = React;
 import { COMPETITION_PRIZES, getCompetitionCountdowns } from '../data/trophyCatalog.js';
-import { WORLD1_INFO, WORLD2_INFO, PRO30_INFO } from '../services/worldService.js';
+import { WorldService, WORLD1_INFO, WORLD2_INFO, PRO30_INFO } from '../services/worldService.js';
 import { RivalService, PACE_OPTIONS } from '../services/rivalService.js';
 import { TrophyBadgePill } from './TrophyBadge.js';
 
@@ -43,6 +43,8 @@ export function LearningPathView({
   world2Error = "",
   pro30Loading = false,
   pro30Error = "",
+  weeklyExamWindow = null,
+  getWeeklyExamLock = null,
   onStartGateExam,
   onStartJumpExam
 }) {
@@ -51,6 +53,7 @@ export function LearningPathView({
   const doneCount = completedLessons.filter(id => pathLessonIds.has(id)).length;
   const isWorld2View = activeWorld === 2;
   const isPro30View = activeWorld === 3;
+  const activeWeeklyWindow = weeklyExamWindow || WorldService.getWeeklyExamWindowStatus();
 
   return (
     <div className="space-y-8 pb-16">
@@ -120,20 +123,30 @@ export function LearningPathView({
             onClick={() => onSelectWorld(3)}
             className={`text-left p-4 rounded-2xl border-2 transition shadow-sm ${
               activeWorld === 3
-                ? 'bg-gradient-to-br from-amber-50 to-orange-50 border-orange-500 ring-2 ring-orange-200'
+                ? activeWeeklyWindow.isOpen
+                  ? 'bg-gradient-to-br from-emerald-50 to-amber-50 border-emerald-500 ring-2 ring-emerald-200'
+                  : 'bg-gradient-to-br from-amber-50 to-orange-50 border-orange-400 ring-2 ring-orange-200'
+                : activeWeeklyWindow.isOpen
+                ? 'bg-emerald-50/40 border-emerald-300 hover:border-emerald-500'
                 : 'bg-white border-orange-200 hover:border-orange-400'
             }`}
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full bg-gradient-to-r from-amber-500 to-red-500 text-white">
+              <span className={`text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full text-white ${
+                activeWeeklyWindow.isOpen
+                  ? 'bg-[#58cc02]'
+                  : 'bg-gradient-to-r from-amber-500 to-red-500'
+              }`}>
                 {PRO30_INFO.badge}
               </span>
-              <span className="text-xs font-black text-orange-600">
-                🔓 {pro30Stats.doneCount} / {pro30Stats.totalCount}
+              <span className={`text-[11px] font-black ${activeWeeklyWindow.isOpen ? 'text-[#15803d]' : 'text-orange-600'}`}>
+                {activeWeeklyWindow.isOpen
+                  ? `🟢 OCHIQ • ${activeWeeklyWindow.closesInText}`
+                  : `⏳ ${activeWeeklyWindow.opensInText}`}
               </span>
             </div>
             <h3 className="font-black text-base text-gray-800 mt-2">
-              🏆 {PRO30_INFO.title}
+              {activeWeeklyWindow.isOpen ? '🏆' : '⏳'} {PRO30_INFO.title}
             </h3>
             <p className="text-[11px] font-bold text-gray-500 mt-0.5">
               {PRO30_INFO.subtitle}
@@ -284,8 +297,69 @@ export function LearningPathView({
         </div>
       )}
 
-      {/* Pro 30 Loading / Error State */}
-      {isPro30View && pro30Loading && (
+      {/* Weekly Pro Exam Locked Countdown Portal (when 1-week timer hasn't entered the 5-hour Sunday window) */}
+      {isPro30View && !activeWeeklyWindow.isOpen && (
+        <div className="bg-gradient-to-br from-amber-50 via-white to-red-50 border-2 border-orange-300 rounded-3xl p-6 sm:p-8 shadow-md space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+            <div className="w-16 h-16 rounded-2xl bg-orange-100 border-2 border-orange-300 flex items-center justify-center text-4xl shrink-0">
+              ⏳
+            </div>
+            <div>
+              <span className="inline-block text-[10px] font-black uppercase tracking-widest bg-gradient-to-r from-amber-500 to-red-500 text-white px-2.5 py-0.5 rounded-full mb-1">
+                1 Haftalik Sikl • 5 Soatlik Katta Imtihon
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-black text-gray-800">
+                Haftalik 30 Savollik Imtihon Hali Ochilmadi!
+              </h2>
+              <p className="text-xs sm:text-sm font-bold text-gray-600 mt-1">
+                Haftalik reyting sikli yakuniga yetganda imtihon atigi <strong>5 soatga</strong> ochiladi — barcha o‘quvchilar bir vaqtda kuch sinashadi.
+              </p>
+            </div>
+          </div>
+
+          <div className="bg-white rounded-2xl border-2 border-orange-200 p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+              <span className="text-[11px] font-black uppercase tracking-wider text-gray-400 block">
+                Imtihon ochilishiga qoldi:
+              </span>
+              <span className="text-2xl sm:text-3xl font-black text-orange-600">
+                ⏳ {activeWeeklyWindow.opensInText}
+              </span>
+            </div>
+            <div className="text-left sm:text-right">
+              <span className="text-[11px] font-black uppercase tracking-wider text-gray-400 block">
+                Ochilish vaqti (Toshkent UTC+5)
+              </span>
+              <span className="text-xs sm:text-sm font-black text-gray-800">
+                🗓️ {activeWeeklyWindow.windowLabel}
+              </span>
+            </div>
+          </div>
+
+          <div className="bg-red-50 border-2 border-red-200 rounded-2xl p-4 space-y-1.5">
+            <h3 className="text-sm font-black text-[#cc2929] flex items-center gap-2">
+              <span>🛡️</span>
+              <span>Qat’iy Anti-Cheating Qoidasi (Esda tuting!)</span>
+            </h3>
+            <p className="text-xs font-bold text-gray-700 leading-relaxed">
+              Imtihon ochilgach testni boshlaganingizdan keyin <strong>sayt ichidan chiqib ketsangiz</strong> (boshqa tab ochish, Google/ChatGPT ga o‘tish, Telegram yoki boshqa ilovani ochish), tizim sizni <strong>darhol testdan chiqarib yuboradi</strong> va bu haftalik imkoniyatingiz bekor qilinadi!
+            </p>
+          </div>
+
+          <div className="flex flex-wrap gap-3">
+            <button
+              type="button"
+              onClick={() => onSelectWorld(1)}
+              className="px-6 py-3 rounded-2xl bg-[#58cc02] hover:bg-[#61e002] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-[0_4px_0_#46a302] active:translate-y-1 active:shadow-none transition"
+            >
+              🌱 Ungacha Algebra Asoslarida Tayyorlanish
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Pro 30 Loading / Error State (only when the 5-hour window is open) */}
+      {isPro30View && activeWeeklyWindow.isOpen && pro30Loading && (
         <div className="bg-white border-2 border-orange-200 rounded-3xl p-10 text-center space-y-3 shadow-sm">
           <div className="w-12 h-12 mx-auto rounded-2xl bg-orange-500 text-white font-black text-2xl flex items-center justify-center animate-bounce">
             🏆
@@ -297,7 +371,7 @@ export function LearningPathView({
         </div>
       )}
 
-      {isPro30View && !pro30Loading && pro30Error && (
+      {isPro30View && activeWeeklyWindow.isOpen && !pro30Loading && pro30Error && (
         <div className="bg-[#ffdfe0] border-2 border-[#ffb8b8] rounded-3xl p-6 text-center space-y-3">
           <p className="font-black text-[#cc2929]">{pro30Error}</p>
           <button
@@ -313,18 +387,26 @@ export function LearningPathView({
       {/* Active Stage Progress Bar & Learning Units */}
       {((!isWorld2View && !isPro30View) ||
         (isWorld2View && world2Unlocked && !world2Loading && !world2Error) ||
-        (isPro30View && !pro30Loading && !pro30Error)) && (
+        (isPro30View && activeWeeklyWindow.isOpen && !pro30Loading && !pro30Error)) && (
         <>
-          <div className="bg-gray-50 border-2 border-gray-200 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div className={`border-2 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 ${
+            isPro30View
+              ? 'bg-emerald-50 border-emerald-300'
+              : 'bg-gray-50 border-gray-200'
+          }`}>
             <div className="flex items-center gap-3">
-              <span className="text-2xl">{isPro30View ? '🏆' : isWorld2View ? '🔥' : '🧭'}</span>
+              <span className="text-2xl">{isPro30View ? '🟢' : isWorld2View ? '🔥' : '🧭'}</span>
               <div>
-                <p className="text-xs font-black uppercase tracking-wider text-gray-500">
-                  {isPro30View ? PRO30_INFO.title : isWorld2View ? WORLD2_INFO.title : WORLD1_INFO.title}: {doneCount} / {totalNodes} bosqich tugallandi
-                </p>
-                <p className="text-[11px] font-bold text-gray-400">
+                <p className={`text-xs font-black uppercase tracking-wider ${
+                  isPro30View ? 'text-[#15803d]' : 'text-gray-500'
+                }`}>
                   {isPro30View
-                    ? 'Barcha bo‘limlar ochiq • To‘liq 30 savollik marafon yoki 10 tadan bo‘lib ishlang!'
+                    ? `IMTIHON OCHIQ! Yopilishiga: ${activeWeeklyWindow.closesInText} qoldi`
+                    : `${isWorld2View ? WORLD2_INFO.title : WORLD1_INFO.title}: ${doneCount} / ${totalNodes} bosqich tugallandi`}
+                </p>
+                <p className="text-[11px] font-bold text-gray-500">
+                  {isPro30View
+                    ? '🛡️ Anti-Cheat faol: sayt/oynadan chiqsangiz testdan darhol chiqarilasiz!'
                     : 'Darslar bosqichma-bosqich ochiladi • Har tugmada mavzudan random savollar tushadi'}
                 </p>
               </div>
@@ -334,9 +416,11 @@ export function LearningPathView({
           {units.map((unit, uIdx) => {
             const theme = UNIT_NODE_THEMES[unit.color] || UNIT_NODE_THEMES.green;
             const unitCompletedCount = unit.lessons.filter(l => completedLessons.includes(l.id)).length;
-            const firstIncompleteUnlockedIdx = unit.lessons.findIndex(
-              l => (l.alwaysUnlocked || unlockedLessons.includes(l.id)) && !completedLessons.includes(l.id)
-            );
+            const firstIncompleteUnlockedIdx = unit.lessons.findIndex((l) => {
+              const wl = l.weeklyGated && getWeeklyExamLock ? getWeeklyExamLock(l.id) : null;
+              if (wl?.status === 'kicked' || wl?.status === 'completed') return false;
+              return (l.alwaysUnlocked || unlockedLessons.includes(l.id)) && !completedLessons.includes(l.id);
+            });
 
             return (
               <div key={unit.id} className="relative">
@@ -368,9 +452,16 @@ export function LearningPathView({
                 {/* Smooth Duolingo Sine-Wave Zigzag Lesson Nodes Path */}
                 <div className="flex flex-col items-center space-y-5">
                   {unit.lessons.map((lesson, lIdx) => {
-                    const isCompleted = completedLessons.includes(lesson.id);
-                    const isUnlocked = (lesson.alwaysUnlocked || unlockedLessons.includes(lesson.id)) && !lesson.locked;
-                    const isCurrent = lIdx === firstIncompleteUnlockedIdx;
+                    const weeklyLock = lesson.weeklyGated && getWeeklyExamLock ? getWeeklyExamLock(lesson.id) : null;
+                    const isKickedThisWeek = weeklyLock?.status === 'kicked';
+                    const isDoneThisWeek = weeklyLock?.status === 'completed';
+                    const isCompleted = completedLessons.includes(lesson.id) || isDoneThisWeek;
+                    const isUnlocked =
+                      !isKickedThisWeek &&
+                      !isDoneThisWeek &&
+                      (lesson.alwaysUnlocked || unlockedLessons.includes(lesson.id)) &&
+                      !lesson.locked;
+                    const isCurrent = lIdx === firstIncompleteUnlockedIdx && isUnlocked;
                     const isChest = lesson.kind === "chest";
                     const sessionCount = lesson.sessionSize || 7;
 
@@ -385,7 +476,11 @@ export function LearningPathView({
                       "-translate-x-10 sm:-translate-x-14"
                     ][lIdx % 8];
 
-                    const nodeStyle = !isUnlocked
+                    const nodeStyle = isKickedThisWeek
+                      ? "bg-[#ffdfe0] shadow-[0_6px_0_#ffb8b8] text-[#cc2929] cursor-not-allowed border-2 border-[#ff4b4b]"
+                      : isDoneThisWeek
+                      ? theme.completed + " cursor-not-allowed opacity-90"
+                      : !isUnlocked
                       ? "bg-gray-200 shadow-[0_6px_0_#cfcfcf] text-gray-400 cursor-not-allowed"
                       : isChest
                       ? "bg-[#ffc800] shadow-[0_6px_0_#e6a800] hover:bg-[#ffd433] text-white" + (isCompleted ? " ring-4 ring-[#fff3c4]" : "")
@@ -393,7 +488,11 @@ export function LearningPathView({
                       ? theme.completed
                       : theme.active;
 
-                    const icon = !isUnlocked
+                    const icon = isKickedThisWeek
+                      ? "🚫"
+                      : isDoneThisWeek
+                      ? "✓"
+                      : !isUnlocked
                       ? "🔒"
                       : isChest
                       ? (isCompleted ? "👑" : "🏆")
@@ -420,7 +519,13 @@ export function LearningPathView({
                         >
                           <span className="text-2xl leading-none">{icon}</span>
                           <span className="text-[10px] uppercase tracking-wider font-extrabold mt-1">
-                            {isUnlocked ? `+${lesson.xp} XP` : lesson.id}
+                            {isKickedThisWeek
+                              ? "Chetlatilgan"
+                              : isDoneThisWeek
+                              ? "Topshirildi"
+                              : isUnlocked
+                              ? `+${lesson.xp} XP`
+                              : lesson.id}
                           </span>
                         </button>
 
