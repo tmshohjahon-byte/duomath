@@ -52,6 +52,12 @@ WORLD2_FILES = [
     'src/data/world2/world2Registry.js'
 ]
 
+PRO30_FILES = [
+    'src/types.js',
+    'src/data/questionHelpers.js',
+    'src/data/pro30.js'
+]
+
 def load_dotenv(path='.env'):
     env = {}
     if not os.path.exists(path):
@@ -93,34 +99,39 @@ def strip_es_module_syntax(code):
     code = re.sub(r'export\s+(const|let|var|function|class)', r'\1', code)
     return code
 
-def build_world2_bundle():
+def build_lazy_bundle(files, out_path, global_var, export_var, label):
     parts = [
         '// ==========================================',
-        '// DuoMath World 2 Lazy-Loaded Data Bundle',
+        f'// DuoMath {label} Lazy-Loaded Data Bundle',
         '// Generated automatically by build.py',
         '// ==========================================',
         '(function () {',
         "  'use strict';"
     ]
-    for rel_path in WORLD2_FILES:
+    for rel_path in files:
         if not os.path.exists(rel_path):
-            print(f"Warning: World 2 file not found: {rel_path}")
+            print(f"Warning: {label} file not found: {rel_path}")
             continue
         with open(rel_path, 'r', encoding='utf-8') as f:
             code = strip_es_module_syntax(f.read())
         parts.append(f'\n// --- {rel_path} ---\n' + code)
 
-    parts.append('''
-  if (typeof window !== 'undefined') {
-    window.__DUOMATH_WORLD2_UNITS__ = world2Units;
-  }
-})();
+    parts.append(f'''
+  if (typeof window !== 'undefined') {{
+    window.{global_var} = {export_var};
+  }}
+}})();
 ''')
     os.makedirs('dist', exist_ok=True)
-    out_path = 'dist/world2.js'
     with open(out_path, 'w', encoding='utf-8') as f:
         f.write('\n'.join(parts))
     print(f"Successfully generated {out_path} ({os.path.getsize(out_path):,} bytes)")
+
+def build_world2_bundle():
+    build_lazy_bundle(WORLD2_FILES, 'dist/world2.js', '__DUOMATH_WORLD2_UNITS__', 'world2Units', 'World 2')
+
+def build_pro30_bundle():
+    build_lazy_bundle(PRO30_FILES, 'dist/pro30.js', '__DUOMATH_PRO30_UNITS__', 'pro30Units', 'Pro 30')
 
 def bundle():
     combined = [
@@ -158,6 +169,7 @@ if (rootElement) {
     
     print(f"Successfully generated {out_path} ({os.path.getsize(out_path):,} bytes)")
     build_world2_bundle()
+    build_pro30_bundle()
 
 if __name__ == '__main__':
     bundle()

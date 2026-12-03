@@ -1983,6 +1983,7 @@ const RivalService = {
 // Multi-World Progression, Gate/Jump Exam Builder & Lazy Bundle Loader
 
 let world2LoadPromise = null;
+let pro30LoadPromise = null;
 
 const WORLD1_INFO = {
   id: 1,
@@ -2008,6 +2009,14 @@ const WORLD2_INFO = {
   ]
 };
 
+const PRO30_INFO = {
+  id: 3,
+  badge: 'PRO ARENA',
+  title: '9 AB Pro & Kitob Sinovi',
+  subtitle: '30 ta qiyin test • Foiz, 30-60-90 & Kasrlar',
+  totalLessons: 4
+};
+
 const EXAM_OPTION_LABELS = ['A', 'B', 'C', 'D'];
 
 const WorldService = {
@@ -2026,6 +2035,76 @@ const WorldService = {
   hasWorld2Mistakes(profile) {
     const bank = Array.isArray(profile?.mistakesBank) ? profile.mistakesBank : [];
     return bank.some(item => /^(8|9|10|11|12)-/.test(String(item?.lessonId || '')));
+  },
+
+  hasPro30Mistakes(profile) {
+    const bank = Array.isArray(profile?.mistakesBank) ? profile.mistakesBank : [];
+    return bank.some(item => /^pro-/.test(String(item?.lessonId || '')));
+  },
+
+  getPro30Stats(pro30Units = [], profile = null) {
+    const lessonIds = pro30Units.flatMap(u => (u.lessons || []).map(l => l.id));
+    const lessonSet = new Set(lessonIds);
+    const completed = Array.isArray(profile?.completedLessons) ? profile.completedLessons : [];
+    const doneCount = completed.filter(id => lessonSet.has(id)).length;
+    return {
+      totalCount: lessonIds.length || PRO30_INFO.totalLessons,
+      doneCount
+    };
+  },
+
+  getLoadedPro30Units() {
+    if (typeof window !== 'undefined' && Array.isArray(window.__DUOMATH_PRO30_UNITS__)) {
+      return window.__DUOMATH_PRO30_UNITS__;
+    }
+    return null;
+  },
+
+  async loadPro30Units() {
+    const cached = this.getLoadedPro30Units();
+    if (cached) return cached;
+    if (typeof document === 'undefined') return [];
+
+    if (!pro30LoadPromise) {
+      pro30LoadPromise = new Promise((resolve, reject) => {
+        const existing = document.querySelector('script[data-duomath-world="pro30"]');
+        if (existing && window.__DUOMATH_PRO30_UNITS__) {
+          resolve(window.__DUOMATH_PRO30_UNITS__);
+          return;
+        }
+
+        const script = document.createElement('script');
+        script.src = 'dist/pro30.js';
+        script.async = true;
+        script.dataset.duomathWorld = 'pro30';
+
+        const timer = setTimeout(() => {
+          pro30LoadPromise = null;
+          reject(new Error("Pro test faylini yuklash vaqti tugadi. Qayta urining."));
+        }, 15000);
+
+        script.onload = () => {
+          clearTimeout(timer);
+          if (Array.isArray(window.__DUOMATH_PRO30_UNITS__)) {
+            resolve(window.__DUOMATH_PRO30_UNITS__);
+          } else {
+            pro30LoadPromise = null;
+            reject(new Error("Pro test ma’lumotlari topilmadi."));
+          }
+        };
+
+        script.onerror = () => {
+          clearTimeout(timer);
+          pro30LoadPromise = null;
+          script.remove();
+          reject(new Error("Pro test fayli (dist/pro30.js) yuklanmadi."));
+        };
+
+        document.body.appendChild(script);
+      });
+    }
+
+    return pro30LoadPromise;
   },
 
   getWorld1Stats(world1Units = [], profile = null) {
@@ -5772,9 +5851,12 @@ function LearningPathView({
   onSelectWorld,
   world1Stats = { doneCount: 0, totalCount: 45, remainingCount: 45, allLessonsDone: false },
   world2Stats = { doneCount: 0, totalCount: 30 },
+  pro30Stats = { doneCount: 0, totalCount: 4 },
   world2Unlocked = false,
   world2Loading = false,
   world2Error = "",
+  pro30Loading = false,
+  pro30Error = "",
   onStartGateExam,
   onStartJumpExam
 }) {
@@ -5782,12 +5864,13 @@ function LearningPathView({
   const pathLessonIds = new Set(units.flatMap(u => (u.lessons || []).map(l => l.id)));
   const doneCount = completedLessons.filter(id => pathLessonIds.has(id)).length;
   const isWorld2View = activeWorld === 2;
+  const isPro30View = activeWorld === 3;
 
   return (
     <div className="space-y-8 pb-16">
-      {/* Dual-World Switcher Banner */}
+      {/* Stage & Pro Mode Switcher Banner */}
       {onSelectWorld && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <button
             type="button"
             onClick={() => onSelectWorld(1)}
@@ -5802,7 +5885,7 @@ function LearningPathView({
                 {WORLD1_INFO.badge}
               </span>
               <span className="text-xs font-black text-[#15803d]">
-                {world1Stats.doneCount} / {world1Stats.totalCount} dars
+                {world1Stats.doneCount} / {world1Stats.totalCount}
               </span>
             </div>
             <h3 className="font-black text-base text-gray-800 mt-2">
@@ -5834,7 +5917,7 @@ function LearningPathView({
               </span>
               <span className={`text-xs font-black ${world2Unlocked ? 'text-purple-700' : 'text-amber-700'}`}>
                 {world2Unlocked
-                  ? `🔓 ${world2Stats.doneCount} / ${world2Stats.totalCount} dars`
+                  ? `🔓 ${world2Stats.doneCount} / ${world2Stats.totalCount}`
                   : '🔒 Yopiq'}
               </span>
             </div>
@@ -5846,10 +5929,35 @@ function LearningPathView({
             </p>
           </button>
 
-          <div className="sm:col-span-2 px-3.5 py-2 rounded-xl border border-dashed border-gray-300 bg-gray-50/70 flex items-center justify-between gap-2 text-[11px] font-bold text-gray-500">
+          <button
+            type="button"
+            onClick={() => onSelectWorld(3)}
+            className={`text-left p-4 rounded-2xl border-2 transition shadow-sm ${
+              activeWorld === 3
+                ? 'bg-gradient-to-br from-amber-50 to-orange-50 border-orange-500 ring-2 ring-orange-200'
+                : 'bg-white border-orange-200 hover:border-orange-400'
+            }`}
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full bg-gradient-to-r from-amber-500 to-red-500 text-white">
+                {PRO30_INFO.badge}
+              </span>
+              <span className="text-xs font-black text-orange-600">
+                🔓 {pro30Stats.doneCount} / {pro30Stats.totalCount}
+              </span>
+            </div>
+            <h3 className="font-black text-base text-gray-800 mt-2">
+              🏆 {PRO30_INFO.title}
+            </h3>
+            <p className="text-[11px] font-bold text-gray-500 mt-0.5">
+              {PRO30_INFO.subtitle}
+            </p>
+          </button>
+
+          <div className="sm:col-span-3 px-3.5 py-2 rounded-xl border border-dashed border-gray-300 bg-gray-50/70 flex items-center justify-between gap-2 text-[11px] font-bold text-gray-500">
             <span className="flex items-center gap-1.5">
               <span>🌌</span>
-              <span>Keyingi SAT bo‘limlari (Funksiyalar, Tengsizliklar, Geometriya) muntazam qo‘shilib boradi</span>
+              <span>Keyingi SAT va maktab fanlari (Registon, Fizika, Kimyo, English...) muntazam qo‘shilib boradi</span>
             </span>
             <span className="shrink-0 text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-gray-200 text-gray-500">
               Tez kunda
@@ -5990,18 +6098,48 @@ function LearningPathView({
         </div>
       )}
 
+      {/* Pro 30 Loading / Error State */}
+      {isPro30View && pro30Loading && (
+        <div className="bg-white border-2 border-orange-200 rounded-3xl p-10 text-center space-y-3 shadow-sm">
+          <div className="w-12 h-12 mx-auto rounded-2xl bg-orange-500 text-white font-black text-2xl flex items-center justify-center animate-bounce">
+            🏆
+          </div>
+          <p className="font-black text-lg text-gray-800">{PRO30_INFO.title} yuklanmoqda...</p>
+          <p className="text-xs font-bold text-gray-400">
+            30 ta qiyin SAT/Kitob masalasi tayyorlanmoqda!
+          </p>
+        </div>
+      )}
+
+      {isPro30View && !pro30Loading && pro30Error && (
+        <div className="bg-[#ffdfe0] border-2 border-[#ffb8b8] rounded-3xl p-6 text-center space-y-3">
+          <p className="font-black text-[#cc2929]">{pro30Error}</p>
+          <button
+            type="button"
+            onClick={() => onSelectWorld && onSelectWorld(3)}
+            className="px-5 py-2.5 rounded-2xl bg-[#ff4b4b] text-white font-black text-xs uppercase tracking-wider"
+          >
+            🔄 Qayta yuklash
+          </button>
+        </div>
+      )}
+
       {/* Active Stage Progress Bar & Learning Units */}
-      {(!isWorld2View || (world2Unlocked && !world2Loading && !world2Error)) && (
+      {((!isWorld2View && !isPro30View) ||
+        (isWorld2View && world2Unlocked && !world2Loading && !world2Error) ||
+        (isPro30View && !pro30Loading && !pro30Error)) && (
         <>
           <div className="bg-gray-50 border-2 border-gray-200 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <span className="text-2xl">{isWorld2View ? '🔥' : '🧭'}</span>
+              <span className="text-2xl">{isPro30View ? '🏆' : isWorld2View ? '🔥' : '🧭'}</span>
               <div>
                 <p className="text-xs font-black uppercase tracking-wider text-gray-500">
-                  {isWorld2View ? WORLD2_INFO.title : WORLD1_INFO.title}: {doneCount} / {totalNodes} dars tugallandi
+                  {isPro30View ? PRO30_INFO.title : isWorld2View ? WORLD2_INFO.title : WORLD1_INFO.title}: {doneCount} / {totalNodes} bosqich tugallandi
                 </p>
                 <p className="text-[11px] font-bold text-gray-400">
-                  Darslar bosqichma-bosqich ochiladi • Har tugmada mavzudan random savollar tushadi
+                  {isPro30View
+                    ? 'Barcha bo‘limlar ochiq • To‘liq 30 savollik marafon yoki 10 tadan bo‘lib ishlang!'
+                    : 'Darslar bosqichma-bosqich ochiladi • Har tugmada mavzudan random savollar tushadi'}
                 </p>
               </div>
             </div>
@@ -6011,7 +6149,7 @@ function LearningPathView({
             const theme = UNIT_NODE_THEMES[unit.color] || UNIT_NODE_THEMES.green;
             const unitCompletedCount = unit.lessons.filter(l => completedLessons.includes(l.id)).length;
             const firstIncompleteUnlockedIdx = unit.lessons.findIndex(
-              l => unlockedLessons.includes(l.id) && !completedLessons.includes(l.id)
+              l => (l.alwaysUnlocked || unlockedLessons.includes(l.id)) && !completedLessons.includes(l.id)
             );
 
             return (
@@ -6032,7 +6170,9 @@ function LearningPathView({
                       <p className="text-xs sm:text-sm font-semibold opacity-90 mt-1 max-w-lg">{unit.desc}</p>
                     </div>
                     <div className="hidden sm:block text-5xl opacity-40 shrink-0">
-                      {isWorld2View
+                      {isPro30View
+                        ? "🏆"
+                        : isWorld2View
                         ? (uIdx === 0 ? "🧊" : uIdx === 1 ? "⬛" : uIdx === 2 ? "💎" : uIdx === 3 ? "🧩" : "➗")
                         : (uIdx === 0 ? "📐" : uIdx === 1 ? "⚖️" : uIdx === 2 ? "⚡" : uIdx === 3 ? "🧊" : uIdx === 4 ? "➕" : uIdx === 5 ? "✖️" : "🏆")}
                     </div>
@@ -6043,7 +6183,7 @@ function LearningPathView({
                 <div className="flex flex-col items-center space-y-5">
                   {unit.lessons.map((lesson, lIdx) => {
                     const isCompleted = completedLessons.includes(lesson.id);
-                    const isUnlocked = unlockedLessons.includes(lesson.id) && !lesson.locked;
+                    const isUnlocked = (lesson.alwaysUnlocked || unlockedLessons.includes(lesson.id)) && !lesson.locked;
                     const isCurrent = lIdx === firstIncompleteUnlockedIdx;
                     const isChest = lesson.kind === "chest";
                     const sessionCount = lesson.sessionSize || 7;
@@ -6112,8 +6252,8 @@ function LearningPathView({
             );
           })}
 
-          {/* Bottom Progression Gate Card (hides total number of stages) */}
-          {!isWorld2View && onSelectWorld && (
+          {/* Bottom Progression Gate Card (only on Algebra Asoslari stage) */}
+          {activeWorld === 1 && onSelectWorld && (
             <div className="bg-gradient-to-br from-purple-50 via-white to-amber-50 border-2 border-purple-300 rounded-3xl p-6 text-center space-y-4 shadow-sm">
               <div className="text-4xl">{world2Unlocked ? '🔥' : '🏰'}</div>
               <div>
@@ -6887,6 +7027,10 @@ function App() {
   const [world2Loading, setWorld2Loading] = useState(false);
   const [world2Error, setWorld2Error] = useState('');
 
+  const [pro30Units, setPro30Units] = useState(() => WorldService.getLoadedPro30Units() || []);
+  const [pro30Loading, setPro30Loading] = useState(false);
+  const [pro30Error, setPro30Error] = useState('');
+
   const [promotedTrophy, setPromotedTrophy] = useState(null);
 
   const [activeTab, setActiveTab] = useState("learn"); // learn, glossary, ranking, trophies, review
@@ -6899,7 +7043,8 @@ function App() {
   const world2Unlocked = WorldService.isWorld2Unlocked(profile);
   const world1Stats = useMemo(() => WorldService.getWorld1Stats(allUnitsRegistry, profile), [profile]);
   const world2Stats = useMemo(() => WorldService.getWorld2Stats(world2Units, profile), [world2Units, profile]);
-  const allLoadedUnits = useMemo(() => [...allUnitsRegistry, ...world2Units], [world2Units]);
+  const pro30Stats = useMemo(() => WorldService.getPro30Stats(pro30Units, profile), [pro30Units, profile]);
+  const allLoadedUnits = useMemo(() => [...allUnitsRegistry, ...world2Units, ...pro30Units], [world2Units, pro30Units]);
 
   const ensureWorld2Loaded = useCallback(async () => {
     const cached = WorldService.getLoadedWorld2Units();
@@ -6922,12 +7067,35 @@ function App() {
     }
   }, []);
 
+  const ensurePro30Loaded = useCallback(async () => {
+    const cached = WorldService.getLoadedPro30Units();
+    if (cached && cached.length > 0) {
+      setPro30Units(cached);
+      setPro30Error('');
+      return cached;
+    }
+    setPro30Loading(true);
+    setPro30Error('');
+    try {
+      const units = await WorldService.loadPro30Units();
+      setPro30Units(units);
+      return units;
+    } catch (err) {
+      setPro30Error(err?.message || "Pro testlar yuklanmadi.");
+      return [];
+    } finally {
+      setPro30Loading(false);
+    }
+  }, []);
+
   const handleSelectWorld = useCallback((targetWorld) => {
     setActiveWorld(targetWorld);
     if (targetWorld === 2 && WorldService.isWorld2Unlocked(profileRef.current)) {
       ensureWorld2Loaded();
+    } else if (targetWorld === 3) {
+      ensurePro30Loaded();
     }
-  }, [ensureWorld2Loaded]);
+  }, [ensureWorld2Loaded, ensurePro30Loaded]);
 
   const leaderboard = useMemo(
     () => RivalService.mergeLeaderboard(realLeaderboard, profile, rivalSettings),
@@ -7008,13 +7176,16 @@ function App() {
     return () => clearInterval(tickTimer);
   }, [profile?.id, rivalSettings.enabled]);
 
-  // Load World 2 silently ONLY if already unlocked (for Glossary/Review) or if user has World 2 mistakes
+  // Load World 2 or Pro 30 silently ONLY if unlocked or if user has mistakes from those modules
   useEffect(() => {
     if (!profile?.id) return;
     if (WorldService.isWorld2Unlocked(profile) || WorldService.hasWorld2Mistakes(profile)) {
       ensureWorld2Loaded();
     }
-  }, [profile?.id, world2Unlocked, ensureWorld2Loaded]);
+    if (WorldService.hasPro30Mistakes(profile)) {
+      ensurePro30Loaded();
+    }
+  }, [profile?.id, world2Unlocked, ensureWorld2Loaded, ensurePro30Loaded]);
 
   useEffect(() => {
     if (!profile || activeTab !== "ranking") return;
@@ -7050,14 +7221,17 @@ function App() {
       newUnlocked = [...new Set([...newUnlocked, 'w2-unlock', WORLD2_INFO.firstLessonId])];
       ensureWorld2Loaded();
     } else {
-      const inWorld2 = world2Units.some(u => (u.lessons || []).some(l => l.id === lessonId));
-      const nextLessonId = LessonService.getNextLessonId(
-        inWorld2 ? world2Units : allUnitsRegistry,
-        lessonId,
-        latest.unlockedLessons
-      );
-      if (nextLessonId) {
-        newUnlocked = [...new Set([...newUnlocked, nextLessonId])];
+      const inPro30 = pro30Units.some(u => (u.lessons || []).some(l => l.id === lessonId));
+      if (!inPro30) {
+        const inWorld2 = world2Units.some(u => (u.lessons || []).some(l => l.id === lessonId));
+        const nextLessonId = LessonService.getNextLessonId(
+          inWorld2 ? world2Units : allUnitsRegistry,
+          lessonId,
+          latest.unlockedLessons
+        );
+        if (nextLessonId) {
+          newUnlocked = [...new Set([...newUnlocked, nextLessonId])];
+        }
       }
     }
 
@@ -7645,7 +7819,7 @@ function App() {
         <div className="flex-1 px-4 md:px-8 py-6 max-w-4xl mx-auto w-full">
           {activeTab === "learn" && (
             <LearningPathView
-              units={activeWorld === 2 ? world2Units : allUnitsRegistry}
+              units={activeWorld === 3 ? pro30Units : activeWorld === 2 ? world2Units : allUnitsRegistry}
               unlockedLessons={profile.unlockedLessons || ["1-1"]}
               completedLessons={profile.completedLessons || []}
               onStartLesson={startLessonSession}
@@ -7653,9 +7827,12 @@ function App() {
               onSelectWorld={handleSelectWorld}
               world1Stats={world1Stats}
               world2Stats={world2Stats}
+              pro30Stats={pro30Stats}
               world2Unlocked={world2Unlocked}
               world2Loading={world2Loading}
               world2Error={world2Error}
+              pro30Loading={pro30Loading}
+              pro30Error={pro30Error}
               onStartGateExam={() => startWorld1ExamSession('gate')}
               onStartJumpExam={() => startWorld1ExamSession('jump')}
             />

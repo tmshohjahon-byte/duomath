@@ -3,6 +3,7 @@ import { EXERCISE_TYPES } from '../types.js';
 import { shuffleArray } from './lessonService.js';
 
 let world2LoadPromise = null;
+let pro30LoadPromise = null;
 
 export const WORLD1_INFO = {
   id: 1,
@@ -28,6 +29,14 @@ export const WORLD2_INFO = {
   ]
 };
 
+export const PRO30_INFO = {
+  id: 3,
+  badge: 'PRO ARENA',
+  title: '9 AB Pro & Kitob Sinovi',
+  subtitle: '30 ta qiyin test • Foiz, 30-60-90 & Kasrlar',
+  totalLessons: 4
+};
+
 const EXAM_OPTION_LABELS = ['A', 'B', 'C', 'D'];
 
 export const WorldService = {
@@ -46,6 +55,76 @@ export const WorldService = {
   hasWorld2Mistakes(profile) {
     const bank = Array.isArray(profile?.mistakesBank) ? profile.mistakesBank : [];
     return bank.some(item => /^(8|9|10|11|12)-/.test(String(item?.lessonId || '')));
+  },
+
+  hasPro30Mistakes(profile) {
+    const bank = Array.isArray(profile?.mistakesBank) ? profile.mistakesBank : [];
+    return bank.some(item => /^pro-/.test(String(item?.lessonId || '')));
+  },
+
+  getPro30Stats(pro30Units = [], profile = null) {
+    const lessonIds = pro30Units.flatMap(u => (u.lessons || []).map(l => l.id));
+    const lessonSet = new Set(lessonIds);
+    const completed = Array.isArray(profile?.completedLessons) ? profile.completedLessons : [];
+    const doneCount = completed.filter(id => lessonSet.has(id)).length;
+    return {
+      totalCount: lessonIds.length || PRO30_INFO.totalLessons,
+      doneCount
+    };
+  },
+
+  getLoadedPro30Units() {
+    if (typeof window !== 'undefined' && Array.isArray(window.__DUOMATH_PRO30_UNITS__)) {
+      return window.__DUOMATH_PRO30_UNITS__;
+    }
+    return null;
+  },
+
+  async loadPro30Units() {
+    const cached = this.getLoadedPro30Units();
+    if (cached) return cached;
+    if (typeof document === 'undefined') return [];
+
+    if (!pro30LoadPromise) {
+      pro30LoadPromise = new Promise((resolve, reject) => {
+        const existing = document.querySelector('script[data-duomath-world="pro30"]');
+        if (existing && window.__DUOMATH_PRO30_UNITS__) {
+          resolve(window.__DUOMATH_PRO30_UNITS__);
+          return;
+        }
+
+        const script = document.createElement('script');
+        script.src = 'dist/pro30.js';
+        script.async = true;
+        script.dataset.duomathWorld = 'pro30';
+
+        const timer = setTimeout(() => {
+          pro30LoadPromise = null;
+          reject(new Error("Pro test faylini yuklash vaqti tugadi. Qayta urining."));
+        }, 15000);
+
+        script.onload = () => {
+          clearTimeout(timer);
+          if (Array.isArray(window.__DUOMATH_PRO30_UNITS__)) {
+            resolve(window.__DUOMATH_PRO30_UNITS__);
+          } else {
+            pro30LoadPromise = null;
+            reject(new Error("Pro test ma’lumotlari topilmadi."));
+          }
+        };
+
+        script.onerror = () => {
+          clearTimeout(timer);
+          pro30LoadPromise = null;
+          script.remove();
+          reject(new Error("Pro test fayli (dist/pro30.js) yuklanmadi."));
+        };
+
+        document.body.appendChild(script);
+      });
+    }
+
+    return pro30LoadPromise;
   },
 
   getWorld1Stats(world1Units = [], profile = null) {

@@ -1,6 +1,6 @@
 const { useState } = React;
 import { COMPETITION_PRIZES, getCompetitionCountdowns } from '../data/trophyCatalog.js';
-import { WORLD1_INFO, WORLD2_INFO } from '../services/worldService.js';
+import { WORLD1_INFO, WORLD2_INFO, PRO30_INFO } from '../services/worldService.js';
 import { RivalService, PACE_OPTIONS } from '../services/rivalService.js';
 import { TrophyBadgePill } from './TrophyBadge.js';
 
@@ -37,9 +37,12 @@ export function LearningPathView({
   onSelectWorld,
   world1Stats = { doneCount: 0, totalCount: 45, remainingCount: 45, allLessonsDone: false },
   world2Stats = { doneCount: 0, totalCount: 30 },
+  pro30Stats = { doneCount: 0, totalCount: 4 },
   world2Unlocked = false,
   world2Loading = false,
   world2Error = "",
+  pro30Loading = false,
+  pro30Error = "",
   onStartGateExam,
   onStartJumpExam
 }) {
@@ -47,12 +50,13 @@ export function LearningPathView({
   const pathLessonIds = new Set(units.flatMap(u => (u.lessons || []).map(l => l.id)));
   const doneCount = completedLessons.filter(id => pathLessonIds.has(id)).length;
   const isWorld2View = activeWorld === 2;
+  const isPro30View = activeWorld === 3;
 
   return (
     <div className="space-y-8 pb-16">
-      {/* Dual-World Switcher Banner */}
+      {/* Stage & Pro Mode Switcher Banner */}
       {onSelectWorld && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <button
             type="button"
             onClick={() => onSelectWorld(1)}
@@ -67,7 +71,7 @@ export function LearningPathView({
                 {WORLD1_INFO.badge}
               </span>
               <span className="text-xs font-black text-[#15803d]">
-                {world1Stats.doneCount} / {world1Stats.totalCount} dars
+                {world1Stats.doneCount} / {world1Stats.totalCount}
               </span>
             </div>
             <h3 className="font-black text-base text-gray-800 mt-2">
@@ -99,7 +103,7 @@ export function LearningPathView({
               </span>
               <span className={`text-xs font-black ${world2Unlocked ? 'text-purple-700' : 'text-amber-700'}`}>
                 {world2Unlocked
-                  ? `🔓 ${world2Stats.doneCount} / ${world2Stats.totalCount} dars`
+                  ? `🔓 ${world2Stats.doneCount} / ${world2Stats.totalCount}`
                   : '🔒 Yopiq'}
               </span>
             </div>
@@ -111,10 +115,35 @@ export function LearningPathView({
             </p>
           </button>
 
-          <div className="sm:col-span-2 px-3.5 py-2 rounded-xl border border-dashed border-gray-300 bg-gray-50/70 flex items-center justify-between gap-2 text-[11px] font-bold text-gray-500">
+          <button
+            type="button"
+            onClick={() => onSelectWorld(3)}
+            className={`text-left p-4 rounded-2xl border-2 transition shadow-sm ${
+              activeWorld === 3
+                ? 'bg-gradient-to-br from-amber-50 to-orange-50 border-orange-500 ring-2 ring-orange-200'
+                : 'bg-white border-orange-200 hover:border-orange-400'
+            }`}
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full bg-gradient-to-r from-amber-500 to-red-500 text-white">
+                {PRO30_INFO.badge}
+              </span>
+              <span className="text-xs font-black text-orange-600">
+                🔓 {pro30Stats.doneCount} / {pro30Stats.totalCount}
+              </span>
+            </div>
+            <h3 className="font-black text-base text-gray-800 mt-2">
+              🏆 {PRO30_INFO.title}
+            </h3>
+            <p className="text-[11px] font-bold text-gray-500 mt-0.5">
+              {PRO30_INFO.subtitle}
+            </p>
+          </button>
+
+          <div className="sm:col-span-3 px-3.5 py-2 rounded-xl border border-dashed border-gray-300 bg-gray-50/70 flex items-center justify-between gap-2 text-[11px] font-bold text-gray-500">
             <span className="flex items-center gap-1.5">
               <span>🌌</span>
-              <span>Keyingi SAT bo‘limlari (Funksiyalar, Tengsizliklar, Geometriya) muntazam qo‘shilib boradi</span>
+              <span>Keyingi SAT va maktab fanlari (Registon, Fizika, Kimyo, English...) muntazam qo‘shilib boradi</span>
             </span>
             <span className="shrink-0 text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-gray-200 text-gray-500">
               Tez kunda
@@ -255,18 +284,48 @@ export function LearningPathView({
         </div>
       )}
 
+      {/* Pro 30 Loading / Error State */}
+      {isPro30View && pro30Loading && (
+        <div className="bg-white border-2 border-orange-200 rounded-3xl p-10 text-center space-y-3 shadow-sm">
+          <div className="w-12 h-12 mx-auto rounded-2xl bg-orange-500 text-white font-black text-2xl flex items-center justify-center animate-bounce">
+            🏆
+          </div>
+          <p className="font-black text-lg text-gray-800">{PRO30_INFO.title} yuklanmoqda...</p>
+          <p className="text-xs font-bold text-gray-400">
+            30 ta qiyin SAT/Kitob masalasi tayyorlanmoqda!
+          </p>
+        </div>
+      )}
+
+      {isPro30View && !pro30Loading && pro30Error && (
+        <div className="bg-[#ffdfe0] border-2 border-[#ffb8b8] rounded-3xl p-6 text-center space-y-3">
+          <p className="font-black text-[#cc2929]">{pro30Error}</p>
+          <button
+            type="button"
+            onClick={() => onSelectWorld && onSelectWorld(3)}
+            className="px-5 py-2.5 rounded-2xl bg-[#ff4b4b] text-white font-black text-xs uppercase tracking-wider"
+          >
+            🔄 Qayta yuklash
+          </button>
+        </div>
+      )}
+
       {/* Active Stage Progress Bar & Learning Units */}
-      {(!isWorld2View || (world2Unlocked && !world2Loading && !world2Error)) && (
+      {((!isWorld2View && !isPro30View) ||
+        (isWorld2View && world2Unlocked && !world2Loading && !world2Error) ||
+        (isPro30View && !pro30Loading && !pro30Error)) && (
         <>
           <div className="bg-gray-50 border-2 border-gray-200 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <span className="text-2xl">{isWorld2View ? '🔥' : '🧭'}</span>
+              <span className="text-2xl">{isPro30View ? '🏆' : isWorld2View ? '🔥' : '🧭'}</span>
               <div>
                 <p className="text-xs font-black uppercase tracking-wider text-gray-500">
-                  {isWorld2View ? WORLD2_INFO.title : WORLD1_INFO.title}: {doneCount} / {totalNodes} dars tugallandi
+                  {isPro30View ? PRO30_INFO.title : isWorld2View ? WORLD2_INFO.title : WORLD1_INFO.title}: {doneCount} / {totalNodes} bosqich tugallandi
                 </p>
                 <p className="text-[11px] font-bold text-gray-400">
-                  Darslar bosqichma-bosqich ochiladi • Har tugmada mavzudan random savollar tushadi
+                  {isPro30View
+                    ? 'Barcha bo‘limlar ochiq • To‘liq 30 savollik marafon yoki 10 tadan bo‘lib ishlang!'
+                    : 'Darslar bosqichma-bosqich ochiladi • Har tugmada mavzudan random savollar tushadi'}
                 </p>
               </div>
             </div>
@@ -276,7 +335,7 @@ export function LearningPathView({
             const theme = UNIT_NODE_THEMES[unit.color] || UNIT_NODE_THEMES.green;
             const unitCompletedCount = unit.lessons.filter(l => completedLessons.includes(l.id)).length;
             const firstIncompleteUnlockedIdx = unit.lessons.findIndex(
-              l => unlockedLessons.includes(l.id) && !completedLessons.includes(l.id)
+              l => (l.alwaysUnlocked || unlockedLessons.includes(l.id)) && !completedLessons.includes(l.id)
             );
 
             return (
@@ -297,7 +356,9 @@ export function LearningPathView({
                       <p className="text-xs sm:text-sm font-semibold opacity-90 mt-1 max-w-lg">{unit.desc}</p>
                     </div>
                     <div className="hidden sm:block text-5xl opacity-40 shrink-0">
-                      {isWorld2View
+                      {isPro30View
+                        ? "🏆"
+                        : isWorld2View
                         ? (uIdx === 0 ? "🧊" : uIdx === 1 ? "⬛" : uIdx === 2 ? "💎" : uIdx === 3 ? "🧩" : "➗")
                         : (uIdx === 0 ? "📐" : uIdx === 1 ? "⚖️" : uIdx === 2 ? "⚡" : uIdx === 3 ? "🧊" : uIdx === 4 ? "➕" : uIdx === 5 ? "✖️" : "🏆")}
                     </div>
@@ -308,7 +369,7 @@ export function LearningPathView({
                 <div className="flex flex-col items-center space-y-5">
                   {unit.lessons.map((lesson, lIdx) => {
                     const isCompleted = completedLessons.includes(lesson.id);
-                    const isUnlocked = unlockedLessons.includes(lesson.id) && !lesson.locked;
+                    const isUnlocked = (lesson.alwaysUnlocked || unlockedLessons.includes(lesson.id)) && !lesson.locked;
                     const isCurrent = lIdx === firstIncompleteUnlockedIdx;
                     const isChest = lesson.kind === "chest";
                     const sessionCount = lesson.sessionSize || 7;
@@ -377,8 +438,8 @@ export function LearningPathView({
             );
           })}
 
-          {/* Bottom Progression Gate Card (hides total number of stages) */}
-          {!isWorld2View && onSelectWorld && (
+          {/* Bottom Progression Gate Card (only on Algebra Asoslari stage) */}
+          {activeWorld === 1 && onSelectWorld && (
             <div className="bg-gradient-to-br from-purple-50 via-white to-amber-50 border-2 border-purple-300 rounded-3xl p-6 text-center space-y-4 shadow-sm">
               <div className="text-4xl">{world2Unlocked ? '🔥' : '🏰'}</div>
               <div>

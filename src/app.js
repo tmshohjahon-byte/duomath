@@ -34,6 +34,10 @@ export function App() {
   const [world2Loading, setWorld2Loading] = useState(false);
   const [world2Error, setWorld2Error] = useState('');
 
+  const [pro30Units, setPro30Units] = useState(() => WorldService.getLoadedPro30Units() || []);
+  const [pro30Loading, setPro30Loading] = useState(false);
+  const [pro30Error, setPro30Error] = useState('');
+
   const [promotedTrophy, setPromotedTrophy] = useState(null);
 
   const [activeTab, setActiveTab] = useState("learn"); // learn, glossary, ranking, trophies, review
@@ -46,7 +50,8 @@ export function App() {
   const world2Unlocked = WorldService.isWorld2Unlocked(profile);
   const world1Stats = useMemo(() => WorldService.getWorld1Stats(allUnitsRegistry, profile), [profile]);
   const world2Stats = useMemo(() => WorldService.getWorld2Stats(world2Units, profile), [world2Units, profile]);
-  const allLoadedUnits = useMemo(() => [...allUnitsRegistry, ...world2Units], [world2Units]);
+  const pro30Stats = useMemo(() => WorldService.getPro30Stats(pro30Units, profile), [pro30Units, profile]);
+  const allLoadedUnits = useMemo(() => [...allUnitsRegistry, ...world2Units, ...pro30Units], [world2Units, pro30Units]);
 
   const ensureWorld2Loaded = useCallback(async () => {
     const cached = WorldService.getLoadedWorld2Units();
@@ -69,12 +74,35 @@ export function App() {
     }
   }, []);
 
+  const ensurePro30Loaded = useCallback(async () => {
+    const cached = WorldService.getLoadedPro30Units();
+    if (cached && cached.length > 0) {
+      setPro30Units(cached);
+      setPro30Error('');
+      return cached;
+    }
+    setPro30Loading(true);
+    setPro30Error('');
+    try {
+      const units = await WorldService.loadPro30Units();
+      setPro30Units(units);
+      return units;
+    } catch (err) {
+      setPro30Error(err?.message || "Pro testlar yuklanmadi.");
+      return [];
+    } finally {
+      setPro30Loading(false);
+    }
+  }, []);
+
   const handleSelectWorld = useCallback((targetWorld) => {
     setActiveWorld(targetWorld);
     if (targetWorld === 2 && WorldService.isWorld2Unlocked(profileRef.current)) {
       ensureWorld2Loaded();
+    } else if (targetWorld === 3) {
+      ensurePro30Loaded();
     }
-  }, [ensureWorld2Loaded]);
+  }, [ensureWorld2Loaded, ensurePro30Loaded]);
 
   const leaderboard = useMemo(
     () => RivalService.mergeLeaderboard(realLeaderboard, profile, rivalSettings),
@@ -155,13 +183,16 @@ export function App() {
     return () => clearInterval(tickTimer);
   }, [profile?.id, rivalSettings.enabled]);
 
-  // Load World 2 silently ONLY if already unlocked (for Glossary/Review) or if user has World 2 mistakes
+  // Load World 2 or Pro 30 silently ONLY if unlocked or if user has mistakes from those modules
   useEffect(() => {
     if (!profile?.id) return;
     if (WorldService.isWorld2Unlocked(profile) || WorldService.hasWorld2Mistakes(profile)) {
       ensureWorld2Loaded();
     }
-  }, [profile?.id, world2Unlocked, ensureWorld2Loaded]);
+    if (WorldService.hasPro30Mistakes(profile)) {
+      ensurePro30Loaded();
+    }
+  }, [profile?.id, world2Unlocked, ensureWorld2Loaded, ensurePro30Loaded]);
 
   useEffect(() => {
     if (!profile || activeTab !== "ranking") return;
@@ -197,14 +228,17 @@ export function App() {
       newUnlocked = [...new Set([...newUnlocked, 'w2-unlock', WORLD2_INFO.firstLessonId])];
       ensureWorld2Loaded();
     } else {
-      const inWorld2 = world2Units.some(u => (u.lessons || []).some(l => l.id === lessonId));
-      const nextLessonId = LessonService.getNextLessonId(
-        inWorld2 ? world2Units : allUnitsRegistry,
-        lessonId,
-        latest.unlockedLessons
-      );
-      if (nextLessonId) {
-        newUnlocked = [...new Set([...newUnlocked, nextLessonId])];
+      const inPro30 = pro30Units.some(u => (u.lessons || []).some(l => l.id === lessonId));
+      if (!inPro30) {
+        const inWorld2 = world2Units.some(u => (u.lessons || []).some(l => l.id === lessonId));
+        const nextLessonId = LessonService.getNextLessonId(
+          inWorld2 ? world2Units : allUnitsRegistry,
+          lessonId,
+          latest.unlockedLessons
+        );
+        if (nextLessonId) {
+          newUnlocked = [...new Set([...newUnlocked, nextLessonId])];
+        }
       }
     }
 
@@ -792,7 +826,7 @@ export function App() {
         <div className="flex-1 px-4 md:px-8 py-6 max-w-4xl mx-auto w-full">
           {activeTab === "learn" && (
             <LearningPathView
-              units={activeWorld === 2 ? world2Units : allUnitsRegistry}
+              units={activeWorld === 3 ? pro30Units : activeWorld === 2 ? world2Units : allUnitsRegistry}
               unlockedLessons={profile.unlockedLessons || ["1-1"]}
               completedLessons={profile.completedLessons || []}
               onStartLesson={startLessonSession}
@@ -800,9 +834,12 @@ export function App() {
               onSelectWorld={handleSelectWorld}
               world1Stats={world1Stats}
               world2Stats={world2Stats}
+              pro30Stats={pro30Stats}
               world2Unlocked={world2Unlocked}
               world2Loading={world2Loading}
               world2Error={world2Error}
+              pro30Loading={pro30Loading}
+              pro30Error={pro30Error}
               onStartGateExam={() => startWorld1ExamSession('gate')}
               onStartJumpExam={() => startWorld1ExamSession('jump')}
             />
