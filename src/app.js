@@ -62,7 +62,7 @@ export function App() {
       setWorld2Units(units);
       return units;
     } catch (err) {
-      setWorld2Error(err?.message || "2-Dunyo yuklanmadi.");
+      setWorld2Error(err?.message || "Yangi bo‘lim yuklanmadi.");
       return [];
     } finally {
       setWorld2Loading(false);
@@ -392,7 +392,7 @@ export function App() {
     const latest = profileRef.current;
     if (!latest) return;
     if (mode === 'gate' && !WorldService.getWorld1Stats(allUnitsRegistry, latest).allLessonsDone) {
-      alert("Yakuniy sinovni topshirish uchun avval 1-Dunyodagi barcha 45 ta darsni tugating (yoki 10/10 Sakrash Testini tanlang).");
+      alert("Yakuniy sinovni topshirish uchun avval Algebra Asoslari bo‘limidagi barcha 45 ta darsni tugating (yoki 10/10 Sakrash Testini tanlang).");
       return;
     }
 

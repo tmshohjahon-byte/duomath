@@ -71,7 +71,7 @@ export function LearningPathView({
               </span>
             </div>
             <h3 className="font-black text-base text-gray-800 mt-2">
-              🌍 {WORLD1_INFO.title}
+              🌱 {WORLD1_INFO.title}
             </h3>
             <p className="text-[11px] font-bold text-gray-500 mt-0.5">
               {WORLD1_INFO.subtitle}
@@ -100,20 +100,30 @@ export function LearningPathView({
               <span className={`text-xs font-black ${world2Unlocked ? 'text-purple-700' : 'text-amber-700'}`}>
                 {world2Unlocked
                   ? `🔓 ${world2Stats.doneCount} / ${world2Stats.totalCount} dars`
-                  : '🔒 Qulflangan'}
+                  : '🔒 Yopiq'}
               </span>
             </div>
             <h3 className="font-black text-base text-gray-800 mt-2">
-              {world2Unlocked ? '🚀' : '🔒'} {WORLD2_INFO.title}
+              {world2Unlocked ? '🔥' : '🔒'} {WORLD2_INFO.title}
             </h3>
             <p className="text-[11px] font-bold text-gray-500 mt-0.5">
               {WORLD2_INFO.subtitle}
             </p>
           </button>
+
+          <div className="sm:col-span-2 px-3.5 py-2 rounded-xl border border-dashed border-gray-300 bg-gray-50/70 flex items-center justify-between gap-2 text-[11px] font-bold text-gray-500">
+            <span className="flex items-center gap-1.5">
+              <span>🌌</span>
+              <span>Keyingi SAT bo‘limlari (Funksiyalar, Tengsizliklar, Geometriya) muntazam qo‘shilib boradi</span>
+            </span>
+            <span className="shrink-0 text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-gray-200 text-gray-500">
+              Tez kunda
+            </span>
+          </div>
         </div>
       )}
 
-      {/* World 2 Locked Gate Portal */}
+      {/* Locked Next Stage Gate Portal */}
       {isWorld2View && !world2Unlocked && (
         <div className="bg-gradient-to-br from-purple-50 via-white to-amber-50 border-2 border-purple-200 rounded-3xl p-6 sm:p-8 shadow-md space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center gap-4">
@@ -122,13 +132,13 @@ export function LearningPathView({
             </div>
             <div>
               <span className="inline-block text-[10px] font-black uppercase tracking-widest bg-purple-600 text-white px-2.5 py-0.5 rounded-full mb-1">
-                2-Dunyo Darvozasi • Matematika Part 2
+                Keyingi Daraja • {WORLD2_INFO.title}
               </span>
               <h2 className="text-2xl sm:text-3xl font-black text-gray-800">
-                2-Dunyoni Ochish Uchun Sinovdan O‘ting!
+                «{WORLD2_INFO.title}» Bo‘limini Ochish Uchun Sinovdan O‘ting!
               </h2>
               <p className="text-xs sm:text-sm font-bold text-gray-600 mt-1">
-                2-Dunyoda sizni Part 2 kitobining eng muhim 5 ta Unit (30 dars, 300 ta test) kutmoqda. Uni ochishning 2 ta yo‘li bor:
+                Bu bo‘limda sizni chuqurlashtirilgan 5 ta Unit (30 dars, 300 ta test) kutmoqda. Uni ochishning 2 ta yo‘li bor:
               </p>
             </div>
           </div>
@@ -153,11 +163,11 @@ export function LearningPathView({
                   45 ta dars + Yakuniy Sinov
                 </h3>
                 <p className="text-xs font-bold text-gray-500 mt-1">
-                  1-Dunyodagi barcha 45 ta darsni tugatib, yakuniy imtihondan kamida 8/10 oling (o‘ta olmasangiz qayta topshirish mumkin).
+                  «{WORLD1_INFO.title}» dagi barcha 45 ta darsni tugatib, yakuniy imtihondan kamida 8/10 oling (o‘ta olmasangiz qayta topshirish mumkin).
                 </p>
                 <div className="mt-3">
                   <div className="flex justify-between text-[11px] font-black text-gray-500 mb-1">
-                    <span>1-Dunyo jarayoni</span>
+                    <span>{WORLD1_INFO.title} jarayoni</span>
                     <span>{world1Stats.doneCount} / {world1Stats.totalCount}</span>
                   </div>
                   <div className="w-full h-2.5 bg-gray-100 rounded-full overflow-hidden">
@@ -185,7 +195,7 @@ export function LearningPathView({
                   onClick={() => onSelectWorld(1)}
                   className="w-full py-3 px-4 rounded-2xl bg-green-50 hover:bg-green-100 text-[#15803d] border-2 border-[#86efac] font-black text-xs sm:text-sm transition"
                 >
-                  🗺️ 1-Dunyoga qaytish ({world1Stats.remainingCount} dars qoldi)
+                  🗺️ {WORLD1_INFO.title} ga qaytish ({world1Stats.remainingCount} dars qoldi)
                 </button>
               )}
             </div>
@@ -200,7 +210,7 @@ export function LearningPathView({
                   ⚡ 10/10 Test Bilan Sakrash
                 </h3>
                 <p className="text-xs font-bold text-gray-500 mt-1">
-                  Agar 1-Dunyo mavzularini allaqachon yaxshi bilsangiz, 7 ta Unitdan aralash 10 ta savol yeching.{' '}
+                  Agar «{WORLD1_INFO.title}» mavzularini allaqachon yaxshi bilsangiz, 7 ta Unitdan aralash 10 ta savol yeching.{' '}
                   <span className="text-purple-700 font-black">Qat’iy shart: 10/10 (0 ta xato)!</span>
                 </p>
               </div>
@@ -219,13 +229,13 @@ export function LearningPathView({
         </div>
       )}
 
-      {/* World 2 Dynamic Loading / Error State */}
+      {/* Dynamic Loading / Error State */}
       {isWorld2View && world2Unlocked && world2Loading && (
         <div className="bg-white border-2 border-purple-200 rounded-3xl p-10 text-center space-y-3 shadow-sm">
           <div className="w-12 h-12 mx-auto rounded-2xl bg-[#7c3aed] text-white font-black text-2xl flex items-center justify-center animate-bounce">
-            🚀
+            🔥
           </div>
-          <p className="font-black text-lg text-gray-800">2-Dunyo (300 ta masala) yuklanmoqda...</p>
+          <p className="font-black text-lg text-gray-800">{WORLD2_INFO.title} (300 ta masala) yuklanmoqda...</p>
           <p className="text-xs font-bold text-gray-400">
             Alohida fayl faqat siz kirganingizda yuklanadi — bu sayt tezligini saqlab qoladi!
           </p>
@@ -245,15 +255,15 @@ export function LearningPathView({
         </div>
       )}
 
-      {/* Active World Progress Bar & Learning Units */}
+      {/* Active Stage Progress Bar & Learning Units */}
       {(!isWorld2View || (world2Unlocked && !world2Loading && !world2Error)) && (
         <>
           <div className="bg-gray-50 border-2 border-gray-200 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <span className="text-2xl">{isWorld2View ? '🚀' : '🧭'}</span>
+              <span className="text-2xl">{isWorld2View ? '🔥' : '🧭'}</span>
               <div>
                 <p className="text-xs font-black uppercase tracking-wider text-gray-500">
-                  {isWorld2View ? '2-Dunyo Yo‘lagi' : '1-Dunyo Yo‘lagi'}: {doneCount} / {totalNodes} dars tugallandi
+                  {isWorld2View ? WORLD2_INFO.title : WORLD1_INFO.title}: {doneCount} / {totalNodes} dars tugallandi
                 </p>
                 <p className="text-[11px] font-bold text-gray-400">
                   Darslar bosqichma-bosqich ochiladi • Har tugmada mavzudan random savollar tushadi
@@ -367,22 +377,22 @@ export function LearningPathView({
             );
           })}
 
-          {/* World 1 Bottom Finish Gate Card */}
+          {/* Bottom Progression Gate Card (hides total number of stages) */}
           {!isWorld2View && onSelectWorld && (
             <div className="bg-gradient-to-br from-purple-50 via-white to-amber-50 border-2 border-purple-300 rounded-3xl p-6 text-center space-y-4 shadow-sm">
-              <div className="text-4xl">{world2Unlocked ? '🚀' : '🏰'}</div>
+              <div className="text-4xl">{world2Unlocked ? '🔥' : '🏰'}</div>
               <div>
                 <h3 className="text-xl sm:text-2xl font-black text-gray-800">
                   {world2Unlocked
-                    ? "2-Dunyo (Matematika Part 2) Ochiq!"
-                    : "1-Dunyo Darvozasi → 2-Dunyoga O‘tish"}
+                    ? `«${WORLD2_INFO.title}» Bo‘limi Ochiq!`
+                    : `Keyingi Daraja → ${WORLD2_INFO.title}`}
                 </h3>
                 <p className="text-xs sm:text-sm font-bold text-gray-500 max-w-lg mx-auto mt-1">
                   {world2Unlocked
-                    ? "Siz 2-Dunyoni muvaffaqiyatli ochgansiz. Part 2 mavzulari va 300 ta testga o‘tishingiz mumkin!"
+                    ? `Siz «${WORLD2_INFO.title}» bo‘limini ochgansiz — kublar, kvadratlar ayirmasi va kasrlar bo‘yicha 300 ta testga o‘ting!`
                     : world1Stats.allLessonsDone
-                    ? "Barcha 45 ta dars tugadi! Endi Yakuniy Sinovdan kamida 8/10 olib 2-Dunyoni oching!"
-                    : `Barcha 45 ta darsni tugating (yana ${world1Stats.remainingCount} ta qoldi) yoki mavzularni bilsangiz 10/10 Sakrash Testi bilan 2-Dunyoni darhol oching!`}
+                    ? `Barcha 45 ta dars tugadi! Endi Yakuniy Sinovdan kamida 8/10 olib «${WORLD2_INFO.title}» bo‘limini oching!`
+                    : `Barcha 45 ta darsni tugating (yana ${world1Stats.remainingCount} ta qoldi) yoki mavzularni bilsangiz 10/10 Sakrash Testi bilan keyingi bo‘limga o‘ting!`}
                 </p>
               </div>
               <div className="flex flex-wrap items-center justify-center gap-3">
@@ -392,7 +402,7 @@ export function LearningPathView({
                     onClick={() => onSelectWorld(2)}
                     className="px-6 py-3 rounded-2xl bg-[#7c3aed] hover:bg-[#6d28d9] text-white font-black text-sm uppercase tracking-wider shadow-[0_4px_0_#5b21b6] active:translate-y-1 active:shadow-none transition"
                   >
-                    🚀 2-Dunyoga O‘tish
+                    🔥 «{WORLD2_INFO.title}» ga O‘tish
                   </button>
                 ) : (
                   <>
@@ -402,7 +412,7 @@ export function LearningPathView({
                         onClick={onStartGateExam}
                         className="px-5 py-3 rounded-2xl bg-[#58cc02] hover:bg-[#61e002] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-[0_4px_0_#46a302] active:translate-y-1 active:shadow-none transition"
                       >
-                        🏆 1-Dunyo Yakuniy Sinovi (8/10)
+                        🏆 Yakuniy Sinov (8/10)
                       </button>
                     )}
                     {onStartJumpExam && (

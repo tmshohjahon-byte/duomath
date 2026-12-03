@@ -341,8 +341,8 @@ export function LessonModal({
         </h2>
         <p className="text-gray-600 font-bold max-w-md mb-6">
           {isJumpFail
-            ? `Sakrash imtihonida 2-Dunyoni ochish uchun 10 ta savolning barchasini (10/10 — 0 xato) to‘g‘ri yechish shart. Siz ${examFailed.correct} ta to‘g‘ri javobdan keyin xato qildingiz.`
-            : `2-Dunyoni ochish uchun kamida ${examFailed.required}/${examFailed.total} to‘g‘ri javob kerak. Sizning natijangiz: ${examFailed.correct}/${examFailed.total}. Avvalgi darslarni takrorlab yana urinib ko‘ring!`}
+            ? `Sakrash imtihonida keyingi bo‘limni ochish uchun 10 ta savolning barchasini (10/10 — 0 xato) to‘g‘ri yechish shart. Siz ${examFailed.correct} ta to‘g‘ri javobdan keyin xato qildingiz.`
+            : `Keyingi bo‘limni ochish uchun kamida ${examFailed.required}/${examFailed.total} to‘g‘ri javob kerak. Sizning natijangiz: ${examFailed.correct}/${examFailed.total}. Avvalgi darslarni takrorlab yana urinib ko‘ring!`}
         </p>
 
         <div className="bg-gray-50 border-2 border-gray-200 rounded-2xl px-6 py-4 mb-6 flex items-center gap-6">
@@ -368,7 +368,7 @@ export function LessonModal({
             </Button3D>
           )}
           <Button3D variant="outline" size="lg" onClick={onClose}>
-            🗺️ 1-Dunyo darslariga qaytish
+            🗺️ Darslarga qaytish
           </Button3D>
         </div>
       </div>
@@ -383,18 +383,18 @@ export function LessonModal({
     return (
       <div className="fixed inset-0 bg-white z-50 flex flex-col items-center justify-center p-6 text-center animate-fade-in">
         <div className="w-24 h-24 rounded-full bg-[#ffc800] text-white text-5xl flex items-center justify-center mb-6 shadow-[0_6px_0_#e6a800]">
-          {unlockedNewWorld ? "🚀" : "🏆"}
+          {unlockedNewWorld ? "🔥" : "🏆"}
         </div>
         <h2 className="text-3xl font-black text-[#58cc02] mb-2">
           {unlockedNewWorld
-            ? "Tabriklaymiz! 2-Dunyo Ochildi!"
+            ? "Tabriklaymiz! Yangi Bo‘lim Ochildi!"
             : isReviewMode
             ? "Review Yakunlandi!"
             : "Dars Yakunlandi!"}
         </h2>
         <p className="text-gray-500 font-bold mb-2">
           {unlockedNewWorld
-            ? "Siz 1-Dunyo sinovini muvaffaqiyatli topshirdingiz! Endi Matematika Part 2 (2-Dunyo) siz uchun to‘liq ochiq."
+            ? "Siz sinovdan muvaffaqiyatli o‘tdingiz! Endi «Chuqur Algebra & SAT Pro» bo‘limi siz uchun to‘liq ochiq."
             : isReviewMode
             ? `Ajoyib! Siz ${initialTotal} ta xato savolni qayta ishlab tozaladingiz.`
             : `Siz ${lesson.title} darsidagi ${initialTotal} ta mashqni bajardingiz!`}
@@ -481,7 +481,7 @@ export function LessonModal({
         <div className="w-full max-w-sm space-y-3">
           {unlockedNewWorld && onOpenWorld2 && (
             <Button3D variant="green" size="lg" onClick={onOpenWorld2}>
-              🚀 2-Dunyoga (Part 2) O‘tish
+              🔥 «Chuqur Algebra & SAT Pro» ga O‘tish
             </Button3D>
           )}
           {!unlockedNewWorld && onPlayAnotherRound && (

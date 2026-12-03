@@ -6,17 +6,17 @@ let world2LoadPromise = null;
 
 export const WORLD1_INFO = {
   id: 1,
-  badge: '1-DUNYO',
-  title: 'Matematika Part 1',
-  subtitle: 'Algebra Asoslari & Boshlang‘ich Ko‘paytirish',
+  badge: 'ASOSIY BO‘LIM',
+  title: 'Algebra Asoslari',
+  subtitle: 'Qavslar, tenglamalar, darajalar va ko‘phadlar',
   totalLessons: 45
 };
 
 export const WORLD2_INFO = {
   id: 2,
-  badge: '2-DUNYO',
-  title: 'Matematika Part 2',
-  subtitle: 'Kublar, Kvadratlar Ayirmasi, Chuqur Ajratish & Kasrlar',
+  badge: 'ILG‘OR BO‘LIM',
+  title: 'Chuqur Algebra & SAT Pro',
+  subtitle: 'Kublar, kvadratlar ayirmasi, guruhlash va kasrlar',
   totalLessons: 30,
   firstLessonId: '8-1',
   unitsPreview: [
@@ -100,7 +100,7 @@ export const WorldService = {
 
         const timer = setTimeout(() => {
           world2LoadPromise = null;
-          reject(new Error("2-Dunyo faylini yuklash vaqti tugadi. Internetni tekshirib qayta urining."));
+          reject(new Error("Bo‘lim faylini yuklash vaqti tugadi. Internetni tekshirib qayta urining."));
         }, 15000);
 
         script.onload = () => {
@@ -109,7 +109,7 @@ export const WorldService = {
             resolve(window.__DUOMATH_WORLD2_UNITS__);
           } else {
             world2LoadPromise = null;
-            reject(new Error("2-Dunyo ma’lumotlari topilmadi."));
+            reject(new Error("Bo‘lim ma’lumotlari topilmadi."));
           }
         };
 
@@ -117,7 +117,7 @@ export const WorldService = {
           clearTimeout(timer);
           world2LoadPromise = null;
           script.remove();
-          reject(new Error("2-Dunyo fayli (dist/world2.js) yuklanmadi. Qayta urinib ko‘ring."));
+          reject(new Error("Bo‘lim fayli (dist/world2.js) yuklanmadi. Qayta urinib ko‘ring."));
         };
 
         document.body.appendChild(script);
@@ -185,8 +185,8 @@ export const WorldService = {
     const lesson = {
       id: isJump ? 'w1-jump' : 'w1-gate',
       title: isJump
-        ? '2-Dunyoga Sakrash Testi (10/10)'
-        : '1-Dunyo Yakuniy Sinovi',
+        ? 'Tezkor Sakrash Testi (10/10)'
+        : 'Algebra Asoslari Yakuniy Sinovi',
       kind: 'chest',
       xp: isJump ? 80 : 100,
       gemsReward: isJump ? 50 : 60,
