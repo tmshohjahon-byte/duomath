@@ -177,7 +177,7 @@ export function LearningPathView({
 
   return (
     <div className="space-y-8 pb-16">
-      {/* Haftalik test, mashq va 150 savollik qo‘shimcha to‘plamlar */}
+      {/* Haftalik test, mashq va 300 savollik qo‘shimcha to‘plamlar */}
       {tests && <TestCenterView tests={tests} mode="algebra" />}
 
       {/* Stage & Pro Mode Switcher Banner */}
@@ -1630,7 +1630,7 @@ export function TestCenterView({ tests, mode = 'page' }) {
       badge={completed.count > 0 ? `${completed.count} savol` : 'BO‘SH'}
       onStart={completed.onStart}
       disabled={!completed.count || !completed.onStart}
-      startLabel={completed.count ? '▶️ Boshlash (20 savol)' : '🔒 Avval dars tugating'}
+      startLabel={completed.count ? `▶️ Boshlash (${Math.min(50, completed.count)} savol)` : '🔒 Avval dars tugating'}
       tone="blue"
     />
   );
@@ -1680,7 +1680,7 @@ export function TestCenterView({ tests, mode = 'page' }) {
           </div>
           {onOpenPrep && (
             <TestStartButton tone="blue" onClick={onOpenPrep}>
-              📝 Testga tayyorgarlik (200)
+              📝 Testga tayyorgarlik (500)
             </TestStartButton>
           )}
         </div>
@@ -1709,7 +1709,7 @@ export function TestCenterView({ tests, mode = 'page' }) {
         <div className="space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2 px-1">
             <h3 className="text-xs font-black uppercase tracking-wider text-gray-500">
-              📐 Qo‘shimcha algebra to‘plamlari (3 × 25)
+              📐 Qo‘shimcha algebra to‘plamlari (3 × 50)
             </h3>
             <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-gray-100 text-gray-500">
               MAJBURIY EMAS
@@ -1721,7 +1721,7 @@ export function TestCenterView({ tests, mode = 'page' }) {
         <div className="space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2 px-1">
             <h3 className="text-xs font-black uppercase tracking-wider text-gray-500">
-              📏 Qo‘shimcha geometriya to‘plamlari (3 × 25)
+              📏 Qo‘shimcha geometriya to‘plamlari (3 × 50)
             </h3>
             <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-gray-100 text-gray-500">
               MAJBURIY EMAS

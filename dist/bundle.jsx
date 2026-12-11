@@ -6130,8 +6130,8 @@ function buildBankLesson({
 
 // Test markazi uchun to‘plamlar:
 // - haftalik test: algebra va geometriya alohida (har biri 50 savol),
-// - 150 savollik qo‘shimcha (majburiy emas) to‘plamlar,
-// - «Testga tayyorgarlik» to‘plamlari,
+// - 300 savollik qo‘shimcha (majburiy emas) to‘plamlar (6 × 50),
+// - «Testga tayyorgarlik» to‘plamlari (10 × 50),
 // - xato qilingan mavzu bo‘yicha 25 savollik mashq,
 // - tugatilgan darslar savollaridan test.
 // Savollar ingliz tilida (testBank.js).
@@ -6164,25 +6164,25 @@ const QUARTER_TEST_INFO = {
 };
 
 const OPTIONAL_TEST_SETS = [
-  { id: 'alg-1', title: 'Qo‘shimcha to‘plam A1', section: 'algebra', count: 25 },
-  { id: 'alg-2', title: 'Qo‘shimcha to‘plam A2', section: 'algebra', count: 25 },
-  { id: 'alg-3', title: 'Qo‘shimcha to‘plam A3', section: 'algebra', count: 25 },
-  { id: 'geo-1', title: 'Qo‘shimcha to‘plam G1', section: 'geometry', count: 25 },
-  { id: 'geo-2', title: 'Qo‘shimcha to‘plam G2', section: 'geometry', count: 25 },
-  { id: 'geo-3', title: 'Qo‘shimcha to‘plam G3', section: 'geometry', count: 25 }
+  { id: 'alg-1', title: 'Qo‘shimcha to‘plam A1', section: 'algebra', count: 50 },
+  { id: 'alg-2', title: 'Qo‘shimcha to‘plam A2', section: 'algebra', count: 50 },
+  { id: 'alg-3', title: 'Qo‘shimcha to‘plam A3', section: 'algebra', count: 50 },
+  { id: 'geo-1', title: 'Qo‘shimcha to‘plam G1', section: 'geometry', count: 50 },
+  { id: 'geo-2', title: 'Qo‘shimcha to‘plam G2', section: 'geometry', count: 50 },
+  { id: 'geo-3', title: 'Qo‘shimcha to‘plam G3', section: 'geometry', count: 50 }
 ];
 
 const PREP_TEST_SETS = [
-  { id: 'alg-1', title: 'Algebra tayyorgarlik 1', section: 'algebra', count: 20 },
-  { id: 'alg-2', title: 'Algebra tayyorgarlik 2', section: 'algebra', count: 20 },
-  { id: 'alg-3', title: 'Algebra tayyorgarlik 3', section: 'algebra', count: 20 },
-  { id: 'alg-4', title: 'Algebra tayyorgarlik 4', section: 'algebra', count: 20 },
-  { id: 'alg-5', title: 'Algebra tayyorgarlik 5', section: 'algebra', count: 20 },
-  { id: 'geo-1', title: 'Geometriya tayyorgarlik 1', section: 'geometry', count: 20 },
-  { id: 'geo-2', title: 'Geometriya tayyorgarlik 2', section: 'geometry', count: 20 },
-  { id: 'geo-3', title: 'Geometriya tayyorgarlik 3', section: 'geometry', count: 20 },
-  { id: 'geo-4', title: 'Geometriya tayyorgarlik 4', section: 'geometry', count: 20 },
-  { id: 'geo-5', title: 'Geometriya tayyorgarlik 5', section: 'geometry', count: 20 }
+  { id: 'alg-1', title: 'Algebra tayyorgarlik 1', section: 'algebra', count: 50 },
+  { id: 'alg-2', title: 'Algebra tayyorgarlik 2', section: 'algebra', count: 50 },
+  { id: 'alg-3', title: 'Algebra tayyorgarlik 3', section: 'algebra', count: 50 },
+  { id: 'alg-4', title: 'Algebra tayyorgarlik 4', section: 'algebra', count: 50 },
+  { id: 'alg-5', title: 'Algebra tayyorgarlik 5', section: 'algebra', count: 50 },
+  { id: 'geo-1', title: 'Geometriya tayyorgarlik 1', section: 'geometry', count: 50 },
+  { id: 'geo-2', title: 'Geometriya tayyorgarlik 2', section: 'geometry', count: 50 },
+  { id: 'geo-3', title: 'Geometriya tayyorgarlik 3', section: 'geometry', count: 50 },
+  { id: 'geo-4', title: 'Geometriya tayyorgarlik 4', section: 'geometry', count: 50 },
+  { id: 'geo-5', title: 'Geometriya tayyorgarlik 5', section: 'geometry', count: 50 }
 ];
 
 function buildWeeklyTestLesson(section = 'algebra', seed = Date.now()) {
@@ -6242,7 +6242,7 @@ function buildPracticeLesson(topicId, seed = Date.now(), count = 25) {
   });
 }
 
-// Tugatilgan darslar savollaridan test (eng ko‘pi 20 savol).
+// Tugatilgan darslar savollaridan test (eng ko‘pi 50 savol).
 function buildCompletedLessonsTest(units = [], completedLessons = [], seed = Date.now()) {
   const done = new Set(completedLessons || []);
   const pool = [];
@@ -6268,7 +6268,7 @@ function buildCompletedLessonsTest(units = [], completedLessons = [], seed = Dat
     const j = Math.floor(rng() * (i + 1));
     [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
   }
-  const picked = shuffled.slice(0, Math.min(20, shuffled.length));
+  const picked = shuffled.slice(0, Math.min(50, shuffled.length));
 
   return {
     id: 'g9-completed',
@@ -10350,7 +10350,7 @@ function LearningPathView({
 
   return (
     <div className="space-y-8 pb-16">
-      {/* Haftalik test, mashq va 150 savollik qo‘shimcha to‘plamlar */}
+      {/* Haftalik test, mashq va 300 savollik qo‘shimcha to‘plamlar */}
       {tests && <TestCenterView tests={tests} mode="algebra" />}
 
       {/* Stage & Pro Mode Switcher Banner */}
@@ -11803,7 +11803,7 @@ function TestCenterView({ tests, mode = 'page' }) {
       badge={completed.count > 0 ? `${completed.count} savol` : 'BO‘SH'}
       onStart={completed.onStart}
       disabled={!completed.count || !completed.onStart}
-      startLabel={completed.count ? '▶️ Boshlash (20 savol)' : '🔒 Avval dars tugating'}
+      startLabel={completed.count ? `▶️ Boshlash (${Math.min(50, completed.count)} savol)` : '🔒 Avval dars tugating'}
       tone="blue"
     />
   );
@@ -11853,7 +11853,7 @@ function TestCenterView({ tests, mode = 'page' }) {
           </div>
           {onOpenPrep && (
             <TestStartButton tone="blue" onClick={onOpenPrep}>
-              📝 Testga tayyorgarlik (200)
+              📝 Testga tayyorgarlik (500)
             </TestStartButton>
           )}
         </div>
@@ -11882,7 +11882,7 @@ function TestCenterView({ tests, mode = 'page' }) {
         <div className="space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2 px-1">
             <h3 className="text-xs font-black uppercase tracking-wider text-gray-500">
-              📐 Qo‘shimcha algebra to‘plamlari (3 × 25)
+              📐 Qo‘shimcha algebra to‘plamlari (3 × 50)
             </h3>
             <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-gray-100 text-gray-500">
               MAJBURIY EMAS
@@ -11894,7 +11894,7 @@ function TestCenterView({ tests, mode = 'page' }) {
         <div className="space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2 px-1">
             <h3 className="text-xs font-black uppercase tracking-wider text-gray-500">
-              📏 Qo‘shimcha geometriya to‘plamlari (3 × 25)
+              📏 Qo‘shimcha geometriya to‘plamlari (3 × 50)
             </h3>
             <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-gray-100 text-gray-500">
               MAJBURIY EMAS
@@ -12766,7 +12766,7 @@ function App() {
   const currentTrophyObj = getCurrentTrophyForGems(gems);
   const unlockedTrophiesCount = getUnlockedTrophiesCount(gems);
 
-  // Test markazi: haftalik test, xato mavzusi mashqi, 150 va 200 savollik to‘plamlar.
+  // Test markazi: haftalik test, xato mavzusi mashqi, 300 va 500 savollik to‘plamlar.
   const testUnits = [...allUnitsRegistry, ...world2Units, ...pro30Units];
   const completedTestPool = countCompletedLessonQuestions(testUnits, profile.completedLessons || []);
   const englishCompletedPool = countCompletedLessonQuestions(englishA2Units, profile.completedLessons || []);
@@ -12792,7 +12792,7 @@ function App() {
     },
     completed: {
       title: 'Tugatgan darslarimdan test',
-      subtitle: 'Siz yechgan darslar savollaridan 20 tasi',
+      subtitle: 'Siz yechgan darslar savollaridan 50 tasi',
       note:
         completedTestPool > 0
           ? `Hovuzda ${completedTestPool} ta savol bor`
@@ -12859,7 +12859,7 @@ function App() {
             .filter(Boolean),
           completed: {
             title: 'Tugatgan darslarimdan test',
-            subtitle: 'O‘zingiz yechgan ingliz tili darslaridan 20 tasi',
+            subtitle: 'O‘zingiz yechgan ingliz tili darslaridan 50 tasi',
             note:
               englishCompletedPool > 0
                 ? `Hovuzda ${englishCompletedPool} ta savol bor`

@@ -3,8 +3,8 @@ import { buildBankLesson, getBankTopic, bankTopicIds, makeRng } from './testBank
 
 // Test markazi uchun to‘plamlar:
 // - haftalik test: algebra va geometriya alohida (har biri 50 savol),
-// - 150 savollik qo‘shimcha (majburiy emas) to‘plamlar,
-// - «Testga tayyorgarlik» to‘plamlari,
+// - 300 savollik qo‘shimcha (majburiy emas) to‘plamlar (6 × 50),
+// - «Testga tayyorgarlik» to‘plamlari (10 × 50),
 // - xato qilingan mavzu bo‘yicha 25 savollik mashq,
 // - tugatilgan darslar savollaridan test.
 // Savollar ingliz tilida (testBank.js).
@@ -37,25 +37,25 @@ export const QUARTER_TEST_INFO = {
 };
 
 export const OPTIONAL_TEST_SETS = [
-  { id: 'alg-1', title: 'Qo‘shimcha to‘plam A1', section: 'algebra', count: 25 },
-  { id: 'alg-2', title: 'Qo‘shimcha to‘plam A2', section: 'algebra', count: 25 },
-  { id: 'alg-3', title: 'Qo‘shimcha to‘plam A3', section: 'algebra', count: 25 },
-  { id: 'geo-1', title: 'Qo‘shimcha to‘plam G1', section: 'geometry', count: 25 },
-  { id: 'geo-2', title: 'Qo‘shimcha to‘plam G2', section: 'geometry', count: 25 },
-  { id: 'geo-3', title: 'Qo‘shimcha to‘plam G3', section: 'geometry', count: 25 }
+  { id: 'alg-1', title: 'Qo‘shimcha to‘plam A1', section: 'algebra', count: 50 },
+  { id: 'alg-2', title: 'Qo‘shimcha to‘plam A2', section: 'algebra', count: 50 },
+  { id: 'alg-3', title: 'Qo‘shimcha to‘plam A3', section: 'algebra', count: 50 },
+  { id: 'geo-1', title: 'Qo‘shimcha to‘plam G1', section: 'geometry', count: 50 },
+  { id: 'geo-2', title: 'Qo‘shimcha to‘plam G2', section: 'geometry', count: 50 },
+  { id: 'geo-3', title: 'Qo‘shimcha to‘plam G3', section: 'geometry', count: 50 }
 ];
 
 export const PREP_TEST_SETS = [
-  { id: 'alg-1', title: 'Algebra tayyorgarlik 1', section: 'algebra', count: 20 },
-  { id: 'alg-2', title: 'Algebra tayyorgarlik 2', section: 'algebra', count: 20 },
-  { id: 'alg-3', title: 'Algebra tayyorgarlik 3', section: 'algebra', count: 20 },
-  { id: 'alg-4', title: 'Algebra tayyorgarlik 4', section: 'algebra', count: 20 },
-  { id: 'alg-5', title: 'Algebra tayyorgarlik 5', section: 'algebra', count: 20 },
-  { id: 'geo-1', title: 'Geometriya tayyorgarlik 1', section: 'geometry', count: 20 },
-  { id: 'geo-2', title: 'Geometriya tayyorgarlik 2', section: 'geometry', count: 20 },
-  { id: 'geo-3', title: 'Geometriya tayyorgarlik 3', section: 'geometry', count: 20 },
-  { id: 'geo-4', title: 'Geometriya tayyorgarlik 4', section: 'geometry', count: 20 },
-  { id: 'geo-5', title: 'Geometriya tayyorgarlik 5', section: 'geometry', count: 20 }
+  { id: 'alg-1', title: 'Algebra tayyorgarlik 1', section: 'algebra', count: 50 },
+  { id: 'alg-2', title: 'Algebra tayyorgarlik 2', section: 'algebra', count: 50 },
+  { id: 'alg-3', title: 'Algebra tayyorgarlik 3', section: 'algebra', count: 50 },
+  { id: 'alg-4', title: 'Algebra tayyorgarlik 4', section: 'algebra', count: 50 },
+  { id: 'alg-5', title: 'Algebra tayyorgarlik 5', section: 'algebra', count: 50 },
+  { id: 'geo-1', title: 'Geometriya tayyorgarlik 1', section: 'geometry', count: 50 },
+  { id: 'geo-2', title: 'Geometriya tayyorgarlik 2', section: 'geometry', count: 50 },
+  { id: 'geo-3', title: 'Geometriya tayyorgarlik 3', section: 'geometry', count: 50 },
+  { id: 'geo-4', title: 'Geometriya tayyorgarlik 4', section: 'geometry', count: 50 },
+  { id: 'geo-5', title: 'Geometriya tayyorgarlik 5', section: 'geometry', count: 50 }
 ];
 
 export function buildWeeklyTestLesson(section = 'algebra', seed = Date.now()) {
@@ -115,7 +115,7 @@ export function buildPracticeLesson(topicId, seed = Date.now(), count = 25) {
   });
 }
 
-// Tugatilgan darslar savollaridan test (eng ko‘pi 20 savol).
+// Tugatilgan darslar savollaridan test (eng ko‘pi 50 savol).
 export function buildCompletedLessonsTest(units = [], completedLessons = [], seed = Date.now()) {
   const done = new Set(completedLessons || []);
   const pool = [];
@@ -141,7 +141,7 @@ export function buildCompletedLessonsTest(units = [], completedLessons = [], see
     const j = Math.floor(rng() * (i + 1));
     [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
   }
-  const picked = shuffled.slice(0, Math.min(20, shuffled.length));
+  const picked = shuffled.slice(0, Math.min(50, shuffled.length));
 
   return {
     id: 'g9-completed',

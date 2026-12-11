@@ -834,7 +834,7 @@ export function App() {
   const currentTrophyObj = getCurrentTrophyForGems(gems);
   const unlockedTrophiesCount = getUnlockedTrophiesCount(gems);
 
-  // Test markazi: haftalik test, xato mavzusi mashqi, 150 va 200 savollik to‘plamlar.
+  // Test markazi: haftalik test, xato mavzusi mashqi, 300 va 500 savollik to‘plamlar.
   const testUnits = [...allUnitsRegistry, ...world2Units, ...pro30Units];
   const completedTestPool = countCompletedLessonQuestions(testUnits, profile.completedLessons || []);
   const englishCompletedPool = countCompletedLessonQuestions(englishA2Units, profile.completedLessons || []);
@@ -860,7 +860,7 @@ export function App() {
     },
     completed: {
       title: 'Tugatgan darslarimdan test',
-      subtitle: 'Siz yechgan darslar savollaridan 20 tasi',
+      subtitle: 'Siz yechgan darslar savollaridan 50 tasi',
       note:
         completedTestPool > 0
           ? `Hovuzda ${completedTestPool} ta savol bor`
@@ -927,7 +927,7 @@ export function App() {
             .filter(Boolean),
           completed: {
             title: 'Tugatgan darslarimdan test',
-            subtitle: 'O‘zingiz yechgan ingliz tili darslaridan 20 tasi',
+            subtitle: 'O‘zingiz yechgan ingliz tili darslaridan 50 tasi',
             note:
               englishCompletedPool > 0
                 ? `Hovuzda ${englishCompletedPool} ta savol bor`
