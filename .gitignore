@@ -1,7 +1,6 @@
 .env
 .env.local
 .env.*.local
-dist/env.js
 token.txt
 .github_token
 __pycache__/
