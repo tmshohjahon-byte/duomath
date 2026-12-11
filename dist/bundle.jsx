@@ -6241,6 +6241,55 @@ function buildCompletedLessonsTest(units = [], completedLessons = [], seed = Dat
   };
 }
 
+// Bitta bo‘lim (unit) savollaridan test: har fan uchun alohida.
+function buildUnitTestLesson(unit, seed = Date.now(), count = 10) {
+  if (!unit) return null;
+  const pool = [];
+  const seen = new Set();
+  (unit.lessons || []).forEach((lesson) => {
+    if (lesson.kind === 'theory') return;
+    (lesson.questions || []).forEach((q) => {
+      if (q.type !== EXERCISE_TYPES.SAT_MC) return;
+      if (seen.has(q.id)) return;
+      seen.add(q.id);
+      pool.push(q);
+    });
+  });
+  if (!pool.length) return null;
+
+  const rng = makeRng(seed);
+  const shuffled = [...pool];
+  for (let i = shuffled.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(rng() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  const picked = shuffled.slice(0, Math.min(count, shuffled.length));
+
+  return {
+    id: `unit_test_${unit.id}`,
+    title: `${unit.unitLabel || unit.title} testi`,
+    subtitle: `${picked.length} savol • test`,
+    kind: 'chest',
+    isTest: true,
+    forgiving: true,
+    sessionSize: picked.length,
+    xp: Math.max(20, picked.length * 2),
+    questions: picked
+  };
+}
+
+// Bo‘limda nechta test savoli bor.
+function countUnitTestQuestions(unit) {
+  const seen = new Set();
+  (unit?.lessons || []).forEach((lesson) => {
+    if (lesson.kind === 'theory') return;
+    (lesson.questions || []).forEach((q) => {
+      if (q.type === EXERCISE_TYPES.SAT_MC) seen.add(q.id);
+    });
+  });
+  return seen.size;
+}
+
 function countCompletedLessonQuestions(units = [], completedLessons = []) {
   const done = new Set(completedLessons || []);
   const seen = new Set();
@@ -11767,6 +11816,34 @@ function TestCenterView({ tests, mode = 'page' }) {
     />
   );
 
+  // Ingliz tili sahifasi: faqat ingliz tili testlari.
+  if (!isPage && tests.kind === 'english') {
+    return (
+      <div className="rounded-3xl border-2 border-[#84d8ff] bg-gradient-to-br from-[#eef9ff] via-white to-[#f0fdf4] p-5 sm:p-6 space-y-4 shadow-sm">
+        <div>
+          <span className="inline-block text-[10px] font-black uppercase tracking-widest bg-[#1cb0f6] text-white px-2.5 py-0.5 rounded-full mb-2">
+            🇬🇧 Ingliz tili
+          </span>
+          <h2 className="text-lg sm:text-2xl font-black text-gray-800">Ingliz tili testlari</h2>
+          <p className="text-[11px] sm:text-sm font-bold text-gray-500 mt-1">
+            Har bo‘lim uchun alohida test. Savollar ingliz tilida.
+          </p>
+        </div>
+
+        {(tests.unitTests || []).length > 0 && (
+          <div className="space-y-2">
+            <h3 className="text-xs font-black uppercase tracking-wider text-gray-500 px-1">
+              Bo‘lim testlari — har biri 10 savol
+            </h3>
+            <TestSetGrid sets={tests.unitTests} />
+          </div>
+        )}
+
+        {completedCard}
+      </div>
+    );
+  }
+
   if (!isPage) {
     return (
       <div className="rounded-3xl border-2 border-[#84d8ff] bg-gradient-to-br from-[#eef9ff] via-white to-[#f0fdf4] p-5 sm:p-6 space-y-4 shadow-sm">
@@ -12685,6 +12762,7 @@ function App() {
   // Test markazi: haftalik test, xato mavzusi mashqi, 150 va 200 savollik to‘plamlar.
   const testUnits = [...allUnitsRegistry, ...world2Units, ...pro30Units];
   const completedTestPool = countCompletedLessonQuestions(testUnits, profile.completedLessons || []);
+  const englishCompletedPool = countCompletedLessonQuestions(englishA2Units, profile.completedLessons || []);
   const startTest = (builder) => {
     const lesson = builder();
     if (lesson) startLessonSession(lesson);
@@ -12750,6 +12828,43 @@ function App() {
   const topicTests =
     activeSubject === 'math' && activeTopic === 'math-algebra' && activeWorld === 1
       ? testHub
+      : null;
+
+  // Ingliz tili sahifasi: faqat ingliz tili testlari (matematika testlari bu yerga kirmaydi).
+  const englishTests =
+    activeSubject === 'english'
+      ? {
+          kind: 'english',
+          unitTests: englishA2Units
+            .map((unit) => {
+              const count = countUnitTestQuestions(unit);
+              if (!count) return null;
+              return {
+                id: `en_test_${unit.id}`,
+                title: `${unit.unitLabel || unit.title} testi`,
+                subtitle: `${Math.min(count, 10)} savol • ingliz tilida`,
+                count,
+                onStart: () => startTest(() => buildUnitTestLesson(unit, Date.now()))
+              };
+            })
+            .filter(Boolean),
+          completed: {
+            title: 'Tugatgan darslarimdan test',
+            subtitle: 'O‘zingiz yechgan ingliz tili darslaridan 20 tasi',
+            note:
+              englishCompletedPool > 0
+                ? `Hovuzda ${englishCompletedPool} ta savol bor`
+                : 'Avval kamida bitta ingliz tili darsini tugating',
+            count: englishCompletedPool,
+            onStart:
+              englishCompletedPool > 0
+                ? () =>
+                    startTest(() =>
+                      buildCompletedLessonsTest(englishA2Units, profile.completedLessons || [], Date.now())
+                    )
+                : null
+          }
+        }
       : null;
 
   return (
@@ -13182,7 +13297,7 @@ function App() {
                     }
                   : null
               }
-              tests={topicTests}
+              tests={topicTests || englishTests}
             />
             </>
           )}

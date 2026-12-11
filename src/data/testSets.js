@@ -144,6 +144,55 @@ export function buildCompletedLessonsTest(units = [], completedLessons = [], see
   };
 }
 
+// Bitta bo‘lim (unit) savollaridan test: har fan uchun alohida.
+export function buildUnitTestLesson(unit, seed = Date.now(), count = 10) {
+  if (!unit) return null;
+  const pool = [];
+  const seen = new Set();
+  (unit.lessons || []).forEach((lesson) => {
+    if (lesson.kind === 'theory') return;
+    (lesson.questions || []).forEach((q) => {
+      if (q.type !== EXERCISE_TYPES.SAT_MC) return;
+      if (seen.has(q.id)) return;
+      seen.add(q.id);
+      pool.push(q);
+    });
+  });
+  if (!pool.length) return null;
+
+  const rng = makeRng(seed);
+  const shuffled = [...pool];
+  for (let i = shuffled.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(rng() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  const picked = shuffled.slice(0, Math.min(count, shuffled.length));
+
+  return {
+    id: `unit_test_${unit.id}`,
+    title: `${unit.unitLabel || unit.title} testi`,
+    subtitle: `${picked.length} savol • test`,
+    kind: 'chest',
+    isTest: true,
+    forgiving: true,
+    sessionSize: picked.length,
+    xp: Math.max(20, picked.length * 2),
+    questions: picked
+  };
+}
+
+// Bo‘limda nechta test savoli bor.
+export function countUnitTestQuestions(unit) {
+  const seen = new Set();
+  (unit?.lessons || []).forEach((lesson) => {
+    if (lesson.kind === 'theory') return;
+    (lesson.questions || []).forEach((q) => {
+      if (q.type === EXERCISE_TYPES.SAT_MC) seen.add(q.id);
+    });
+  });
+  return seen.size;
+}
+
 export function countCompletedLessonQuestions(units = [], completedLessons = []) {
   const done = new Set(completedLessons || []);
   const seen = new Set();

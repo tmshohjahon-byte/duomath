@@ -1698,6 +1698,34 @@ export function TestCenterView({ tests, mode = 'page' }) {
     />
   );
 
+  // Ingliz tili sahifasi: faqat ingliz tili testlari.
+  if (!isPage && tests.kind === 'english') {
+    return (
+      <div className="rounded-3xl border-2 border-[#84d8ff] bg-gradient-to-br from-[#eef9ff] via-white to-[#f0fdf4] p-5 sm:p-6 space-y-4 shadow-sm">
+        <div>
+          <span className="inline-block text-[10px] font-black uppercase tracking-widest bg-[#1cb0f6] text-white px-2.5 py-0.5 rounded-full mb-2">
+            🇬🇧 Ingliz tili
+          </span>
+          <h2 className="text-lg sm:text-2xl font-black text-gray-800">Ingliz tili testlari</h2>
+          <p className="text-[11px] sm:text-sm font-bold text-gray-500 mt-1">
+            Har bo‘lim uchun alohida test. Savollar ingliz tilida.
+          </p>
+        </div>
+
+        {(tests.unitTests || []).length > 0 && (
+          <div className="space-y-2">
+            <h3 className="text-xs font-black uppercase tracking-wider text-gray-500 px-1">
+              Bo‘lim testlari — har biri 10 savol
+            </h3>
+            <TestSetGrid sets={tests.unitTests} />
+          </div>
+        )}
+
+        {completedCard}
+      </div>
+    );
+  }
+
   if (!isPage) {
     return (
       <div className="rounded-3xl border-2 border-[#84d8ff] bg-gradient-to-br from-[#eef9ff] via-white to-[#f0fdf4] p-5 sm:p-6 space-y-4 shadow-sm">

@@ -25,7 +25,7 @@ import { LearningPathView, GlossaryView, LeaderboardView, ReviewView, SubjectTop
 import { TheoryModal } from './components/TheoryModal.js';
 import { GRADE9_TEST_LESSON, getGrade9TestStatus } from './data/grade9Test.js';
 import { getBankTopic } from './data/testBank.js';
-import { WEEKLY_TEST_INFO, QUARTER_TEST_INFO, OPTIONAL_TEST_SETS, PREP_TEST_SETS, buildWeeklyTestLesson, buildOptionalTestLesson, buildPrepTestLesson, buildPracticeLesson, buildCompletedLessonsTest, countCompletedLessonQuestions } from './data/testSets.js';
+import { WEEKLY_TEST_INFO, QUARTER_TEST_INFO, OPTIONAL_TEST_SETS, PREP_TEST_SETS, buildWeeklyTestLesson, buildOptionalTestLesson, buildPrepTestLesson, buildUnitTestLesson, countUnitTestQuestions, buildPracticeLesson, buildCompletedLessonsTest, countCompletedLessonQuestions } from './data/testSets.js';
 
 const grade9ResultKey = (userId) => `duomath:g9-exam-50:${userId}`;
 const missedTopicsKey = (userId) => `duomath:test-missed:${userId}`;
@@ -837,6 +837,7 @@ export function App() {
   // Test markazi: haftalik test, xato mavzusi mashqi, 150 va 200 savollik to‘plamlar.
   const testUnits = [...allUnitsRegistry, ...world2Units, ...pro30Units];
   const completedTestPool = countCompletedLessonQuestions(testUnits, profile.completedLessons || []);
+  const englishCompletedPool = countCompletedLessonQuestions(englishA2Units, profile.completedLessons || []);
   const startTest = (builder) => {
     const lesson = builder();
     if (lesson) startLessonSession(lesson);
@@ -902,6 +903,43 @@ export function App() {
   const topicTests =
     activeSubject === 'math' && activeTopic === 'math-algebra' && activeWorld === 1
       ? testHub
+      : null;
+
+  // Ingliz tili sahifasi: faqat ingliz tili testlari (matematika testlari bu yerga kirmaydi).
+  const englishTests =
+    activeSubject === 'english'
+      ? {
+          kind: 'english',
+          unitTests: englishA2Units
+            .map((unit) => {
+              const count = countUnitTestQuestions(unit);
+              if (!count) return null;
+              return {
+                id: `en_test_${unit.id}`,
+                title: `${unit.unitLabel || unit.title} testi`,
+                subtitle: `${Math.min(count, 10)} savol • ingliz tilida`,
+                count,
+                onStart: () => startTest(() => buildUnitTestLesson(unit, Date.now()))
+              };
+            })
+            .filter(Boolean),
+          completed: {
+            title: 'Tugatgan darslarimdan test',
+            subtitle: 'O‘zingiz yechgan ingliz tili darslaridan 20 tasi',
+            note:
+              englishCompletedPool > 0
+                ? `Hovuzda ${englishCompletedPool} ta savol bor`
+                : 'Avval kamida bitta ingliz tili darsini tugating',
+            count: englishCompletedPool,
+            onStart:
+              englishCompletedPool > 0
+                ? () =>
+                    startTest(() =>
+                      buildCompletedLessonsTest(englishA2Units, profile.completedLessons || [], Date.now())
+                    )
+                : null
+          }
+        }
       : null;
 
   return (
@@ -1334,7 +1372,7 @@ export function App() {
                     }
                   : null
               }
-              tests={topicTests}
+              tests={topicTests || englishTests}
             />
             </>
           )}
