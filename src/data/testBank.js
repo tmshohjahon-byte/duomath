@@ -412,13 +412,22 @@ export const BANK_TOPICS = [
     make(rng, uid) {
       const a = int(rng, 3, 12);
       const b = int(rng, a, 15);
-      const c = int(rng, b, a + b - 1);
-      const good = [a, b, c];
-      const correct = `${good[0]}, ${good[1]}, ${good[2]}`;
-      const bad = [...INVALID_TRIANGLES].sort(() => rng() - 0.5).slice(0, 3)
-        .map((t) => `${t[0]}, ${t[1]}, ${t[2]}`);
-      return mc(uid, 'Which three lengths can be the sides of a triangle?', null, correct, options(correct, bad),
-        `${good[0]} + ${good[1]} > ${good[2]}, so the triangle inequality holds.`);
+      const isGood = rng() < 0.5;
+      let c;
+      if (isGood) {
+        c = int(rng, b - a + 1, a + b - 1);
+      } else {
+        c = rng() < 0.5 ? int(rng, a + b, a + b + 6) : int(rng, 1, Math.max(1, b - a));
+      }
+      const correct = isGood ? 'Yes' : 'No';
+      const wrong = isGood
+        ? ['No', 'Only if two sides are equal', 'It depends on the angles']
+        : ['Yes', 'Only if two sides are equal', 'It depends on the angles'];
+      return mc(uid, `Can segments of ${a} cm, ${b} cm and ${c} cm form a triangle?`, null, correct,
+        options(correct, wrong),
+        isGood
+          ? `${b - a} < ${c} < ${a + b}, so the triangle inequality holds.`
+          : `The triangle inequality fails: ${a} + ${b} = ${a + b} and one side is ${c}.`);
     }
   },
   {
@@ -508,6 +517,269 @@ export const BANK_TOPICS = [
         deg(answer + 10),
         deg(180 - answer)
       ]), `${a} + ${b} = ${a + b} parts. 180° / ${a + b} = ${unit}°, so the answer is ${answer}°.`);
+    }
+  },
+  {
+    id: 'cube-sum',
+    label: 'Cube of a sum',
+    section: 'algebra',
+    make(rng, uid) {
+      const v = pick(rng, VARS);
+      const b = int(rng, 2, 6);
+      const correct = `${v}^{3} + ${3 * b}${v}^{2} + ${3 * b * b}${v} + ${b ** 3}`;
+      return mc(uid, 'Expand:', `(${v} + ${b})^{3}`, correct, options(correct, [
+        `${v}^{3} + ${b ** 3}`,
+        `${v}^{3} + ${3 * b}${v}^{2} + ${3 * b}${v} + ${b ** 3}`,
+        `${v}^{3} - ${3 * b}${v}^{2} + ${3 * b * b}${v} - ${b ** 3}`
+      ]), `(a + b)³ = a³ + 3a²b + 3ab² + b³.`);
+    }
+  },
+  {
+    id: 'sum-cubes',
+    label: 'Sum of cubes',
+    section: 'algebra',
+    make(rng, uid) {
+      const v = pick(rng, VARS);
+      const b = int(rng, 2, 6);
+      const correct = `(${v} + ${b})(${v}^{2} - ${b}${v} + ${b * b})`;
+      return mc(uid, 'Factor completely:', `${v}^{3} + ${b ** 3}`, correct, options(correct, [
+        `(${v} + ${b})(${v}^{2} + ${b}${v} + ${b * b})`,
+        `(${v} + ${b})^{3}`,
+        `(${v} - ${b})(${v}^{2} + ${b}${v} + ${b * b})`
+      ]), `a³ + b³ = (a + b)(a² - ab + b²).`);
+    }
+  },
+  {
+    id: 'diff-cubes',
+    label: 'Difference of cubes',
+    section: 'algebra',
+    make(rng, uid) {
+      const v = pick(rng, VARS);
+      const b = int(rng, 2, 6);
+      const correct = `(${v} - ${b})(${v}^{2} + ${b}${v} + ${b * b})`;
+      return mc(uid, 'Factor completely:', `${v}^{3} - ${b ** 3}`, correct, options(correct, [
+        `(${v} - ${b})(${v}^{2} - ${b}${v} + ${b * b})`,
+        `(${v} - ${b})^{3}`,
+        `(${v} + ${b})(${v}^{2} - ${b}${v} + ${b * b})`
+      ]), `a³ - b³ = (a - b)(a² + ab + b²).`);
+    }
+  },
+  {
+    id: 'quadratic-roots',
+    label: 'Quadratic equation: roots',
+    section: 'algebra',
+    make(rng, uid) {
+      const r1 = int(rng, 1, 8);
+      let r2 = int(rng, 2, 9);
+      if (r2 === r1) r2 = r1 + 1;
+      const sum = r1 + r2;
+      const prod = r1 * r2;
+      const big = Math.max(r1, r2);
+      const small = Math.min(r1, r2);
+      const correct = `x = ${big}`;
+      return mc(uid, `Solve the equation x² - ${sum}x + ${prod} = 0 and choose the larger root.`, null, correct, options(correct, [
+        `x = ${small}`,
+        `x = ${sum}`,
+        `x = ${prod}`
+      ]), `The roots are ${small} and ${big}, because ${r1} + ${r2} = ${sum} and ${r1} · ${r2} = ${prod}.`);
+    }
+  },
+  {
+    id: 'vieta-second-root',
+    label: 'Vieta: the other root',
+    section: 'algebra',
+    make(rng, uid) {
+      const r1 = int(rng, 1, 9);
+      let r2 = int(rng, 1, 9);
+      if (r2 === r1) r2 = r1 + 1;
+      const sum = r1 + r2;
+      const correct = `x = ${r2}`;
+      return mc(uid, `One root of x² - ${sum}x + ${r1 * r2} = 0 is x = ${r1}. Find the other root.`, null, correct, options(correct, [
+        `x = ${sum}`,
+        `x = ${r1 * r2}`,
+        `x = -${r1}`
+      ]), `The sum of the roots is ${sum}, so the other root is ${sum} - ${r1} = ${r2}.`);
+    }
+  },
+  {
+    id: 'system-two-equations',
+    label: 'System of two equations',
+    section: 'algebra',
+    make(rng, uid) {
+      const x = int(rng, 2, 9);
+      const y = int(rng, 1, 9);
+      const correct = `x = ${x}`;
+      return mc(uid, 'Solve the system of equations:', `x + y = ${x + y}, \\; x - y = ${x - y}`, correct, options(correct, [
+        `x = ${y}`,
+        `x = ${x + y}`,
+        `x = ${x - y}`
+      ]), `Add the equations: 2x = ${2 * x}, so x = ${x}.`);
+    }
+  },
+  {
+    id: 'linear-inequality',
+    label: 'Linear inequality',
+    section: 'algebra',
+    make(rng, uid) {
+      const a = int(rng, 2, 6);
+      const x = int(rng, 2, 9);
+      const k = int(rng, 1, 9);
+      const c = a * x + k;
+      const correct = `x > ${x}`;
+      return mc(uid, 'Solve the inequality:', `${a}x + ${k} > ${c}`, correct, options(correct, [
+        `x > ${x + 1}`,
+        `x < ${x}`,
+        `x > ${c}`
+      ]), `${a}x > ${c - k}, so x > ${x}.`);
+    }
+  },
+  {
+    id: 'square-root-simplify',
+    label: 'Simplify a square root',
+    section: 'algebra',
+    make(rng, uid) {
+      const k = int(rng, 2, 7);
+      const n = pick(rng, [2, 3, 5, 6, 7]);
+      const correct = `${k}\\sqrt{${n}}`;
+      return mc(uid, 'Simplify:', `\\sqrt{${k * k * n}}`, correct, options(correct, [
+        `${k * n}\\sqrt{${n}}`,
+        `${k}\\sqrt{${n * n}}`,
+        `${k + 1}\\sqrt{${n}}`
+      ]), `\\sqrt{${k * k * n}} = \\sqrt{${k * k}} · \\sqrt{${n}} = ${k}\\sqrt{${n}}.`);
+    }
+  },
+  {
+    id: 'triangle-area',
+    label: 'Area of a triangle',
+    section: 'geometry',
+    make(rng, uid) {
+      const b = int(rng, 4, 20);
+      const h = int(rng, 3, 16);
+      const area = (b * h) / 2;
+      const correct = `${area} cm²`;
+      return mc(uid, `A triangle has base ${b} cm and height ${h} cm. Find its area.`, null, correct, options(correct, [
+        `${b * h} cm²`,
+        `${b + h} cm²`,
+        `${area + b} cm²`
+      ]), `A = ½ · ${b} · ${h} = ${area} cm².`);
+    }
+  },
+  {
+    id: 'parallelogram-area',
+    label: 'Area of a parallelogram',
+    section: 'geometry',
+    make(rng, uid) {
+      const b = int(rng, 4, 18);
+      const h = int(rng, 3, 12);
+      const correct = `${b * h} cm²`;
+      return mc(uid, `A parallelogram has base ${b} cm and height ${h} cm. Find its area.`, null, correct, options(correct, [
+        `${(b * h) / 2} cm²`,
+        `${2 * (b + h)} cm²`,
+        `${b + h} cm²`
+      ]), `A = b · h = ${b} · ${h} = ${b * h} cm².`);
+    }
+  },
+  {
+    id: 'trapezoid-area',
+    label: 'Area of a trapezoid',
+    section: 'geometry',
+    make(rng, uid) {
+      const a = 2 * int(rng, 2, 6);
+      const b = a + 2 * int(rng, 1, 4);
+      const h = int(rng, 3, 10);
+      const area = ((a + b) / 2) * h;
+      const correct = `${area} cm²`;
+      return mc(uid, `A trapezoid has parallel sides ${a} cm and ${b} cm and height ${h} cm. Find its area.`, null, correct, options(correct, [
+        `${a + b} cm²`,
+        `${(a + b) * h} cm²`,
+        `${area + a} cm²`
+      ]), `A = ((a + b) / 2) · h = ((${a} + ${b}) / 2) · ${h} = ${area} cm².`);
+    }
+  },
+  {
+    id: 'circle-circumference',
+    label: 'Circumference of a circle',
+    section: 'geometry',
+    make(rng, uid) {
+      const r = int(rng, 2, 12);
+      const correct = `${2 * r}\\pi cm`;
+      return mc(uid, `A circle has radius ${r} cm. Find its circumference (in terms of π).`, null, correct, options(correct, [
+        `${r}\\pi cm`,
+        `${r * r}\\pi cm`,
+        `${4 * r}\\pi cm`
+      ]), `C = 2πr = 2 · π · ${r} = ${2 * r}π cm.`);
+    }
+  },
+  {
+    id: 'circle-area',
+    label: 'Area of a circle',
+    section: 'geometry',
+    make(rng, uid) {
+      const r = int(rng, 2, 10);
+      const correct = `${r * r}\\pi cm²`;
+      return mc(uid, `A circle has radius ${r} cm. Find its area (in terms of π).`, null, correct, options(correct, [
+        `${2 * r}\\pi cm²`,
+        `${r}\\pi cm²`,
+        `${2 * r * r}\\pi cm²`
+      ]), `A = πr² = π · ${r}² = ${r * r}π cm².`);
+    }
+  },
+  {
+    id: 'similar-triangles',
+    label: 'Similar triangles',
+    section: 'geometry',
+    make(rng, uid) {
+      const k = int(rng, 2, 5);
+      const a = int(rng, 3, 8);
+      const b = a + int(rng, 1, 4);
+      const correct = `${b * k} cm`;
+      return mc(uid, `Two triangles are similar. The first has sides ${a} cm and ${b} cm. The same sides of the second are ${a * k} cm and x. Find x.`, null, correct, options(correct, [
+        `${b + k} cm`,
+        `${b * k + 1} cm`,
+        `${a * k} cm`
+      ]), `The scale factor is ${k}, so x = ${b} · ${k} = ${b * k} cm.`);
+    }
+  },
+  {
+    id: 'inscribed-angle',
+    label: 'Inscribed angle',
+    section: 'geometry',
+    make(rng, uid) {
+      const angle = 5 * int(rng, 6, 34);
+      const correct = deg(2 * angle);
+      return mc(uid, `An inscribed angle is ${angle}°. Find the arc it subtends.`, null, correct, options(correct, [
+        deg(angle),
+        deg(180 - angle),
+        deg(90 - angle)
+      ]), `The arc is twice the inscribed angle: 2 · ${angle}° = ${2 * angle}°.`);
+    }
+  },
+  {
+    id: 'cube-volume',
+    label: 'Volume of a cube',
+    section: 'geometry',
+    make(rng, uid) {
+      const a = int(rng, 2, 9);
+      const correct = `${a ** 3} cm³`;
+      return mc(uid, `A cube has edge ${a} cm. Find its volume.`, null, correct, options(correct, [
+        `${6 * a * a} cm³`,
+        `${a * a} cm³`,
+        `${12 * a} cm³`
+      ]), `V = a³ = ${a}³ = ${a ** 3} cm³.`);
+    }
+  },
+  {
+    id: 'cube-surface',
+    label: 'Surface area of a cube',
+    section: 'geometry',
+    make(rng, uid) {
+      const a = int(rng, 2, 9);
+      const correct = `${6 * a * a} cm²`;
+      return mc(uid, `A cube has edge ${a} cm. Find its total surface area.`, null, correct, options(correct, [
+        `${a ** 3} cm²`,
+        `${a * a} cm²`,
+        `${4 * a * a} cm²`
+      ]), `S = 6a² = 6 · ${a}² = ${6 * a * a} cm².`);
     }
   }
 ];

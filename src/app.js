@@ -28,6 +28,16 @@ import { WEEKLY_TEST_INFO, WEEKLY_TEST_SECTIONS, QUARTER_TEST_INFO, OPTIONAL_TES
 
 const missedTopicsKey = (userId) => `duomath:test-missed:${userId}`;
 const weeklyResultKey = (userId) => `duomath:test-weekly:${userId}`;
+// Test oynasining tili: 'en' (standart) yoki 'uz'.
+const testLangKey = 'duomath:test-lang';
+function loadTestLang() {
+  try {
+    const raw = localStorage.getItem(testLangKey);
+    return raw === 'uz' ? 'uz' : 'en';
+  } catch (err) {
+    return 'en';
+  }
+}
 
 // Hafta kaliti (dushanba boshlanishi) — haftalik test natijasi shu haftaga bog‘lanadi.
 function getWeekKey(date = new Date()) {
@@ -70,6 +80,16 @@ export function App() {
   const [soundOn, setSoundOn] = useState(true);
   const [missedTopics, setMissedTopics] = useState({});
   const [weeklyResults, setWeeklyResults] = useState({});
+  const [testLang, setTestLang] = useState(loadTestLang);
+  const changeTestLang = (next) => {
+    const lang = next === 'uz' ? 'uz' : 'en';
+    setTestLang(lang);
+    try {
+      localStorage.setItem(testLangKey, lang);
+    } catch (err) {
+      console.error('Test language save failed:', err);
+    }
+  };
 
   const profileRef = useRef(profile);
   profileRef.current = profile;
@@ -336,7 +356,7 @@ export function App() {
     // Haftalik test natijasi: algebra va geometriya alohida saqlanadi.
     if (lessonId === 'g9-weekly-algebra' || lessonId === 'g9-weekly-geometry') {
       const section = lessonId === 'g9-weekly-geometry' ? 'geometry' : 'algebra';
-      const total = 25;
+      const total = 50;
       const accuracy = Math.max(0, Math.min(100, Number(meta?.accuracy ?? 0)));
       const result = {
         correct: Math.round((accuracy / 100) * total),
@@ -878,7 +898,9 @@ export function App() {
       subtitle: `${set.count} savol • ${set.section === 'geometry' ? 'Geometriya' : 'Algebra'}`,
       onStart: () => startTest(() => buildPrepTestLesson(set.id, Date.now()))
     })),
-    onOpenPrep: () => setActiveTab('tests')
+    onOpenPrep: () => setActiveTab('tests'),
+    testLang,
+    onSetTestLang: changeTestLang
   };
   const topicTests =
     activeSubject === 'math' && activeTopic === 'math-algebra' && activeWorld === 1
@@ -980,6 +1002,7 @@ export function App() {
           lesson={activeSession.lesson}
           sessionQuestions={activeSession.questions}
           poolSize={activeSession.lesson.questions.length}
+          testLang={testLang}
           hearts={profile.hearts}
           gems={profile.gems}
           isReviewMode={!!activeSession.isReview}

@@ -1554,7 +1554,39 @@ function PracticeList({ items = [] }) {
 export function TestCenterView({ tests, mode = 'page' }) {
   if (!tests) return null;
   const isPage = mode === 'page';
-  const { weekly, weeklies, quarter, completed, practice = [], optionalSets = [], prepSets = [], onOpenPrep } = tests;
+  const {
+    weekly,
+    weeklies,
+    quarter,
+    completed,
+    practice = [],
+    optionalSets = [],
+    prepSets = [],
+    onOpenPrep,
+    testLang = 'en',
+    onSetTestLang
+  } = tests;
+
+  // Test oynasining tili: UZB yoki ENG.
+  const testLangSwitch = onSetTestLang ? (
+    <div className="flex items-center gap-1">
+      <span className="text-[10px] font-black uppercase tracking-wider text-gray-400 mr-1">Test tili</span>
+      {['uz', 'en'].map((code) => (
+        <button
+          key={code}
+          type="button"
+          onClick={() => onSetTestLang(code)}
+          className={`text-[10px] font-black px-2 py-1 rounded-lg border-2 transition ${
+            testLang === code
+              ? 'bg-[#1cb0f6] text-white border-[#1cb0f6]'
+              : 'bg-white text-gray-500 border-gray-200 hover:border-gray-300'
+          }`}
+        >
+          {code === 'uz' ? '🇺🇿 UZB' : '🇬🇧 ENG'}
+        </button>
+      ))}
+    </div>
+  ) : null;
 
   // Algebra va geometriya testlari alohida bloklarda ko‘rsatiladi.
   const weeklyList = weeklies || (weekly ? [{ ...weekly, section: 'algebra' }] : []);
@@ -1570,7 +1602,7 @@ export function TestCenterView({ tests, mode = 'page' }) {
           badge={item.result ? `${item.result.correct}/${item.result.total}` : 'YANGI VARIANT'}
           badgeTone="green"
           onStart={item.onStart}
-          startLabel="🚀 Boshlash (25 savol)"
+          startLabel="🚀 Boshlash (50 savol)"
         />
       ));
   const algebraSets = optionalSets.filter((set) => set.section !== 'geometry');
@@ -1613,8 +1645,9 @@ export function TestCenterView({ tests, mode = 'page' }) {
           </span>
           <h2 className="text-lg sm:text-2xl font-black text-gray-800">Ingliz tili testlari</h2>
           <p className="text-[11px] sm:text-sm font-bold text-gray-500 mt-1">
-            Har bo‘lim uchun alohida test. Savollar ingliz tilida.
+            Har bo‘lim uchun alohida test. Test oynasi va savollar ingliz tilida.
           </p>
+          {testLangSwitch}
         </div>
 
         {(tests.unitTests || []).length > 0 && (
@@ -1641,8 +1674,9 @@ export function TestCenterView({ tests, mode = 'page' }) {
             </span>
             <h2 className="text-lg sm:text-2xl font-black text-gray-800">Haftalik test va qo‘shimcha mashqlar</h2>
             <p className="text-[11px] sm:text-sm font-bold text-gray-500 mt-1">
-              Majburiy emas. Har kirda yangi savollar. Xato qilsangiz — o‘sha mavzu bo‘yicha 25 ta mashq.
+              Majburiy emas. Har kirda yangi savollar. Xato qilsangiz — o‘sha mavzu bo‘yicha mashq.
             </p>
+            {testLangSwitch}
           </div>
           {onOpenPrep && (
             <TestStartButton tone="blue" onClick={onOpenPrep}>
@@ -1702,9 +1736,12 @@ export function TestCenterView({ tests, mode = 'page' }) {
   return (
     <div className="space-y-7 pb-16">
       <header className="space-y-1">
-        <h1 className="text-2xl sm:text-3xl font-black text-gray-800">📝 Testga tayyorgarlik</h1>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h1 className="text-2xl sm:text-3xl font-black text-gray-800">📝 Testga tayyorgarlik</h1>
+          {testLangSwitch}
+        </div>
         <p className="text-xs sm:text-sm font-bold text-gray-500">
-          Algebra va geometriya alohida bo‘limlar. Har to‘plam 20 savol, savollar ingliz tilida. Xato qilsangiz, o‘sha mavzu bo‘yicha 25 ta yangi misol.
+          Algebra va geometriya alohida bo‘limlar. Har haftalik test 50 savol: algebra testi faqat algebra, geometriya testi faqat geometriya. Test oynasi ingliz tilida (UZB / ENG tanlov bilan).
         </p>
       </header>
 

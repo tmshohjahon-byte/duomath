@@ -2,7 +2,7 @@ import { EXERCISE_TYPES } from '../types.js';
 import { buildBankLesson, getBankTopic, bankTopicIds, makeRng } from './testBank.js';
 
 // Test markazi uchun to‘plamlar:
-// - haftalik test: algebra va geometriya alohida (har biri 25 savol),
+// - haftalik test: algebra va geometriya alohida (har biri 50 savol),
 // - 150 savollik qo‘shimcha (majburiy emas) to‘plamlar,
 // - «Testga tayyorgarlik» to‘plamlari,
 // - xato qilingan mavzu bo‘yicha 25 savollik mashq,
@@ -21,12 +21,12 @@ export const WEEKLY_TEST_SECTIONS = [
   {
     section: 'algebra',
     title: 'Haftalik test — Algebra',
-    subtitle: '25 savol • algebra mavzulari'
+    subtitle: '50 savol • faqat algebra'
   },
   {
     section: 'geometry',
     title: 'Haftalik test — Geometriya',
-    subtitle: '25 savol • geometriya mavzulari'
+    subtitle: '50 savol • faqat geometriya'
   }
 ];
 
@@ -65,9 +65,9 @@ export function buildWeeklyTestLesson(section = 'algebra', seed = Date.now()) {
     id: isGeometry ? 'g9-weekly-geometry' : 'g9-weekly-algebra',
     title: info.title,
     subtitle: info.subtitle,
-    sections: [{ topics: isGeometry ? GEOMETRY_TOPICS : ALGEBRA_TOPICS, count: 25 }],
+    sections: [{ topics: isGeometry ? GEOMETRY_TOPICS : ALGEBRA_TOPICS, count: 50 }],
     seed,
-    xp: 50,
+    xp: 100,
     tag: 'weekly'
   });
 }

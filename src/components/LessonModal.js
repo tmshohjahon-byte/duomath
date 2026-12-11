@@ -6,7 +6,7 @@ import { ProgressBar, Button3D } from './UI.js';
 import { sound } from '../services/audioService.js';
 import { LessonService } from '../services/lessonService.js';
 
-function WrongExplanationCard({ question, selectedOption }) {
+function WrongExplanationCard({ question, selectedOption, en = false }) {
   if (!question) return null;
 
   const isMC = question.type === EXERCISE_TYPES.SAT_MC;
@@ -24,7 +24,7 @@ function WrongExplanationCard({ question, selectedOption }) {
       <div className="flex items-center gap-2">
         <span className="text-xl leading-none">💡</span>
         <h4 className="font-black text-sm sm:text-base uppercase tracking-wider text-[#b37400]">
-          Misol Tushuntirishi va To‘g‘ri Yechim
+          {en ? 'Explanation and correct solution' : 'Misol Tushuntirishi va To‘g‘ri Yechim'}
         </h4>
       </div>
 
@@ -32,14 +32,14 @@ function WrongExplanationCard({ question, selectedOption }) {
         <div className="space-y-2 text-sm">
           {question.math && (
             <div className="p-2.5 bg-white rounded-xl border border-amber-200 flex items-center gap-2 flex-wrap">
-              <span className="text-xs font-black text-gray-500 uppercase">Berilgan:</span>
+              <span className="text-xs font-black text-gray-500 uppercase">{en ? 'Given:' : 'Berilgan:'}</span>
               <SafeMath tex={question.math} className="text-blue-700 font-extrabold" />
             </div>
           )}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             {pickedOpt && (
               <div className="p-2.5 bg-[#fff0f0] border border-[#ffb8b8] rounded-xl">
-                <span className="block text-[11px] font-black uppercase text-[#cc2929]">Sizning javobingiz:</span>
+                <span className="block text-[11px] font-black uppercase text-[#cc2929]">{en ? 'Your answer:' : 'Sizning javobingiz:'}</span>
                 <div className="font-bold text-[#cc2929] mt-0.5">
                   {pickedOpt.isPlainText ? pickedOpt.text : <SafeMath tex={pickedOpt.text} />}
                 </div>
@@ -47,7 +47,7 @@ function WrongExplanationCard({ question, selectedOption }) {
             )}
             {correctOpt && (
               <div className="p-2.5 bg-[#ecfdf3] border border-[#86efac] rounded-xl">
-                <span className="block text-[11px] font-black uppercase text-[#15803d]">To‘g‘ri javob:</span>
+                <span className="block text-[11px] font-black uppercase text-[#15803d]">{en ? 'Correct answer:' : 'To‘g‘ri javob:'}</span>
                 <div className="font-bold text-[#15803d] mt-0.5">
                   {correctOpt.isPlainText ? correctOpt.text : <SafeMath tex={correctOpt.text} />}
                 </div>
@@ -61,12 +61,12 @@ function WrongExplanationCard({ question, selectedOption }) {
         <div className="space-y-2">
           {selectedOption && (
             <p className="text-xs font-bold text-[#cc2929]">
-              Siz tanladingiz: <SafeMath tex={selectedOption} />
+              {en ? 'You picked:' : 'Siz tanladingiz:'} <SafeMath tex={selectedOption} />
             </p>
           )}
           <div className="p-3 bg-[#ecfdf3] border border-[#86efac] rounded-xl flex flex-col items-center">
             <span className="text-[11px] font-black uppercase text-[#15803d] self-start mb-1">
-              To‘liq to‘g‘ri formula:
+              {en ? 'Complete formula:' : 'To‘liq to‘g‘ri formula:'}
             </span>
             <SafeMath tex={completedFormula} inline={false} className="text-lg font-extrabold text-[#15803d]" />
           </div>
@@ -86,7 +86,7 @@ function WrongExplanationCard({ question, selectedOption }) {
       {question.explanation && (
         <div className="p-3 bg-white rounded-xl border border-amber-200">
           <span className="block text-[11px] font-black uppercase text-[#b37400] mb-0.5">
-            Qadam-baqadam izoh:
+            {en ? 'Step-by-step explanation:' : 'Qadam-baqadam izoh:'}
           </span>
           <p className="text-sm font-bold text-gray-700 leading-relaxed">{question.explanation}</p>
         </div>
@@ -112,8 +112,11 @@ export function LessonModal({
   onRecordMistake,
   onReviewCorrect,
   onPlayAnotherRound,
-  onAntiCheatKick = null
+  onAntiCheatKick = null,
+  testLang = 'uz'
 }) {
+  // Testlar uchun butun oyna ingliz tilida ko‘rinadi (tanlov: uz / en).
+  const enTest = testLang === 'en' && Boolean(lesson?.isTest);
   const examMode = lesson?.examMode || null; // 'gate' | 'jump' | null
   const isExamMode = examMode === 'gate' || examMode === 'jump';
   const isJumpStrict = examMode === 'jump';
@@ -552,6 +555,8 @@ export function LessonModal({
             ? "Tabriklaymiz! Yangi Bo‘lim Ochildi!"
             : isReviewMode
             ? "Review Yakunlandi!"
+            : enTest
+            ? "Test finished!"
             : "Dars Yakunlandi!"}
         </h2>
         <p className="text-gray-500 font-bold mb-2">
@@ -559,6 +564,8 @@ export function LessonModal({
             ? "Siz sinovdan muvaffaqiyatli o‘tdingiz! Endi «Chuqur Algebra & SAT Pro» bo‘limi siz uchun to‘liq ochiq."
             : isReviewMode
             ? `Ajoyib! Siz ${initialTotal} ta xato savolni qayta ishlab tozaladingiz.`
+            : enTest
+            ? `You answered ${initialTotal} questions in «${lesson.title}».`
             : `Siz ${lesson.title} darsidagi ${initialTotal} ta mashqni bajardingiz!`}
         </p>
         {poolSize > initialTotal && (
@@ -574,11 +581,11 @@ export function LessonModal({
             <p className="text-xl sm:text-2xl font-black text-amber-600">+{lesson.xp}</p>
           </div>
           <div className="bg-sky-50 border-2 border-sky-200 p-3.5 rounded-2xl">
-            <span className="text-[11px] uppercase font-black text-[#1cb0f6]">Olmos</span>
+            <span className="text-[11px] uppercase font-black text-[#1cb0f6]">{enTest ? 'Gems' : 'Olmos'}</span>
             <p className="text-xl sm:text-2xl font-black text-[#1cb0f6]">+{gemsEarned} 💎</p>
           </div>
           <div className="bg-green-50 border-2 border-green-200 p-3.5 rounded-2xl">
-            <span className="text-[11px] uppercase font-black text-green-500">Aniqlik</span>
+            <span className="text-[11px] uppercase font-black text-green-500">{enTest ? 'Accuracy' : 'Aniqlik'}</span>
             <p className="text-xl sm:text-2xl font-black text-green-600">{accuracy}%</p>
           </div>
         </div>
@@ -652,7 +659,7 @@ export function LessonModal({
             </Button3D>
           )}
           <Button3D variant={unlockedNewWorld ? "outline" : "green"} size="lg" onClick={onClose}>
-            Davom Etish
+            {enTest ? 'Continue' : 'Davom Etish'}
           </Button3D>
         </div>
       </div>
@@ -667,7 +674,7 @@ export function LessonModal({
           onClick={() => {
             if (isAntiCheat) {
               setShowInDomExitConfirm(true);
-            } else if (confirm("Darsdan chiqmoqchimisiz? Joriy natijalar saqlanmaydi.")) {
+            } else if (confirm(enTest ? "Leave the test? Your current result will not be saved." : "Darsdan chiqmoqchimisiz? Joriy natijalar saqlanmaydi.")) {
               onClose();
             }
           }}
@@ -792,7 +799,7 @@ export function LessonModal({
         )}
 
         {answerStatus === "wrong" && (
-          <WrongExplanationCard question={currentQ} selectedOption={selectedOption} />
+          <WrongExplanationCard question={currentQ} selectedOption={selectedOption} en={enTest} />
         )}
       </div>
 
@@ -814,7 +821,9 @@ export function LessonModal({
                   ✓
                 </span>
                 <div>
-                  <p className="font-black text-xl text-[#58cc02]">Ajoyib! To‘g‘ri javob!</p>
+                  <p className="font-black text-xl text-[#58cc02]">
+                    {enTest ? 'Correct!' : 'Ajoyib! To‘g‘ri javob!'}
+                  </p>
                   {currentQ?.explanation && (
                     <p className="text-xs font-bold text-gray-600 mt-0.5">{currentQ.explanation}</p>
                   )}
@@ -833,6 +842,8 @@ export function LessonModal({
                       ? "Xato ketdi! Sakrash testi uchun 10/10 shart."
                       : isExamMode
                       ? "Xato javob! Keyingi imtihon savoliga o‘tamiz."
+                      : enTest
+                      ? "Wrong answer. The question comes back at the end."
                       : "Xato javob! Dars oxirida qayta chiqadi."}
                   </p>
                   {currentQ?.explanation && (
@@ -851,7 +862,7 @@ export function LessonModal({
               onClick={handleCheck}
               className="ml-auto shrink-0"
             >
-              Tekshirish
+              {enTest ? 'Check' : 'Tekshirish'}
             </Button3D>
           ) : (
             <Button3D
@@ -860,7 +871,9 @@ export function LessonModal({
               onClick={handleContinue}
               className="ml-auto shrink-0"
             >
-              {isJumpStrict && answerStatus === "wrong" ? "Natijani ko‘rish" : "Davom Etish"}
+              {isJumpStrict && answerStatus === "wrong"
+                ? (enTest ? "See result" : "Natijani ko‘rish")
+                : (enTest ? "Continue" : "Davom Etish")}
             </Button3D>
           )}
         </div>

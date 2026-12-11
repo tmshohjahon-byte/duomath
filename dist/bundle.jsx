@@ -5674,13 +5674,22 @@ const BANK_TOPICS = [
     make(rng, uid) {
       const a = int(rng, 3, 12);
       const b = int(rng, a, 15);
-      const c = int(rng, b, a + b - 1);
-      const good = [a, b, c];
-      const correct = `${good[0]}, ${good[1]}, ${good[2]}`;
-      const bad = [...INVALID_TRIANGLES].sort(() => rng() - 0.5).slice(0, 3)
-        .map((t) => `${t[0]}, ${t[1]}, ${t[2]}`);
-      return mc(uid, 'Which three lengths can be the sides of a triangle?', null, correct, options(correct, bad),
-        `${good[0]} + ${good[1]} > ${good[2]}, so the triangle inequality holds.`);
+      const isGood = rng() < 0.5;
+      let c;
+      if (isGood) {
+        c = int(rng, b - a + 1, a + b - 1);
+      } else {
+        c = rng() < 0.5 ? int(rng, a + b, a + b + 6) : int(rng, 1, Math.max(1, b - a));
+      }
+      const correct = isGood ? 'Yes' : 'No';
+      const wrong = isGood
+        ? ['No', 'Only if two sides are equal', 'It depends on the angles']
+        : ['Yes', 'Only if two sides are equal', 'It depends on the angles'];
+      return mc(uid, `Can segments of ${a} cm, ${b} cm and ${c} cm form a triangle?`, null, correct,
+        options(correct, wrong),
+        isGood
+          ? `${b - a} < ${c} < ${a + b}, so the triangle inequality holds.`
+          : `The triangle inequality fails: ${a} + ${b} = ${a + b} and one side is ${c}.`);
     }
   },
   {
@@ -5771,6 +5780,269 @@ const BANK_TOPICS = [
         deg(180 - answer)
       ]), `${a} + ${b} = ${a + b} parts. 180° / ${a + b} = ${unit}°, so the answer is ${answer}°.`);
     }
+  },
+  {
+    id: 'cube-sum',
+    label: 'Cube of a sum',
+    section: 'algebra',
+    make(rng, uid) {
+      const v = pick(rng, VARS);
+      const b = int(rng, 2, 6);
+      const correct = `${v}^{3} + ${3 * b}${v}^{2} + ${3 * b * b}${v} + ${b ** 3}`;
+      return mc(uid, 'Expand:', `(${v} + ${b})^{3}`, correct, options(correct, [
+        `${v}^{3} + ${b ** 3}`,
+        `${v}^{3} + ${3 * b}${v}^{2} + ${3 * b}${v} + ${b ** 3}`,
+        `${v}^{3} - ${3 * b}${v}^{2} + ${3 * b * b}${v} - ${b ** 3}`
+      ]), `(a + b)³ = a³ + 3a²b + 3ab² + b³.`);
+    }
+  },
+  {
+    id: 'sum-cubes',
+    label: 'Sum of cubes',
+    section: 'algebra',
+    make(rng, uid) {
+      const v = pick(rng, VARS);
+      const b = int(rng, 2, 6);
+      const correct = `(${v} + ${b})(${v}^{2} - ${b}${v} + ${b * b})`;
+      return mc(uid, 'Factor completely:', `${v}^{3} + ${b ** 3}`, correct, options(correct, [
+        `(${v} + ${b})(${v}^{2} + ${b}${v} + ${b * b})`,
+        `(${v} + ${b})^{3}`,
+        `(${v} - ${b})(${v}^{2} + ${b}${v} + ${b * b})`
+      ]), `a³ + b³ = (a + b)(a² - ab + b²).`);
+    }
+  },
+  {
+    id: 'diff-cubes',
+    label: 'Difference of cubes',
+    section: 'algebra',
+    make(rng, uid) {
+      const v = pick(rng, VARS);
+      const b = int(rng, 2, 6);
+      const correct = `(${v} - ${b})(${v}^{2} + ${b}${v} + ${b * b})`;
+      return mc(uid, 'Factor completely:', `${v}^{3} - ${b ** 3}`, correct, options(correct, [
+        `(${v} - ${b})(${v}^{2} - ${b}${v} + ${b * b})`,
+        `(${v} - ${b})^{3}`,
+        `(${v} + ${b})(${v}^{2} - ${b}${v} + ${b * b})`
+      ]), `a³ - b³ = (a - b)(a² + ab + b²).`);
+    }
+  },
+  {
+    id: 'quadratic-roots',
+    label: 'Quadratic equation: roots',
+    section: 'algebra',
+    make(rng, uid) {
+      const r1 = int(rng, 1, 8);
+      let r2 = int(rng, 2, 9);
+      if (r2 === r1) r2 = r1 + 1;
+      const sum = r1 + r2;
+      const prod = r1 * r2;
+      const big = Math.max(r1, r2);
+      const small = Math.min(r1, r2);
+      const correct = `x = ${big}`;
+      return mc(uid, `Solve the equation x² - ${sum}x + ${prod} = 0 and choose the larger root.`, null, correct, options(correct, [
+        `x = ${small}`,
+        `x = ${sum}`,
+        `x = ${prod}`
+      ]), `The roots are ${small} and ${big}, because ${r1} + ${r2} = ${sum} and ${r1} · ${r2} = ${prod}.`);
+    }
+  },
+  {
+    id: 'vieta-second-root',
+    label: 'Vieta: the other root',
+    section: 'algebra',
+    make(rng, uid) {
+      const r1 = int(rng, 1, 9);
+      let r2 = int(rng, 1, 9);
+      if (r2 === r1) r2 = r1 + 1;
+      const sum = r1 + r2;
+      const correct = `x = ${r2}`;
+      return mc(uid, `One root of x² - ${sum}x + ${r1 * r2} = 0 is x = ${r1}. Find the other root.`, null, correct, options(correct, [
+        `x = ${sum}`,
+        `x = ${r1 * r2}`,
+        `x = -${r1}`
+      ]), `The sum of the roots is ${sum}, so the other root is ${sum} - ${r1} = ${r2}.`);
+    }
+  },
+  {
+    id: 'system-two-equations',
+    label: 'System of two equations',
+    section: 'algebra',
+    make(rng, uid) {
+      const x = int(rng, 2, 9);
+      const y = int(rng, 1, 9);
+      const correct = `x = ${x}`;
+      return mc(uid, 'Solve the system of equations:', `x + y = ${x + y}, \\; x - y = ${x - y}`, correct, options(correct, [
+        `x = ${y}`,
+        `x = ${x + y}`,
+        `x = ${x - y}`
+      ]), `Add the equations: 2x = ${2 * x}, so x = ${x}.`);
+    }
+  },
+  {
+    id: 'linear-inequality',
+    label: 'Linear inequality',
+    section: 'algebra',
+    make(rng, uid) {
+      const a = int(rng, 2, 6);
+      const x = int(rng, 2, 9);
+      const k = int(rng, 1, 9);
+      const c = a * x + k;
+      const correct = `x > ${x}`;
+      return mc(uid, 'Solve the inequality:', `${a}x + ${k} > ${c}`, correct, options(correct, [
+        `x > ${x + 1}`,
+        `x < ${x}`,
+        `x > ${c}`
+      ]), `${a}x > ${c - k}, so x > ${x}.`);
+    }
+  },
+  {
+    id: 'square-root-simplify',
+    label: 'Simplify a square root',
+    section: 'algebra',
+    make(rng, uid) {
+      const k = int(rng, 2, 7);
+      const n = pick(rng, [2, 3, 5, 6, 7]);
+      const correct = `${k}\\sqrt{${n}}`;
+      return mc(uid, 'Simplify:', `\\sqrt{${k * k * n}}`, correct, options(correct, [
+        `${k * n}\\sqrt{${n}}`,
+        `${k}\\sqrt{${n * n}}`,
+        `${k + 1}\\sqrt{${n}}`
+      ]), `\\sqrt{${k * k * n}} = \\sqrt{${k * k}} · \\sqrt{${n}} = ${k}\\sqrt{${n}}.`);
+    }
+  },
+  {
+    id: 'triangle-area',
+    label: 'Area of a triangle',
+    section: 'geometry',
+    make(rng, uid) {
+      const b = int(rng, 4, 20);
+      const h = int(rng, 3, 16);
+      const area = (b * h) / 2;
+      const correct = `${area} cm²`;
+      return mc(uid, `A triangle has base ${b} cm and height ${h} cm. Find its area.`, null, correct, options(correct, [
+        `${b * h} cm²`,
+        `${b + h} cm²`,
+        `${area + b} cm²`
+      ]), `A = ½ · ${b} · ${h} = ${area} cm².`);
+    }
+  },
+  {
+    id: 'parallelogram-area',
+    label: 'Area of a parallelogram',
+    section: 'geometry',
+    make(rng, uid) {
+      const b = int(rng, 4, 18);
+      const h = int(rng, 3, 12);
+      const correct = `${b * h} cm²`;
+      return mc(uid, `A parallelogram has base ${b} cm and height ${h} cm. Find its area.`, null, correct, options(correct, [
+        `${(b * h) / 2} cm²`,
+        `${2 * (b + h)} cm²`,
+        `${b + h} cm²`
+      ]), `A = b · h = ${b} · ${h} = ${b * h} cm².`);
+    }
+  },
+  {
+    id: 'trapezoid-area',
+    label: 'Area of a trapezoid',
+    section: 'geometry',
+    make(rng, uid) {
+      const a = 2 * int(rng, 2, 6);
+      const b = a + 2 * int(rng, 1, 4);
+      const h = int(rng, 3, 10);
+      const area = ((a + b) / 2) * h;
+      const correct = `${area} cm²`;
+      return mc(uid, `A trapezoid has parallel sides ${a} cm and ${b} cm and height ${h} cm. Find its area.`, null, correct, options(correct, [
+        `${a + b} cm²`,
+        `${(a + b) * h} cm²`,
+        `${area + a} cm²`
+      ]), `A = ((a + b) / 2) · h = ((${a} + ${b}) / 2) · ${h} = ${area} cm².`);
+    }
+  },
+  {
+    id: 'circle-circumference',
+    label: 'Circumference of a circle',
+    section: 'geometry',
+    make(rng, uid) {
+      const r = int(rng, 2, 12);
+      const correct = `${2 * r}\\pi cm`;
+      return mc(uid, `A circle has radius ${r} cm. Find its circumference (in terms of π).`, null, correct, options(correct, [
+        `${r}\\pi cm`,
+        `${r * r}\\pi cm`,
+        `${4 * r}\\pi cm`
+      ]), `C = 2πr = 2 · π · ${r} = ${2 * r}π cm.`);
+    }
+  },
+  {
+    id: 'circle-area',
+    label: 'Area of a circle',
+    section: 'geometry',
+    make(rng, uid) {
+      const r = int(rng, 2, 10);
+      const correct = `${r * r}\\pi cm²`;
+      return mc(uid, `A circle has radius ${r} cm. Find its area (in terms of π).`, null, correct, options(correct, [
+        `${2 * r}\\pi cm²`,
+        `${r}\\pi cm²`,
+        `${2 * r * r}\\pi cm²`
+      ]), `A = πr² = π · ${r}² = ${r * r}π cm².`);
+    }
+  },
+  {
+    id: 'similar-triangles',
+    label: 'Similar triangles',
+    section: 'geometry',
+    make(rng, uid) {
+      const k = int(rng, 2, 5);
+      const a = int(rng, 3, 8);
+      const b = a + int(rng, 1, 4);
+      const correct = `${b * k} cm`;
+      return mc(uid, `Two triangles are similar. The first has sides ${a} cm and ${b} cm. The same sides of the second are ${a * k} cm and x. Find x.`, null, correct, options(correct, [
+        `${b + k} cm`,
+        `${b * k + 1} cm`,
+        `${a * k} cm`
+      ]), `The scale factor is ${k}, so x = ${b} · ${k} = ${b * k} cm.`);
+    }
+  },
+  {
+    id: 'inscribed-angle',
+    label: 'Inscribed angle',
+    section: 'geometry',
+    make(rng, uid) {
+      const angle = 5 * int(rng, 6, 34);
+      const correct = deg(2 * angle);
+      return mc(uid, `An inscribed angle is ${angle}°. Find the arc it subtends.`, null, correct, options(correct, [
+        deg(angle),
+        deg(180 - angle),
+        deg(90 - angle)
+      ]), `The arc is twice the inscribed angle: 2 · ${angle}° = ${2 * angle}°.`);
+    }
+  },
+  {
+    id: 'cube-volume',
+    label: 'Volume of a cube',
+    section: 'geometry',
+    make(rng, uid) {
+      const a = int(rng, 2, 9);
+      const correct = `${a ** 3} cm³`;
+      return mc(uid, `A cube has edge ${a} cm. Find its volume.`, null, correct, options(correct, [
+        `${6 * a * a} cm³`,
+        `${a * a} cm³`,
+        `${12 * a} cm³`
+      ]), `V = a³ = ${a}³ = ${a ** 3} cm³.`);
+    }
+  },
+  {
+    id: 'cube-surface',
+    label: 'Surface area of a cube',
+    section: 'geometry',
+    make(rng, uid) {
+      const a = int(rng, 2, 9);
+      const correct = `${6 * a * a} cm²`;
+      return mc(uid, `A cube has edge ${a} cm. Find its total surface area.`, null, correct, options(correct, [
+        `${a ** 3} cm²`,
+        `${a * a} cm²`,
+        `${4 * a * a} cm²`
+      ]), `S = 6a² = 6 · ${a}² = ${6 * a * a} cm².`);
+    }
   }
 ];
 
@@ -5857,7 +6129,7 @@ function buildBankLesson({
 // ==========================================
 
 // Test markazi uchun to‘plamlar:
-// - haftalik test: algebra va geometriya alohida (har biri 25 savol),
+// - haftalik test: algebra va geometriya alohida (har biri 50 savol),
 // - 150 savollik qo‘shimcha (majburiy emas) to‘plamlar,
 // - «Testga tayyorgarlik» to‘plamlari,
 // - xato qilingan mavzu bo‘yicha 25 savollik mashq,
@@ -5876,12 +6148,12 @@ const WEEKLY_TEST_SECTIONS = [
   {
     section: 'algebra',
     title: 'Haftalik test — Algebra',
-    subtitle: '25 savol • algebra mavzulari'
+    subtitle: '50 savol • faqat algebra'
   },
   {
     section: 'geometry',
     title: 'Haftalik test — Geometriya',
-    subtitle: '25 savol • geometriya mavzulari'
+    subtitle: '50 savol • faqat geometriya'
   }
 ];
 
@@ -5920,9 +6192,9 @@ function buildWeeklyTestLesson(section = 'algebra', seed = Date.now()) {
     id: isGeometry ? 'g9-weekly-geometry' : 'g9-weekly-algebra',
     title: info.title,
     subtitle: info.subtitle,
-    sections: [{ topics: isGeometry ? GEOMETRY_TOPICS : ALGEBRA_TOPICS, count: 25 }],
+    sections: [{ topics: isGeometry ? GEOMETRY_TOPICS : ALGEBRA_TOPICS, count: 50 }],
     seed,
-    xp: 50,
+    xp: 100,
     tag: 'weekly'
   });
 }
@@ -8442,7 +8714,7 @@ function GlossaryMatchExercise({
 // Module: src/components/LessonModal.js
 // ==========================================
 
-function WrongExplanationCard({ question, selectedOption }) {
+function WrongExplanationCard({ question, selectedOption, en = false }) {
   if (!question) return null;
 
   const isMC = question.type === EXERCISE_TYPES.SAT_MC;
@@ -8460,7 +8732,7 @@ function WrongExplanationCard({ question, selectedOption }) {
       <div className="flex items-center gap-2">
         <span className="text-xl leading-none">💡</span>
         <h4 className="font-black text-sm sm:text-base uppercase tracking-wider text-[#b37400]">
-          Misol Tushuntirishi va To‘g‘ri Yechim
+          {en ? 'Explanation and correct solution' : 'Misol Tushuntirishi va To‘g‘ri Yechim'}
         </h4>
       </div>
 
@@ -8468,14 +8740,14 @@ function WrongExplanationCard({ question, selectedOption }) {
         <div className="space-y-2 text-sm">
           {question.math && (
             <div className="p-2.5 bg-white rounded-xl border border-amber-200 flex items-center gap-2 flex-wrap">
-              <span className="text-xs font-black text-gray-500 uppercase">Berilgan:</span>
+              <span className="text-xs font-black text-gray-500 uppercase">{en ? 'Given:' : 'Berilgan:'}</span>
               <SafeMath tex={question.math} className="text-blue-700 font-extrabold" />
             </div>
           )}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             {pickedOpt && (
               <div className="p-2.5 bg-[#fff0f0] border border-[#ffb8b8] rounded-xl">
-                <span className="block text-[11px] font-black uppercase text-[#cc2929]">Sizning javobingiz:</span>
+                <span className="block text-[11px] font-black uppercase text-[#cc2929]">{en ? 'Your answer:' : 'Sizning javobingiz:'}</span>
                 <div className="font-bold text-[#cc2929] mt-0.5">
                   {pickedOpt.isPlainText ? pickedOpt.text : <SafeMath tex={pickedOpt.text} />}
                 </div>
@@ -8483,7 +8755,7 @@ function WrongExplanationCard({ question, selectedOption }) {
             )}
             {correctOpt && (
               <div className="p-2.5 bg-[#ecfdf3] border border-[#86efac] rounded-xl">
-                <span className="block text-[11px] font-black uppercase text-[#15803d]">To‘g‘ri javob:</span>
+                <span className="block text-[11px] font-black uppercase text-[#15803d]">{en ? 'Correct answer:' : 'To‘g‘ri javob:'}</span>
                 <div className="font-bold text-[#15803d] mt-0.5">
                   {correctOpt.isPlainText ? correctOpt.text : <SafeMath tex={correctOpt.text} />}
                 </div>
@@ -8497,12 +8769,12 @@ function WrongExplanationCard({ question, selectedOption }) {
         <div className="space-y-2">
           {selectedOption && (
             <p className="text-xs font-bold text-[#cc2929]">
-              Siz tanladingiz: <SafeMath tex={selectedOption} />
+              {en ? 'You picked:' : 'Siz tanladingiz:'} <SafeMath tex={selectedOption} />
             </p>
           )}
           <div className="p-3 bg-[#ecfdf3] border border-[#86efac] rounded-xl flex flex-col items-center">
             <span className="text-[11px] font-black uppercase text-[#15803d] self-start mb-1">
-              To‘liq to‘g‘ri formula:
+              {en ? 'Complete formula:' : 'To‘liq to‘g‘ri formula:'}
             </span>
             <SafeMath tex={completedFormula} inline={false} className="text-lg font-extrabold text-[#15803d]" />
           </div>
@@ -8522,7 +8794,7 @@ function WrongExplanationCard({ question, selectedOption }) {
       {question.explanation && (
         <div className="p-3 bg-white rounded-xl border border-amber-200">
           <span className="block text-[11px] font-black uppercase text-[#b37400] mb-0.5">
-            Qadam-baqadam izoh:
+            {en ? 'Step-by-step explanation:' : 'Qadam-baqadam izoh:'}
           </span>
           <p className="text-sm font-bold text-gray-700 leading-relaxed">{question.explanation}</p>
         </div>
@@ -8548,8 +8820,11 @@ function LessonModal({
   onRecordMistake,
   onReviewCorrect,
   onPlayAnotherRound,
-  onAntiCheatKick = null
+  onAntiCheatKick = null,
+  testLang = 'uz'
 }) {
+  // Testlar uchun butun oyna ingliz tilida ko‘rinadi (tanlov: uz / en).
+  const enTest = testLang === 'en' && Boolean(lesson?.isTest);
   const examMode = lesson?.examMode || null; // 'gate' | 'jump' | null
   const isExamMode = examMode === 'gate' || examMode === 'jump';
   const isJumpStrict = examMode === 'jump';
@@ -8988,6 +9263,8 @@ function LessonModal({
             ? "Tabriklaymiz! Yangi Bo‘lim Ochildi!"
             : isReviewMode
             ? "Review Yakunlandi!"
+            : enTest
+            ? "Test finished!"
             : "Dars Yakunlandi!"}
         </h2>
         <p className="text-gray-500 font-bold mb-2">
@@ -8995,6 +9272,8 @@ function LessonModal({
             ? "Siz sinovdan muvaffaqiyatli o‘tdingiz! Endi «Chuqur Algebra & SAT Pro» bo‘limi siz uchun to‘liq ochiq."
             : isReviewMode
             ? `Ajoyib! Siz ${initialTotal} ta xato savolni qayta ishlab tozaladingiz.`
+            : enTest
+            ? `You answered ${initialTotal} questions in «${lesson.title}».`
             : `Siz ${lesson.title} darsidagi ${initialTotal} ta mashqni bajardingiz!`}
         </p>
         {poolSize > initialTotal && (
@@ -9010,11 +9289,11 @@ function LessonModal({
             <p className="text-xl sm:text-2xl font-black text-amber-600">+{lesson.xp}</p>
           </div>
           <div className="bg-sky-50 border-2 border-sky-200 p-3.5 rounded-2xl">
-            <span className="text-[11px] uppercase font-black text-[#1cb0f6]">Olmos</span>
+            <span className="text-[11px] uppercase font-black text-[#1cb0f6]">{enTest ? 'Gems' : 'Olmos'}</span>
             <p className="text-xl sm:text-2xl font-black text-[#1cb0f6]">+{gemsEarned} 💎</p>
           </div>
           <div className="bg-green-50 border-2 border-green-200 p-3.5 rounded-2xl">
-            <span className="text-[11px] uppercase font-black text-green-500">Aniqlik</span>
+            <span className="text-[11px] uppercase font-black text-green-500">{enTest ? 'Accuracy' : 'Aniqlik'}</span>
             <p className="text-xl sm:text-2xl font-black text-green-600">{accuracy}%</p>
           </div>
         </div>
@@ -9088,7 +9367,7 @@ function LessonModal({
             </Button3D>
           )}
           <Button3D variant={unlockedNewWorld ? "outline" : "green"} size="lg" onClick={onClose}>
-            Davom Etish
+            {enTest ? 'Continue' : 'Davom Etish'}
           </Button3D>
         </div>
       </div>
@@ -9103,7 +9382,7 @@ function LessonModal({
           onClick={() => {
             if (isAntiCheat) {
               setShowInDomExitConfirm(true);
-            } else if (confirm("Darsdan chiqmoqchimisiz? Joriy natijalar saqlanmaydi.")) {
+            } else if (confirm(enTest ? "Leave the test? Your current result will not be saved." : "Darsdan chiqmoqchimisiz? Joriy natijalar saqlanmaydi.")) {
               onClose();
             }
           }}
@@ -9228,7 +9507,7 @@ function LessonModal({
         )}
 
         {answerStatus === "wrong" && (
-          <WrongExplanationCard question={currentQ} selectedOption={selectedOption} />
+          <WrongExplanationCard question={currentQ} selectedOption={selectedOption} en={enTest} />
         )}
       </div>
 
@@ -9250,7 +9529,9 @@ function LessonModal({
                   ✓
                 </span>
                 <div>
-                  <p className="font-black text-xl text-[#58cc02]">Ajoyib! To‘g‘ri javob!</p>
+                  <p className="font-black text-xl text-[#58cc02]">
+                    {enTest ? 'Correct!' : 'Ajoyib! To‘g‘ri javob!'}
+                  </p>
                   {currentQ?.explanation && (
                     <p className="text-xs font-bold text-gray-600 mt-0.5">{currentQ.explanation}</p>
                   )}
@@ -9269,6 +9550,8 @@ function LessonModal({
                       ? "Xato ketdi! Sakrash testi uchun 10/10 shart."
                       : isExamMode
                       ? "Xato javob! Keyingi imtihon savoliga o‘tamiz."
+                      : enTest
+                      ? "Wrong answer. The question comes back at the end."
                       : "Xato javob! Dars oxirida qayta chiqadi."}
                   </p>
                   {currentQ?.explanation && (
@@ -9287,7 +9570,7 @@ function LessonModal({
               onClick={handleCheck}
               className="ml-auto shrink-0"
             >
-              Tekshirish
+              {enTest ? 'Check' : 'Tekshirish'}
             </Button3D>
           ) : (
             <Button3D
@@ -9296,7 +9579,9 @@ function LessonModal({
               onClick={handleContinue}
               className="ml-auto shrink-0"
             >
-              {isJumpStrict && answerStatus === "wrong" ? "Natijani ko‘rish" : "Davom Etish"}
+              {isJumpStrict && answerStatus === "wrong"
+                ? (enTest ? "See result" : "Natijani ko‘rish")
+                : (enTest ? "Continue" : "Davom Etish")}
             </Button3D>
           )}
         </div>
@@ -11442,7 +11727,39 @@ function PracticeList({ items = [] }) {
 function TestCenterView({ tests, mode = 'page' }) {
   if (!tests) return null;
   const isPage = mode === 'page';
-  const { weekly, weeklies, quarter, completed, practice = [], optionalSets = [], prepSets = [], onOpenPrep } = tests;
+  const {
+    weekly,
+    weeklies,
+    quarter,
+    completed,
+    practice = [],
+    optionalSets = [],
+    prepSets = [],
+    onOpenPrep,
+    testLang = 'en',
+    onSetTestLang
+  } = tests;
+
+  // Test oynasining tili: UZB yoki ENG.
+  const testLangSwitch = onSetTestLang ? (
+    <div className="flex items-center gap-1">
+      <span className="text-[10px] font-black uppercase tracking-wider text-gray-400 mr-1">Test tili</span>
+      {['uz', 'en'].map((code) => (
+        <button
+          key={code}
+          type="button"
+          onClick={() => onSetTestLang(code)}
+          className={`text-[10px] font-black px-2 py-1 rounded-lg border-2 transition ${
+            testLang === code
+              ? 'bg-[#1cb0f6] text-white border-[#1cb0f6]'
+              : 'bg-white text-gray-500 border-gray-200 hover:border-gray-300'
+          }`}
+        >
+          {code === 'uz' ? '🇺🇿 UZB' : '🇬🇧 ENG'}
+        </button>
+      ))}
+    </div>
+  ) : null;
 
   // Algebra va geometriya testlari alohida bloklarda ko‘rsatiladi.
   const weeklyList = weeklies || (weekly ? [{ ...weekly, section: 'algebra' }] : []);
@@ -11458,7 +11775,7 @@ function TestCenterView({ tests, mode = 'page' }) {
           badge={item.result ? `${item.result.correct}/${item.result.total}` : 'YANGI VARIANT'}
           badgeTone="green"
           onStart={item.onStart}
-          startLabel="🚀 Boshlash (25 savol)"
+          startLabel="🚀 Boshlash (50 savol)"
         />
       ));
   const algebraSets = optionalSets.filter((set) => set.section !== 'geometry');
@@ -11501,8 +11818,9 @@ function TestCenterView({ tests, mode = 'page' }) {
           </span>
           <h2 className="text-lg sm:text-2xl font-black text-gray-800">Ingliz tili testlari</h2>
           <p className="text-[11px] sm:text-sm font-bold text-gray-500 mt-1">
-            Har bo‘lim uchun alohida test. Savollar ingliz tilida.
+            Har bo‘lim uchun alohida test. Test oynasi va savollar ingliz tilida.
           </p>
+          {testLangSwitch}
         </div>
 
         {(tests.unitTests || []).length > 0 && (
@@ -11529,8 +11847,9 @@ function TestCenterView({ tests, mode = 'page' }) {
             </span>
             <h2 className="text-lg sm:text-2xl font-black text-gray-800">Haftalik test va qo‘shimcha mashqlar</h2>
             <p className="text-[11px] sm:text-sm font-bold text-gray-500 mt-1">
-              Majburiy emas. Har kirda yangi savollar. Xato qilsangiz — o‘sha mavzu bo‘yicha 25 ta mashq.
+              Majburiy emas. Har kirda yangi savollar. Xato qilsangiz — o‘sha mavzu bo‘yicha mashq.
             </p>
+            {testLangSwitch}
           </div>
           {onOpenPrep && (
             <TestStartButton tone="blue" onClick={onOpenPrep}>
@@ -11590,9 +11909,12 @@ function TestCenterView({ tests, mode = 'page' }) {
   return (
     <div className="space-y-7 pb-16">
       <header className="space-y-1">
-        <h1 className="text-2xl sm:text-3xl font-black text-gray-800">📝 Testga tayyorgarlik</h1>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h1 className="text-2xl sm:text-3xl font-black text-gray-800">📝 Testga tayyorgarlik</h1>
+          {testLangSwitch}
+        </div>
         <p className="text-xs sm:text-sm font-bold text-gray-500">
-          Algebra va geometriya alohida bo‘limlar. Har to‘plam 20 savol, savollar ingliz tilida. Xato qilsangiz, o‘sha mavzu bo‘yicha 25 ta yangi misol.
+          Algebra va geometriya alohida bo‘limlar. Har haftalik test 50 savol: algebra testi faqat algebra, geometriya testi faqat geometriya. Test oynasi ingliz tilida (UZB / ENG tanlov bilan).
         </p>
       </header>
 
@@ -11638,6 +11960,16 @@ function TestCenterView({ tests, mode = 'page' }) {
 
 const missedTopicsKey = (userId) => `duomath:test-missed:${userId}`;
 const weeklyResultKey = (userId) => `duomath:test-weekly:${userId}`;
+// Test oynasining tili: 'en' (standart) yoki 'uz'.
+const testLangKey = 'duomath:test-lang';
+function loadTestLang() {
+  try {
+    const raw = localStorage.getItem(testLangKey);
+    return raw === 'uz' ? 'uz' : 'en';
+  } catch (err) {
+    return 'en';
+  }
+}
 
 // Hafta kaliti (dushanba boshlanishi) — haftalik test natijasi shu haftaga bog‘lanadi.
 function getWeekKey(date = new Date()) {
@@ -11680,6 +12012,16 @@ function App() {
   const [soundOn, setSoundOn] = useState(true);
   const [missedTopics, setMissedTopics] = useState({});
   const [weeklyResults, setWeeklyResults] = useState({});
+  const [testLang, setTestLang] = useState(loadTestLang);
+  const changeTestLang = (next) => {
+    const lang = next === 'uz' ? 'uz' : 'en';
+    setTestLang(lang);
+    try {
+      localStorage.setItem(testLangKey, lang);
+    } catch (err) {
+      console.error('Test language save failed:', err);
+    }
+  };
 
   const profileRef = useRef(profile);
   profileRef.current = profile;
@@ -11946,7 +12288,7 @@ function App() {
     // Haftalik test natijasi: algebra va geometriya alohida saqlanadi.
     if (lessonId === 'g9-weekly-algebra' || lessonId === 'g9-weekly-geometry') {
       const section = lessonId === 'g9-weekly-geometry' ? 'geometry' : 'algebra';
-      const total = 25;
+      const total = 50;
       const accuracy = Math.max(0, Math.min(100, Number(meta?.accuracy ?? 0)));
       const result = {
         correct: Math.round((accuracy / 100) * total),
@@ -12488,7 +12830,9 @@ function App() {
       subtitle: `${set.count} savol • ${set.section === 'geometry' ? 'Geometriya' : 'Algebra'}`,
       onStart: () => startTest(() => buildPrepTestLesson(set.id, Date.now()))
     })),
-    onOpenPrep: () => setActiveTab('tests')
+    onOpenPrep: () => setActiveTab('tests'),
+    testLang,
+    onSetTestLang: changeTestLang
   };
   const topicTests =
     activeSubject === 'math' && activeTopic === 'math-algebra' && activeWorld === 1
@@ -12590,6 +12934,7 @@ function App() {
           lesson={activeSession.lesson}
           sessionQuestions={activeSession.questions}
           poolSize={activeSession.lesson.questions.length}
+          testLang={testLang}
           hearts={profile.hearts}
           gems={profile.gems}
           isReviewMode={!!activeSession.isReview}
