@@ -8,3 +8,6 @@ __pycache__/
 *.pyc
 .DS_Store
 node_modules/
+/freebuff-sites-build/
+*.pdf
+ingiliztiliregiston-A2/

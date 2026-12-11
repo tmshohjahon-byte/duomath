@@ -27,6 +27,122 @@ const UNIT_NODE_THEMES = {
   }
 };
 
+// Fan va Mavzu tanlash paneli (pastki chap burchak / mobil uchun tepada)
+// Sodda ko'rinish: ikki qator, ustiga bosilganda ro'yxat ochiladi.
+export function SubjectTopicBar({ subjects = [], activeSubject, activeTopic, onChangeSubject, onChangeTopic, className = "" }) {
+  const [open, setOpen] = useState(null); // 'fan' | 'mavzu' | null
+  const subject = subjects.find(s => s.id === activeSubject) || subjects[0];
+  if (!subject) return null;
+
+  const topic = (subject.topics || []).find(t => t.id === activeTopic) || null;
+  // «Tez orada» nomli yagona o'rin egallovchi mavzu ro'yxatda ikki marta chiqmasin
+  const realTopics = (subject.topics || []).filter(t => t.available || t.name !== 'Tez orada');
+  const comingSoonNote = realTopics.length === 0 ? ((subject.topics || [])[0] || {}).subtitle || 'Tez orada' : null;
+
+  const rowClass = (isOpen) =>
+    `w-full flex items-center justify-between gap-2 px-3 py-2 rounded-2xl border-2 bg-white text-left transition ${
+      isOpen ? 'border-[#1cb0f6] bg-[#f2fbff]' : 'border-gray-200 hover:bg-gray-50'
+    }`;
+
+  return (
+    <div className={`space-y-2 ${className}`}>
+      {/* FAN */}
+      <div>
+        <button
+          type="button"
+          aria-expanded={open === 'fan'}
+          onClick={() => setOpen(open === 'fan' ? null : 'fan')}
+          className={rowClass(open === 'fan')}
+        >
+          <span className="min-w-0">
+            <span className="block text-[10px] font-black uppercase tracking-widest text-gray-400">Fan</span>
+            <span className="flex items-center gap-1.5 text-[13px] font-black text-gray-800">
+              <span className="text-sm leading-none">{subject.icon}</span>
+              <span className="truncate">{subject.name}</span>
+            </span>
+          </span>
+          <span className={`text-[10px] text-gray-400 transition-transform ${open === 'fan' ? 'rotate-180' : ''}`}>▼</span>
+        </button>
+
+        {open === 'fan' && (
+          <div className="mt-1 p-1 rounded-2xl border-2 border-gray-200 bg-white shadow-sm space-y-1 max-h-[132px] overflow-y-auto overscroll-contain">
+            {subjects.map(s => {
+              const isActive = s.id === subject.id;
+              return (
+                <button
+                  key={s.id}
+                  type="button"
+                  onClick={() => { setOpen(null); if (!isActive && onChangeSubject) onChangeSubject(s.id); }}
+                  className={`w-full flex items-center gap-2 px-2.5 py-2 rounded-xl text-[12px] font-black text-left transition ${
+                    isActive ? 'bg-[#ddf4ff] text-[#1899d6]' : 'text-gray-600 hover:bg-gray-50'
+                  }`}
+                >
+                  <span className="text-sm leading-none">{s.icon}</span>
+                  <span className="truncate">{s.name}</span>
+                  {isActive && <span className="ml-auto text-[11px]">✓</span>}
+                </button>
+              );
+            })}
+          </div>
+        )}
+      </div>
+
+      {/* MAVZU */}
+      <div>
+        <button
+          type="button"
+          aria-expanded={open === 'mavzu'}
+          onClick={() => setOpen(open === 'mavzu' ? null : 'mavzu')}
+          className={rowClass(open === 'mavzu')}
+        >
+          <span className="min-w-0">
+            <span className="block text-[10px] font-black uppercase tracking-widest text-gray-400">Mavzu</span>
+            <span className="block text-[13px] font-black text-gray-800 truncate">
+              {topic ? topic.name : 'Tanlang'}
+            </span>
+          </span>
+          <span className={`text-[10px] text-gray-400 transition-transform ${open === 'mavzu' ? 'rotate-180' : ''}`}>▼</span>
+        </button>
+
+        {open === 'mavzu' && (
+          <div className="mt-1 p-1 rounded-2xl border-2 border-gray-200 bg-white shadow-sm space-y-1 max-h-[168px] overflow-y-auto overscroll-contain">
+            {comingSoonNote && (
+              <p className="px-2.5 py-2 text-[11px] font-bold text-gray-400">{comingSoonNote}</p>
+            )}
+            {realTopics.map(t => {
+              const isActive = t.id === activeTopic;
+              return (
+                <button
+                  key={t.id}
+                  type="button"
+                  disabled={!t.available}
+                  onClick={() => { setOpen(null); if (!isActive && onChangeTopic) onChangeTopic(t.id); }}
+                  className={`w-full text-left px-2.5 py-2 rounded-xl transition ${
+                    isActive
+                      ? 'bg-[#ddf4ff]'
+                      : t.available
+                      ? 'hover:bg-gray-50'
+                      : 'cursor-not-allowed'
+                  }`}
+                >
+                  <span className={`block text-[12px] font-black truncate ${
+                    isActive ? 'text-[#1899d6]' : t.available ? 'text-gray-700' : 'text-gray-400'
+                  }`}>
+                    {t.name}
+                  </span>
+                  <span className="block text-[10px] font-bold text-gray-400 truncate">
+                    {t.available ? t.subtitle : 'Tez orada'}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
 // 1. Learning Path View with World Switcher, Gate Exam, 10/10 Jump Ahead & Dense Zigzag Nodes
 export function LearningPathView({
   units,
@@ -35,6 +151,8 @@ export function LearningPathView({
   onStartLesson,
   activeWorld = 1,
   onSelectWorld,
+  hideWorlds = false,
+  courseLabel = WORLD1_INFO.title,
   world1Stats = { doneCount: 0, totalCount: 45, remainingCount: 45, allLessonsDone: false },
   world2Stats = { doneCount: 0, totalCount: 30 },
   pro30Stats = { doneCount: 0, totalCount: 4 },
@@ -46,19 +164,129 @@ export function LearningPathView({
   weeklyExamWindow = null,
   getWeeklyExamLock = null,
   onStartGateExam,
-  onStartJumpExam
+  onStartJumpExam,
+  grade9Test = null,
+  tests = null
 }) {
   const totalNodes = units.reduce((acc, u) => acc + (u.lessons?.length || 0), 0);
   const pathLessonIds = new Set(units.flatMap(u => (u.lessons || []).map(l => l.id)));
   const doneCount = completedLessons.filter(id => pathLessonIds.has(id)).length;
-  const isWorld2View = activeWorld === 2;
-  const isPro30View = activeWorld === 3;
+  const firstLessonId = units[0]?.lessons?.[0]?.id;
+  const isWorld2View = activeWorld === 2 && !hideWorlds;
+  const isPro30View = activeWorld === 3 && !hideWorlds;
   const activeWeeklyWindow = weeklyExamWindow || WorldService.getWeeklyExamWindowStatus();
 
   return (
     <div className="space-y-8 pb-16">
+      {/* 9-sinf Matematika sinovi — 50 savol (Algebra (Registon) sahifasida) */}
+      {grade9Test && (
+        <div className="rounded-3xl border-2 border-[#58cc02] bg-gradient-to-br from-[#f0fdf4] via-white to-[#eef9ff] p-5 sm:p-6 shadow-sm space-y-4">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <span className="inline-block text-[10px] font-black uppercase tracking-widest bg-[#58cc02] text-white px-2.5 py-0.5 rounded-full mb-2">
+                📝 9-sinf Matematika sinovi
+              </span>
+              <h2 className="text-xl sm:text-2xl font-black text-gray-800">
+                {grade9Test.lesson.title} — 50 savol
+              </h2>
+              <p className="text-xs sm:text-sm font-bold text-gray-500 mt-1">
+                25 ta algebra + 25 ta geometriya. Bir savol — to‘rttadan bitta javob.
+              </p>
+            </div>
+            <span className={`text-[10px] sm:text-xs font-black px-3 py-1 rounded-full ${
+              grade9Test.status.isOpen
+                ? 'bg-green-100 text-[#15803d] border border-[#86efac]'
+                : 'bg-amber-100 text-amber-700 border border-amber-300'
+            }`}>
+              {grade9Test.status.isOpen ? '🟢 OCHIQ' : '⏳ YOPIQ'}
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs font-extrabold">
+            <div className="bg-white rounded-xl border border-green-200 px-3 py-2 text-gray-600">
+              📐 25 algebra
+            </div>
+            <div className="bg-white rounded-xl border border-sky-200 px-3 py-2 text-gray-600">
+              📏 25 geometriya
+            </div>
+            <div className="bg-white rounded-xl border border-gray-200 px-3 py-2 text-gray-600">
+              🗓️ {grade9Test.status.windowLabel}
+            </div>
+          </div>
+
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p className="text-xs sm:text-sm font-bold text-gray-600">
+              {grade9Test.status.isOpen
+                ? `⏳ Tugashiga ${grade9Test.status.remainingText} qoldi.`
+                : grade9Test.status.message}
+            </p>
+            {grade9Test.status.isOpen ? (
+              <button
+                type="button"
+                onClick={grade9Test.onStart}
+                className="w-full sm:w-auto px-6 py-3 rounded-2xl bg-[#58cc02] hover:bg-[#61e002] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-[0_4px_0_#46a302] active:translate-y-1 active:shadow-none transition shrink-0"
+              >
+                🚀 Testni boshlash (50 savol)
+              </button>
+            ) : (
+              <button
+                type="button"
+                disabled
+                className="w-full sm:w-auto px-6 py-3 rounded-2xl bg-gray-200 text-gray-500 font-black text-xs sm:text-sm uppercase tracking-wider cursor-not-allowed shrink-0"
+              >
+                🔒 Test yopiq
+              </button>
+            )}
+          </div>
+
+          {grade9Test.result ? (
+            <div className="bg-white rounded-2xl border-2 border-[#1cb0f6] p-4 space-y-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="font-black text-sm text-[#1899d6] uppercase tracking-wider">
+                  🏆 Natijangiz e’lon qilindi
+                </h3>
+                <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-sky-100 text-[#1899d6]">
+                  {new Date(grade9Test.result.completedAt).toLocaleDateString('uz-UZ')}
+                </span>
+              </div>
+              <div className="grid grid-cols-3 gap-2 text-center">
+                <div className="bg-[#f0fdf4] rounded-xl p-2">
+                  <span className="block text-[10px] font-black uppercase text-gray-400">To‘g‘ri</span>
+                  <span className="text-lg font-black text-[#15803d]">
+                    {grade9Test.result.correct} / {grade9Test.result.total}
+                  </span>
+                </div>
+                <div className="bg-[#eef9ff] rounded-xl p-2">
+                  <span className="block text-[10px] font-black uppercase text-gray-400">Foiz</span>
+                  <span className="text-lg font-black text-[#1899d6]">{grade9Test.result.accuracy}%</span>
+                </div>
+                <div className="bg-amber-50 rounded-xl p-2">
+                  <span className="block text-[10px] font-black uppercase text-gray-400">Baho</span>
+                  <span className="text-lg font-black text-amber-600">
+                    {grade9Test.result.accuracy >= 90
+                      ? 'A’lo'
+                      : grade9Test.result.accuracy >= 70
+                      ? 'Yaxshi'
+                      : grade9Test.result.accuracy >= 50
+                      ? 'Qoniqarli'
+                      : 'Qayta urinish'}
+                  </span>
+                </div>
+              </div>
+            </div>
+          ) : (
+            <p className="text-[11px] font-bold text-gray-400">
+              Natija test tugagach shu yerda e’lon qilinadi.
+            </p>
+          )}
+        </div>
+      )}
+
+      {/* Haftalik test, mashq va 150 savollik qo‘shimcha to‘plamlar */}
+      {tests && <TestCenterView tests={tests} mode="algebra" />}
+
       {/* Stage & Pro Mode Switcher Banner */}
-      {onSelectWorld && (
+      {onSelectWorld && !hideWorlds && (
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <button
             type="button"
@@ -402,7 +630,7 @@ export function LearningPathView({
                 }`}>
                   {isPro30View
                     ? `IMTIHON OCHIQ! Yopilishiga: ${activeWeeklyWindow.closesInText} qoldi`
-                    : `${isWorld2View ? WORLD2_INFO.title : WORLD1_INFO.title}: ${doneCount} / ${totalNodes} bosqich tugallandi`}
+                    : `${isWorld2View ? WORLD2_INFO.title : courseLabel}: ${doneCount} / ${totalNodes} bosqich tugallandi`}
                 </p>
                 <p className="text-[11px] font-bold text-gray-500">
                   {isPro30View
@@ -419,7 +647,7 @@ export function LearningPathView({
             const firstIncompleteUnlockedIdx = unit.lessons.findIndex((l) => {
               const wl = l.weeklyGated && getWeeklyExamLock ? getWeeklyExamLock(l.id) : null;
               if (wl?.status === 'kicked' || wl?.status === 'completed') return false;
-              return (l.alwaysUnlocked || unlockedLessons.includes(l.id)) && !completedLessons.includes(l.id);
+              return (l.alwaysUnlocked || unlockedLessons.includes(l.id) || l.id === firstLessonId) && !completedLessons.includes(l.id);
             });
 
             return (
@@ -440,11 +668,12 @@ export function LearningPathView({
                       <p className="text-xs sm:text-sm font-semibold opacity-90 mt-1 max-w-lg">{unit.desc}</p>
                     </div>
                     <div className="hidden sm:block text-5xl opacity-40 shrink-0">
-                      {isPro30View
-                        ? "🏆"
-                        : isWorld2View
-                        ? (uIdx === 0 ? "🧊" : uIdx === 1 ? "⬛" : uIdx === 2 ? "💎" : uIdx === 3 ? "🧩" : "➗")
-                        : (uIdx === 0 ? "📐" : uIdx === 1 ? "⚖️" : uIdx === 2 ? "⚡" : uIdx === 3 ? "🧊" : uIdx === 4 ? "➕" : uIdx === 5 ? "✖️" : "🏆")}
+                      {unit.emoji ||
+                        (isPro30View
+                          ? "🏆"
+                          : isWorld2View
+                          ? (uIdx === 0 ? "🧊" : uIdx === 1 ? "⬛" : uIdx === 2 ? "💎" : uIdx === 3 ? "🧩" : "➗")
+                          : (uIdx === 0 ? "📐" : uIdx === 1 ? "⚖️" : uIdx === 2 ? "⚡" : uIdx === 3 ? "🧊" : uIdx === 4 ? "➕" : uIdx === 5 ? "✖️" : "🏆"))}
                     </div>
                   </div>
                 </div>
@@ -459,7 +688,7 @@ export function LearningPathView({
                     const isUnlocked =
                       !isKickedThisWeek &&
                       !isDoneThisWeek &&
-                      (lesson.alwaysUnlocked || unlockedLessons.includes(lesson.id)) &&
+                      (lesson.alwaysUnlocked || unlockedLessons.includes(lesson.id) || lesson.id === firstLessonId) &&
                       !lesson.locked;
                     const isCurrent = lIdx === firstIncompleteUnlockedIdx && isUnlocked;
                     const isChest = lesson.kind === "chest";
@@ -498,6 +727,8 @@ export function LearningPathView({
                       ? (isCompleted ? "👑" : "🏆")
                       : isCompleted
                       ? "✓"
+                      : lesson.kind === "theory"
+                      ? "📘"
                       : lesson.kind === "glossary"
                       ? "📖"
                       : lesson.kind === "sprint"
@@ -533,7 +764,9 @@ export function LearningPathView({
                           {lesson.title}
                         </span>
                         <span className="text-[10px] font-bold text-gray-400 mt-0.5">
-                          {lesson.subtitle} • {sessionCount} / {lesson.questions?.length || 0} savol
+                          {lesson.kind === "theory"
+                            ? lesson.subtitle
+                            : `${lesson.subtitle} • ${sessionCount} / ${lesson.questions?.length || 0} savol`}
                         </span>
                       </div>
                     );
@@ -544,7 +777,7 @@ export function LearningPathView({
           })}
 
           {/* Bottom Progression Gate Card (only on Algebra Asoslari stage) */}
-          {activeWorld === 1 && onSelectWorld && (
+          {activeWorld === 1 && onSelectWorld && !hideWorlds && (
             <div className="bg-gradient-to-br from-purple-50 via-white to-amber-50 border-2 border-purple-300 rounded-3xl p-6 text-center space-y-4 shadow-sm">
               <div className="text-4xl">{world2Unlocked ? '🔥' : '🏰'}</div>
               <div>
@@ -602,9 +835,10 @@ export function LearningPathView({
 }
 
 // 2. Math Glossary & Reference View (dynamically gathers all glossary pairs across loaded Worlds)
-export function GlossaryView({ units = [] }) {
+export function GlossaryView({ units = [], onStartQuiz, heading = "Matematik Lug‘at" }) {
   const [search, setSearch] = useState("");
-  const [selectedUnit, setSelectedUnit] = useState("ALL");
+  // Bo‘sh ro‘yxat = barcha mavzular. Bir yoki bir nechta mavzu tanlash mumkin.
+  const [selectedUnits, setSelectedUnits] = useState([]);
 
   const glossaryItems = React.useMemo(() => {
     const items = [];
@@ -617,7 +851,7 @@ export function GlossaryView({ units = [] }) {
               const key = p.en.toLowerCase();
               if (!seen.has(key)) {
                 seen.add(key);
-                items.push({ en: p.en, uz: p.uz, unit: `Unit ${u.id}` });
+                items.push({ en: p.en, uz: p.uz, unit: u.unitLabel || `Unit ${u.id}` });
               }
             });
           }
@@ -627,16 +861,17 @@ export function GlossaryView({ units = [] }) {
     return items;
   }, [units]);
 
-  const filtered = glossaryItems.filter(item => {
-    const matchesUnit = selectedUnit === "ALL" || item.unit === selectedUnit;
-    const matchesSearch =
-      item.en.toLowerCase().includes(search.toLowerCase()) ||
-      item.uz.toLowerCase().includes(search.toLowerCase());
-    return matchesUnit && matchesSearch;
-  });
+  const selectedItems = glossaryItems.filter(
+    item => selectedUnits.length === 0 || selectedUnits.includes(item.unit)
+  );
+
+  const filtered = selectedItems.filter(item =>
+    item.en.toLowerCase().includes(search.toLowerCase()) ||
+    item.uz.toLowerCase().includes(search.toLowerCase())
+  );
 
   const unitTabs = React.useMemo(
-    () => ["ALL", ...units.map(u => `Unit ${u.id}`)],
+    () => ["ALL", ...units.map(u => u.unitLabel || `Unit ${u.id}`)],
     [units]
   );
 
@@ -644,13 +879,38 @@ export function GlossaryView({ units = [] }) {
     <div className="space-y-6">
       <div className="flex justify-between items-center mb-4">
         <div>
-          <h2 className="text-3xl font-black text-gray-800">Matematik Lug‘at</h2>
+          <h2 className="text-3xl font-black text-gray-800">{heading}</h2>
           <p className="text-gray-500 font-semibold">
             Kitobdagi {units.length} ta bo‘lim bo‘yicha {glossaryItems.length} ta termin
           </p>
         </div>
         <span className="text-4xl">📖</span>
       </div>
+
+      {onStartQuiz && (
+        <div className="p-5 rounded-2xl bg-gradient-to-r from-[#ddf4ff] to-[#f0fdf4] border-2 border-[#84d8ff] flex flex-col sm:flex-row sm:items-center gap-4 sm:justify-between">
+          <div>
+            <h3 className="font-black text-lg text-gray-800">Lug‘at testi</h3>
+            <p className="text-xs sm:text-sm font-bold text-gray-500 mt-0.5">
+              {selectedUnits.length === 0
+                ? `Barcha mavzulardan (${selectedItems.length} ta so‘z)`
+                : `Tanlangan: ${selectedUnits.join(', ')} (${selectedItems.length} ta so‘z)`}
+              {' • '}10 ta savol • har bir to‘g‘ri javob uchun +2 XP
+            </p>
+            <p className="text-[11px] font-bold text-gray-400 mt-1">
+              Avval pastdagi mavzuni tanlang, keyin test faqat shu mavzudan tuziladi.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => onStartQuiz(selectedUnits)}
+            disabled={selectedItems.length < 4}
+            className="shrink-0 px-5 py-3 rounded-2xl bg-[#58cc02] hover:bg-[#61e002] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-[0_4px_0_#46a302] active:translate-y-1 active:shadow-none transition disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            📝 Testni boshlash
+          </button>
+        </div>
+      )}
 
       <input
         type="text"
@@ -664,9 +924,17 @@ export function GlossaryView({ units = [] }) {
         {unitTabs.map(tab => (
           <button
             key={tab}
-            onClick={() => setSelectedUnit(tab)}
+            onClick={() => {
+              if (tab === "ALL") {
+                setSelectedUnits([]);
+                return;
+              }
+              setSelectedUnits(prev =>
+                prev.includes(tab) ? prev.filter(x => x !== tab) : [...prev, tab]
+              );
+            }}
             className={`px-3 py-1.5 rounded-xl text-xs font-black transition border-2 ${
-              selectedUnit === tab
+              (tab === "ALL" ? selectedUnits.length === 0 : selectedUnits.includes(tab))
                 ? "bg-[#ddf4ff] border-[#84d8ff] text-[#1899d6]"
                 : "bg-white border-gray-200 text-gray-500 hover:bg-gray-50"
             }`}
@@ -1291,6 +1559,244 @@ export function ReviewView({
           })}
         </div>
       )}
+    </div>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// Test markazi: haftalik test, xato mavzusi mashqi, to‘plamlar
+// ─────────────────────────────────────────────────────────────
+function TestStartButton({ onClick, disabled = false, tone = 'green', children }) {
+  const color = disabled
+    ? 'bg-gray-200 text-gray-500 cursor-not-allowed'
+    : tone === 'blue'
+    ? 'bg-[#1cb0f6] hover:bg-[#2bd0ff] shadow-[0_4px_0_#1899d6] text-white active:translate-y-1 active:shadow-none'
+    : 'bg-[#58cc02] hover:bg-[#61e002] shadow-[0_4px_0_#46a302] text-white active:translate-y-1 active:shadow-none';
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={disabled}
+      className={`shrink-0 px-4 py-2.5 rounded-xl font-black text-[11px] sm:text-xs uppercase tracking-wider transition ${color}`}
+    >
+      {children}
+    </button>
+  );
+}
+
+function TestStartCard({ title, subtitle, note, badge, badgeTone = 'sky', onStart, disabled = false, startLabel = 'Boshlash', tone = 'green' }) {
+  const badgeColor = badgeTone === 'amber'
+    ? 'bg-amber-100 text-amber-700 border border-amber-300'
+    : badgeTone === 'green'
+    ? 'bg-green-100 text-[#15803d] border border-green-300'
+    : 'bg-sky-100 text-[#1899d6] border border-sky-300';
+  return (
+    <div className="bg-white border-2 border-gray-200 rounded-2xl p-4 flex flex-col gap-3">
+      <div className="flex items-start justify-between gap-2">
+        <div className="min-w-0">
+          <h3 className="font-black text-sm sm:text-base text-gray-800">{title}</h3>
+          <p className="text-[11px] sm:text-xs font-bold text-gray-500 mt-0.5">{subtitle}</p>
+        </div>
+        {badge && (
+          <span className={`shrink-0 text-[10px] font-black px-2 py-0.5 rounded-full ${badgeColor}`}>
+            {badge}
+          </span>
+        )}
+      </div>
+      {note && <p className="text-[11px] font-bold text-gray-400">{note}</p>}
+      <TestStartButton onClick={onStart} disabled={disabled} tone={tone}>
+        {startLabel}
+      </TestStartButton>
+    </div>
+  );
+}
+
+function TestSetGrid({ sets = [], tone = 'green', disabled = false }) {
+  return (
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      {sets.map((set) => (
+        <div key={set.id} className="bg-white border-2 border-gray-200 rounded-2xl p-4 flex flex-col gap-3">
+          <div>
+            <h3 className="font-black text-sm text-gray-800">{set.title}</h3>
+            <p className="text-[11px] font-bold text-gray-500 mt-0.5">
+              {set.subtitle || `${set.count} savol`}
+            </p>
+          </div>
+          <TestStartButton onClick={set.onStart} disabled={disabled} tone={tone}>
+            ▶️ Boshlash
+          </TestStartButton>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function PracticeList({ items = [] }) {
+  return (
+    <div className="space-y-2">
+      {items.map((item) => (
+        <div
+          key={item.id}
+          className="flex flex-wrap items-center justify-between gap-2 bg-white border-2 border-red-200 rounded-2xl px-4 py-3"
+        >
+          <div className="min-w-0">
+            <p className="font-black text-sm text-gray-800">{item.label}</p>
+            <p className="text-[11px] font-bold text-gray-500">
+              {item.count} marta xato • {item.section === 'geometry' ? 'Geometriya' : 'Algebra'} • 25 ta yangi misol
+            </p>
+          </div>
+          <TestStartButton tone="blue" onClick={item.onStart}>
+            🔁 25 ta mashq
+          </TestStartButton>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// `mode="page"` — to‘liq «Testga tayyorgarlik» sahifasi.
+// `mode="algebra"` — Algebra (Registon) sahifasidagi ixcham blok.
+export function TestCenterView({ tests, mode = 'page' }) {
+  if (!tests) return null;
+  const isPage = mode === 'page';
+  const { weekly, quarter, completed, practice = [], optionalSets = [], prepSets = [], onOpenPrep } = tests;
+
+  const weeklyCard = weekly && (
+    <TestStartCard
+      title={`🗓️ ${weekly.title}`}
+      subtitle={weekly.subtitle}
+      note={weekly.note}
+      badge={weekly.result ? `${weekly.result.correct}/${weekly.result.total}` : 'YANGI VARIANT'}
+      badgeTone="green"
+      onStart={weekly.onStart}
+      startLabel="🚀 50 savollik test"
+    />
+  );
+
+  const quarterCard = quarter && (
+    <TestStartCard
+      title={`📅 ${quarter.title}`}
+      subtitle={quarter.subtitle}
+      note={quarter.note}
+      badge="TEZ ORADA"
+      badgeTone="amber"
+      disabled
+      startLabel="🔒 Tez orada"
+    />
+  );
+
+  const completedCard = completed && (
+    <TestStartCard
+      title={`🎓 ${completed.title}`}
+      subtitle={completed.subtitle}
+      note={completed.note}
+      badge={completed.count > 0 ? `${completed.count} savol` : 'BO‘SH'}
+      onStart={completed.onStart}
+      disabled={!completed.count || !completed.onStart}
+      startLabel={completed.count ? '▶️ Boshlash (20 savol)' : '🔒 Avval dars tugating'}
+      tone="blue"
+    />
+  );
+
+  if (!isPage) {
+    return (
+      <div className="rounded-3xl border-2 border-[#84d8ff] bg-gradient-to-br from-[#eef9ff] via-white to-[#f0fdf4] p-5 sm:p-6 space-y-4 shadow-sm">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <span className="inline-block text-[10px] font-black uppercase tracking-widest bg-[#1cb0f6] text-white px-2.5 py-0.5 rounded-full mb-2">
+              📝 Testlar
+            </span>
+            <h2 className="text-lg sm:text-2xl font-black text-gray-800">Haftalik test va qo‘shimcha mashqlar</h2>
+            <p className="text-[11px] sm:text-sm font-bold text-gray-500 mt-1">
+              Majburiy emas. Har kirda yangi savollar. Xato qilsangiz — o‘sha mavzu bo‘yicha 25 ta mashq.
+            </p>
+          </div>
+          {onOpenPrep && (
+            <TestStartButton tone="blue" onClick={onOpenPrep}>
+              📝 Testga tayyorgarlik (200)
+            </TestStartButton>
+          )}
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {weeklyCard}
+          {completedCard}
+        </div>
+
+        {practice.length > 0 && (
+          <div className="space-y-2">
+            <h3 className="text-xs font-black uppercase tracking-wider text-gray-500 px-1">
+              ⚠️ Xato qilgan mavzularingiz — 25 tadan mashq
+            </h3>
+            <PracticeList items={practice} />
+          </div>
+        )}
+
+        <div className="space-y-2">
+          <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+            <h3 className="text-xs font-black uppercase tracking-wider text-gray-500">
+              150 savollik qo‘shimcha to‘plam (6 × 25)
+            </h3>
+            <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-gray-100 text-gray-500">
+              MAJBURIY EMAS
+            </span>
+          </div>
+          <TestSetGrid sets={optionalSets} />
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-7 pb-16">
+      <header className="space-y-1">
+        <h1 className="text-2xl sm:text-3xl font-black text-gray-800">📝 Testga tayyorgarlik</h1>
+        <p className="text-xs sm:text-sm font-bold text-gray-500">
+          200 savol: 100 algebra + 100 geometriya (10 ta to‘plam, har biri 20 savol). Xato qilsangiz, o‘sha mavzu bo‘yicha 25 ta yangi misol.
+        </p>
+      </header>
+
+      <section className="space-y-2">
+        <h2 className="text-xs font-black uppercase tracking-wider text-gray-500 px-1">Testlar</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          {weeklyCard}
+          {completedCard}
+          {quarterCard}
+        </div>
+      </section>
+
+      {practice.length > 0 && (
+        <section className="space-y-2">
+          <h2 className="text-xs font-black uppercase tracking-wider text-gray-500 px-1">
+            ⚠️ Xato qilgan mavzularingiz — 25 tadan mashq
+          </h2>
+          <PracticeList items={practice} />
+        </section>
+      )}
+
+      <section className="space-y-2">
+        <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+          <h2 className="text-xs font-black uppercase tracking-wider text-gray-500">
+            Tayyorgarlik to‘plamlari — 200 savol
+          </h2>
+          <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-sky-100 text-[#1899d6]">
+            100 ALGEBRA + 100 GEOMETRIYA
+          </span>
+        </div>
+        <TestSetGrid sets={prepSets} />
+      </section>
+
+      <section className="space-y-2">
+        <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+          <h2 className="text-xs font-black uppercase tracking-wider text-gray-500">
+            Qo‘shimcha to‘plam — 150 savol (6 × 25)
+          </h2>
+          <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-gray-100 text-gray-500">
+            MAJBURIY EMAS
+          </span>
+        </div>
+        <TestSetGrid sets={optionalSets} />
+      </section>
     </div>
   );
 }

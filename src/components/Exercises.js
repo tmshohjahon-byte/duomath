@@ -13,14 +13,21 @@ export function MultipleChoiceExercise({
     <div className="space-y-6">
       <div>
         <span className="text-xs uppercase tracking-widest font-black text-[#1cb0f6]">
-          SAT Multiple Choice
+          {question.mathPlain ? "To‘g‘ri javobni tanlang" : "SAT Multiple Choice"}
         </span>
         <h3 className="text-2xl font-black text-gray-800 mt-1">
-          {question.question}
+          {question.promptEn || question.question}
         </h3>
+        {question.promptEn && question.promptEn !== question.question && (
+          <p className="text-sm font-bold text-gray-400 mt-1">{question.question}</p>
+        )}
         {question.math && (
-          <div className="mt-4 p-5 bg-gray-50 rounded-2xl border-2 border-gray-100 flex items-center justify-center">
-            <SafeMath tex={question.math} inline={false} className="text-2xl text-blue-700 font-extrabold" />
+          <div className={`mt-4 p-5 bg-gray-50 rounded-2xl border-2 border-gray-100 flex items-center justify-center ${question.mathPlain ? "text-center" : ""}`}>
+            {question.mathPlain ? (
+              <p className="text-xl sm:text-2xl font-extrabold text-gray-800 leading-snug">{question.math}</p>
+            ) : (
+              <SafeMath tex={question.math} inline={false} className="text-2xl text-blue-700 font-extrabold" />
+            )}
           </div>
         )}
       </div>
@@ -92,8 +99,11 @@ export function FormulaBuilderExercise({
           Formulani To‘ldiring
         </span>
         <h3 className="text-2xl font-black text-gray-800 mt-1">
-          {question.question}
+          {question.promptEn || question.question}
         </h3>
+        {question.promptEn && question.promptEn !== question.question && (
+          <p className="text-sm font-bold text-gray-400 mt-1">{question.question}</p>
+        )}
       </div>
 
       {/* Unified Formula with Interactive Blank Slot (\square) */}
@@ -218,8 +228,11 @@ export function GlossaryMatchExercise({
           Glossary Matching
         </span>
         <h3 className="text-2xl font-black text-gray-800 mt-1">
-          {question.question || "Atamalarni o‘zbekcha tarjimasi bilan juftlang:"}
+          {question.promptEn || question.question || "Atamalarni o‘zbekcha tarjimasi bilan juftlang:"}
         </h3>
+        {question.promptEn && question.promptEn !== question.question && (
+          <p className="text-sm font-bold text-gray-400 mt-1">{question.question}</p>
+        )}
       </div>
 
       {mismatchHint && (

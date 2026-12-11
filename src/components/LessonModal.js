@@ -233,7 +233,9 @@ export function LessonModal({
       setAnswerStatus("wrong");
       if (!isExamMode) {
         onRecordMistake?.(currentQ, currentQ.lessonId || lesson.id, { missedPair: currentQ.missedPair });
-        if (!isReviewMode) {
+        // «Kechirimli» (forgiving) rejimda xatolar «uncha yomon emas»:
+        // javob aytib davom etiladi, yurak yo‘qotilmaydi.
+        if (!isReviewMode && !lesson?.forgiving) {
           onLoseHeart();
         }
       }
@@ -303,6 +305,24 @@ export function LessonModal({
         const baseGems = isReviewMode ? 10 : lesson.kind === "chest" ? 40 : 15;
         const accuracyBonus = accuracy === 100 ? (lesson.kind === "chest" ? 10 : 5) : 0;
         const gemsEarned = baseGems + accuracyBonus;
+        setFinished({ accuracy, gemsEarned });
+        sound.playFanfare();
+        if (window.confetti) {
+          window.confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } });
+        }
+        onComplete(lesson.id, lesson.xp, { accuracy, gemsEarned, kind: lesson.kind });
+        return;
+      }
+    } else if (lesson?.forgiving) {
+      // «Javobni aytamiz, keyin davom etamiz» rejimi: xato savol qaytarilmaydi,
+      // to‘g‘ri javob va izoh ko‘rsatiladi, test esa davom etadi.
+      const nextQueue = queue.slice(1);
+      setQueue(nextQueue);
+
+      if (nextQueue.length === 0) {
+        const total = Math.max(1, stats.total);
+        const accuracy = Math.round((stats.correct / total) * 100);
+        const gemsEarned = lesson.kind === "chest" ? 40 : 15;
         setFinished({ accuracy, gemsEarned });
         sound.playFanfare();
         if (window.confetti) {

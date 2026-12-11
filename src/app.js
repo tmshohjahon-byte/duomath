@@ -1,10 +1,17 @@
 const { useState, useEffect, useRef, useCallback, useMemo } = React;
 import { allUnitsRegistry } from './data/unitsRegistry.js';
+import { englishA2Units } from './data/english/englishRegistry.js';
+import { biologyUnits } from './data/biology/bioRegistry.js';
+import { satVocabUnits } from './data/satvocab/satVocabRegistry.js';
+import { satMathUnits } from './data/satmath/satMathUnits.js';
+import { SUBJECTS, getSubject } from './data/catalog.js';
 import { VIDEO_DARSLIK_ITEMS, DESMOS_TUTORIAL_ITEMS, ALL_VIDEO_QUIZ_UNITS } from './data/videoLessons.js';
 import { TROPHIES_CATALOG, getCurrentTrophyForGems, getUnlockedTrophiesCount } from './data/trophyCatalog.js';
 import { BackendService } from './services/backendService.js';
 import { sound } from './services/audioService.js';
-import { LessonService } from './services/lessonService.js';
+import { LessonService, shuffleArray } from './services/lessonService.js';
+import { GlossaryQuizService } from './services/glossaryQuizService.js';
+import { withEnglishPrompts } from './data/promptEnglish.js';
 import { RivalService } from './services/rivalService.js';
 import { WorldService, WORLD2_INFO } from './services/worldService.js';
 import { HeartCounter, StreakFlame, Button3D } from './components/UI.js';
@@ -14,7 +21,23 @@ import { VideoTutorialView } from './components/VideoTutorialView.js';
 import { AuthScreen } from './components/AuthScreen.js';
 import { TrophiesView } from './components/TrophiesView.js';
 import { RewardClaimModal } from './components/RewardClaimModal.js';
-import { LearningPathView, GlossaryView, LeaderboardView, ReviewView } from './components/Views.js';
+import { LearningPathView, GlossaryView, LeaderboardView, ReviewView, SubjectTopicBar, TestCenterView } from './components/Views.js';
+import { TheoryModal } from './components/TheoryModal.js';
+import { GRADE9_TEST_LESSON, getGrade9TestStatus } from './data/grade9Test.js';
+import { getBankTopic } from './data/testBank.js';
+import { WEEKLY_TEST_INFO, QUARTER_TEST_INFO, OPTIONAL_TEST_SETS, PREP_TEST_SETS, buildWeeklyTestLesson, buildOptionalTestLesson, buildPrepTestLesson, buildPracticeLesson, buildCompletedLessonsTest, countCompletedLessonQuestions } from './data/testSets.js';
+
+const grade9ResultKey = (userId) => `duomath:g9-exam-50:${userId}`;
+const missedTopicsKey = (userId) => `duomath:test-missed:${userId}`;
+const weeklyResultKey = (userId) => `duomath:test-weekly:${userId}`;
+
+// Hafta kaliti (dushanba boshlanishi) — haftalik test natijasi shu haftaga bog‘lanadi.
+function getWeekKey(date = new Date()) {
+  const t = new Date(date);
+  const day = (t.getDay() + 6) % 7;
+  t.setDate(t.getDate() - day);
+  return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
+}
 
 export function App() {
   const [profile, setProfile] = useState(null);
@@ -42,18 +65,80 @@ export function App() {
   const [promotedTrophy, setPromotedTrophy] = useState(null);
 
   const [activeTab, setActiveTab] = useState("learn"); // learn, glossary, ranking, trophies, review
+  const [activeSubject, setActiveSubject] = useState('math'); // math, english
+  const [activeTopic, setActiveTopic] = useState('math-algebra');
+  const [vocabLang, setVocabLang] = useState('en'); // SAT Vocab savol tili: 'en' | 'uz'
   const [activeSession, setActiveSession] = useState(null);
   const [soundOn, setSoundOn] = useState(true);
+  const [grade9Result, setGrade9Result] = useState(null);
+  const [missedTopics, setMissedTopics] = useState({});
+  const [weeklyResult, setWeeklyResult] = useState(null);
 
   const profileRef = useRef(profile);
   profileRef.current = profile;
 
   const weeklyExamWindow = useMemo(() => WorldService.getWeeklyExamWindowStatus(), [examWindowTick]);
+  const grade9TestStatus = useMemo(() => getGrade9TestStatus(), [examWindowTick]);
+
+  useEffect(() => {
+    if (!profile?.id) {
+      setGrade9Result(null);
+      setMissedTopics({});
+      setWeeklyResult(null);
+      return;
+    }
+    try {
+      const raw = localStorage.getItem(grade9ResultKey(profile.id));
+      setGrade9Result(raw ? JSON.parse(raw) : null);
+    } catch (err) {
+      setGrade9Result(null);
+    }
+    try {
+      const rawMissed = localStorage.getItem(missedTopicsKey(profile.id));
+      const parsed = rawMissed ? JSON.parse(rawMissed) : {};
+      setMissedTopics(parsed && typeof parsed === 'object' ? parsed : {});
+    } catch (err) {
+      setMissedTopics({});
+    }
+    try {
+      const rawWeekly = localStorage.getItem(weeklyResultKey(profile.id));
+      setWeeklyResult(rawWeekly ? JSON.parse(rawWeekly) : null);
+    } catch (err) {
+      setWeeklyResult(null);
+    }
+  }, [profile?.id]);
   const world2Unlocked = WorldService.isWorld2Unlocked(profile);
   const world1Stats = useMemo(() => WorldService.getWorld1Stats(allUnitsRegistry, profile), [profile]);
   const world2Stats = useMemo(() => WorldService.getWorld2Stats(world2Units, profile), [world2Units, profile]);
   const pro30Stats = useMemo(() => WorldService.getPro30Stats(pro30Units, profile), [pro30Units, profile]);
-  const allLoadedUnits = useMemo(() => [...allUnitsRegistry, ...world2Units, ...pro30Units], [world2Units, pro30Units]);
+  const allLoadedUnits = useMemo(
+    () => [...allUnitsRegistry, ...englishA2Units, ...biologyUnits, ...satVocabUnits, ...satMathUnits, ...world2Units, ...pro30Units],
+    [world2Units, pro30Units]
+  );
+
+  // SAT Vocab mavzusi endi matematika fanida turadi.
+  const isSatVocab = activeTopic === 'en-sat-vocab';
+  // EN / UZ savol tili tugmasi: SAT Vocab va matematika mavzularida ko‘rinadi.
+  const canSwitchLang = isSatVocab || activeSubject === 'math';
+
+  // Tanlangan fan/mavzu bo‘yicha darslik bo‘limlari
+  const activeCourseUnits = useMemo(() => {
+    if (isSatVocab) return satVocabUnits;
+    if (activeSubject === 'english') return englishA2Units;
+    if (activeSubject === 'biology') return biologyUnits;
+    if (activeTopic === 'math-sat-math') return satMathUnits;
+    if (activeWorld === 3) return pro30Units;
+    if (activeWorld === 2) return world2Units;
+    return allUnitsRegistry;
+  }, [activeSubject, activeTopic, activeWorld, world2Units, pro30Units]);
+
+  // Lug‘at bo‘limi va lug‘at testi tanlangan fanga mos bo‘limlardan yig‘iladi
+  const glossaryUnits = useMemo(() => {
+    if (isSatVocab) return satVocabUnits;
+    if (activeSubject === 'english') return englishA2Units;
+    if (activeSubject === 'biology') return biologyUnits;
+    return [...allUnitsRegistry, ...world2Units, ...pro30Units, ...ALL_VIDEO_QUIZ_UNITS];
+  }, [activeSubject, activeTopic, world2Units, pro30Units]);
 
   const ensureWorld2Loaded = useCallback(async () => {
     const cached = WorldService.getLoadedWorld2Units();
@@ -95,6 +180,17 @@ export function App() {
     } finally {
       setPro30Loading(false);
     }
+  }, []);
+
+  const handleChangeSubject = useCallback((subjectId) => {
+    const subject = getSubject(subjectId);
+    setActiveSubject(subject.id);
+    const firstAvailable = subject.topics.find(t => t.available) || subject.topics[0];
+    setActiveTopic(firstAvailable.id);
+  }, []);
+
+  const handleChangeTopic = useCallback((topicId) => {
+    setActiveTopic(topicId);
   }, []);
 
   const handleSelectWorld = useCallback((targetWorld) => {
@@ -229,6 +325,57 @@ export function App() {
     const latest = profileRef.current;
     if (!latest) return;
 
+    // Xato qilingan mavzu bo‘yicha 25 savollik mashq tugadi — mavzuni ro‘yxatdan olib tashlaymiz.
+    if (lessonId.startsWith('practice_')) {
+      const topicId = lessonId.slice('practice_'.length);
+      setMissedTopics(prev => {
+        if (!(topicId in prev)) return prev;
+        const next = { ...prev };
+        delete next[topicId];
+        try {
+          localStorage.setItem(missedTopicsKey(latest.id), JSON.stringify(next));
+        } catch (err) {
+          console.error('Missed topics save failed:', err);
+        }
+        return next;
+      });
+    }
+
+    // Haftalik test natijasi shu hafta uchun e’lon qilinadi.
+    if (lessonId === 'g9-weekly') {
+      const total = 50;
+      const accuracy = Math.max(0, Math.min(100, Number(meta?.accuracy ?? 0)));
+      const result = {
+        correct: Math.round((accuracy / 100) * total),
+        total,
+        accuracy,
+        weekKey: getWeekKey(),
+        completedAt: new Date().toISOString()
+      };
+      setWeeklyResult(result);
+      try {
+        localStorage.setItem(weeklyResultKey(latest.id), JSON.stringify(result));
+      } catch (err) {
+        console.error('Weekly result save failed:', err);
+      }
+    }
+
+    if (lessonId === GRADE9_TEST_LESSON.id) {
+      const total = GRADE9_TEST_LESSON.questions.length;
+      const accuracy = Math.max(0, Math.min(100, Number(meta?.accuracy ?? 0)));
+      const correct = Math.round((accuracy / 100) * total);
+      const result = { accuracy, correct, total, completedAt: new Date().toISOString() };
+      setGrade9Result(prev => {
+        const best = prev && Number(prev.correct) >= correct ? prev : result;
+        try {
+          localStorage.setItem(grade9ResultKey(latest.id), JSON.stringify(best));
+        } catch (err) {
+          console.error('Grade 9 result save failed:', err);
+        }
+        return best;
+      });
+    }
+
     let newUnlocked = [...(latest.unlockedLessons || ['1-1'])];
 
     if (meta?.passedExam && (lessonId === 'w1-gate' || lessonId === 'w1-jump')) {
@@ -237,9 +384,23 @@ export function App() {
     } else {
       const inPro30 = pro30Units.some(u => (u.lessons || []).some(l => l.id === lessonId));
       if (!inPro30) {
+        const inEnglish = englishA2Units.some(u => (u.lessons || []).some(l => l.id === lessonId));
+        const inBiology = biologyUnits.some(u => (u.lessons || []).some(l => l.id === lessonId));
+        const inSatVocab = satVocabUnits.some(u => (u.lessons || []).some(l => l.id === lessonId));
+        const inSatMath = satMathUnits.some(u => (u.lessons || []).some(l => l.id === lessonId));
         const inWorld2 = world2Units.some(u => (u.lessons || []).some(l => l.id === lessonId));
         const nextLessonId = LessonService.getNextLessonId(
-          inWorld2 ? world2Units : allUnitsRegistry,
+          inEnglish
+            ? englishA2Units
+            : inSatVocab
+            ? satVocabUnits
+            : inSatMath
+            ? satMathUnits
+            : inBiology
+            ? biologyUnits
+            : inWorld2
+            ? world2Units
+            : allUnitsRegistry,
           lessonId,
           latest.unlockedLessons
         );
@@ -337,6 +498,20 @@ export function App() {
   const handleRecordMistake = async (question, lessonId, extra = {}) => {
     const latest = profileRef.current;
     if (!latest) return;
+
+    // Test savoli xato bo‘lsa, mavzuni eslab qolamiz (keyin 25 ta mashq taklif qilinadi).
+    if (question?.topicId) {
+      setMissedTopics(prev => {
+        const next = { ...prev, [question.topicId]: (prev[question.topicId] || 0) + 1 };
+        try {
+          localStorage.setItem(missedTopicsKey(latest.id), JSON.stringify(next));
+        } catch (err) {
+          console.error('Missed topics save failed:', err);
+        }
+        return next;
+      });
+    }
+
     const nextBank = await BackendService.recordMistake(latest, question, lessonId, extra);
     setProfile(prev => (prev ? { ...prev, mistakesBank: nextBank } : prev));
   };
@@ -417,6 +592,27 @@ export function App() {
     const latest = profileRef.current;
     if (!latest) return;
 
+    // Nazariya darsi: test emas, tushuntirish oynasi (jon yo‘qotilmaydi, xatolar to‘snaydi)
+    if (lesson?.kind === 'theory') {
+      setLastRaceOutcome(null);
+      setActiveSession({
+        isReview: false,
+        isTheory: true,
+        lesson,
+        questions: [],
+        sessionKey: `theory-${lesson.id}-${Date.now()}`
+      });
+      return;
+    }
+
+    if (lesson?.isGrade9Test) {
+      const status = getGrade9TestStatus();
+      if (!status.isOpen) {
+        alert(`⏳ ${status.message}\n\nSinov muddati: ${status.windowLabel}`);
+        return;
+      }
+    }
+
     if (lesson?.weeklyGated) {
       const win = WorldService.getWeeklyExamWindowStatus();
       if (!win.isOpen) {
@@ -434,8 +630,10 @@ export function App() {
       }
     }
 
+    // Har qanday test (sinov, haftalik, mashq, to‘plam) yurak va Review to‘sig‘ini chetlab o‘tadi.
+    const isTestLesson = !!(lesson?.isGrade9Test || lesson?.isTest);
     const pendingMistakes = (latest.mistakesBank || []).length;
-    if (pendingMistakes >= 10) {
+    if (!isTestLesson && pendingMistakes >= 10) {
       sound.playWarningAlarm();
       alert(`🚨 Review bo‘limida ${pendingMistakes} ta xato yig‘ilib qoldi! Yangi darsga kirishdan oldin Review testini yeching.`);
       setActiveTab("review");
@@ -445,7 +643,7 @@ export function App() {
       sound.playWarningAlarm();
     }
 
-    if ((latest.hearts ?? 5) <= 0) {
+    if (!isTestLesson && (latest.hearts ?? 5) <= 0) {
       if (confirm("Jonlaringiz tugagan! Jonlarni 5 ❤️ ga bepul tiklab darsni boshlaymizmi?")) {
         await handleRefillHearts();
       } else {
@@ -453,12 +651,41 @@ export function App() {
       }
     }
 
+    // SAT Vocab: past daraja uchun savol o‘zbekcha bo‘ladi, javoblar inglizcha qoladi.
+    // Test boshlangach til yana inglizchaga qaytadi.
+    const useUzPrompt = activeTopic === 'en-sat-vocab' && vocabLang === 'uz' && lesson?.kind === 'vocab';
+    const sessionLesson = useUzPrompt
+      ? {
+          ...lesson,
+          questions: lesson.questions.map(q =>
+            q.questionUz ? { ...q, question: q.questionUz } : q
+          )
+        }
+      : lesson;
+
     const recentIds = (latest.recentQuestions && latest.recentQuestions[lesson.id]) || [];
-    const sessionQuestions = LessonService.buildRandomLessonSession(
-      lesson,
-      recentIds,
-      lesson.sessionSize || 7
-    );
+    // Sattashkent MathBook: savollar kitobdagi tartibda, mavzu aralashtirilmaydi.
+    // Variantlar (A–D) esa har safar aralashtiriladi.
+    const OPT_LABELS = ['A', 'B', 'C', 'D'];
+    const sessionQuestions = sessionLesson?.fixedOrder
+      ? sessionLesson.questions
+          .slice(0, Math.min(sessionLesson.sessionSize || sessionLesson.questions.length, sessionLesson.questions.length))
+          .map(q => {
+            if (q.type !== 'sat_mc' || !Array.isArray(q.options)) return { ...q };
+            const options = shuffleArray(q.options).map((opt, i) => ({
+              ...opt,
+              label: OPT_LABELS[i] || String(i + 1)
+            }));
+            return { ...q, options };
+          })
+      : LessonService.buildRandomLessonSession(
+          sessionLesson,
+          recentIds,
+          sessionLesson.sessionSize || 7
+        );
+    // SAT Vocab: test boshlangach til inglizchaga qaytadi. Matematikada tanlov saqlanadi.
+    const keepLang = activeSubject === 'math' && !isSatVocab;
+    if (!keepLang && vocabLang !== 'en') setVocabLang('en');
     const nextRecent = BackendService.computeNextRecentQuestions(
       latest,
       lesson.id,
@@ -469,12 +696,55 @@ export function App() {
     setProfile(prev => (prev ? { ...prev, recentQuestions: nextRecent } : prev));
     BackendService.updateProfile(latest.id, { recentQuestions: nextRecent });
 
+    // Matematika darslarida topshiriq inglizcha buyruq bilan ko‘rsatiladi (Solve, Simplify ...).
+    // UZ tanlansa, o‘zbekcha topshiriq ko‘rsatiladi.
+    const preparedQuestions = activeSubject === 'math'
+      ? (vocabLang === 'uz'
+          ? sessionQuestions.map(q => {
+              const { promptEn, ...rest } = q;
+              return rest;
+            })
+          : withEnglishPrompts(sessionQuestions))
+      : sessionQuestions;
+
     setLastRaceOutcome(null);
     setActiveSession({
       isReview: false,
-      lesson,
-      questions: sessionQuestions,
+      lesson: sessionLesson,
+      questions: preparedQuestions,
       sessionKey: `${lesson.id}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`
+    });
+  };
+
+  // Lug‘at bo‘limidan test: tanlangan mavzularning so‘zlaridan 10 ta savol.
+  // Har bir to‘g‘ri javob uchun +2 XP.
+  const startGlossaryQuizSession = (selectedUnits = []) => {
+    if (!profileRef.current) return;
+    const chosen = Array.isArray(selectedUnits) ? selectedUnits : [];
+    const quizUnits = chosen.length === 0
+      ? glossaryUnits
+      : glossaryUnits.filter(u => chosen.includes(u.unitLabel || `Unit ${u.id}`));
+    const quiz = GlossaryQuizService.buildGlossaryQuizSession(quizUnits, 10);
+    if (!quiz.questions.length) return;
+
+    const quizLesson = {
+      id: 'glossary-quiz',
+      title: 'Lug‘at Testi',
+      subtitle: `${quiz.questions.length} ta so‘z • +${quiz.xp} XP`,
+      kind: 'glossary',
+      forgiving: true,
+      xp: quiz.xp,
+      sessionSize: quiz.questions.length,
+      questions: quiz.questions
+    };
+
+    setLastRaceOutcome(null);
+    setActiveSession({
+      isReview: false,
+      isGlossaryQuiz: true,
+      lesson: quizLesson,
+      questions: quiz.questions,
+      sessionKey: `glossary-${Date.now()}`
     });
   };
 
@@ -564,6 +834,76 @@ export function App() {
   const currentTrophyObj = getCurrentTrophyForGems(gems);
   const unlockedTrophiesCount = getUnlockedTrophiesCount(gems);
 
+  // Test markazi: haftalik test, xato mavzusi mashqi, 150 va 200 savollik to‘plamlar.
+  const testUnits = [...allUnitsRegistry, ...world2Units, ...pro30Units];
+  const completedTestPool = countCompletedLessonQuestions(testUnits, profile.completedLessons || []);
+  const startTest = (builder) => {
+    const lesson = builder();
+    if (lesson) startLessonSession(lesson);
+  };
+  const testHub = {
+    weekly: {
+      title: WEEKLY_TEST_INFO.title,
+      subtitle: WEEKLY_TEST_INFO.subtitle,
+      note: WEEKLY_TEST_INFO.note,
+      result:
+        weeklyResult && weeklyResult.weekKey === getWeekKey()
+          ? weeklyResult
+          : null,
+      onStart: () => startTest(() => buildWeeklyTestLesson(Date.now()))
+    },
+    quarter: {
+      title: QUARTER_TEST_INFO.title,
+      subtitle: QUARTER_TEST_INFO.subtitle,
+      note: QUARTER_TEST_INFO.note
+    },
+    completed: {
+      title: 'Tugatgan darslarimdan test',
+      subtitle: 'Siz yechgan darslar savollaridan 20 tasi',
+      note:
+        completedTestPool > 0
+          ? `Hovuzda ${completedTestPool} ta savol bor`
+          : 'Avval kamida bitta darsni tugating',
+      count: completedTestPool,
+      onStart:
+        completedTestPool > 0
+          ? () =>
+              startTest(() =>
+                buildCompletedLessonsTest(testUnits, profile.completedLessons || [], Date.now())
+              )
+          : null
+    },
+    practice: Object.keys(missedTopics)
+      .filter((topicId) => missedTopics[topicId] > 0)
+      .map((topicId) => {
+        const topic = getBankTopic(topicId);
+        if (!topic) return null;
+        return {
+          id: topicId,
+          label: topic.label,
+          section: topic.section,
+          count: missedTopics[topicId],
+          onStart: () => startTest(() => buildPracticeLesson(topicId, Date.now()))
+        };
+      })
+      .filter(Boolean),
+    optionalSets: OPTIONAL_TEST_SETS.map((set) => ({
+      ...set,
+      subtitle: `${set.count} savol • ${set.section === 'geometry' ? 'Geometriya' : 'Algebra'} • majburiy emas`,
+      onStart: () => startTest(() => buildOptionalTestLesson(set.id, Date.now()))
+    })),
+    prepSets: PREP_TEST_SETS.map((set) => ({
+      ...set,
+      subtitle: `${set.count} savol • ${set.section === 'geometry' ? 'Geometriya' : 'Algebra'}`,
+      onStart: () => startTest(() => buildPrepTestLesson(set.id, Date.now()))
+    })),
+    onOpenPrep: () => setActiveTab('tests')
+  };
+  const topicTests =
+    activeSubject === 'math' && activeTopic === 'math-algebra' && activeWorld === 1
+      ? testHub
+      : null;
+
   return (
     <div className="min-h-screen flex flex-col md:flex-row bg-[#ffffff] text-[#4b4b4b]">
       {/* Competition Winner Celebration Modal */}
@@ -608,7 +948,15 @@ export function App() {
       )}
 
       {/* Active Lesson or Review Modal */}
-      {activeSession && (
+      {activeSession && activeSession.isTheory && (
+        <TheoryModal
+          key={activeSession.sessionKey}
+          lesson={activeSession.lesson}
+          onComplete={handleLessonComplete}
+          onClose={() => setActiveSession(null)}
+        />
+      )}
+      {activeSession && !activeSession.isTheory && (
         <LessonModal
           key={activeSession.sessionKey}
           lesson={activeSession.lesson}
@@ -634,7 +982,9 @@ export function App() {
             setActiveSession(null);
             setLastRaceOutcome(null);
           }}
-          onComplete={activeSession.isReview ? handleReviewComplete : handleLessonComplete}
+          onComplete={
+            activeSession.isReview || activeSession.isGlossaryQuiz ? handleReviewComplete : handleLessonComplete
+          }
           onAntiCheatKick={handleAntiCheatKick}
           onLoseHeart={handleLoseHeart}
           onRefillHearts={handleRefillHearts}
@@ -643,6 +993,8 @@ export function App() {
           onPlayAnotherRound={
             activeSession.isReview
               ? ((profile.mistakesBank || []).length > 0 ? startReviewSession : null)
+              : activeSession.isGlossaryQuiz
+              ? startGlossaryQuizSession
               : activeSession.lesson?.examMode
               ? () => startWorld1ExamSession(activeSession.lesson.examMode)
               : () => startLessonSession(activeSession.lesson)
@@ -661,7 +1013,13 @@ export function App() {
             <div>
               <h1 className="font-black text-2xl tracking-wider text-[#58cc02]">DuoMath</h1>
               <span className="text-xs font-bold text-gray-400 uppercase tracking-widest">
-                SAT Matematika
+                {isSatVocab
+                  ? 'SAT Vocab • Sattashkent'
+                  : activeSubject === 'english'
+                  ? 'Ingliz tili • A2'
+                  : activeSubject === 'biology'
+                  ? 'Biologiya • 9-sinf'
+                  : 'SAT Matematika'}
               </span>
             </div>
           </div>
@@ -690,6 +1048,18 @@ export function App() {
             >
               <span className="text-xl">🎬</span>
               <span>Darslik</span>
+            </button>
+
+            <button
+              onClick={() => setActiveTab("tests")}
+              className={`w-full flex items-center gap-4 px-4 py-3 rounded-2xl font-black text-sm uppercase tracking-wider transition-colors ${
+                activeTab === "tests"
+                  ? "bg-[#ddf4ff] text-[#1cb0f6] border-2 border-[#84d8ff]"
+                  : "text-gray-500 hover:bg-gray-100"
+              }`}
+            >
+              <span className="text-xl">📝</span>
+              <span>Testlar</span>
             </button>
 
             <button
@@ -775,7 +1145,15 @@ export function App() {
           </nav>
         </div>
 
-        {/* Account Summary & Logout Card in Sidebar */}
+        {/* Fan & Mavzu tanlash + Account Summary (pastki chap burchak) */}
+        <div className="space-y-3">
+        <SubjectTopicBar
+          subjects={SUBJECTS}
+          activeSubject={activeSubject}
+          activeTopic={activeTopic}
+          onChangeSubject={handleChangeSubject}
+          onChangeTopic={handleChangeTopic}
+        />
         <div className="p-3.5 bg-gray-50 rounded-2xl border-2 border-gray-200 space-y-2.5">
           <div className="flex items-center gap-2.5">
             <span className="text-2xl shrink-0">{profile.avatar || "🦊"}</span>
@@ -800,6 +1178,7 @@ export function App() {
             🚪 Akkauntdan chiqish
           </Button3D>
         </div>
+        </div>
       </aside>
 
       {/* Main Content Area */}
@@ -817,6 +1196,28 @@ export function App() {
 
           {/* Gamification Stats */}
           <div className="flex items-center gap-1.5 sm:gap-4 md:gap-5 ml-auto shrink-0">
+            {canSwitchLang && (
+              <div
+                className="flex items-center rounded-xl border-2 border-gray-200 overflow-hidden shrink-0"
+                title={isSatVocab ? "Savol tili — Testdan keyin yana EN bo‘ladi" : "Savol tili: EN — inglizcha topshiriq, UZ — o‘zbekcha topshiriq"}
+              >
+                <button
+                  type="button"
+                  onClick={() => setVocabLang('en')}
+                  className={`px-2 py-1 text-[10px] sm:text-xs font-black transition ${vocabLang === 'en' ? 'bg-[#1cb0f6] text-white' : 'bg-white text-gray-500 hover:bg-gray-50'}`}
+                >
+                  EN
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setVocabLang('uz')}
+                  className={`px-2 py-1 text-[10px] sm:text-xs font-black transition ${vocabLang === 'uz' ? 'bg-[#1cb0f6] text-white' : 'bg-white text-gray-500 hover:bg-gray-50'}`}
+                >
+                  UZ
+                </button>
+              </div>
+            )}
+
             <StreakFlame streak={profile.streak || 1} />
 
             <div className="flex items-center gap-0.5 sm:gap-1 font-black text-[#ffc800]" title="Jami XP">
@@ -882,8 +1283,28 @@ export function App() {
         {/* Dynamic Views */}
         <div className="flex-1 px-4 md:px-8 py-6 max-w-4xl mx-auto w-full">
           {activeTab === "learn" && (
+            <>
+            <div className="md:hidden mb-4">
+              <SubjectTopicBar
+                subjects={SUBJECTS}
+                activeSubject={activeSubject}
+                activeTopic={activeTopic}
+                onChangeSubject={handleChangeSubject}
+                onChangeTopic={handleChangeTopic}
+              />
+            </div>
             <LearningPathView
-              units={activeWorld === 3 ? pro30Units : activeWorld === 2 ? world2Units : allUnitsRegistry}
+              units={activeCourseUnits}
+              hideWorlds={activeSubject !== 'math' || activeTopic === 'math-sat-math' || isSatVocab}
+              courseLabel={
+                isSatVocab
+                  ? 'Sattashkent Vocab'
+                  : activeSubject === 'english'
+                  ? 'Ingliz tili A2'
+                  : activeSubject === 'biology'
+                  ? 'Biologiya 9-sinf'
+                  : undefined
+              }
               unlockedLessons={profile.unlockedLessons || ["1-1"]}
               completedLessons={profile.completedLessons || []}
               onStartLesson={startLessonSession}
@@ -903,7 +1324,19 @@ export function App() {
               }
               onStartGateExam={() => startWorld1ExamSession('gate')}
               onStartJumpExam={() => startWorld1ExamSession('jump')}
+              grade9Test={
+                activeTopic === 'math-algebra' && activeWorld === 1
+                  ? {
+                      lesson: GRADE9_TEST_LESSON,
+                      status: grade9TestStatus,
+                      result: grade9Result,
+                      onStart: () => startLessonSession(GRADE9_TEST_LESSON)
+                    }
+                  : null
+              }
+              tests={topicTests}
             />
+            </>
           )}
 
           {activeTab === "darslik" && (
@@ -926,7 +1359,23 @@ export function App() {
             />
           )}
 
-          {activeTab === "glossary" && <GlossaryView units={allLoadedUnits} />}
+          {activeTab === "glossary" && (
+            <GlossaryView
+              units={glossaryUnits}
+              onStartQuiz={startGlossaryQuizSession}
+              heading={
+                isSatVocab
+                  ? 'SAT Vocab Lug‘ati'
+                  : activeSubject === 'biology'
+                  ? 'Biologiya Lug‘ati'
+                  : activeSubject === 'english'
+                  ? 'Ingliz tili Lug‘ati'
+                  : 'Matematik Lug‘at'
+              }
+            />
+          )}
+
+          {activeTab === "tests" && <TestCenterView tests={testHub} />}
 
           {activeTab === "ranking" && (
             <LeaderboardView
@@ -975,6 +1424,13 @@ export function App() {
         >
           <span className="text-lg">🎬</span>
           <span>Darslik</span>
+        </button>
+        <button
+          onClick={() => setActiveTab("tests")}
+          className={`shrink-0 min-w-[52px] flex flex-col items-center py-1 px-1.5 font-black text-[10px] ${activeTab === "tests" ? "text-[#1cb0f6]" : "text-gray-400"}`}
+        >
+          <span className="text-lg">📝</span>
+          <span>Testlar</span>
         </button>
         <button
           onClick={() => setActiveTab("desmos")}
