@@ -2,20 +2,33 @@ import { EXERCISE_TYPES } from '../types.js';
 import { buildBankLesson, getBankTopic, bankTopicIds, makeRng } from './testBank.js';
 
 // Test markazi uchun to‘plamlar:
-// - haftalik test (har urinishda yangi 50 savol),
+// - haftalik test: algebra va geometriya alohida (har biri 25 savol),
 // - 150 savollik qo‘shimcha (majburiy emas) to‘plamlar,
-// - «Testga tayyorgarlik» uchun 200 savol (100 algebra + 100 geometriya),
+// - «Testga tayyorgarlik» to‘plamlari,
 // - xato qilingan mavzu bo‘yicha 25 savollik mashq,
 // - tugatilgan darslar savollaridan test.
+// Savollar ingliz tilida (testBank.js).
 
 const ALGEBRA_TOPICS = bankTopicIds('algebra');
 const GEOMETRY_TOPICS = bankTopicIds('geometry');
 
 export const WEEKLY_TEST_INFO = {
-  title: 'Haftalik test',
-  subtitle: '50 savol • 25 algebra + 25 geometriya',
   note: 'Har kirda yangi variant. Tugatib qayta kirsangiz — boshqa savollar.'
 };
+
+// Algebra va geometriya — alohida bo‘lim va alohida test.
+export const WEEKLY_TEST_SECTIONS = [
+  {
+    section: 'algebra',
+    title: 'Haftalik test — Algebra',
+    subtitle: '25 savol • algebra mavzulari'
+  },
+  {
+    section: 'geometry',
+    title: 'Haftalik test — Geometriya',
+    subtitle: '25 savol • geometriya mavzulari'
+  }
+];
 
 export const QUARTER_TEST_INFO = {
   title: 'Chorak test',
@@ -45,17 +58,16 @@ export const PREP_TEST_SETS = [
   { id: 'geo-5', title: 'Geometriya tayyorgarlik 5', section: 'geometry', count: 20 }
 ];
 
-export function buildWeeklyTestLesson(seed = Date.now()) {
+export function buildWeeklyTestLesson(section = 'algebra', seed = Date.now()) {
+  const isGeometry = section === 'geometry';
+  const info = WEEKLY_TEST_SECTIONS.find((s) => s.section === section) || WEEKLY_TEST_SECTIONS[0];
   return buildBankLesson({
-    id: 'g9-weekly',
-    title: WEEKLY_TEST_INFO.title,
-    subtitle: WEEKLY_TEST_INFO.subtitle,
-    sections: [
-      { topics: ALGEBRA_TOPICS, count: 25 },
-      { topics: GEOMETRY_TOPICS, count: 25 }
-    ],
+    id: isGeometry ? 'g9-weekly-geometry' : 'g9-weekly-algebra',
+    title: info.title,
+    subtitle: info.subtitle,
+    sections: [{ topics: isGeometry ? GEOMETRY_TOPICS : ALGEBRA_TOPICS, count: 25 }],
     seed,
-    xp: 100,
+    xp: 50,
     tag: 'weekly'
   });
 }
@@ -94,7 +106,7 @@ export function buildPracticeLesson(topicId, seed = Date.now(), count = 25) {
   if (!topic) return null;
   return buildBankLesson({
     id: `practice_${topic.id}`,
-    title: `Mashq: ${topic.label}`,
+    title: `Practice: ${topic.label}`,
     subtitle: `${count} savol • xato mavzusi bo‘yicha`,
     sections: [{ topics: [topic.id], count }],
     seed,

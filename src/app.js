@@ -23,11 +23,9 @@ import { TrophiesView } from './components/TrophiesView.js';
 import { RewardClaimModal } from './components/RewardClaimModal.js';
 import { LearningPathView, GlossaryView, LeaderboardView, ReviewView, SubjectTopicBar, TestCenterView } from './components/Views.js';
 import { TheoryModal } from './components/TheoryModal.js';
-import { GRADE9_TEST_LESSON, getGrade9TestStatus } from './data/grade9Test.js';
 import { getBankTopic } from './data/testBank.js';
-import { WEEKLY_TEST_INFO, QUARTER_TEST_INFO, OPTIONAL_TEST_SETS, PREP_TEST_SETS, buildWeeklyTestLesson, buildOptionalTestLesson, buildPrepTestLesson, buildUnitTestLesson, countUnitTestQuestions, buildPracticeLesson, buildCompletedLessonsTest, countCompletedLessonQuestions } from './data/testSets.js';
+import { WEEKLY_TEST_INFO, WEEKLY_TEST_SECTIONS, QUARTER_TEST_INFO, OPTIONAL_TEST_SETS, PREP_TEST_SETS, buildWeeklyTestLesson, buildOptionalTestLesson, buildPrepTestLesson, buildUnitTestLesson, countUnitTestQuestions, buildPracticeLesson, buildCompletedLessonsTest, countCompletedLessonQuestions } from './data/testSets.js';
 
-const grade9ResultKey = (userId) => `duomath:g9-exam-50:${userId}`;
 const missedTopicsKey = (userId) => `duomath:test-missed:${userId}`;
 const weeklyResultKey = (userId) => `duomath:test-weekly:${userId}`;
 
@@ -70,28 +68,19 @@ export function App() {
   const [vocabLang, setVocabLang] = useState('en'); // SAT Vocab savol tili: 'en' | 'uz'
   const [activeSession, setActiveSession] = useState(null);
   const [soundOn, setSoundOn] = useState(true);
-  const [grade9Result, setGrade9Result] = useState(null);
   const [missedTopics, setMissedTopics] = useState({});
-  const [weeklyResult, setWeeklyResult] = useState(null);
+  const [weeklyResults, setWeeklyResults] = useState({});
 
   const profileRef = useRef(profile);
   profileRef.current = profile;
 
   const weeklyExamWindow = useMemo(() => WorldService.getWeeklyExamWindowStatus(), [examWindowTick]);
-  const grade9TestStatus = useMemo(() => getGrade9TestStatus(), [examWindowTick]);
 
   useEffect(() => {
     if (!profile?.id) {
-      setGrade9Result(null);
       setMissedTopics({});
-      setWeeklyResult(null);
+      setWeeklyResults({});
       return;
-    }
-    try {
-      const raw = localStorage.getItem(grade9ResultKey(profile.id));
-      setGrade9Result(raw ? JSON.parse(raw) : null);
-    } catch (err) {
-      setGrade9Result(null);
     }
     try {
       const rawMissed = localStorage.getItem(missedTopicsKey(profile.id));
@@ -102,9 +91,12 @@ export function App() {
     }
     try {
       const rawWeekly = localStorage.getItem(weeklyResultKey(profile.id));
-      setWeeklyResult(rawWeekly ? JSON.parse(rawWeekly) : null);
+      const parsedWeekly = rawWeekly ? JSON.parse(rawWeekly) : null;
+      setWeeklyResults(
+        parsedWeekly && typeof parsedWeekly === 'object' && !parsedWeekly.weekKey ? parsedWeekly : {}
+      );
     } catch (err) {
-      setWeeklyResult(null);
+      setWeeklyResults({});
     }
   }, [profile?.id]);
   const world2Unlocked = WorldService.isWorld2Unlocked(profile);
@@ -341,9 +333,10 @@ export function App() {
       });
     }
 
-    // Haftalik test natijasi shu hafta uchun e’lon qilinadi.
-    if (lessonId === 'g9-weekly') {
-      const total = 50;
+    // Haftalik test natijasi: algebra va geometriya alohida saqlanadi.
+    if (lessonId === 'g9-weekly-algebra' || lessonId === 'g9-weekly-geometry') {
+      const section = lessonId === 'g9-weekly-geometry' ? 'geometry' : 'algebra';
+      const total = 25;
       const accuracy = Math.max(0, Math.min(100, Number(meta?.accuracy ?? 0)));
       const result = {
         correct: Math.round((accuracy / 100) * total),
@@ -352,27 +345,14 @@ export function App() {
         weekKey: getWeekKey(),
         completedAt: new Date().toISOString()
       };
-      setWeeklyResult(result);
-      try {
-        localStorage.setItem(weeklyResultKey(latest.id), JSON.stringify(result));
-      } catch (err) {
-        console.error('Weekly result save failed:', err);
-      }
-    }
-
-    if (lessonId === GRADE9_TEST_LESSON.id) {
-      const total = GRADE9_TEST_LESSON.questions.length;
-      const accuracy = Math.max(0, Math.min(100, Number(meta?.accuracy ?? 0)));
-      const correct = Math.round((accuracy / 100) * total);
-      const result = { accuracy, correct, total, completedAt: new Date().toISOString() };
-      setGrade9Result(prev => {
-        const best = prev && Number(prev.correct) >= correct ? prev : result;
+      setWeeklyResults(prev => {
+        const next = { ...prev, [section]: result };
         try {
-          localStorage.setItem(grade9ResultKey(latest.id), JSON.stringify(best));
+          localStorage.setItem(weeklyResultKey(latest.id), JSON.stringify(next));
         } catch (err) {
-          console.error('Grade 9 result save failed:', err);
+          console.error('Weekly result save failed:', err);
         }
-        return best;
+        return next;
       });
     }
 
@@ -842,17 +822,17 @@ export function App() {
     const lesson = builder();
     if (lesson) startLessonSession(lesson);
   };
+  const weekKey = getWeekKey();
   const testHub = {
-    weekly: {
-      title: WEEKLY_TEST_INFO.title,
-      subtitle: WEEKLY_TEST_INFO.subtitle,
-      note: WEEKLY_TEST_INFO.note,
-      result:
-        weeklyResult && weeklyResult.weekKey === getWeekKey()
-          ? weeklyResult
-          : null,
-      onStart: () => startTest(() => buildWeeklyTestLesson(Date.now()))
-    },
+    weeklies: WEEKLY_TEST_SECTIONS.map((info) => {
+      const saved = weeklyResults[info.section];
+      return {
+        ...info,
+        note: WEEKLY_TEST_INFO.note,
+        result: saved && saved.weekKey === weekKey ? saved : null,
+        onStart: () => startTest(() => buildWeeklyTestLesson(info.section, Date.now()))
+      };
+    }),
     quarter: {
       title: QUARTER_TEST_INFO.title,
       subtitle: QUARTER_TEST_INFO.subtitle,
@@ -1362,16 +1342,6 @@ export function App() {
               }
               onStartGateExam={() => startWorld1ExamSession('gate')}
               onStartJumpExam={() => startWorld1ExamSession('jump')}
-              grade9Test={
-                activeTopic === 'math-algebra' && activeWorld === 1
-                  ? {
-                      lesson: GRADE9_TEST_LESSON,
-                      status: grade9TestStatus,
-                      result: grade9Result,
-                      onStart: () => startLessonSession(GRADE9_TEST_LESSON)
-                    }
-                  : null
-              }
               tests={topicTests || englishTests}
             />
             </>

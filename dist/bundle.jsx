@@ -5259,251 +5259,13 @@ const satMathUnits = [
 
 
 // ==========================================
-// Module: src/data/grade9Test.js
-// ==========================================
-
-// 9-sinf Matematika sinovi — 50 savol (25 algebra + 25 geometriya).
-// Savollar 9-sinf «Mathematics Test — Variant 2» mavzularidan tuzilgan.
-
-const GRADE9_TEST_WINDOW = {
-  opensAt: '2026-12-11T00:00:00+05:00',
-  closesAt: '2026-12-12T23:59:59+05:00',
-  windowLabel: '11-dekabr 00:00 — 12-dekabr 23:59 (Toshkent)'
-};
-
-const algebraQuestions = [
-  mc('g9_alg_1', 'Qavsni oching:', '(x + 6)^{2}', 'x^{2} + 12x + 36',
-    ['x^{2} + 36', 'x^{2} + 6x + 36', 'x^{2} - 12x + 36'],
-    '(a + b)² = a² + 2ab + b²: x² + 2·x·6 + 6² = x² + 12x + 36.'),
-  mc('g9_alg_2', 'Qavsni oching:', '(2a - 5)^{2}', '4a^{2} - 20a + 25',
-    ['4a^{2} - 10a + 25', '4a^{2} - 25', '4a^{2} + 20a + 25'],
-    '(a - b)² = a² - 2ab + b²: 4a² - 20a + 25.'),
-  mc('g9_alg_3', 'Soddalashtiring:', '(y - 9)(y + 9)', 'y^{2} - 81',
-    ['y^{2} - 18y + 81', 'y^{2} + 81', 'y^{2} - 18'],
-    'Kvadratlar ayirmasi: (a - b)(a + b) = a² - b² = y² - 81.'),
-  mc('g9_alg_4', 'Formuladan foydalanib hisoblang:', '101^{2}', '10201',
-    ['10101', '10001', '10211'],
-    '101² = (100 + 1)² = 10000 + 200 + 1 = 10201.'),
-  mc('g9_alg_5', 'a + b = 8 va ab = 15 bo‘lsa, a² + b² ni toping.', null, '34',
-    ['49', '23', '38'],
-    'a² + b² = (a + b)² - 2ab = 64 - 30 = 34.'),
-  mc('g9_alg_6', 'Tenglamani yeching:', '4x + 5 = 29', 'x = 6',
-    ['x = 8.5', 'x = 24', 'x = 4'],
-    '4x = 24, shuning uchun x = 6.'),
-  mc('g9_alg_7', 'Tenglamani yeching:', '3(x + 4) = x + 20', 'x = 4',
-    ['x = 2', 'x = 8', 'x = 16/3'],
-    '3x + 12 = x + 20 → 2x = 8 → x = 4.'),
-  mc('g9_alg_8', 'Tenglamani yeching:', '\\frac{x}{2} + \\frac{x}{4} = 12', 'x = 16',
-    ['x = 8', 'x = 24', 'x = 18'],
-    'Umumiy maxraj 4: 2x/4 + x/4 = 12 → 3x = 48 → x = 16.'),
-  mc('g9_alg_9', '3x - 4 = 3x - 4 tenglama nechta yechimga ega?', null, 'Cheksiz ko‘p',
-    ['Bitta yechim', 'Yechim yo‘q', 'Ikkita yechim'],
-    'Ikkala tomon bir xil, shuning uchun har qanday x yechim bo‘ladi.'),
-  mc('g9_alg_10', 'Tenglamani yeching:', '5x - 8 = 2x + 7', 'x = 5',
-    ['x = -5', 'x = 15/7', 'x = 1'],
-    '3x = 15, shuning uchun x = 5.'),
-  mc('g9_alg_11', 'Ko‘paytuvchilarga ajrating:', 'y^{2} - 25', '(y - 5)(y + 5)',
-    ['(y - 5)^{2}', '(y + 5)^{2}', '(y - 25)(y + 1)'],
-    'Kvadratlar ayirmasi: y² - 5² = (y - 5)(y + 5).'),
-  mc('g9_alg_12', 'To‘liq ko‘paytuvchilarga ajrating:', '8x^{2} + 12x', '4x(2x + 3)',
-    ['4x(2x + 3x)', '2x(4x + 6)', '4(2x^{2} + 3x)'],
-    'Umumiy 4x ni chiqaramiz: 8x² + 12x = 4x(2x + 3).'),
-  mc('g9_alg_13', 'Ko‘paytuvchilarga ajrating:', 'x^{2} + 8x + 15', '(x + 3)(x + 5)',
-    ['(x + 1)(x + 15)', '(x + 2)(x + 6)', '(x - 3)(x - 5)'],
-    '3 + 5 = 8 va 3·5 = 15, shuning uchun (x + 3)(x + 5).'),
-  mc('g9_alg_14', 'Ko‘paytuvchilarga ajrating:', '9a^{2} + 12a + 4', '(3a + 2)^{2}',
-    ['(3a - 2)^{2}', '(9a + 2)^{2}', '(3a + 2)(3a - 2)'],
-    'To‘liq kvadrat: (3a)² + 2·3a·2 + 2² = (3a + 2)².'),
-  mc('g9_alg_15', 'Guruhlab ko‘paytuvchilarga ajrating:', 'bx + by + 3x + 3y', '(b + 3)(x + y)',
-    ['(b + x)(3 + y)', '(b - 3)(x - y)', 'b(x + y) + 3'],
-    'bx + by + 3x + 3y = b(x + y) + 3(x + y) = (b + 3)(x + y).'),
-  mc('g9_alg_16', 'Qavsni oching:', '(x - 4)^{2}', 'x^{2} - 8x + 16',
-    ['x^{2} + 8x + 16', 'x^{2} - 16', 'x^{2} - 4x + 16'],
-    '(a - b)² = a² - 2ab + b²: x² - 8x + 16.'),
-  mc('g9_alg_17', 'Qavsni oching:', '(3m + 2n)^{2}', '9m^{2} + 12mn + 4n^{2}',
-    ['9m^{2} + 6mn + 4n^{2}', '9m^{2} + 4n^{2}', '6m^{2} + 12mn + 4n^{2}'],
-    '(3m)² + 2·3m·2n + (2n)² = 9m² + 12mn + 4n².'),
-  mc('g9_alg_18', 'Soddalashtiring:', '(a - 7)(a + 7)', 'a^{2} - 49',
-    ['a^{2} + 49', 'a^{2} - 14a + 49', 'a^{2} - 14'],
-    'Kvadratlar ayirmasi: a² - 7² = a² - 49.'),
-  mc('g9_alg_19', 'Formuladan foydalanib hisoblang:', '99^{2}', '9801',
-    ['9999', '9800', '10001'],
-    '99² = (100 - 1)² = 10000 - 200 + 1 = 9801.'),
-  mc('g9_alg_20', 'a + b = 10 va ab = 21 bo‘lsa, a² + b² ni toping.', null, '58',
-    ['100', '42', '79'],
-    'a² + b² = (a + b)² - 2ab = 100 - 42 = 58.'),
-  mc('g9_alg_21', 'Tenglamani yeching:', '7x - 3 = 25', 'x = 4',
-    ['x = 3', 'x = 22/7', 'x = 28'],
-    '7x = 28, shuning uchun x = 4.'),
-  mc('g9_alg_22', 'Tenglamani yeching:', '5(x - 2) = 2x + 8', 'x = 6',
-    ['x = 2', 'x = 18', 'x = 4'],
-    '5x - 10 = 2x + 8 → 3x = 18 → x = 6.'),
-  mc('g9_alg_23', 'Tenglamani yeching:', '\\frac{x}{3} - \\frac{x}{6} = 4', 'x = 24',
-    ['x = 2', 'x = 12', 'x = 8'],
-    'Umumiy maxraj 6: 2x/6 - x/6 = 4 → x/6 = 4 → x = 24.'),
-  mc('g9_alg_24', 'Ko‘paytuvchilarga ajrating:', 'x^{2} - 10x + 25', '(x - 5)^{2}',
-    ['(x + 5)^{2}', '(x - 5)(x + 5)', '(x - 25)(x - 1)'],
-    'To‘liq kvadrat: (x - 5)² = x² - 10x + 25.'),
-  mc('g9_alg_25', 'Umumiy ko‘paytuvchini chiqaring:', '6x^{2} - 9x', '3x(2x - 3)',
-    ['3(2x^{2} - 3x)', '3x(2x - 9)', '6x(x - 3)'],
-    'Umumiy 3x ni chiqaramiz: 6x² - 9x = 3x(2x - 3).')
-];
-
-const geometryQuestions = [
-  mc('g9_geo_1', 'Ikki burchak qo‘shni (supplementary). Biri 72° bo‘lsa, ikkinchisi necha gradus?', null, '108^\\circ',
-    ['18^\\circ', '98^\\circ', '288^\\circ'],
-    'Qo‘shni burchaklar yig‘indisi 180°: 180° - 72° = 108°.'),
-  mc('g9_geo_2', '7x° va 2x° burchaklar to‘ldiruvchi (complementary). x ni toping.', null, '10',
-    ['5', '9', '20'],
-    'To‘ldiruvchi burchaklar yig‘indisi 90°: 9x = 90 → x = 10.'),
-  mc('g9_geo_3', 'Uchburchakning ikki burchagi 35° va 80°. Uchinchi burchak necha gradus?', null, '65^\\circ',
-    ['55^\\circ', '75^\\circ', '115^\\circ'],
-    '180° - 35° - 80° = 65°.'),
-  mc('g9_geo_4', 'Uchburchakning tashqi burchagi 130°. Unga qo‘shni bo‘lmagan ichki burchaklardan biri 50°. Ikkinchisi necha gradus?', null, '80^\\circ',
-    ['70^\\circ', '180^\\circ', '100^\\circ'],
-    'Tashqi burchak qo‘shni bo‘lmagan ikki ichki burchak yig‘indisiga teng: 130° - 50° = 80°.'),
-  mc('g9_geo_5', 'Uchburchak burchaklari 5 : 6 : 7 nisbatda. Eng katta burchak necha gradus?', null, '70^\\circ',
-    ['60^\\circ', '65^\\circ', '75^\\circ'],
-    '5 + 6 + 7 = 18 qism. 180° / 18 = 10°, eng katta = 7 · 10° = 70°.'),
-  mc('g9_geo_6', 'Uchburchak burchaklari 90°, 45° va 45°. Bu qanday uchburchak?', null, 'To‘g‘ri burchakli teng yonli',
-    ['Teng tomonli', 'O‘tmas burchakli', 'O‘tkir burchakli'],
-    '90° burchak bor — to‘g‘ri burchakli; ikki burchak teng — teng yonli.'),
-  mc('g9_geo_7', 'Teng yonli uchburchakning uchidagi burchagi 80°. Har bir asosidagi burchak necha gradus?', null, '50^\\circ',
-    ['80^\\circ', '100^\\circ', '40^\\circ'],
-    'Asosidagi burchaklar teng: (180° - 80°) / 2 = 50°.'),
-  mc('g9_geo_8', 'Qaysi uchta uzunlik uchburchak tomonlari bo‘la oladi?', null, '3, 4, 5',
-    ['2, 3, 5', '4, 5, 10', '1, 2, 4'],
-    'Har ikki tomon yig‘indisi uchinchisidan katta bo‘lishi kerak: 3 + 4 > 5.'),
-  mc('g9_geo_9', 'Uchburchakning ikki tomoni 5 cm va 11 cm. Uchinchi tomon qaysi qiymatga ega bo‘lishi mumkin?', null, '12 cm',
-    ['6 cm', '16 cm', '4 cm'],
-    '6 < x < 16. 12 sm shu oraliqda. 6 va 16 chegara qiymatlar, ular tomon bo‘la olmaydi.'),
-  mc('g9_geo_10', 'Teng yonli uchburchakning tomonlari 3 cm va 8 cm. Perimetri necha sm?', null, '19 cm',
-    ['14 cm', '11 cm', '24 cm'],
-    '3, 3, 8 bo‘la olmaydi (3 + 3 < 8). Demak 8, 8, 3: P = 19 sm.'),
-  mc('g9_geo_11', 'Ikki burchak to‘ldiruvchi. Biri 35° bo‘lsa, ikkinchisi necha gradus?', null, '55^\\circ',
-    ['45^\\circ', '65^\\circ', '145^\\circ'],
-    '90° - 35° = 55°.'),
-  mc('g9_geo_12', 'Qo‘shni burchaklar 2 : 3 nisbatda. Kichik burchak necha gradus?', null, '72^\\circ',
-    ['36^\\circ', '108^\\circ', '60^\\circ'],
-    '2 + 3 = 5 qism. 180° / 5 = 36°, kichik = 2 · 36° = 72°.'),
-  mc('g9_geo_13', 'Uchburchakning ikki burchagi 50° va 60°. Uchinchi burchak necha gradus?', null, '70^\\circ',
-    ['60^\\circ', '80^\\circ', '110^\\circ'],
-    '180° - 50° - 60° = 70°.'),
-  mc('g9_geo_14', 'Tashqi burchak 110°. Qo‘shni bo‘lmagan ichki burchaklardan biri 45°. Ikkinchisi necha gradus?', null, '65^\\circ',
-    ['55^\\circ', '70^\\circ', '135^\\circ'],
-    '110° - 45° = 65°.'),
-  mc('g9_geo_15', 'Uchburchak burchaklari 2 : 3 : 4 nisbatda. Eng katta burchak necha gradus?', null, '80^\\circ',
-    ['60^\\circ', '70^\\circ', '90^\\circ'],
-    '2 + 3 + 4 = 9 qism. 180° / 9 = 20°, eng katta = 4 · 20° = 80°.'),
-  mc('g9_geo_16', 'Uchburchakning barcha burchaklari 60°. Bu qanday uchburchak?', null, 'Teng tomonli',
-    ['Teng yonli', 'To‘g‘ri burchakli', 'Turli tomonli'],
-    'Barcha burchaklar teng bo‘lsa, barcha tomonlar ham teng — teng tomonli.'),
-  mc('g9_geo_17', 'Teng yonli uchburchakning uchidagi burchagi 40°. Asosidagi burchak necha gradus?', null, '70^\\circ',
-    ['40^\\circ', '140^\\circ', '50^\\circ'],
-    '(180° - 40°) / 2 = 70°.'),
-  mc('g9_geo_18', 'Qaysi uchta uzunlik uchburchak tomonlari bo‘la oladi?', null, '5, 6, 10',
-    ['2, 3, 6', '1, 2, 3', '4, 5, 10'],
-    '5 + 6 > 10, 5 + 10 > 6, 6 + 10 > 5 — shart bajariladi.'),
-  mc('g9_geo_19', 'Uchburchakning ikki tomoni 7 cm va 10 cm. Uchinchi tomon qaysi qiymatga ega bo‘lishi mumkin?', null, '5 cm',
-    ['3 cm', '17 cm', '18 cm'],
-    '3 < x < 17. 5 sm shu oraliqda.'),
-  mc('g9_geo_20', 'Teng yonli uchburchakning tomonlari 5 cm va 11 cm. Perimetri necha sm?', null, '27 cm',
-    ['21 cm', '16 cm', '22 cm'],
-    '5, 5, 11 bo‘la olmaydi (5 + 5 < 11). Demak 11, 11, 5: P = 27 sm.'),
-  mc('g9_geo_21', 'Qo‘shni burchaklardan biri 125°. Ikkinchisi necha gradus?', null, '55^\\circ',
-    ['65^\\circ', '75^\\circ', '235^\\circ'],
-    '180° - 125° = 55°.'),
-  mc('g9_geo_22', '4x° va 5x° burchaklar to‘ldiruvchi. x ni toping.', null, '10',
-    ['9', '20', '18'],
-    '4x + 5x = 90 → 9x = 90 → x = 10.'),
-  mc('g9_geo_23', 'Uchburchakning ikki burchagi 40° va 75°. Uchinchi burchak necha gradus?', null, '65^\\circ',
-    ['55^\\circ', '75^\\circ', '115^\\circ'],
-    '180° - 40° - 75° = 65°.'),
-  mc('g9_geo_24', 'Tashqi burchak 120°. Qo‘shni bo‘lmagan ichki burchaklardan biri 70°. Ikkinchisi necha gradus?', null, '50^\\circ',
-    ['60^\\circ', '70^\\circ', '110^\\circ'],
-    '120° - 70° = 50°.'),
-  mc('g9_geo_25', 'Tomonlari 6 cm, 8 cm va 10 cm bo‘lgan uchburchak qanday uchburchak?', null, 'To‘g‘ri burchakli',
-    ['Teng tomonli', 'O‘tmas burchakli', 'Teng yonli'],
-    '6² + 8² = 36 + 64 = 100 = 10² — Pifagor teoremasi bajariladi.')
-];
-
-const questions = [
-  ...algebraQuestions.map(q => ({ ...q, section: 'algebra' })),
-  ...geometryQuestions.map(q => ({ ...q, section: 'geometry' }))
-];
-
-const GRADE9_TEST_LESSON = {
-  id: 'g9-exam-50',
-  title: 'Registon 9-sinf Sinovi',
-  subtitle: '25 algebra + 25 geometriya • 50 savol',
-  kind: 'chest',
-  fixedOrder: true,
-  sessionSize: 50,
-  xp: 100,
-  forgiving: true,
-  isGrade9Test: true,
-  questions
-};
-
-function formatTestRemaining(ms) {
-  if (!Number.isFinite(ms) || ms <= 0) return '0 daqiqa';
-  const totalMinutes = Math.ceil(ms / 60000);
-  const days = Math.floor(totalMinutes / 1440);
-  const hours = Math.floor((totalMinutes % 1440) / 60);
-  const minutes = totalMinutes % 60;
-  const parts = [];
-  if (days > 0) parts.push(`${days} kun`);
-  if (hours > 0) parts.push(`${hours} soat`);
-  if (days === 0 && minutes > 0) parts.push(`${minutes} daqiqa`);
-  return parts.join(' ') || '1 daqiqadan kam';
-}
-
-function getGrade9TestStatus(now = new Date()) {
-  const opens = new Date(GRADE9_TEST_WINDOW.opensAt).getTime();
-  const closes = new Date(GRADE9_TEST_WINDOW.closesAt).getTime();
-  const time = new Date(now).getTime();
-
-  if (time < opens) {
-    return {
-      isOpen: false,
-      state: 'soon',
-      windowLabel: GRADE9_TEST_WINDOW.windowLabel,
-      opensAt: GRADE9_TEST_WINDOW.opensAt,
-      closesAt: GRADE9_TEST_WINDOW.closesAt,
-      remainingText: formatTestRemaining(opens - time),
-      message: `Test ${formatTestRemaining(opens - time)}dan keyin ochiladi.`
-    };
-  }
-  if (time > closes) {
-    return {
-      isOpen: false,
-      state: 'ended',
-      windowLabel: GRADE9_TEST_WINDOW.windowLabel,
-      opensAt: GRADE9_TEST_WINDOW.opensAt,
-      closesAt: GRADE9_TEST_WINDOW.closesAt,
-      remainingText: '0 daqiqa',
-      message: 'Test yakunlandi. Natijalar e’lon qilindi.'
-    };
-  }
-  return {
-    isOpen: true,
-    state: 'open',
-    windowLabel: GRADE9_TEST_WINDOW.windowLabel,
-    opensAt: GRADE9_TEST_WINDOW.opensAt,
-    closesAt: GRADE9_TEST_WINDOW.closesAt,
-    remainingText: formatTestRemaining(closes - time),
-    message: `Test ochiq — tugashiga ${formatTestRemaining(closes - time)} qoldi.`
-  };
-}
-
-
-// ==========================================
 // Module: src/data/testBank.js
 // ==========================================
 
-// 9-sinf test mavzulari (rasmdagi algebra + geometriya misollari) bo‘yicha savol banki.
-// Har bir mavzu seed bilan ishlaydi: har urinishda savollar va sonlar yangi bo‘ladi,
-// shu sabab haftalik testni qayta ochganda boshqa variant tushadi.
+// Question bank for the tests, written from the topics of the 9th grade book.
+// Algebra topics and geometry topics are kept in separate sections.
+// Every topic works with a seed: each attempt gets new numbers and new questions,
+// so opening the weekly test again gives a different variant.
 
 function makeRng(seed) {
   let s = (Number(seed) || 1) >>> 0;
@@ -5520,7 +5282,7 @@ const int = (rng, min, max) => min + Math.floor(rng() * (max - min + 1));
 const pick = (rng, list) => list[Math.floor(rng() * list.length)];
 const deg = (n) => `${n}^\\circ`;
 
-// To‘g‘ri javobdan farqli 3 ta variantni tanlaydi (takror variant chiqmaydi).
+// Builds three wrong options, different from the correct answer.
 function options(correct, candidates) {
   const seen = new Set([String(correct)]);
   const out = [];
@@ -5548,10 +5310,6 @@ const RATIO_TRIPLES = [
   [3, 5, 7], [1, 3, 5], [5, 7, 8], [1, 4, 5], [2, 5, 8]
 ];
 
-const VALID_TRIANGLES = [
-  [3, 4, 5], [5, 6, 10], [6, 8, 10], [4, 7, 9], [5, 12, 13], [7, 9, 14]
-];
-
 const INVALID_TRIANGLES = [
   [2, 3, 5], [4, 5, 10], [1, 2, 4], [3, 5, 9], [2, 6, 9], [1, 5, 7]
 ];
@@ -5563,66 +5321,66 @@ const RIGHT_TRIANGLES = [
 ];
 
 const OTHER_TRIANGLES = [
-  [2, 3, 4, 'O‘tmas burchakli'],
-  [4, 5, 6, 'O‘tkir burchakli'],
-  [3, 5, 7, 'O‘tmas burchakli'],
-  [6, 7, 8, 'O‘tkir burchakli'],
-  [2, 2, 3, 'O‘tmas burchakli'],
-  [5, 6, 7, 'O‘tkir burchakli']
+  [2, 3, 4, 'Obtuse triangle'],
+  [4, 5, 6, 'Acute triangle'],
+  [3, 5, 7, 'Obtuse triangle'],
+  [6, 7, 8, 'Acute triangle'],
+  [2, 2, 3, 'Obtuse triangle'],
+  [5, 6, 7, 'Acute triangle']
 ];
 
 const BANK_TOPICS = [
   {
     id: 'square-sum',
-    label: 'Yig‘indi kvadrati',
+    label: 'Square of a sum',
     section: 'algebra',
     make(rng, uid) {
       const v = pick(rng, VARS);
       const b = int(rng, 2, 9);
       const correct = `${v}^{2} + ${2 * b}${v} + ${b * b}`;
-      return mc(uid, 'Qavsni oching:', `(${v} + ${b})^{2}`, correct, options(correct, [
+      return mc(uid, 'Expand:', `(${v} + ${b})^{2}`, correct, options(correct, [
         `${v}^{2} + ${b * b}`,
         `${v}^{2} + ${b}${v} + ${b * b}`,
         `${v}^{2} - ${2 * b}${v} + ${b * b}`,
         `${v}^{2} + ${2 * b}${v} - ${b * b}`
-      ]), `(a + b)² = a² + 2ab + b²: ${v}² + 2·${b}·${v} + ${b}².`);
+      ]), `(a + b)² = a² + 2ab + b², so ${v}² + 2·${b}·${v} + ${b}².`);
     }
   },
   {
     id: 'square-diff',
-    label: 'Ayirma kvadrati',
+    label: 'Square of a difference',
     section: 'algebra',
     make(rng, uid) {
       const v = pick(rng, VARS);
       const b = int(rng, 2, 9);
       const correct = `${v}^{2} - ${2 * b}${v} + ${b * b}`;
-      return mc(uid, 'Qavsni oching:', `(${v} - ${b})^{2}`, correct, options(correct, [
+      return mc(uid, 'Expand:', `(${v} - ${b})^{2}`, correct, options(correct, [
         `${v}^{2} - ${b * b}`,
         `${v}^{2} - ${b}${v} + ${b * b}`,
         `${v}^{2} + ${2 * b}${v} + ${b * b}`,
         `${v}^{2} - ${2 * b}${v} - ${b * b}`
-      ]), `(a - b)² = a² - 2ab + b²: ${v}² - 2·${b}·${v} + ${b}².`);
+      ]), `(a - b)² = a² - 2ab + b², so ${v}² - 2·${b}·${v} + ${b}².`);
     }
   },
   {
     id: 'diff-squares',
-    label: 'Kvadratlar ayirmasi',
+    label: 'Difference of squares',
     section: 'algebra',
     make(rng, uid) {
       const v = pick(rng, VARS);
       const b = int(rng, 2, 9);
       const correct = `${v}^{2} - ${b * b}`;
-      return mc(uid, 'Soddalashtiring:', `(${v} - ${b})(${v} + ${b})`, correct, options(correct, [
+      return mc(uid, 'Simplify:', `(${v} - ${b})(${v} + ${b})`, correct, options(correct, [
         `${v}^{2} + ${b * b}`,
         `${v}^{2} - ${2 * b}${v} + ${b * b}`,
         `${v}^{2} - ${2 * b}`,
         `${v}^{2} - ${b}`
-      ]), `(a - b)(a + b) = a² - b²: ${v}² - ${b}² = ${b * b}.`);
+      ]), `(a - b)(a + b) = a² - b², so ${v}² - ${b * b}.`);
     }
   },
   {
     id: 'numeric-square',
-    label: 'Formula bilan hisoblash',
+    label: 'Square with a formula',
     section: 'algebra',
     make(rng, uid) {
       const base = pick(rng, [100, 60, 40]);
@@ -5631,7 +5389,7 @@ const BANK_TOPICS = [
       const n = base + sign * k;
       const value = n * n;
       const correct = String(value);
-      return mc(uid, 'Formuladan foydalanib hisoblang:', `${n}^{2}`, correct, options(correct, [
+      return mc(uid, 'Use the formula to find the value:', `${n}^{2}`, correct, options(correct, [
         String(value + 100),
         String(value + 10),
         String(value - 100),
@@ -5641,7 +5399,7 @@ const BANK_TOPICS = [
   },
   {
     id: 'sum-squares',
-    label: 'a² + b² ni topish',
+    label: 'Find a² + b²',
     section: 'algebra',
     make(rng, uid) {
       const a = int(rng, 2, 15);
@@ -5650,7 +5408,7 @@ const BANK_TOPICS = [
       const s = a + b;
       const p = a * b;
       const correct = String(s * s - 2 * p);
-      return mc(uid, `a + b = ${s} va ab = ${p} bo‘lsa, a² + b² ni toping.`, null, correct, options(correct, [
+      return mc(uid, `If a + b = ${s} and ab = ${p}, find a² + b².`, null, correct, options(correct, [
         String(s * s),
         String(s * s + 2 * p),
         String(s * s - p)
@@ -5659,7 +5417,7 @@ const BANK_TOPICS = [
   },
   {
     id: 'linear-equation',
-    label: 'Chiziqli tenglama',
+    label: 'Linear equation',
     section: 'algebra',
     make(rng, uid) {
       const x = int(rng, 2, 12);
@@ -5667,32 +5425,32 @@ const BANK_TOPICS = [
       const b = int(rng, -9, 9);
       const c = a * x + b;
       const math = `${a}x ${b < 0 ? '-' : '+'} ${Math.abs(b)} = ${c}`;
-      return mc(uid, 'Tenglamani yeching:', math, `x = ${x}`, options(`x = ${x}`, [
+      return mc(uid, 'Solve the equation:', math, `x = ${x}`, options(`x = ${x}`, [
         `x = ${x + 1}`,
         `x = ${x - 1}`,
         `x = ${x + 2}`
-      ]), `${a}x = ${c - b}, shuning uchun x = ${x}.`);
+      ]), `${a}x = ${c - b}, so x = ${x}.`);
     }
   },
   {
     id: 'bracket-equation',
-    label: 'Qavsli tenglama',
+    label: 'Equation with brackets',
     section: 'algebra',
     make(rng, uid) {
       const x = int(rng, 2, 9);
       const a = int(rng, 2, 6);
       const b = int(rng, 1, 9);
       const d = a * x + a * b - x;
-      return mc(uid, 'Tenglamani yeching:', `${a}(x + ${b}) = x + ${d}`, `x = ${x}`, options(`x = ${x}`, [
+      return mc(uid, 'Solve the equation:', `${a}(x + ${b}) = x + ${d}`, `x = ${x}`, options(`x = ${x}`, [
         `x = ${x + 1}`,
         `x = ${x - 1}`,
         `x = ${x + a}`
-      ]), `${a}x + ${a * b} = x + ${d} → ${a - 1}x = ${(a - 1) * x} → x = ${x}.`);
+      ]), `${a}x + ${a * b} = x + ${d}, so ${a - 1}x = ${(a - 1) * x} and x = ${x}.`);
     }
   },
   {
     id: 'fraction-equation',
-    label: 'Kasrli tenglama',
+    label: 'Equation with fractions',
     section: 'algebra',
     make(rng, uid) {
       const f = pick(rng, EQUATION_FORMS);
@@ -5701,31 +5459,31 @@ const BANK_TOPICS = [
       const r = f.rate * k;
       const math = `\\frac{x}{${f.left}} ${f.op} \\frac{x}{${f.right}} = ${r}`;
       const correct = `x = ${x}`;
-      return mc(uid, 'Tenglamani yeching:', math, correct, options(correct, [
+      return mc(uid, 'Solve the equation:', math, correct, options(correct, [
         `x = ${x / 2}`,
         `x = ${x * 2}`,
         `x = ${x + 6}`
-      ]), `Umumiy maxraj ${f.lcm}: tenglama yechilsa x = ${x} bo‘ladi.`);
+      ]), `Use the common denominator ${f.lcm}. The solution is x = ${x}.`);
     }
   },
   {
     id: 'factor-diff',
-    label: 'Kvadratlar ayirmasini ajratish',
+    label: 'Factor: difference of squares',
     section: 'algebra',
     make(rng, uid) {
       const v = pick(rng, VARS);
       const b = int(rng, 2, 9);
       const correct = `(${v} - ${b})(${v} + ${b})`;
-      return mc(uid, 'Ko‘paytuvchilarga ajrating:', `${v}^{2} - ${b * b}`, correct, options(correct, [
+      return mc(uid, 'Factor completely:', `${v}^{2} - ${b * b}`, correct, options(correct, [
         `(${v} - ${b})^{2}`,
         `(${v} + ${b})^{2}`,
         `(${v} - ${b * b})(${v} + 1)`
-      ]), `Kvadratlar ayirmasi: ${v}² - ${b}² = (${v} - ${b})(${v} + ${b}).`);
+      ]), `Difference of squares: ${v}² - ${b}² = (${v} - ${b})(${v} + ${b}).`);
     }
   },
   {
     id: 'factor-quadratic',
-    label: 'Kvadrat uchhadni ajratish',
+    label: 'Factor: quadratic trinomial',
     section: 'algebra',
     make(rng, uid) {
       const v = pick(rng, VARS);
@@ -5735,16 +5493,16 @@ const BANK_TOPICS = [
       const sum = r1 + r2;
       const prod = r1 * r2;
       const correct = `(${v} - ${r1})(${v} - ${r2})`;
-      return mc(uid, 'Ko‘paytuvchilarga ajrating:', `${v}^{2} - ${sum}${v} + ${prod}`, correct, options(correct, [
+      return mc(uid, 'Factor completely:', `${v}^{2} - ${sum}${v} + ${prod}`, correct, options(correct, [
         `(${v} + ${r1})(${v} + ${r2})`,
         `(${v} - ${r1})(${v} + ${r2})`,
         `(${v} - 1)(${v} - ${prod})`
-      ]), `${r1} + ${r2} = ${sum} va ${r1} · ${r2} = ${prod}, shuning uchun (${v} - ${r1})(${v} - ${r2}).`);
+      ]), `${r1} + ${r2} = ${sum} and ${r1} · ${r2} = ${prod}, so (${v} - ${r1})(${v} - ${r2}).`);
     }
   },
   {
     id: 'factor-common',
-    label: 'Umumiy ko‘paytuvchi',
+    label: 'Factor out the common term',
     section: 'algebra',
     make(rng, uid) {
       const v = pick(rng, VARS);
@@ -5752,22 +5510,22 @@ const BANK_TOPICS = [
       const a = int(rng, 2, 5);
       const b = int(rng, 1, 5);
       const correct = `${k}${v}(${a}${v} + ${b})`;
-      return mc(uid, 'Umumiy ko‘paytuvchini chiqaring:', `${k * a}${v}^{2} + ${k * b}${v}`, correct, options(correct, [
+      return mc(uid, 'Factor out the common term:', `${k * a}${v}^{2} + ${k * b}${v}`, correct, options(correct, [
         `${k}(${a}${v}^{2} + ${b}${v})`,
         `${k}${v}(${a}${v} + ${b}${v})`,
         `${k * a}${v}(${v} + ${b})`
-      ]), `Umumiy ${k}${v} ni chiqaramiz: ${k * a}${v}² + ${k * b}${v} = ${k}${v}(${a}${v} + ${b}).`);
+      ]), `Take out ${k}${v}: ${k * a}${v}² + ${k * b}${v} = ${k}${v}(${a}${v} + ${b}).`);
     }
   },
   {
     id: 'factor-group',
-    label: 'Guruhlab ajratish',
+    label: 'Factor by grouping',
     section: 'algebra',
     make(rng, uid) {
       const letter = pick(rng, ['b', 'k', 'm', 'a', 'c']);
       const n = int(rng, 2, 6);
       const correct = `(${letter} + ${n})(x + y)`;
-      return mc(uid, 'Guruhlab ko‘paytuvchilarga ajrating:', `${letter}x + ${letter}y + ${n}x + ${n}y`, correct, options(correct, [
+      return mc(uid, 'Factor by grouping:', `${letter}x + ${letter}y + ${n}x + ${n}y`, correct, options(correct, [
         `(${letter} + x)(${n} + y)`,
         `(${letter} - ${n})(x - y)`,
         `${letter}(x + y) + ${n}`
@@ -5776,53 +5534,53 @@ const BANK_TOPICS = [
   },
   {
     id: 'perfect-trinomial',
-    label: 'To‘liq kvadrat',
+    label: 'Perfect square trinomial',
     section: 'algebra',
     make(rng, uid) {
       const v = pick(rng, VARS);
       const a = int(rng, 2, 6);
       const b = int(rng, 1, 6);
       const correct = `(${a}${v} + ${b})^{2}`;
-      return mc(uid, 'To‘liq ko‘paytuvchilarga ajrating:', `${a * a}${v}^{2} + ${2 * a * b}${v} + ${b * b}`, correct, options(correct, [
+      return mc(uid, 'Write as a perfect square:', `${a * a}${v}^{2} + ${2 * a * b}${v} + ${b * b}`, correct, options(correct, [
         `(${a}${v} - ${b})^{2}`,
         `(${a * a}${v} + ${b})^{2}`,
         `(${a}${v} + ${b * b})^{2}`
-      ]), `To‘liq kvadrat: (${a}${v})² + 2·${a}${v}·${b} + ${b}² = (${a}${v} + ${b})².`);
+      ]), `(${a}${v})² + 2·${a}${v}·${b} + ${b}² = (${a}${v} + ${b})².`);
     }
   },
   {
     id: 'supplementary',
-    label: 'Qo‘shni burchaklar',
+    label: 'Adjacent angles',
     section: 'geometry',
     make(rng, uid) {
       const a = int(rng, 25, 150);
       const correct = deg(180 - a);
-      return mc(uid, `Ikki burchak qo‘shni. Biri ${a}° bo‘lsa, ikkinchisi necha gradus?`, null, correct, options(correct, [
+      return mc(uid, `Two angles are adjacent. One of them is ${a}°. Find the other angle.`, null, correct, options(correct, [
         deg(a),
         deg(360 - a),
         deg(180 - a + 10),
         deg(Math.abs(180 - 2 * a))
-      ]), `Qo‘shni burchaklar yig‘indisi 180°: 180° - ${a}° = ${180 - a}°.`);
+      ]), `Adjacent angles add up to 180°: 180° - ${a}° = ${180 - a}°.`);
     }
   },
   {
     id: 'complementary',
-    label: 'To‘ldiruvchi burchaklar',
+    label: 'Complementary angles',
     section: 'geometry',
     make(rng, uid) {
       const a = int(rng, 15, 80);
       const correct = deg(90 - a);
-      return mc(uid, `Ikki burchak to‘ldiruvchi. Biri ${a}° bo‘lsa, ikkinchisi necha gradus?`, null, correct, options(correct, [
+      return mc(uid, `Two angles are complementary. One of them is ${a}°. Find the other angle.`, null, correct, options(correct, [
         deg(a),
         deg(180 - a),
         deg(90 - a + 10),
         deg(90 + a)
-      ]), `To‘ldiruvchi burchaklar yig‘indisi 90°: 90° - ${a}° = ${90 - a}°.`);
+      ]), `Complementary angles add up to 90°: 90° - ${a}° = ${90 - a}°.`);
     }
   },
   {
     id: 'triangle-third',
-    label: 'Uchburchak uchinchi burchagi',
+    label: 'Third angle of a triangle',
     section: 'geometry',
     make(rng, uid) {
       const a = 5 * int(rng, 5, 13);
@@ -5832,7 +5590,7 @@ const BANK_TOPICS = [
         return BANK_TOPICS.find((t) => t.id === 'triangle-third').make(rng, uid);
       }
       const correct = deg(third);
-      return mc(uid, `Uchburchakning ikki burchagi ${a}° va ${b}°. Uchinchi burchak necha gradus?`, null, correct, options(correct, [
+      return mc(uid, `Two angles of a triangle are ${a}° and ${b}°. Find the third angle.`, null, correct, options(correct, [
         deg(180 - a),
         deg(a + b),
         deg(third + 10),
@@ -5842,24 +5600,24 @@ const BANK_TOPICS = [
   },
   {
     id: 'exterior-angle',
-    label: 'Tashqi burchak',
+    label: 'Exterior angle',
     section: 'geometry',
     make(rng, uid) {
       const ext = 5 * int(rng, 20, 30);
       const one = 5 * int(rng, 6, 12);
       const other = ext - one;
       const correct = deg(other);
-      return mc(uid, `Uchburchakning tashqi burchagi ${ext}°. Unga qo‘shni bo‘lmagan ichki burchaklardan biri ${one}°. Ikkinchisi necha gradus?`, null, correct, options(correct, [
+      return mc(uid, `An exterior angle of a triangle is ${ext}°. One of the two non-adjacent interior angles is ${one}°. Find the other one.`, null, correct, options(correct, [
         deg(180 - ext),
         deg(ext),
         deg(one),
         deg(other + 10)
-      ]), `Tashqi burchak qo‘shni bo‘lmagan ikki ichki burchak yig‘indisiga teng: ${ext}° - ${one}° = ${other}°.`);
+      ]), `An exterior angle equals the sum of the two non-adjacent interior angles: ${ext}° - ${one}° = ${other}°.`);
     }
   },
   {
     id: 'ratio-angles',
-    label: 'Burchaklar nisbati',
+    label: 'Angles in a ratio',
     section: 'geometry',
     make(rng, uid) {
       const triple = pick(rng, RATIO_TRIPLES);
@@ -5868,41 +5626,41 @@ const BANK_TOPICS = [
       const values = triple.map((r) => r * unit).sort((x, y) => x - y);
       const askMode = int(rng, 0, 2);
       const answer = values[askMode];
-      const askWord = askMode === 2 ? 'katta' : askMode === 0 ? 'kichik' : 'o‘rta';
+      const askWord = askMode === 2 ? 'largest' : askMode === 0 ? 'smallest' : 'middle';
       const correct = deg(answer);
-      const question = `Uchburchak burchaklari ${triple[0]} : ${triple[1]} : ${triple[2]} nisbatda. Eng ${askWord} burchak necha gradus?`;
+      const question = `The angles of a triangle are in the ratio ${triple[0]} : ${triple[1]} : ${triple[2]}. Find the ${askWord} angle.`;
       return mc(uid, question, null, correct, options(correct, [
         deg(values[0]),
         deg(values[1]),
         deg(values[2]),
         deg(answer + 10)
-      ]), `${sum} qism: 180° / ${sum} = ${unit}°, javob ${answer}°.`);
+      ]), `${sum} parts in total. 180° / ${sum} = ${unit}°, so the answer is ${answer}°.`);
     }
   },
   {
     id: 'isosceles-apex',
-    label: 'Teng yonli (uchi)',
+    label: 'Isosceles triangle: apex angle',
     section: 'geometry',
     make(rng, uid) {
       const apex = 2 * int(rng, 10, 49);
       const base = (180 - apex) / 2;
       const correct = deg(base);
-      return mc(uid, `Teng yonli uchburchakning uchidagi burchagi ${apex}°. Har bir asosidagi burchak necha gradus?`, null, correct, options(correct, [
+      return mc(uid, `The apex angle of an isosceles triangle is ${apex}°. Find each base angle.`, null, correct, options(correct, [
         deg(apex),
         deg(180 - apex),
         deg(base + 10)
-      ]), `Asosidagi burchaklar teng: (180° - ${apex}°) / 2 = ${base}°.`);
+      ]), `The base angles are equal: (180° - ${apex}°) / 2 = ${base}°.`);
     }
   },
   {
     id: 'isosceles-base',
-    label: 'Teng yonli (asosi)',
+    label: 'Isosceles triangle: base angle',
     section: 'geometry',
     make(rng, uid) {
       const base = int(rng, 18, 80);
       const apex = 180 - 2 * base;
       const correct = deg(apex);
-      return mc(uid, `Teng yonli uchburchakning asosidagi burchagi ${base}°. Uchidagi burchak necha gradus?`, null, correct, options(correct, [
+      return mc(uid, `A base angle of an isosceles triangle is ${base}°. Find the apex angle.`, null, correct, options(correct, [
         deg(base),
         deg(90 - base),
         deg(180 - base)
@@ -5911,7 +5669,7 @@ const BANK_TOPICS = [
   },
   {
     id: 'triangle-inequality',
-    label: 'Uchburchak tengsizligi',
+    label: 'Triangle inequality',
     section: 'geometry',
     make(rng, uid) {
       const a = int(rng, 3, 12);
@@ -5921,74 +5679,74 @@ const BANK_TOPICS = [
       const correct = `${good[0]}, ${good[1]}, ${good[2]}`;
       const bad = [...INVALID_TRIANGLES].sort(() => rng() - 0.5).slice(0, 3)
         .map((t) => `${t[0]}, ${t[1]}, ${t[2]}`);
-      return mc(uid, 'Qaysi uchta uzunlik uchburchak tomonlari bo‘la oladi?', null, correct, options(correct, bad),
-        `${good[0]} + ${good[1]} > ${good[2]} — uchburchak tengsizligi bajariladi.`);
+      return mc(uid, 'Which three lengths can be the sides of a triangle?', null, correct, options(correct, bad),
+        `${good[0]} + ${good[1]} > ${good[2]}, so the triangle inequality holds.`);
     }
   },
   {
     id: 'third-side',
-    label: 'Uchinchi tomon oralig‘i',
+    label: 'Range of the third side',
     section: 'geometry',
     make(rng, uid) {
       const a = int(rng, 4, 9);
       const b = int(rng, 10, 16);
       const x = int(rng, b - a + 1, a + b - 1);
       const correct = `${x} cm`;
-      return mc(uid, `Uchburchakning ikki tomoni ${a} cm va ${b} cm. Uchinchi tomon qaysi qiymatga ega bo‘lishi mumkin?`, null, correct, options(correct, [
+      return mc(uid, `Two sides of a triangle are ${a} cm and ${b} cm. Which value can the third side have?`, null, correct, options(correct, [
         `${b - a} cm`,
         `${a + b} cm`,
         `${a + b + 2} cm`
-      ]), `${b} - ${a} < x < ${a} + ${b}, ya’ni ${b - a} < x < ${a + b}. ${x} sm shu oraliqda.`);
+      ]), `${b} - ${a} < x < ${a} + ${b}, so ${b - a} < x < ${a + b}. Only ${x} cm is inside this range.`);
     }
   },
   {
     id: 'isosceles-perimeter',
-    label: 'Teng yonli perimetri',
+    label: 'Perimeter of an isosceles triangle',
     section: 'geometry',
     make(rng, uid) {
       const p = int(rng, 3, 8);
       const q = int(rng, 2 * p + 1, 2 * p + 5);
       const perimeter = 2 * q + p;
       const correct = `${perimeter} cm`;
-      return mc(uid, `Teng yonli uchburchakning tomonlari ${p} cm va ${q} cm. Perimetri necha sm?`, null, correct, options(correct, [
+      return mc(uid, `Two sides of an isosceles triangle are ${p} cm and ${q} cm. Find its perimeter.`, null, correct, options(correct, [
         `${2 * p + q} cm`,
         `${p + q} cm`,
         `${perimeter + 2} cm`
-      ]), `${p}, ${p}, ${q} bo‘la olmaydi (${p} + ${p} < ${q}). Demak ${q}, ${q}, ${p}: P = ${perimeter} sm.`);
+      ]), `${p}, ${p}, ${q} is not possible because ${p} + ${p} < ${q}. So the sides are ${q}, ${q}, ${p} and P = ${perimeter} cm.`);
     }
   },
   {
     id: 'pythagorean',
-    label: 'Pifagor teoremasi',
+    label: 'Pythagorean theorem',
     section: 'geometry',
     make(rng, uid) {
       const form = rng();
       if (form < 0.4) {
         const t = pick(rng, RIGHT_TRIANGLES);
-        const correct = 'To‘g‘ri burchakli';
-        return mc(uid, `Tomonlari ${t[0]} cm, ${t[1]} cm va ${t[2]} cm bo‘lgan uchburchak qanday uchburchak?`, null, correct, options(correct, [
-          'Teng tomonli', 'O‘tmas burchakli', 'O‘tkir burchakli'
-        ]), `${t[0]}² + ${t[1]}² = ${t[0] * t[0] + t[1] * t[1]} = ${t[2]}² — Pifagor teoremasi bajariladi.`);
+        const correct = 'Right triangle';
+        return mc(uid, `A triangle has sides ${t[0]} cm, ${t[1]} cm and ${t[2]} cm. What kind of triangle is it?`, null, correct, options(correct, [
+          'Equilateral triangle', 'Obtuse triangle', 'Acute triangle'
+        ]), `${t[0]}² + ${t[1]}² = ${t[0] * t[0] + t[1] * t[1]} = ${t[2]}², so the Pythagorean theorem holds.`);
       }
       if (form < 0.7) {
         const t = pick(rng, RIGHT_TRIANGLES);
         const correct = `${t[2]} cm`;
-        return mc(uid, `Tomonlari ${t[0]} cm va ${t[1]} cm bo‘lgan to‘g‘ri burchakli uchburchakning gipotenuzasi necha sm?`, null, correct, options(correct, [
+        return mc(uid, `The legs of a right triangle are ${t[0]} cm and ${t[1]} cm. Find the hypotenuse.`, null, correct, options(correct, [
           `${t[0] + t[1]} cm`,
           `${t[2] + 1} cm`,
           `${Math.abs(t[1] - t[0])} cm`
-        ]), `c² = ${t[0]}² + ${t[1]}² = ${t[0] * t[0] + t[1] * t[1]}, shuning uchun c = ${t[2]} sm.`);
+        ]), `c² = ${t[0]}² + ${t[1]}² = ${t[0] * t[0] + t[1] * t[1]}, so c = ${t[2]} cm.`);
       }
       const t = pick(rng, OTHER_TRIANGLES);
       const correct = t[3];
-      return mc(uid, `Tomonlari ${t[0]} cm, ${t[1]} cm va ${t[2]} cm bo‘lgan uchburchak qanday uchburchak?`, null, correct, options(correct, [
-        'To‘g‘ri burchakli', 'Teng tomonli', correct === 'O‘tmas burchakli' ? 'O‘tkir burchakli' : 'O‘tmas burchakli'
-      ]), `${t[0]}² + ${t[1]}² = ${t[0] * t[0] + t[1] * t[1]}, ${t[2]}² = ${t[2] * t[2]}. Javob: ${correct}.`);
+      return mc(uid, `A triangle has sides ${t[0]} cm, ${t[1]} cm and ${t[2]} cm. What kind of triangle is it?`, null, correct, options(correct, [
+        'Right triangle', 'Equilateral triangle', correct === 'Obtuse triangle' ? 'Acute triangle' : 'Obtuse triangle'
+      ]), `${t[0]}² + ${t[1]}² = ${t[0] * t[0] + t[1] * t[1]} and ${t[2]}² = ${t[2] * t[2]}. The answer is: ${correct}.`);
     }
   },
   {
     id: 'adjacent-ratio',
-    label: 'Qo‘shni burchak nisbati',
+    label: 'Adjacent angles in a ratio',
     section: 'geometry',
     make(rng, uid) {
       let a = int(rng, 1, 9);
@@ -6006,12 +5764,12 @@ const BANK_TOPICS = [
       const askSmall = rng() < 0.5;
       const answer = askSmall ? small : large;
       const correct = deg(answer);
-      return mc(uid, `Qo‘shni burchaklar ${a} : ${b} nisbatda. ${askSmall ? 'Kichik' : 'Katta'} burchak necha gradus?`, null, correct, options(correct, [
+      return mc(uid, `Two adjacent angles are in the ratio ${a} : ${b}. Find the ${askSmall ? 'smaller' : 'larger'} angle.`, null, correct, options(correct, [
         deg(small),
         deg(large),
         deg(answer + 10),
         deg(180 - answer)
-      ]), `${a} + ${b} = ${a + b} qism. 180° / ${a + b} = ${unit}°, javob ${answer}°.`);
+      ]), `${a} + ${b} = ${a + b} parts. 180° / ${a + b} = ${unit}°, so the answer is ${answer}°.`);
     }
   }
 ];
@@ -6030,7 +5788,7 @@ function bankTopicIds(section) {
   return BANK_TOPICS.filter((t) => !section || t.section === section).map((t) => t.id);
 }
 
-// Berilgan mavzular bo‘yicha `count` ta takrorlanmas savol yasaydi.
+// Builds `count` different questions from the given topics.
 function buildBankQuestions({ topicIds = [], count = 25, seed = 1, tag = 'bank' } = {}) {
   const topics = (topicIds.length ? topicIds : bankTopicIds()).map(getBankTopic).filter(Boolean);
   if (!topics.length || count <= 0) return [];
@@ -6057,7 +5815,7 @@ function buildBankQuestions({ topicIds = [], count = 25, seed = 1, tag = 'bank' 
   return out;
 }
 
-// Savol banki bo‘yicha test darsi.
+// Test lesson made from the question bank.
 function buildBankLesson({
   id,
   title,
@@ -6099,20 +5857,33 @@ function buildBankLesson({
 // ==========================================
 
 // Test markazi uchun to‘plamlar:
-// - haftalik test (har urinishda yangi 50 savol),
+// - haftalik test: algebra va geometriya alohida (har biri 25 savol),
 // - 150 savollik qo‘shimcha (majburiy emas) to‘plamlar,
-// - «Testga tayyorgarlik» uchun 200 savol (100 algebra + 100 geometriya),
+// - «Testga tayyorgarlik» to‘plamlari,
 // - xato qilingan mavzu bo‘yicha 25 savollik mashq,
 // - tugatilgan darslar savollaridan test.
+// Savollar ingliz tilida (testBank.js).
 
 const ALGEBRA_TOPICS = bankTopicIds('algebra');
 const GEOMETRY_TOPICS = bankTopicIds('geometry');
 
 const WEEKLY_TEST_INFO = {
-  title: 'Haftalik test',
-  subtitle: '50 savol • 25 algebra + 25 geometriya',
   note: 'Har kirda yangi variant. Tugatib qayta kirsangiz — boshqa savollar.'
 };
+
+// Algebra va geometriya — alohida bo‘lim va alohida test.
+const WEEKLY_TEST_SECTIONS = [
+  {
+    section: 'algebra',
+    title: 'Haftalik test — Algebra',
+    subtitle: '25 savol • algebra mavzulari'
+  },
+  {
+    section: 'geometry',
+    title: 'Haftalik test — Geometriya',
+    subtitle: '25 savol • geometriya mavzulari'
+  }
+];
 
 const QUARTER_TEST_INFO = {
   title: 'Chorak test',
@@ -6142,17 +5913,16 @@ const PREP_TEST_SETS = [
   { id: 'geo-5', title: 'Geometriya tayyorgarlik 5', section: 'geometry', count: 20 }
 ];
 
-function buildWeeklyTestLesson(seed = Date.now()) {
+function buildWeeklyTestLesson(section = 'algebra', seed = Date.now()) {
+  const isGeometry = section === 'geometry';
+  const info = WEEKLY_TEST_SECTIONS.find((s) => s.section === section) || WEEKLY_TEST_SECTIONS[0];
   return buildBankLesson({
-    id: 'g9-weekly',
-    title: WEEKLY_TEST_INFO.title,
-    subtitle: WEEKLY_TEST_INFO.subtitle,
-    sections: [
-      { topics: ALGEBRA_TOPICS, count: 25 },
-      { topics: GEOMETRY_TOPICS, count: 25 }
-    ],
+    id: isGeometry ? 'g9-weekly-geometry' : 'g9-weekly-algebra',
+    title: info.title,
+    subtitle: info.subtitle,
+    sections: [{ topics: isGeometry ? GEOMETRY_TOPICS : ALGEBRA_TOPICS, count: 25 }],
     seed,
-    xp: 100,
+    xp: 50,
     tag: 'weekly'
   });
 }
@@ -6191,7 +5961,7 @@ function buildPracticeLesson(topicId, seed = Date.now(), count = 25) {
   if (!topic) return null;
   return buildBankLesson({
     id: `practice_${topic.id}`,
-    title: `Mashq: ${topic.label}`,
+    title: `Practice: ${topic.label}`,
     subtitle: `${count} savol • xato mavzusi bo‘yicha`,
     sections: [{ topics: [topic.id], count }],
     seed,
@@ -10283,7 +10053,6 @@ function LearningPathView({
   getWeeklyExamLock = null,
   onStartGateExam,
   onStartJumpExam,
-  grade9Test = null,
   tests = null
 }) {
   const totalNodes = units.reduce((acc, u) => acc + (u.lessons?.length || 0), 0);
@@ -10296,110 +10065,6 @@ function LearningPathView({
 
   return (
     <div className="space-y-8 pb-16">
-      {/* 9-sinf Matematika sinovi — 50 savol (Algebra (Registon) sahifasida) */}
-      {grade9Test && (
-        <div className="rounded-3xl border-2 border-[#58cc02] bg-gradient-to-br from-[#f0fdf4] via-white to-[#eef9ff] p-5 sm:p-6 shadow-sm space-y-4">
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            <div>
-              <span className="inline-block text-[10px] font-black uppercase tracking-widest bg-[#58cc02] text-white px-2.5 py-0.5 rounded-full mb-2">
-                📝 9-sinf Matematika sinovi
-              </span>
-              <h2 className="text-xl sm:text-2xl font-black text-gray-800">
-                {grade9Test.lesson.title} — 50 savol
-              </h2>
-              <p className="text-xs sm:text-sm font-bold text-gray-500 mt-1">
-                25 ta algebra + 25 ta geometriya. Bir savol — to‘rttadan bitta javob.
-              </p>
-            </div>
-            <span className={`text-[10px] sm:text-xs font-black px-3 py-1 rounded-full ${
-              grade9Test.status.isOpen
-                ? 'bg-green-100 text-[#15803d] border border-[#86efac]'
-                : 'bg-amber-100 text-amber-700 border border-amber-300'
-            }`}>
-              {grade9Test.status.isOpen ? '🟢 OCHIQ' : '⏳ YOPIQ'}
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs font-extrabold">
-            <div className="bg-white rounded-xl border border-green-200 px-3 py-2 text-gray-600">
-              📐 25 algebra
-            </div>
-            <div className="bg-white rounded-xl border border-sky-200 px-3 py-2 text-gray-600">
-              📏 25 geometriya
-            </div>
-            <div className="bg-white rounded-xl border border-gray-200 px-3 py-2 text-gray-600">
-              🗓️ {grade9Test.status.windowLabel}
-            </div>
-          </div>
-
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <p className="text-xs sm:text-sm font-bold text-gray-600">
-              {grade9Test.status.isOpen
-                ? `⏳ Tugashiga ${grade9Test.status.remainingText} qoldi.`
-                : grade9Test.status.message}
-            </p>
-            {grade9Test.status.isOpen ? (
-              <button
-                type="button"
-                onClick={grade9Test.onStart}
-                className="w-full sm:w-auto px-6 py-3 rounded-2xl bg-[#58cc02] hover:bg-[#61e002] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-[0_4px_0_#46a302] active:translate-y-1 active:shadow-none transition shrink-0"
-              >
-                🚀 Testni boshlash (50 savol)
-              </button>
-            ) : (
-              <button
-                type="button"
-                disabled
-                className="w-full sm:w-auto px-6 py-3 rounded-2xl bg-gray-200 text-gray-500 font-black text-xs sm:text-sm uppercase tracking-wider cursor-not-allowed shrink-0"
-              >
-                🔒 Test yopiq
-              </button>
-            )}
-          </div>
-
-          {grade9Test.result ? (
-            <div className="bg-white rounded-2xl border-2 border-[#1cb0f6] p-4 space-y-2">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="font-black text-sm text-[#1899d6] uppercase tracking-wider">
-                  🏆 Natijangiz e’lon qilindi
-                </h3>
-                <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-sky-100 text-[#1899d6]">
-                  {new Date(grade9Test.result.completedAt).toLocaleDateString('uz-UZ')}
-                </span>
-              </div>
-              <div className="grid grid-cols-3 gap-2 text-center">
-                <div className="bg-[#f0fdf4] rounded-xl p-2">
-                  <span className="block text-[10px] font-black uppercase text-gray-400">To‘g‘ri</span>
-                  <span className="text-lg font-black text-[#15803d]">
-                    {grade9Test.result.correct} / {grade9Test.result.total}
-                  </span>
-                </div>
-                <div className="bg-[#eef9ff] rounded-xl p-2">
-                  <span className="block text-[10px] font-black uppercase text-gray-400">Foiz</span>
-                  <span className="text-lg font-black text-[#1899d6]">{grade9Test.result.accuracy}%</span>
-                </div>
-                <div className="bg-amber-50 rounded-xl p-2">
-                  <span className="block text-[10px] font-black uppercase text-gray-400">Baho</span>
-                  <span className="text-lg font-black text-amber-600">
-                    {grade9Test.result.accuracy >= 90
-                      ? 'A’lo'
-                      : grade9Test.result.accuracy >= 70
-                      ? 'Yaxshi'
-                      : grade9Test.result.accuracy >= 50
-                      ? 'Qoniqarli'
-                      : 'Qayta urinish'}
-                  </span>
-                </div>
-              </div>
-            </div>
-          ) : (
-            <p className="text-[11px] font-bold text-gray-400">
-              Natija test tugagach shu yerda e’lon qilinadi.
-            </p>
-          )}
-        </div>
-      )}
-
       {/* Haftalik test, mashq va 150 savollik qo‘shimcha to‘plamlar */}
       {tests && <TestCenterView tests={tests} mode="algebra" />}
 
@@ -11777,19 +11442,29 @@ function PracticeList({ items = [] }) {
 function TestCenterView({ tests, mode = 'page' }) {
   if (!tests) return null;
   const isPage = mode === 'page';
-  const { weekly, quarter, completed, practice = [], optionalSets = [], prepSets = [], onOpenPrep } = tests;
+  const { weekly, weeklies, quarter, completed, practice = [], optionalSets = [], prepSets = [], onOpenPrep } = tests;
 
-  const weeklyCard = weekly && (
-    <TestStartCard
-      title={`🗓️ ${weekly.title}`}
-      subtitle={weekly.subtitle}
-      note={weekly.note}
-      badge={weekly.result ? `${weekly.result.correct}/${weekly.result.total}` : 'YANGI VARIANT'}
-      badgeTone="green"
-      onStart={weekly.onStart}
-      startLabel="🚀 50 savollik test"
-    />
-  );
+  // Algebra va geometriya testlari alohida bloklarda ko‘rsatiladi.
+  const weeklyList = weeklies || (weekly ? [{ ...weekly, section: 'algebra' }] : []);
+  const weeklyCards = (section) =>
+    weeklyList
+      .filter((item) => (item.section || 'algebra') === section)
+      .map((item) => (
+        <TestStartCard
+          key={item.section || item.title}
+          title={`🗓️ ${item.title}`}
+          subtitle={item.subtitle}
+          note={item.note}
+          badge={item.result ? `${item.result.correct}/${item.result.total}` : 'YANGI VARIANT'}
+          badgeTone="green"
+          onStart={item.onStart}
+          startLabel="🚀 Boshlash (25 savol)"
+        />
+      ));
+  const algebraSets = optionalSets.filter((set) => set.section !== 'geometry');
+  const geometrySets = optionalSets.filter((set) => set.section === 'geometry');
+  const algebraPrep = prepSets.filter((set) => set.section !== 'geometry');
+  const geometryPrep = prepSets.filter((set) => set.section === 'geometry');
 
   const quarterCard = quarter && (
     <TestStartCard
@@ -11864,8 +11539,15 @@ function TestCenterView({ tests, mode = 'page' }) {
           )}
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          {weeklyCard}
+        <div className="space-y-3">
+          <h3 className="text-xs font-black uppercase tracking-wider text-gray-500 px-1">
+            📐 Algebra testlari
+          </h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">{weeklyCards('algebra')}</div>
+          <h3 className="text-xs font-black uppercase tracking-wider text-gray-500 px-1">
+            📏 Geometriya testlari
+          </h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">{weeklyCards('geometry')}</div>
           {completedCard}
         </div>
 
@@ -11881,13 +11563,25 @@ function TestCenterView({ tests, mode = 'page' }) {
         <div className="space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2 px-1">
             <h3 className="text-xs font-black uppercase tracking-wider text-gray-500">
-              150 savollik qo‘shimcha to‘plam (6 × 25)
+              📐 Qo‘shimcha algebra to‘plamlari (3 × 25)
             </h3>
             <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-gray-100 text-gray-500">
               MAJBURIY EMAS
             </span>
           </div>
-          <TestSetGrid sets={optionalSets} />
+          <TestSetGrid sets={algebraSets} />
+        </div>
+
+        <div className="space-y-2">
+          <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+            <h3 className="text-xs font-black uppercase tracking-wider text-gray-500">
+              📏 Qo‘shimcha geometriya to‘plamlari (3 × 25)
+            </h3>
+            <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-gray-100 text-gray-500">
+              MAJBURIY EMAS
+            </span>
+          </div>
+          <TestSetGrid sets={geometrySets} />
         </div>
       </div>
     );
@@ -11898,14 +11592,27 @@ function TestCenterView({ tests, mode = 'page' }) {
       <header className="space-y-1">
         <h1 className="text-2xl sm:text-3xl font-black text-gray-800">📝 Testga tayyorgarlik</h1>
         <p className="text-xs sm:text-sm font-bold text-gray-500">
-          200 savol: 100 algebra + 100 geometriya (10 ta to‘plam, har biri 20 savol). Xato qilsangiz, o‘sha mavzu bo‘yicha 25 ta yangi misol.
+          Algebra va geometriya alohida bo‘limlar. Har to‘plam 20 savol, savollar ingliz tilida. Xato qilsangiz, o‘sha mavzu bo‘yicha 25 ta yangi misol.
         </p>
       </header>
 
+      <section className="space-y-3">
+        <h2 className="text-xs font-black uppercase tracking-wider text-gray-500 px-1">📐 Algebra testlari</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">{weeklyCards('algebra')}</div>
+        <TestSetGrid sets={algebraPrep} />
+        <TestSetGrid sets={algebraSets} />
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xs font-black uppercase tracking-wider text-gray-500 px-1">📏 Geometriya testlari</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">{weeklyCards('geometry')}</div>
+        <TestSetGrid sets={geometryPrep} />
+        <TestSetGrid sets={geometrySets} />
+      </section>
+
       <section className="space-y-2">
-        <h2 className="text-xs font-black uppercase tracking-wider text-gray-500 px-1">Testlar</h2>
+        <h2 className="text-xs font-black uppercase tracking-wider text-gray-500 px-1">Boshqa testlar</h2>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          {weeklyCard}
           {completedCard}
           {quarterCard}
         </div>
@@ -11920,29 +11627,6 @@ function TestCenterView({ tests, mode = 'page' }) {
         </section>
       )}
 
-      <section className="space-y-2">
-        <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-          <h2 className="text-xs font-black uppercase tracking-wider text-gray-500">
-            Tayyorgarlik to‘plamlari — 200 savol
-          </h2>
-          <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-sky-100 text-[#1899d6]">
-            100 ALGEBRA + 100 GEOMETRIYA
-          </span>
-        </div>
-        <TestSetGrid sets={prepSets} />
-      </section>
-
-      <section className="space-y-2">
-        <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-          <h2 className="text-xs font-black uppercase tracking-wider text-gray-500">
-            Qo‘shimcha to‘plam — 150 savol (6 × 25)
-          </h2>
-          <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-gray-100 text-gray-500">
-            MAJBURIY EMAS
-          </span>
-        </div>
-        <TestSetGrid sets={optionalSets} />
-      </section>
     </div>
   );
 }
@@ -11952,7 +11636,6 @@ function TestCenterView({ tests, mode = 'page' }) {
 // Module: src/app.js
 // ==========================================
 
-const grade9ResultKey = (userId) => `duomath:g9-exam-50:${userId}`;
 const missedTopicsKey = (userId) => `duomath:test-missed:${userId}`;
 const weeklyResultKey = (userId) => `duomath:test-weekly:${userId}`;
 
@@ -11995,28 +11678,19 @@ function App() {
   const [vocabLang, setVocabLang] = useState('en'); // SAT Vocab savol tili: 'en' | 'uz'
   const [activeSession, setActiveSession] = useState(null);
   const [soundOn, setSoundOn] = useState(true);
-  const [grade9Result, setGrade9Result] = useState(null);
   const [missedTopics, setMissedTopics] = useState({});
-  const [weeklyResult, setWeeklyResult] = useState(null);
+  const [weeklyResults, setWeeklyResults] = useState({});
 
   const profileRef = useRef(profile);
   profileRef.current = profile;
 
   const weeklyExamWindow = useMemo(() => WorldService.getWeeklyExamWindowStatus(), [examWindowTick]);
-  const grade9TestStatus = useMemo(() => getGrade9TestStatus(), [examWindowTick]);
 
   useEffect(() => {
     if (!profile?.id) {
-      setGrade9Result(null);
       setMissedTopics({});
-      setWeeklyResult(null);
+      setWeeklyResults({});
       return;
-    }
-    try {
-      const raw = localStorage.getItem(grade9ResultKey(profile.id));
-      setGrade9Result(raw ? JSON.parse(raw) : null);
-    } catch (err) {
-      setGrade9Result(null);
     }
     try {
       const rawMissed = localStorage.getItem(missedTopicsKey(profile.id));
@@ -12027,9 +11701,12 @@ function App() {
     }
     try {
       const rawWeekly = localStorage.getItem(weeklyResultKey(profile.id));
-      setWeeklyResult(rawWeekly ? JSON.parse(rawWeekly) : null);
+      const parsedWeekly = rawWeekly ? JSON.parse(rawWeekly) : null;
+      setWeeklyResults(
+        parsedWeekly && typeof parsedWeekly === 'object' && !parsedWeekly.weekKey ? parsedWeekly : {}
+      );
     } catch (err) {
-      setWeeklyResult(null);
+      setWeeklyResults({});
     }
   }, [profile?.id]);
   const world2Unlocked = WorldService.isWorld2Unlocked(profile);
@@ -12266,9 +11943,10 @@ function App() {
       });
     }
 
-    // Haftalik test natijasi shu hafta uchun e’lon qilinadi.
-    if (lessonId === 'g9-weekly') {
-      const total = 50;
+    // Haftalik test natijasi: algebra va geometriya alohida saqlanadi.
+    if (lessonId === 'g9-weekly-algebra' || lessonId === 'g9-weekly-geometry') {
+      const section = lessonId === 'g9-weekly-geometry' ? 'geometry' : 'algebra';
+      const total = 25;
       const accuracy = Math.max(0, Math.min(100, Number(meta?.accuracy ?? 0)));
       const result = {
         correct: Math.round((accuracy / 100) * total),
@@ -12277,27 +11955,14 @@ function App() {
         weekKey: getWeekKey(),
         completedAt: new Date().toISOString()
       };
-      setWeeklyResult(result);
-      try {
-        localStorage.setItem(weeklyResultKey(latest.id), JSON.stringify(result));
-      } catch (err) {
-        console.error('Weekly result save failed:', err);
-      }
-    }
-
-    if (lessonId === GRADE9_TEST_LESSON.id) {
-      const total = GRADE9_TEST_LESSON.questions.length;
-      const accuracy = Math.max(0, Math.min(100, Number(meta?.accuracy ?? 0)));
-      const correct = Math.round((accuracy / 100) * total);
-      const result = { accuracy, correct, total, completedAt: new Date().toISOString() };
-      setGrade9Result(prev => {
-        const best = prev && Number(prev.correct) >= correct ? prev : result;
+      setWeeklyResults(prev => {
+        const next = { ...prev, [section]: result };
         try {
-          localStorage.setItem(grade9ResultKey(latest.id), JSON.stringify(best));
+          localStorage.setItem(weeklyResultKey(latest.id), JSON.stringify(next));
         } catch (err) {
-          console.error('Grade 9 result save failed:', err);
+          console.error('Weekly result save failed:', err);
         }
-        return best;
+        return next;
       });
     }
 
@@ -12767,17 +12432,17 @@ function App() {
     const lesson = builder();
     if (lesson) startLessonSession(lesson);
   };
+  const weekKey = getWeekKey();
   const testHub = {
-    weekly: {
-      title: WEEKLY_TEST_INFO.title,
-      subtitle: WEEKLY_TEST_INFO.subtitle,
-      note: WEEKLY_TEST_INFO.note,
-      result:
-        weeklyResult && weeklyResult.weekKey === getWeekKey()
-          ? weeklyResult
-          : null,
-      onStart: () => startTest(() => buildWeeklyTestLesson(Date.now()))
-    },
+    weeklies: WEEKLY_TEST_SECTIONS.map((info) => {
+      const saved = weeklyResults[info.section];
+      return {
+        ...info,
+        note: WEEKLY_TEST_INFO.note,
+        result: saved && saved.weekKey === weekKey ? saved : null,
+        onStart: () => startTest(() => buildWeeklyTestLesson(info.section, Date.now()))
+      };
+    }),
     quarter: {
       title: QUARTER_TEST_INFO.title,
       subtitle: QUARTER_TEST_INFO.subtitle,
@@ -13287,16 +12952,6 @@ function App() {
               }
               onStartGateExam={() => startWorld1ExamSession('gate')}
               onStartJumpExam={() => startWorld1ExamSession('jump')}
-              grade9Test={
-                activeTopic === 'math-algebra' && activeWorld === 1
-                  ? {
-                      lesson: GRADE9_TEST_LESSON,
-                      status: grade9TestStatus,
-                      result: grade9Result,
-                      onStart: () => startLessonSession(GRADE9_TEST_LESSON)
-                    }
-                  : null
-              }
               tests={topicTests || englishTests}
             />
             </>

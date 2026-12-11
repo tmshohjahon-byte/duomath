@@ -165,7 +165,6 @@ export function LearningPathView({
   getWeeklyExamLock = null,
   onStartGateExam,
   onStartJumpExam,
-  grade9Test = null,
   tests = null
 }) {
   const totalNodes = units.reduce((acc, u) => acc + (u.lessons?.length || 0), 0);
@@ -178,110 +177,6 @@ export function LearningPathView({
 
   return (
     <div className="space-y-8 pb-16">
-      {/* 9-sinf Matematika sinovi — 50 savol (Algebra (Registon) sahifasida) */}
-      {grade9Test && (
-        <div className="rounded-3xl border-2 border-[#58cc02] bg-gradient-to-br from-[#f0fdf4] via-white to-[#eef9ff] p-5 sm:p-6 shadow-sm space-y-4">
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            <div>
-              <span className="inline-block text-[10px] font-black uppercase tracking-widest bg-[#58cc02] text-white px-2.5 py-0.5 rounded-full mb-2">
-                📝 9-sinf Matematika sinovi
-              </span>
-              <h2 className="text-xl sm:text-2xl font-black text-gray-800">
-                {grade9Test.lesson.title} — 50 savol
-              </h2>
-              <p className="text-xs sm:text-sm font-bold text-gray-500 mt-1">
-                25 ta algebra + 25 ta geometriya. Bir savol — to‘rttadan bitta javob.
-              </p>
-            </div>
-            <span className={`text-[10px] sm:text-xs font-black px-3 py-1 rounded-full ${
-              grade9Test.status.isOpen
-                ? 'bg-green-100 text-[#15803d] border border-[#86efac]'
-                : 'bg-amber-100 text-amber-700 border border-amber-300'
-            }`}>
-              {grade9Test.status.isOpen ? '🟢 OCHIQ' : '⏳ YOPIQ'}
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs font-extrabold">
-            <div className="bg-white rounded-xl border border-green-200 px-3 py-2 text-gray-600">
-              📐 25 algebra
-            </div>
-            <div className="bg-white rounded-xl border border-sky-200 px-3 py-2 text-gray-600">
-              📏 25 geometriya
-            </div>
-            <div className="bg-white rounded-xl border border-gray-200 px-3 py-2 text-gray-600">
-              🗓️ {grade9Test.status.windowLabel}
-            </div>
-          </div>
-
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <p className="text-xs sm:text-sm font-bold text-gray-600">
-              {grade9Test.status.isOpen
-                ? `⏳ Tugashiga ${grade9Test.status.remainingText} qoldi.`
-                : grade9Test.status.message}
-            </p>
-            {grade9Test.status.isOpen ? (
-              <button
-                type="button"
-                onClick={grade9Test.onStart}
-                className="w-full sm:w-auto px-6 py-3 rounded-2xl bg-[#58cc02] hover:bg-[#61e002] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-[0_4px_0_#46a302] active:translate-y-1 active:shadow-none transition shrink-0"
-              >
-                🚀 Testni boshlash (50 savol)
-              </button>
-            ) : (
-              <button
-                type="button"
-                disabled
-                className="w-full sm:w-auto px-6 py-3 rounded-2xl bg-gray-200 text-gray-500 font-black text-xs sm:text-sm uppercase tracking-wider cursor-not-allowed shrink-0"
-              >
-                🔒 Test yopiq
-              </button>
-            )}
-          </div>
-
-          {grade9Test.result ? (
-            <div className="bg-white rounded-2xl border-2 border-[#1cb0f6] p-4 space-y-2">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="font-black text-sm text-[#1899d6] uppercase tracking-wider">
-                  🏆 Natijangiz e’lon qilindi
-                </h3>
-                <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-sky-100 text-[#1899d6]">
-                  {new Date(grade9Test.result.completedAt).toLocaleDateString('uz-UZ')}
-                </span>
-              </div>
-              <div className="grid grid-cols-3 gap-2 text-center">
-                <div className="bg-[#f0fdf4] rounded-xl p-2">
-                  <span className="block text-[10px] font-black uppercase text-gray-400">To‘g‘ri</span>
-                  <span className="text-lg font-black text-[#15803d]">
-                    {grade9Test.result.correct} / {grade9Test.result.total}
-                  </span>
-                </div>
-                <div className="bg-[#eef9ff] rounded-xl p-2">
-                  <span className="block text-[10px] font-black uppercase text-gray-400">Foiz</span>
-                  <span className="text-lg font-black text-[#1899d6]">{grade9Test.result.accuracy}%</span>
-                </div>
-                <div className="bg-amber-50 rounded-xl p-2">
-                  <span className="block text-[10px] font-black uppercase text-gray-400">Baho</span>
-                  <span className="text-lg font-black text-amber-600">
-                    {grade9Test.result.accuracy >= 90
-                      ? 'A’lo'
-                      : grade9Test.result.accuracy >= 70
-                      ? 'Yaxshi'
-                      : grade9Test.result.accuracy >= 50
-                      ? 'Qoniqarli'
-                      : 'Qayta urinish'}
-                  </span>
-                </div>
-              </div>
-            </div>
-          ) : (
-            <p className="text-[11px] font-bold text-gray-400">
-              Natija test tugagach shu yerda e’lon qilinadi.
-            </p>
-          )}
-        </div>
-      )}
-
       {/* Haftalik test, mashq va 150 savollik qo‘shimcha to‘plamlar */}
       {tests && <TestCenterView tests={tests} mode="algebra" />}
 
@@ -1659,19 +1554,29 @@ function PracticeList({ items = [] }) {
 export function TestCenterView({ tests, mode = 'page' }) {
   if (!tests) return null;
   const isPage = mode === 'page';
-  const { weekly, quarter, completed, practice = [], optionalSets = [], prepSets = [], onOpenPrep } = tests;
+  const { weekly, weeklies, quarter, completed, practice = [], optionalSets = [], prepSets = [], onOpenPrep } = tests;
 
-  const weeklyCard = weekly && (
-    <TestStartCard
-      title={`🗓️ ${weekly.title}`}
-      subtitle={weekly.subtitle}
-      note={weekly.note}
-      badge={weekly.result ? `${weekly.result.correct}/${weekly.result.total}` : 'YANGI VARIANT'}
-      badgeTone="green"
-      onStart={weekly.onStart}
-      startLabel="🚀 50 savollik test"
-    />
-  );
+  // Algebra va geometriya testlari alohida bloklarda ko‘rsatiladi.
+  const weeklyList = weeklies || (weekly ? [{ ...weekly, section: 'algebra' }] : []);
+  const weeklyCards = (section) =>
+    weeklyList
+      .filter((item) => (item.section || 'algebra') === section)
+      .map((item) => (
+        <TestStartCard
+          key={item.section || item.title}
+          title={`🗓️ ${item.title}`}
+          subtitle={item.subtitle}
+          note={item.note}
+          badge={item.result ? `${item.result.correct}/${item.result.total}` : 'YANGI VARIANT'}
+          badgeTone="green"
+          onStart={item.onStart}
+          startLabel="🚀 Boshlash (25 savol)"
+        />
+      ));
+  const algebraSets = optionalSets.filter((set) => set.section !== 'geometry');
+  const geometrySets = optionalSets.filter((set) => set.section === 'geometry');
+  const algebraPrep = prepSets.filter((set) => set.section !== 'geometry');
+  const geometryPrep = prepSets.filter((set) => set.section === 'geometry');
 
   const quarterCard = quarter && (
     <TestStartCard
@@ -1746,8 +1651,15 @@ export function TestCenterView({ tests, mode = 'page' }) {
           )}
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          {weeklyCard}
+        <div className="space-y-3">
+          <h3 className="text-xs font-black uppercase tracking-wider text-gray-500 px-1">
+            📐 Algebra testlari
+          </h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">{weeklyCards('algebra')}</div>
+          <h3 className="text-xs font-black uppercase tracking-wider text-gray-500 px-1">
+            📏 Geometriya testlari
+          </h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">{weeklyCards('geometry')}</div>
           {completedCard}
         </div>
 
@@ -1763,13 +1675,25 @@ export function TestCenterView({ tests, mode = 'page' }) {
         <div className="space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2 px-1">
             <h3 className="text-xs font-black uppercase tracking-wider text-gray-500">
-              150 savollik qo‘shimcha to‘plam (6 × 25)
+              📐 Qo‘shimcha algebra to‘plamlari (3 × 25)
             </h3>
             <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-gray-100 text-gray-500">
               MAJBURIY EMAS
             </span>
           </div>
-          <TestSetGrid sets={optionalSets} />
+          <TestSetGrid sets={algebraSets} />
+        </div>
+
+        <div className="space-y-2">
+          <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+            <h3 className="text-xs font-black uppercase tracking-wider text-gray-500">
+              📏 Qo‘shimcha geometriya to‘plamlari (3 × 25)
+            </h3>
+            <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-gray-100 text-gray-500">
+              MAJBURIY EMAS
+            </span>
+          </div>
+          <TestSetGrid sets={geometrySets} />
         </div>
       </div>
     );
@@ -1780,14 +1704,27 @@ export function TestCenterView({ tests, mode = 'page' }) {
       <header className="space-y-1">
         <h1 className="text-2xl sm:text-3xl font-black text-gray-800">📝 Testga tayyorgarlik</h1>
         <p className="text-xs sm:text-sm font-bold text-gray-500">
-          200 savol: 100 algebra + 100 geometriya (10 ta to‘plam, har biri 20 savol). Xato qilsangiz, o‘sha mavzu bo‘yicha 25 ta yangi misol.
+          Algebra va geometriya alohida bo‘limlar. Har to‘plam 20 savol, savollar ingliz tilida. Xato qilsangiz, o‘sha mavzu bo‘yicha 25 ta yangi misol.
         </p>
       </header>
 
+      <section className="space-y-3">
+        <h2 className="text-xs font-black uppercase tracking-wider text-gray-500 px-1">📐 Algebra testlari</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">{weeklyCards('algebra')}</div>
+        <TestSetGrid sets={algebraPrep} />
+        <TestSetGrid sets={algebraSets} />
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xs font-black uppercase tracking-wider text-gray-500 px-1">📏 Geometriya testlari</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">{weeklyCards('geometry')}</div>
+        <TestSetGrid sets={geometryPrep} />
+        <TestSetGrid sets={geometrySets} />
+      </section>
+
       <section className="space-y-2">
-        <h2 className="text-xs font-black uppercase tracking-wider text-gray-500 px-1">Testlar</h2>
+        <h2 className="text-xs font-black uppercase tracking-wider text-gray-500 px-1">Boshqa testlar</h2>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          {weeklyCard}
           {completedCard}
           {quarterCard}
         </div>
@@ -1802,29 +1739,6 @@ export function TestCenterView({ tests, mode = 'page' }) {
         </section>
       )}
 
-      <section className="space-y-2">
-        <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-          <h2 className="text-xs font-black uppercase tracking-wider text-gray-500">
-            Tayyorgarlik to‘plamlari — 200 savol
-          </h2>
-          <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-sky-100 text-[#1899d6]">
-            100 ALGEBRA + 100 GEOMETRIYA
-          </span>
-        </div>
-        <TestSetGrid sets={prepSets} />
-      </section>
-
-      <section className="space-y-2">
-        <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-          <h2 className="text-xs font-black uppercase tracking-wider text-gray-500">
-            Qo‘shimcha to‘plam — 150 savol (6 × 25)
-          </h2>
-          <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-gray-100 text-gray-500">
-            MAJBURIY EMAS
-          </span>
-        </div>
-        <TestSetGrid sets={optionalSets} />
-      </section>
     </div>
   );
 }
