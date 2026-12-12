@@ -2450,6 +2450,184 @@ const WorldService = {
 
 
 // ==========================================
+// Module: src/services/schoolService.js
+// ==========================================
+// Maktab rejimi uchun ma'lumot xizmati: baholar, uy ishlari, fanlar.
+// Hammasi brauzerda (localStorage) saqlanadi: duomath:school:<userId>
+
+const schoolKey = (userId) => `duomath:school:${userId}`;
+
+function pad(n) {
+  return String(n).padStart(2, '0');
+}
+
+function toISODate(date = new Date()) {
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
+
+function todayISO() {
+  return toISODate(new Date());
+}
+
+function emptyState() {
+  return { subjects: DEFAULT_SCHOOL_SUBJECTS.map((s) => ({ ...s })), grades: [], homework: [] };
+}
+
+function loadSchool(userId) {
+  if (!userId) return emptyState();
+  try {
+    const raw = localStorage.getItem(schoolKey(userId));
+    if (!raw) return emptyState();
+    const parsed = JSON.parse(raw);
+    return {
+      subjects:
+        Array.isArray(parsed?.subjects) && parsed.subjects.length > 0
+          ? parsed.subjects
+          : DEFAULT_SCHOOL_SUBJECTS.map((s) => ({ ...s })),
+      grades: Array.isArray(parsed?.grades) ? parsed.grades : [],
+      homework: Array.isArray(parsed?.homework) ? parsed.homework : []
+    };
+  } catch (err) {
+    console.error('Maktab ma’lumoti o‘qilmadi:', err);
+    return emptyState();
+  }
+}
+
+function saveSchool(userId, data) {
+  if (!userId) return;
+  try {
+    localStorage.setItem(schoolKey(userId), JSON.stringify(data));
+  } catch (err) {
+    console.error('Maktab ma’lumoti saqlanmadi:', err);
+  }
+}
+
+function average(list) {
+  if (!Array.isArray(list) || list.length === 0) return 0;
+  return list.reduce((sum, n) => sum + Number(n || 0), 0) / list.length;
+}
+
+// Bir kunda bir fandan bitta baho: eski baho almashtiriladi.
+function setGrade(data, { date, subjectId, grade }) {
+  const day = date || todayISO();
+  const value = Math.max(2, Math.min(5, Number(grade)));
+  const rest = data.grades.filter((g) => !(g.date === day && g.subjectId === subjectId));
+  return {
+    ...data,
+    grades: [...rest, { id: `${day}_${subjectId}`, date: day, subjectId, grade: value }]
+  };
+}
+
+function removeGrade(data, id) {
+  return { ...data, grades: data.grades.filter((g) => g.id !== id) };
+}
+
+function addHomework(data, { subjectId, title, due }) {
+  const text = String(title || '').trim();
+  if (!text) return data;
+  return {
+    ...data,
+    homework: [
+      ...data.homework,
+      {
+        id: `hw-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+        subjectId,
+        title: text,
+        due: due || todayISO(),
+        done: false,
+        createdAt: todayISO()
+      }
+    ]
+  };
+}
+
+function toggleHomework(data, id) {
+  return {
+    ...data,
+    homework: data.homework.map((h) => (h.id === id ? { ...h, done: !h.done } : h))
+  };
+}
+
+function removeHomework(data, id) {
+  return { ...data, homework: data.homework.filter((h) => h.id !== id) };
+}
+
+function addSubject(data, name) {
+  const name2 = String(name || '').trim();
+  if (!name2) return data;
+  const same = data.subjects.some((s) => normalizeSubjectName(s.name) === normalizeSubjectName(name2));
+  if (same) return data;
+  let id = makeSubjectId(name2);
+  if (data.subjects.some((s) => s.id === id)) id = `${id}-${Date.now()}`;
+  return { ...data, subjects: [...data.subjects, { id, name: name2 }] };
+}
+
+// Fan o'chiriladi; eski baholar va uy ishlari ro'yxatda qoladi.
+function removeSubject(data, id) {
+  return { ...data, subjects: data.subjects.filter((s) => s.id !== id) };
+}
+
+function monthRange(date = new Date()) {
+  const from = `${date.getFullYear()}-${pad(date.getMonth() + 1)}-01`;
+  const to = `${date.getFullYear()}-${pad(date.getMonth() + 1)}-31`;
+  return { from, to };
+}
+
+// O'quv choragi: sent–noy, dek–fev, mar–may, iyun–avg.
+function quarterRange(date = new Date()) {
+  const y = date.getFullYear();
+  const m = date.getMonth() + 1;
+  if (m >= 9 && m <= 11) return { from: `${y}-09-01`, to: `${y}-11-30` };
+  if (m === 12) return { from: `${y}-12-01`, to: `${y + 1}-02-28` };
+  if (m <= 2) return { from: `${y - 1}-12-01`, to: `${y}-02-28` };
+  if (m <= 5) return { from: `${y}-03-01`, to: `${y}-05-31` };
+  return { from: `${y}-06-01`, to: `${y}-08-31` };
+}
+
+function gradesInRange(grades, range) {
+  return grades.filter((g) => (!range?.from || g.date >= range.from) && (!range?.to || g.date <= range.to));
+}
+
+function gpaForRange(data, range) {
+  return average(gradesInRange(data.grades, range).map((g) => g.grade));
+}
+
+// Har fan bo'yicha o'rtacha baho. Sust fan birinchi turadi.
+function subjectStats(data, range = null) {
+  const rows = data.subjects.map((subject) => {
+    const list = gradesInRange(data.grades, range).filter((g) => g.subjectId === subject.id);
+    return {
+      id: subject.id,
+      name: subject.name,
+      avg: average(list.map((g) => g.grade)),
+      count: list.length
+    };
+  });
+  return rows
+    .filter((row) => row.count > 0)
+    .sort((a, b) => a.avg - b.avg || b.count - a.count);
+}
+
+const SchoolService = {
+  loadSchool,
+  saveSchool,
+  setGrade,
+  removeGrade,
+  addHomework,
+  toggleHomework,
+  removeHomework,
+  addSubject,
+  removeSubject,
+  subjectStats,
+  gpaForRange,
+  monthRange,
+  quarterRange,
+  todayISO,
+  average
+};
+
+
+// ==========================================
 // Module: src/data/questionHelpers.js
 // ==========================================
 
@@ -2549,7 +2727,7 @@ const SUBJECTS = [
         id: 'math-geometry',
         name: 'Registon — Geometry',
         subtitle: 'Geometriya kitobi',
-        available: false
+        available: true
       }
     ]
   },
@@ -2625,6 +2803,57 @@ function getSubject(subjectId) {
 function getTopic(subjectId, topicId) {
   const subject = getSubject(subjectId);
   return subject.topics.find(t => t.id === topicId) || subject.topics[0];
+}
+
+
+// ==========================================
+// Module: src/data/schoolSubjects.js
+// ==========================================
+// Maktab rejimi: standart fanlar ro'yxati va fan -> ilova mavzusi bog'lanishi.
+// O'quvchi o'zi fan qo'shishi va o'chirishi mumkin (SchoolService).
+
+const DEFAULT_SCHOOL_SUBJECTS = [
+  { id: 'tarix', name: 'Tarix' },
+  { id: 'tarbiya', name: 'Tarbiya' },
+  { id: 'rus-tili', name: 'Rus tili' },
+  { id: 'ona-tili', name: 'Ona tili' },
+  { id: 'matematika', name: 'Matematika' },
+  { id: 'kimyo', name: 'Kimyo' },
+  { id: 'kamondan-oq-otish', name: "Kamondan o'q otish" },
+  { id: 'it', name: 'IT' },
+  { id: 'ingliz-tili', name: 'Ingliz tili' },
+  { id: 'fizika', name: 'Fizika' },
+  { id: 'biologiya', name: 'Biologiya' },
+  { id: 'arab-tili', name: 'Arab tili' }
+];
+
+// Fan nomi -> ilovadagi mavzu (topic) va darslik bor-yo'qligi.
+const LINKS = {
+  matematika: { topicId: 'math-algebra', hasLessons: true },
+  algebra: { topicId: 'math-algebra', hasLessons: true },
+  geometriya: { topicId: 'math-geometry', hasLessons: false },
+  'ingliz tili': { topicId: 'en-a2-registon', hasLessons: true },
+  english: { topicId: 'en-a2-registon', hasLessons: true },
+  biologiya: { topicId: 'bio-9-sinf', hasLessons: true }
+};
+
+function normalizeSubjectName(name) {
+  return String(name || '')
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, ' ');
+}
+
+// Fan uchun ilovadagi mavzuni topadi. Topilmasa null.
+function getSubjectLink(name) {
+  return LINKS[normalizeSubjectName(name)] || null;
+}
+
+function makeSubjectId(name) {
+  const base = normalizeSubjectName(name)
+    .replace(/[^a-z0-9\s-]/g, '')
+    .replace(/\s+/g, '-');
+  return base || `fan-${Date.now()}`;
 }
 
 
@@ -10321,6 +10550,569 @@ function RewardClaimModal({ rewards = [], onAcknowledge }) {
 
 
 // ==========================================
+// Module: src/components/SchoolView.js
+// ==========================================
+// Maktab rejimi: kunlik baholar, GPA, fan reytingi va uy ishlari.
+
+const GRADES = [2, 3, 4, 5];
+
+function gpaTone(gpa) {
+  if (gpa >= 4.5) return 'text-[#46a302]';
+  if (gpa >= 3.5) return 'text-[#1899d6]';
+  if (gpa >= 2.5) return 'text-amber-600';
+  return 'text-[#cc2929]';
+}
+
+function gpaText(value) {
+  return value > 0 ? value.toFixed(2) : '—';
+}
+
+function SchoolView({ profile, onOpenTopic, onStartLesson }) {
+  const [data, setData] = useState(() => SchoolService.loadSchool(profile?.id));
+  const [gradeDate, setGradeDate] = useState(SchoolService.todayISO());
+  const [gradeSubject, setGradeSubject] = useState(() => {
+    const first = profile ? SchoolService.loadSchool(profile.id) : null;
+    return first && first.subjects[0] ? first.subjects[0].id : '';
+  });
+  const [hwSubject, setHwSubject] = useState('');
+  const [hwTitle, setHwTitle] = useState('');
+  const [hwDue, setHwDue] = useState(SchoolService.todayISO());
+  const [newSubject, setNewSubject] = useState('');
+
+  useEffect(() => {
+    SchoolService.saveSchool(profile?.id, data);
+  }, [data, profile?.id]);
+
+  useEffect(() => {
+    if (!gradeSubject && data.subjects[0]) setGradeSubject(data.subjects[0].id);
+    if (!hwSubject && data.subjects[0]) setHwSubject(data.subjects[0].id);
+  }, [data.subjects, gradeSubject, hwSubject]);
+
+  const update = (next) => setData(next);
+
+  const monthRange = SchoolService.monthRange();
+  const quarterRange = SchoolService.quarterRange();
+  const monthGpa = SchoolService.gpaForRange(data, monthRange);
+  const quarterGpa = SchoolService.gpaForRange(data, quarterRange);
+  const stats = SchoolService.subjectStats(data, quarterRange);
+  const weakest = stats.length > 0 ? stats[0] : null;
+  const strongest = stats.length > 0 ? stats[stats.length - 1] : null;
+
+  const todayGrades = data.grades.filter((g) => g.date === gradeDate);
+  const pendingHomework = data.homework.filter((h) => !h.done);
+  const doneHomework = data.homework.filter((h) => h.done);
+  const subjectName = (id) => (data.subjects.find((s) => s.id === id) || {}).name || 'Fan';
+
+  const saveGrade = (value) => {
+    if (!gradeSubject) return;
+    update(SchoolService.setGrade(data, { date: gradeDate, subjectId: gradeSubject, grade: value }));
+  };
+
+  const submitHomework = () => {
+    if (!hwTitle.trim() || !hwSubject) return;
+    update(SchoolService.addHomework(data, { subjectId: hwSubject, title: hwTitle, due: hwDue }));
+    setHwTitle('');
+  };
+
+  const submitSubject = () => {
+    if (!newSubject.trim()) return;
+    update(SchoolService.addSubject(data, newSubject));
+    setNewSubject('');
+  };
+
+  const openLesson = (subjectId) => {
+    const link = getSubjectLink(subjectName(subjectId));
+    if (!link) {
+      alert('Bu fan uchun darslik hali qo‘shilmagan. Tez orada qo‘shiladi.');
+      return;
+    }
+    if (!link.hasLessons) {
+      alert('Bu fan uchun darslik tez orada qo‘shiladi. Hozir testini yechishingiz mumkin.');
+      return;
+    }
+    onStartLesson(link.topicId);
+  };
+
+  const openTest = (subjectId) => {
+    const link = getSubjectLink(subjectName(subjectId));
+    if (!link) {
+      alert('Bu fan uchun test hali qo‘shilmagan. Tez orada qo‘shiladi.');
+      return;
+    }
+    onOpenTopic(link.topicId, 'tests');
+  };
+
+  return (
+    <div className="space-y-6 pb-16">
+      <header className="space-y-1">
+        <h1 className="text-2xl sm:text-3xl font-black text-gray-800">🏫 Maktab rejimi</h1>
+        <p className="text-xs sm:text-sm font-bold text-gray-500">
+          Har kuni bahongizni kiriting. GPA va qaysi fan sust yoki kuchli ekanini sayt o‘zi hisoblaydi.
+        </p>
+      </header>
+
+      {/* GPA kartalari */}
+      <section className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div className="bg-white border-2 border-gray-200 rounded-2xl p-4">
+          <p className="text-[10px] font-black uppercase tracking-wider text-gray-400">Bu oy GPA</p>
+          <p className={`text-3xl font-black ${gpaTone(monthGpa)}`}>{gpaText(monthGpa)}</p>
+          <p className="text-[11px] font-bold text-gray-400">5.00 shkalada</p>
+        </div>
+        <div className="bg-white border-2 border-gray-200 rounded-2xl p-4">
+          <p className="text-[10px] font-black uppercase tracking-wider text-gray-400">Chorak GPA</p>
+          <p className={`text-3xl font-black ${gpaTone(quarterGpa)}`}>{gpaText(quarterGpa)}</p>
+          <p className="text-[11px] font-bold text-gray-400">5.00 shkalada</p>
+        </div>
+        <div className="bg-white border-2 border-gray-200 rounded-2xl p-4">
+          <p className="text-[10px] font-black uppercase tracking-wider text-gray-400">Baho kiritildi</p>
+          <p className="text-3xl font-black text-gray-800">{data.grades.length}</p>
+          <p className="text-[11px] font-bold text-gray-400">jami baho</p>
+        </div>
+      </section>
+
+      {/* Bugungi baholar */}
+      <section className="bg-white border-2 border-gray-200 rounded-2xl p-4 space-y-3">
+        <h2 className="text-sm font-black text-gray-800">📅 Baho kiritish</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <label className="text-[11px] font-black uppercase tracking-wider text-gray-400">
+            Sana
+            <input
+              type="date"
+              value={gradeDate}
+              onChange={(e) => setGradeDate(e.target.value)}
+              className="mt-1 w-full px-3 py-2 rounded-xl border-2 border-gray-200 font-bold text-sm text-gray-700 bg-white"
+            />
+          </label>
+          <label className="text-[11px] font-black uppercase tracking-wider text-gray-400">
+            Fan
+            <select
+              value={gradeSubject}
+              onChange={(e) => setGradeSubject(e.target.value)}
+              className="mt-1 w-full px-3 py-2 rounded-xl border-2 border-gray-200 font-bold text-sm text-gray-700 bg-white"
+            >
+              {data.subjects.map((s) => (
+                <option key={s.id} value={s.id}>
+                  {s.name}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+        <div className="flex items-center gap-2 flex-wrap">
+          <span className="text-[11px] font-black uppercase tracking-wider text-gray-400">Baho:</span>
+          {GRADES.map((value) => (
+            <button
+              key={value}
+              type="button"
+              onClick={() => saveGrade(value)}
+              disabled={!gradeSubject}
+              className="w-11 h-11 rounded-xl font-black text-lg text-white bg-[#1cb0f6] shadow-[0_4px_0_#1899d6] active:translate-y-1 active:shadow-none disabled:opacity-40"
+            >
+              {value}
+            </button>
+          ))}
+        </div>
+
+        {todayGrades.length > 0 && (
+          <div className="space-y-1.5">
+            <p className="text-[11px] font-black uppercase tracking-wider text-gray-400">
+              {gradeDate} kuni kiritilgan baholar
+            </p>
+            {todayGrades.map((g) => (
+              <div
+                key={g.id}
+                className="flex items-center justify-between gap-2 bg-gray-50 border-2 border-gray-200 rounded-xl px-3 py-2"
+              >
+                <span className="text-xs font-black text-gray-700">
+                  {subjectName(g.subjectId)} — {g.grade}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => update(SchoolService.removeGrade(data, g.id))}
+                  className="text-xs font-black text-red-500 hover:bg-red-50 px-2 py-1 rounded-lg"
+                >
+                  ✖
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+
+      {/* Fan reytingi */}
+      <section className="bg-white border-2 border-gray-200 rounded-2xl p-4 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-sm font-black text-gray-800">📊 Fan reytingi (chorak)</h2>
+          {weakest && (
+            <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-red-100 text-[#cc2929] border border-red-300">
+              ⚠️ Sust: {weakest.name}
+            </span>
+          )}
+          {strongest && weakest && strongest.id !== weakest.id && (
+            <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-green-100 text-[#15803d] border border-green-300">
+              💪 Kuchli: {strongest.name}
+            </span>
+          )}
+        </div>
+
+        {stats.length === 0 ? (
+          <p className="text-xs font-bold text-gray-400">Hali baho yo‘q. Yuqorida birinchi bahoni kiriting.</p>
+        ) : (
+          <div className="space-y-2">
+            {stats.map((row, index) => (
+              <div key={row.id} className="space-y-1">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-black text-gray-700">
+                    {index === 0 ? '⚠️ ' : ''}
+                    {row.name}
+                  </span>
+                  <span className="text-xs font-black text-gray-500">
+                    {row.avg.toFixed(2)} • {row.count} ta
+                  </span>
+                </div>
+                <div className="h-2.5 w-full bg-gray-100 rounded-full overflow-hidden">
+                  <div
+                    className={`h-full rounded-full ${row.avg >= 4.5 ? 'bg-[#58cc02]' : row.avg >= 3.5 ? 'bg-[#1cb0f6]' : row.avg >= 2.5 ? 'bg-amber-400' : 'bg-[#ff4b4b]'}`}
+                    style={{ width: `${Math.max(4, (row.avg / 5) * 100)}%` }}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+
+      {/* Uy ishlari */}
+      <section className="bg-white border-2 border-gray-200 rounded-2xl p-4 space-y-3">
+        <h2 className="text-sm font-black text-gray-800">📚 Uy ishlari</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <select
+            value={hwSubject}
+            onChange={(e) => setHwSubject(e.target.value)}
+            className="px-3 py-2 rounded-xl border-2 border-gray-200 font-bold text-sm text-gray-700 bg-white"
+          >
+            {data.subjects.map((s) => (
+              <option key={s.id} value={s.id}>
+                {s.name}
+              </option>
+            ))}
+          </select>
+          <input
+            type="text"
+            value={hwTitle}
+            onChange={(e) => setHwTitle(e.target.value)}
+            placeholder="Vazifa: masalan 2-bob, 15-mashq"
+            className="px-3 py-2 rounded-xl border-2 border-gray-200 font-bold text-sm text-gray-700 bg-white"
+          />
+          <div className="flex gap-2">
+            <input
+              type="date"
+              value={hwDue}
+              onChange={(e) => setHwDue(e.target.value)}
+              className="flex-1 px-3 py-2 rounded-xl border-2 border-gray-200 font-bold text-sm text-gray-700 bg-white"
+            />
+            <button
+              type="button"
+              onClick={submitHomework}
+              className="px-3 py-2 rounded-xl font-black text-white bg-[#58cc02] shadow-[0_4px_0_#46a302] active:translate-y-1 active:shadow-none"
+            >
+              ➕
+            </button>
+          </div>
+        </div>
+
+        {pendingHomework.length === 0 && doneHomework.length === 0 && (
+          <p className="text-xs font-bold text-gray-400">Hali vazifa yo‘q.</p>
+        )}
+
+        <div className="space-y-2">
+          {pendingHomework.map((h) => (
+            <div key={h.id} className="border-2 border-gray-200 rounded-xl p-3 space-y-2">
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <p className="text-xs font-black text-gray-800">{h.title}</p>
+                  <p className="text-[11px] font-bold text-gray-400">
+                    {subjectName(h.subjectId)} • muddat: {h.due}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => update(SchoolService.removeHomework(data, h.id))}
+                  className="text-xs font-black text-red-500 hover:bg-red-50 px-2 py-1 rounded-lg shrink-0"
+                >
+                  ✖
+                </button>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => openLesson(h.subjectId)}
+                  className="px-3 py-1.5 rounded-xl font-black text-[11px] text-white bg-[#1cb0f6] shadow-[0_3px_0_#1899d6] active:translate-y-1 active:shadow-none"
+                >
+                  📖 O‘rganish
+                </button>
+                <button
+                  type="button"
+                  onClick={() => openTest(h.subjectId)}
+                  className="px-3 py-1.5 rounded-xl font-black text-[11px] text-white bg-[#58cc02] shadow-[0_3px_0_#46a302] active:translate-y-1 active:shadow-none"
+                >
+                  📝 Test
+                </button>
+                <button
+                  type="button"
+                  onClick={() => update(SchoolService.toggleHomework(data, h.id))}
+                  className="px-3 py-1.5 rounded-xl font-black text-[11px] text-gray-600 border-2 border-gray-200"
+                >
+                  ✅ Bajarildi
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {doneHomework.length > 0 && (
+          <div className="space-y-1.5">
+            <p className="text-[11px] font-black uppercase tracking-wider text-gray-400">Bajarilgan</p>
+            {doneHomework.map((h) => (
+              <div
+                key={h.id}
+                className="flex items-center justify-between gap-2 bg-gray-50 border-2 border-gray-200 rounded-xl px-3 py-2"
+              >
+                <span className="text-xs font-bold text-gray-400 line-through">{h.title}</span>
+                <button
+                  type="button"
+                  onClick={() => update(SchoolService.toggleHomework(data, h.id))}
+                  className="text-[11px] font-black text-[#1899d6]"
+                >
+                  Qaytarish
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+
+      {/* Fanlar boshqaruvi */}
+      <section className="bg-white border-2 border-gray-200 rounded-2xl p-4 space-y-3">
+        <h2 className="text-sm font-black text-gray-800">🧩 Fanlar</h2>
+        <p className="text-[11px] font-bold text-gray-400">
+          Fan qo‘shish va o‘chirish. O‘chirilgan fanning eski baholari saqlanadi.
+        </p>
+        <div className="flex gap-2">
+          <input
+            type="text"
+            value={newSubject}
+            onChange={(e) => setNewSubject(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') submitSubject();
+            }}
+            placeholder="Yangi fan nomi"
+            className="flex-1 px-3 py-2 rounded-xl border-2 border-gray-200 font-bold text-sm text-gray-700 bg-white"
+          />
+          <button
+            type="button"
+            onClick={submitSubject}
+            className="px-3 py-2 rounded-xl font-black text-white bg-[#58cc02] shadow-[0_4px_0_#46a302] active:translate-y-1 active:shadow-none"
+          >
+            ➕
+          </button>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {data.subjects.map((s) => (
+            <span
+              key={s.id}
+              className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-gray-50 border-2 border-gray-200 text-[11px] font-black text-gray-700"
+            >
+              {s.name}
+              <button
+                type="button"
+                onClick={() => update(SchoolService.removeSubject(data, s.id))}
+                className="text-red-500"
+                title="Fan o‘chirish"
+              >
+                ✖
+              </button>
+            </span>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}
+
+
+// ==========================================
+// Module: src/components/SettingsView.js
+// ==========================================
+// Sozlamalar: til, ko'rinish (yorug'/tungi), ovoz, akkaunt, maktab rejimi.
+const SETTINGS_AVATARS = ['🦊', '🐼', '🦁', '🐯', '🐨', '🐸', '🦉', '🐺', '🐙', '🦄'];
+
+function SettingRow({ title, note, children }) {
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-3 py-3 border-b-2 border-gray-100 last:border-0">
+      <div className="min-w-0">
+        <p className="text-xs sm:text-sm font-black text-gray-800">{title}</p>
+        {note && <p className="text-[11px] font-bold text-gray-400">{note}</p>}
+      </div>
+      <div className="shrink-0">{children}</div>
+    </div>
+  );
+}
+
+function Choice({ active, onClick, children }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={`px-3 py-1.5 rounded-xl font-black text-[11px] border-2 transition ${
+        active
+          ? 'bg-[#1cb0f6] text-white border-[#1cb0f6]'
+          : 'bg-white text-gray-500 border-gray-200 hover:border-gray-300'
+      }`}
+    >
+      {children}
+    </button>
+  );
+}
+
+function SettingsView({
+  profile,
+  testLang,
+  onChangeTestLang,
+  vocabLang,
+  onChangeVocabLang,
+  theme,
+  onChangeTheme,
+  soundOn,
+  onToggleSound,
+  onOpenSchool,
+  onLogout,
+  onUpdateProfile
+}) {
+  const [name, setName] = useState(profile?.name || '');
+
+  useEffect(() => {
+    setName(profile?.name || '');
+  }, [profile?.name]);
+
+  const saveName = () => {
+    const clean = name.trim();
+    if (!clean || clean === profile?.name) return;
+    onUpdateProfile({ name: clean });
+  };
+
+  return (
+    <div className="space-y-6 pb-16 max-w-3xl">
+      <header className="space-y-1">
+        <h1 className="text-2xl sm:text-3xl font-black text-gray-800">⚙️ Sozlamalar</h1>
+        <p className="text-xs sm:text-sm font-bold text-gray-500">Til, ko‘rinish, ovoz va akkaunt shu yerda.</p>
+      </header>
+
+      <section className="bg-white border-2 border-gray-200 rounded-2xl px-4 py-1">
+        <SettingRow title="Savol tili" note="Test va darsdagi topshiriq tili (EN / UZ)">
+          <div className="flex gap-1.5">
+            <Choice active={vocabLang !== 'uz'} onClick={() => onChangeVocabLang('en')}>
+              🇬🇧 EN
+            </Choice>
+            <Choice active={vocabLang === 'uz'} onClick={() => onChangeVocabLang('uz')}>
+              🇺🇿 UZ
+            </Choice>
+          </div>
+        </SettingRow>
+
+        <SettingRow title="Test oynasi tili" note="Test savollari va tugmalari tili">
+          <div className="flex gap-1.5">
+            <Choice active={testLang === 'en'} onClick={() => onChangeTestLang('en')}>
+              ENG
+            </Choice>
+            <Choice active={testLang === 'uz'} onClick={() => onChangeTestLang('uz')}>
+              UZB
+            </Choice>
+          </div>
+        </SettingRow>
+
+        <SettingRow title="Ko‘rinish" note="Yorug‘ yoki tungi rejim">
+          <div className="flex gap-1.5">
+            <Choice active={theme !== 'dark'} onClick={() => onChangeTheme('light')}>
+              ☀️ Yorug‘
+            </Choice>
+            <Choice active={theme === 'dark'} onClick={() => onChangeTheme('dark')}>
+              🌙 Tungi
+            </Choice>
+          </div>
+        </SettingRow>
+
+        <SettingRow title="Ovoz" note="To‘g‘ri va xato javob tovushlari">
+          <Choice active={!!soundOn} onClick={onToggleSound}>
+            {soundOn ? '🔊 Yoniq' : '🔇 O‘chiq'}
+          </Choice>
+        </SettingRow>
+      </section>
+
+      <section className="bg-white border-2 border-gray-200 rounded-2xl p-4 space-y-3">
+        <h2 className="text-sm font-black text-gray-800">🏫 Maktab rejimi</h2>
+        <p className="text-[11px] font-bold text-gray-400">
+          Kunlik baholar, GPA, fan reytingi va uy ishlari shu rejimda.
+        </p>
+        <button
+          type="button"
+          onClick={onOpenSchool}
+          className="px-4 py-2.5 rounded-xl font-black text-[11px] uppercase tracking-wider text-white bg-[#58cc02] shadow-[0_4px_0_#46a302] active:translate-y-1 active:shadow-none"
+        >
+          🏫 Maktab rejimini ochish
+        </button>
+      </section>
+
+      <section className="bg-white border-2 border-gray-200 rounded-2xl p-4 space-y-3">
+        <h2 className="text-sm font-black text-gray-800">👤 Akkaunt</h2>
+        <div className="space-y-2">
+          <label className="block text-[11px] font-black uppercase tracking-wider text-gray-400">
+            Ism
+            <input
+              type="text"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              onBlur={saveName}
+              className="mt-1 w-full px-3 py-2 rounded-xl border-2 border-gray-200 font-bold text-sm text-gray-700 bg-white"
+            />
+          </label>
+          <div>
+            <p className="text-[11px] font-black uppercase tracking-wider text-gray-400 mb-1">Avatar</p>
+            <div className="flex flex-wrap gap-1.5">
+              {SETTINGS_AVATARS.map((emoji) => (
+                <button
+                  key={emoji}
+                  type="button"
+                  onClick={() => onUpdateProfile({ avatar: emoji })}
+                  className={`w-10 h-10 rounded-xl text-xl border-2 transition ${
+                    profile?.avatar === emoji
+                      ? 'border-[#58cc02] bg-[#f0fdf4]'
+                      : 'border-gray-200 bg-white hover:border-gray-300'
+                  }`}
+                >
+                  {emoji}
+                </button>
+              ))}
+            </div>
+          </div>
+          {profile?.email && (
+            <p className="text-[11px] font-bold text-gray-400">Email: {profile.email}</p>
+          )}
+        </div>
+        <button
+          type="button"
+          onClick={onLogout}
+          className="w-full px-4 py-2.5 rounded-xl font-black text-[11px] uppercase tracking-wider text-red-500 border-2 border-red-200 hover:bg-red-50"
+        >
+          🚪 Akkauntdan chiqish
+        </button>
+      </section>
+    </div>
+  );
+}
+
+
+// ==========================================
 // Module: src/components/Views.js
 // ==========================================
 
@@ -12137,6 +12929,16 @@ function loadTestLang() {
   }
 }
 
+// Ko‘rinish rejimi: 'light' yoki 'dark'. Tanlov brauzerda saqlanadi.
+const themeKey = 'duomath:theme';
+function loadTheme() {
+  try {
+    return localStorage.getItem(themeKey) === 'dark' ? 'dark' : 'light';
+  } catch (err) {
+    return 'light';
+  }
+}
+
 // Hafta kaliti (dushanba boshlanishi) — haftalik test natijasi shu haftaga bog‘lanadi.
 function getWeekKey(date = new Date()) {
   const t = new Date(date);
@@ -12178,6 +12980,7 @@ function App() {
   const [soundOn, setSoundOn] = useState(true);
   const [missedTopics, setMissedTopics] = useState({});
   const [weeklyResults, setWeeklyResults] = useState({});
+  const [theme, setTheme] = useState(loadTheme);
   const [testLang, setTestLang] = useState(loadTestLang);
   const changeTestLang = (next) => {
     const lang = next === 'uz' ? 'uz' : 'en';
@@ -12228,8 +13031,8 @@ function App() {
 
   // SAT Vocab mavzusi endi matematika fanida turadi.
   const isSatVocab = activeTopic === 'en-sat-vocab';
-  // EN / UZ savol tili tugmasi: SAT Vocab va matematika mavzularida ko‘rinadi.
-  const canSwitchLang = isSatVocab || activeSubject === 'math';
+  // EN / UZ savol tili tugmasi endi Sozlamalar sahifasida.
+
 
   // Tanlangan fan/mavzu bo‘yicha darslik bo‘limlari
   const activeCourseUnits = useMemo(() => {
@@ -12324,6 +13127,17 @@ function App() {
   useEffect(() => {
     sound.enabled = soundOn;
   }, [soundOn]);
+
+  // Tungi/yorug‘ rejim: <html> ga `dark` klassi qo‘yiladi.
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+    try {
+      localStorage.setItem(themeKey, theme);
+    } catch (err) {
+      console.error('Ko‘rinish saqlanmadi:', err);
+    }
+  }, [theme]);
 
   // Restore session & auto-sync daily streak + competition rollover on load
   useEffect(() => {
@@ -12940,6 +13754,52 @@ function App() {
     const lesson = builder();
     if (lesson) startLessonSession(lesson);
   };
+  // Maktab rejimi: fan -> mavzu ochish va darsni boshlash.
+  const subjectForTopic = (topicId) =>
+    topicId && topicId.startsWith('en-') ? 'english' : topicId && topicId.startsWith('bio-') ? 'biology' : 'math';
+  const openTopicTab = useCallback((topicId, tab) => {
+    setActiveSubject(subjectForTopic(topicId));
+    setActiveTopic(topicId);
+    setActiveWorld(1);
+    setActiveTab(tab || 'learn');
+  }, []);
+  const startTopicLesson = useCallback(
+    (topicId) => {
+      const units =
+        topicId === 'en-a2-registon'
+          ? englishA2Units
+          : topicId === 'bio-9-sinf'
+          ? biologyUnits
+          : topicId === 'math-sat-math'
+          ? satMathUnits
+          : topicId === 'math-geometry'
+          ? []
+          : allUnitsRegistry;
+      const lesson = units.flatMap((u) => u.lessons || []).find((l) => l && l.questions && l.questions.length > 0);
+      if (!lesson) {
+        alert('Bu fan uchun darslik tez orada qo‘shiladi.');
+        return;
+      }
+      setActiveSubject(subjectForTopic(topicId));
+      setActiveTopic(topicId);
+      setActiveWorld(1);
+      setActiveTab('learn');
+      startLessonSession(lesson);
+    },
+    [startLessonSession]
+  );
+  const handleUpdateProfile = useCallback(async (patch) => {
+    const latest = profileRef.current;
+    if (!latest?.id || !patch) return;
+    setProfile((prev) => (prev ? { ...prev, ...patch } : prev));
+    try {
+      const updated = await BackendService.updateProfile(latest.id, patch);
+      if (updated) setProfile(updated);
+    } catch (err) {
+      console.error('Profil saqlanmadi:', err);
+    }
+  }, []);
+
   const weekKey = getWeekKey();
   // Har mavzu sahifasi o‘z testini ko‘rsatadi. Test faqat algebra va geometriyada bor.
   const activeTopicInfo = getTopic(activeSubject, activeTopic) || {};
@@ -13260,6 +14120,30 @@ function App() {
             </button>
 
             <button
+              onClick={() => setActiveTab("school")}
+              className={`w-full flex items-center gap-4 px-4 py-3 rounded-2xl font-black text-sm uppercase tracking-wider transition-colors ${
+                activeTab === "school"
+                  ? "bg-[#d7ffb8] text-[#46a302] border-2 border-[#58cc02]"
+                  : "text-gray-500 hover:bg-gray-100"
+              }`}
+            >
+              <span className="text-xl">🏫</span>
+              <span>Maktab</span>
+            </button>
+
+            <button
+              onClick={() => setActiveTab("settings")}
+              className={`w-full flex items-center gap-4 px-4 py-3 rounded-2xl font-black text-sm uppercase tracking-wider transition-colors ${
+                activeTab === "settings"
+                  ? "bg-[#ddf4ff] text-[#1cb0f6] border-2 border-[#84d8ff]"
+                  : "text-gray-500 hover:bg-gray-100"
+              }`}
+            >
+              <span className="text-xl">⚙️</span>
+              <span>Sozlamalar</span>
+            </button>
+
+            <button
               onClick={() => {
                 if (mistakesCount > 0) sound.playWarningAlarm();
                 setActiveTab("review");
@@ -13313,6 +14197,24 @@ function App() {
               <TrophyBadgePill gems={gems} compact />
             </div>
           )}
+          <div className="flex gap-2">
+            <Button3D
+              variant="outline"
+              size="sm"
+              onClick={() => setActiveTab("school")}
+              className="flex-1"
+            >
+              🏫 Maktab
+            </Button3D>
+            <Button3D
+              variant="outline"
+              size="sm"
+              onClick={() => setActiveTab("settings")}
+              className="flex-1"
+            >
+              ⚙️ Sozlama
+            </Button3D>
+          </div>
           <Button3D
             variant="outline"
             size="sm"
@@ -13340,28 +14242,6 @@ function App() {
 
           {/* Gamification Stats */}
           <div className="flex items-center gap-1.5 sm:gap-4 md:gap-5 ml-auto shrink-0">
-            {canSwitchLang && (
-              <div
-                className="flex items-center rounded-xl border-2 border-gray-200 overflow-hidden shrink-0"
-                title={isSatVocab ? "Savol tili — Testdan keyin yana EN bo‘ladi" : "Savol tili: EN — inglizcha topshiriq, UZ — o‘zbekcha topshiriq"}
-              >
-                <button
-                  type="button"
-                  onClick={() => setVocabLang('en')}
-                  className={`px-2 py-1 text-[10px] sm:text-xs font-black transition ${vocabLang === 'en' ? 'bg-[#1cb0f6] text-white' : 'bg-white text-gray-500 hover:bg-gray-50'}`}
-                >
-                  EN
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setVocabLang('uz')}
-                  className={`px-2 py-1 text-[10px] sm:text-xs font-black transition ${vocabLang === 'uz' ? 'bg-[#1cb0f6] text-white' : 'bg-white text-gray-500 hover:bg-gray-50'}`}
-                >
-                  UZ
-                </button>
-              </div>
-            )}
-
             <StreakFlame streak={profile.streak || 1} />
 
             <div className="flex items-center gap-0.5 sm:gap-1 font-black text-[#ffc800]" title="Jami XP">
@@ -13511,6 +14391,27 @@ function App() {
 
           {activeTab === "tests" && <TestCenterView tests={testHub} />}
 
+          {activeTab === "school" && (
+            <SchoolView profile={profile} onOpenTopic={openTopicTab} onStartLesson={startTopicLesson} />
+          )}
+
+          {activeTab === "settings" && (
+            <SettingsView
+              profile={profile}
+              testLang={testLang}
+              onChangeTestLang={changeTestLang}
+              vocabLang={vocabLang}
+              onChangeVocabLang={setVocabLang}
+              theme={theme}
+              onChangeTheme={setTheme}
+              soundOn={soundOn}
+              onToggleSound={() => setSoundOn(!soundOn)}
+              onOpenSchool={() => setActiveTab('school')}
+              onLogout={handleLogout}
+              onUpdateProfile={handleUpdateProfile}
+            />
+          )}
+
           {activeTab === "ranking" && (
             <LeaderboardView
               entries={leaderboard}
@@ -13593,6 +14494,20 @@ function App() {
         >
           <span className="text-lg">🏅</span>
           <span>Kubok</span>
+        </button>
+        <button
+          onClick={() => setActiveTab("school")}
+          className={`shrink-0 min-w-[54px] flex flex-col items-center py-1 px-1.5 font-black text-[10px] ${activeTab === "school" ? "text-[#58cc02]" : "text-gray-400"}`}
+        >
+          <span className="text-lg">🏫</span>
+          <span>Maktab</span>
+        </button>
+        <button
+          onClick={() => setActiveTab("settings")}
+          className={`shrink-0 min-w-[54px] flex flex-col items-center py-1 px-1.5 font-black text-[10px] ${activeTab === "settings" ? "text-[#1cb0f6]" : "text-gray-400"}`}
+        >
+          <span className="text-lg">⚙️</span>
+          <span>Sozlama</span>
         </button>
         <button
           onClick={() => {

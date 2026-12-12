@@ -22,6 +22,8 @@ import { AuthScreen } from './components/AuthScreen.js';
 import { TrophiesView } from './components/TrophiesView.js';
 import { RewardClaimModal } from './components/RewardClaimModal.js';
 import { LearningPathView, GlossaryView, LeaderboardView, ReviewView, SubjectTopicBar, TestCenterView } from './components/Views.js';
+import { SchoolView } from './components/SchoolView.js';
+import { SettingsView } from './components/SettingsView.js';
 import { TheoryModal } from './components/TheoryModal.js';
 import { getBankTopic } from './data/testBank.js';
 import { WEEKLY_TEST_INFO, WEEKLY_TEST_SECTIONS, QUARTER_TEST_INFO, OPTIONAL_TEST_SETS, PREP_TEST_SETS, buildWeeklyTestLesson, buildOptionalTestLesson, buildPrepTestLesson, buildUnitTestLesson, countUnitTestQuestions, buildPracticeLesson, buildCompletedLessonsTest, countCompletedLessonQuestions } from './data/testSets.js';
@@ -36,6 +38,16 @@ function loadTestLang() {
     return raw === 'uz' ? 'uz' : 'en';
   } catch (err) {
     return 'en';
+  }
+}
+
+// Ko‘rinish rejimi: 'light' yoki 'dark'. Tanlov brauzerda saqlanadi.
+const themeKey = 'duomath:theme';
+function loadTheme() {
+  try {
+    return localStorage.getItem(themeKey) === 'dark' ? 'dark' : 'light';
+  } catch (err) {
+    return 'light';
   }
 }
 
@@ -80,6 +92,7 @@ export function App() {
   const [soundOn, setSoundOn] = useState(true);
   const [missedTopics, setMissedTopics] = useState({});
   const [weeklyResults, setWeeklyResults] = useState({});
+  const [theme, setTheme] = useState(loadTheme);
   const [testLang, setTestLang] = useState(loadTestLang);
   const changeTestLang = (next) => {
     const lang = next === 'uz' ? 'uz' : 'en';
@@ -130,8 +143,8 @@ export function App() {
 
   // SAT Vocab mavzusi endi matematika fanida turadi.
   const isSatVocab = activeTopic === 'en-sat-vocab';
-  // EN / UZ savol tili tugmasi: SAT Vocab va matematika mavzularida ko‘rinadi.
-  const canSwitchLang = isSatVocab || activeSubject === 'math';
+  // EN / UZ savol tili tugmasi endi Sozlamalar sahifasida.
+
 
   // Tanlangan fan/mavzu bo‘yicha darslik bo‘limlari
   const activeCourseUnits = useMemo(() => {
@@ -226,6 +239,17 @@ export function App() {
   useEffect(() => {
     sound.enabled = soundOn;
   }, [soundOn]);
+
+  // Tungi/yorug‘ rejim: <html> ga `dark` klassi qo‘yiladi.
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+    try {
+      localStorage.setItem(themeKey, theme);
+    } catch (err) {
+      console.error('Ko‘rinish saqlanmadi:', err);
+    }
+  }, [theme]);
 
   // Restore session & auto-sync daily streak + competition rollover on load
   useEffect(() => {
@@ -842,6 +866,52 @@ export function App() {
     const lesson = builder();
     if (lesson) startLessonSession(lesson);
   };
+  // Maktab rejimi: fan -> mavzu ochish va darsni boshlash.
+  const subjectForTopic = (topicId) =>
+    topicId && topicId.startsWith('en-') ? 'english' : topicId && topicId.startsWith('bio-') ? 'biology' : 'math';
+  const openTopicTab = useCallback((topicId, tab) => {
+    setActiveSubject(subjectForTopic(topicId));
+    setActiveTopic(topicId);
+    setActiveWorld(1);
+    setActiveTab(tab || 'learn');
+  }, []);
+  const startTopicLesson = useCallback(
+    (topicId) => {
+      const units =
+        topicId === 'en-a2-registon'
+          ? englishA2Units
+          : topicId === 'bio-9-sinf'
+          ? biologyUnits
+          : topicId === 'math-sat-math'
+          ? satMathUnits
+          : topicId === 'math-geometry'
+          ? []
+          : allUnitsRegistry;
+      const lesson = units.flatMap((u) => u.lessons || []).find((l) => l && l.questions && l.questions.length > 0);
+      if (!lesson) {
+        alert('Bu fan uchun darslik tez orada qo‘shiladi.');
+        return;
+      }
+      setActiveSubject(subjectForTopic(topicId));
+      setActiveTopic(topicId);
+      setActiveWorld(1);
+      setActiveTab('learn');
+      startLessonSession(lesson);
+    },
+    [startLessonSession]
+  );
+  const handleUpdateProfile = useCallback(async (patch) => {
+    const latest = profileRef.current;
+    if (!latest?.id || !patch) return;
+    setProfile((prev) => (prev ? { ...prev, ...patch } : prev));
+    try {
+      const updated = await BackendService.updateProfile(latest.id, patch);
+      if (updated) setProfile(updated);
+    } catch (err) {
+      console.error('Profil saqlanmadi:', err);
+    }
+  }, []);
+
   const weekKey = getWeekKey();
   // Har mavzu sahifasi o‘z testini ko‘rsatadi. Test faqat algebra va geometriyada bor.
   const activeTopicInfo = getTopic(activeSubject, activeTopic) || {};
@@ -1162,6 +1232,30 @@ export function App() {
             </button>
 
             <button
+              onClick={() => setActiveTab("school")}
+              className={`w-full flex items-center gap-4 px-4 py-3 rounded-2xl font-black text-sm uppercase tracking-wider transition-colors ${
+                activeTab === "school"
+                  ? "bg-[#d7ffb8] text-[#46a302] border-2 border-[#58cc02]"
+                  : "text-gray-500 hover:bg-gray-100"
+              }`}
+            >
+              <span className="text-xl">🏫</span>
+              <span>Maktab</span>
+            </button>
+
+            <button
+              onClick={() => setActiveTab("settings")}
+              className={`w-full flex items-center gap-4 px-4 py-3 rounded-2xl font-black text-sm uppercase tracking-wider transition-colors ${
+                activeTab === "settings"
+                  ? "bg-[#ddf4ff] text-[#1cb0f6] border-2 border-[#84d8ff]"
+                  : "text-gray-500 hover:bg-gray-100"
+              }`}
+            >
+              <span className="text-xl">⚙️</span>
+              <span>Sozlamalar</span>
+            </button>
+
+            <button
               onClick={() => {
                 if (mistakesCount > 0) sound.playWarningAlarm();
                 setActiveTab("review");
@@ -1215,6 +1309,24 @@ export function App() {
               <TrophyBadgePill gems={gems} compact />
             </div>
           )}
+          <div className="flex gap-2">
+            <Button3D
+              variant="outline"
+              size="sm"
+              onClick={() => setActiveTab("school")}
+              className="flex-1"
+            >
+              🏫 Maktab
+            </Button3D>
+            <Button3D
+              variant="outline"
+              size="sm"
+              onClick={() => setActiveTab("settings")}
+              className="flex-1"
+            >
+              ⚙️ Sozlama
+            </Button3D>
+          </div>
           <Button3D
             variant="outline"
             size="sm"
@@ -1242,28 +1354,6 @@ export function App() {
 
           {/* Gamification Stats */}
           <div className="flex items-center gap-1.5 sm:gap-4 md:gap-5 ml-auto shrink-0">
-            {canSwitchLang && (
-              <div
-                className="flex items-center rounded-xl border-2 border-gray-200 overflow-hidden shrink-0"
-                title={isSatVocab ? "Savol tili — Testdan keyin yana EN bo‘ladi" : "Savol tili: EN — inglizcha topshiriq, UZ — o‘zbekcha topshiriq"}
-              >
-                <button
-                  type="button"
-                  onClick={() => setVocabLang('en')}
-                  className={`px-2 py-1 text-[10px] sm:text-xs font-black transition ${vocabLang === 'en' ? 'bg-[#1cb0f6] text-white' : 'bg-white text-gray-500 hover:bg-gray-50'}`}
-                >
-                  EN
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setVocabLang('uz')}
-                  className={`px-2 py-1 text-[10px] sm:text-xs font-black transition ${vocabLang === 'uz' ? 'bg-[#1cb0f6] text-white' : 'bg-white text-gray-500 hover:bg-gray-50'}`}
-                >
-                  UZ
-                </button>
-              </div>
-            )}
-
             <StreakFlame streak={profile.streak || 1} />
 
             <div className="flex items-center gap-0.5 sm:gap-1 font-black text-[#ffc800]" title="Jami XP">
@@ -1413,6 +1503,27 @@ export function App() {
 
           {activeTab === "tests" && <TestCenterView tests={testHub} />}
 
+          {activeTab === "school" && (
+            <SchoolView profile={profile} onOpenTopic={openTopicTab} onStartLesson={startTopicLesson} />
+          )}
+
+          {activeTab === "settings" && (
+            <SettingsView
+              profile={profile}
+              testLang={testLang}
+              onChangeTestLang={changeTestLang}
+              vocabLang={vocabLang}
+              onChangeVocabLang={setVocabLang}
+              theme={theme}
+              onChangeTheme={setTheme}
+              soundOn={soundOn}
+              onToggleSound={() => setSoundOn(!soundOn)}
+              onOpenSchool={() => setActiveTab('school')}
+              onLogout={handleLogout}
+              onUpdateProfile={handleUpdateProfile}
+            />
+          )}
+
           {activeTab === "ranking" && (
             <LeaderboardView
               entries={leaderboard}
@@ -1495,6 +1606,20 @@ export function App() {
         >
           <span className="text-lg">🏅</span>
           <span>Kubok</span>
+        </button>
+        <button
+          onClick={() => setActiveTab("school")}
+          className={`shrink-0 min-w-[54px] flex flex-col items-center py-1 px-1.5 font-black text-[10px] ${activeTab === "school" ? "text-[#58cc02]" : "text-gray-400"}`}
+        >
+          <span className="text-lg">🏫</span>
+          <span>Maktab</span>
+        </button>
+        <button
+          onClick={() => setActiveTab("settings")}
+          className={`shrink-0 min-w-[54px] flex flex-col items-center py-1 px-1.5 font-black text-[10px] ${activeTab === "settings" ? "text-[#1cb0f6]" : "text-gray-400"}`}
+        >
+          <span className="text-lg">⚙️</span>
+          <span>Sozlama</span>
         </button>
         <button
           onClick={() => {

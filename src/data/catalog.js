@@ -46,7 +46,7 @@ export const SUBJECTS = [
         id: 'math-geometry',
         name: 'Registon — Geometry',
         subtitle: 'Geometriya kitobi',
-        available: false
+        available: true
       }
     ]
   },

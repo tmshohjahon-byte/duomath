@@ -19,8 +19,10 @@ SRC_FILES = [
     'src/services/glossaryQuizService.js',
     'src/services/rivalService.js',
     'src/services/worldService.js',
+    'src/services/schoolService.js',
     'src/data/questionHelpers.js',
     'src/data/catalog.js',
+    'src/data/schoolSubjects.js',
     'src/data/promptEnglish.js',
     'src/data/english/enHelpers.js',
     'src/data/english/units12.js',
@@ -58,6 +60,8 @@ SRC_FILES = [
     'src/components/VideoTutorialView.js',
     'src/components/TrophiesView.js',
     'src/components/RewardClaimModal.js',
+    'src/components/SchoolView.js',
+    'src/components/SettingsView.js',
     'src/components/Views.js',
     'src/app.js'
 ]
