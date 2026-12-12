@@ -1,5 +1,6 @@
 import { EXERCISE_TYPES } from '../types.js';
 import { buildBankLesson, getBankTopic, bankTopicIds, makeRng } from './testBank.js';
+import { buildGrade9TestLesson } from './grade9Tests.js';
 
 // Test markazi uchun to‘plamlar:
 // - haftalik test: algebra va geometriya alohida (har biri 50 savol),
@@ -13,19 +14,19 @@ const ALGEBRA_TOPICS = bankTopicIds('algebra');
 const GEOMETRY_TOPICS = bankTopicIds('geometry');
 
 export const WEEKLY_TEST_INFO = {
-  note: 'Har kirda yangi variant. Tugatib qayta kirsangiz — boshqa savollar.'
+  note: 'Tayyor 50 savol. Har savolda bitta to‘g‘ri javob (A–D).'
 };
 
-// Algebra va geometriya — alohida bo‘lim va alohida test.
+// Algebra va geometriya — alohida sahifa va alohida test.
 export const WEEKLY_TEST_SECTIONS = [
   {
     section: 'algebra',
-    title: 'Haftalik test — Algebra',
+    title: 'Algebra testi',
     subtitle: '50 savol • faqat algebra'
   },
   {
     section: 'geometry',
-    title: 'Haftalik test — Geometriya',
+    title: 'Geometriya testi',
     subtitle: '50 savol • faqat geometriya'
   }
 ];
@@ -58,18 +59,9 @@ export const PREP_TEST_SETS = [
   { id: 'geo-5', title: 'Geometriya tayyorgarlik 5', section: 'geometry', count: 50 }
 ];
 
-export function buildWeeklyTestLesson(section = 'algebra', seed = Date.now()) {
-  const isGeometry = section === 'geometry';
-  const info = WEEKLY_TEST_SECTIONS.find((s) => s.section === section) || WEEKLY_TEST_SECTIONS[0];
-  return buildBankLesson({
-    id: isGeometry ? 'g9-weekly-geometry' : 'g9-weekly-algebra',
-    title: info.title,
-    subtitle: info.subtitle,
-    sections: [{ topics: isGeometry ? GEOMETRY_TOPICS : ALGEBRA_TOPICS, count: 50 }],
-    seed,
-    xp: 100,
-    tag: 'weekly'
-  });
+// Algebra va geometriya testlari — tayyor 50 savollik varaqdan (grade9Tests.js).
+export function buildWeeklyTestLesson(section = 'algebra') {
+  return buildGrade9TestLesson(section);
 }
 
 export function buildOptionalTestLesson(setId, seed = Date.now()) {
