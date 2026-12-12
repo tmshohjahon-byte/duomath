@@ -902,11 +902,6 @@ export function App() {
     testLang,
     onSetTestLang: changeTestLang
   };
-  const topicTests =
-    activeSubject === 'math' && activeTopic === 'math-algebra' && activeWorld === 1
-      ? testHub
-      : null;
-
   // Ingliz tili sahifasi: faqat ingliz tili testlari (matematika testlari bu yerga kirmaydi).
   const englishTests =
     activeSubject === 'english'
@@ -1365,7 +1360,7 @@ export function App() {
               }
               onStartGateExam={() => startWorld1ExamSession('gate')}
               onStartJumpExam={() => startWorld1ExamSession('jump')}
-              tests={topicTests || englishTests}
+              tests={englishTests}
             />
             </>
           )}
