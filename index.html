@@ -90,6 +90,12 @@
       background-color: #0f172a;
       color: #e2e8f0;
     }
+    html.dark .bg-\[\#ffffff\] {
+      background-color: #0f172a !important;
+    }
+    html.dark .text-\[\#4b4b4b\] {
+      color: #e2e8f0 !important;
+    }
     html.dark .bg-white,
     html.dark .bg-white\/95 {
       background-color: #1e293b !important;
@@ -121,8 +127,15 @@
       border-color: #334155 !important;
     }
     html.dark input,
-    html.dark select {
-      color: #e2e8f0;
+    html.dark select,
+    html.dark textarea {
+      background-color: #172033 !important;
+      color: #e2e8f0 !important;
+      border-color: #334155 !important;
+    }
+    html.dark input::placeholder,
+    html.dark textarea::placeholder {
+      color: #94a3b8 !important;
     }
   </style>
 </head>
