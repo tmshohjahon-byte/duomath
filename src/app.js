@@ -4,7 +4,7 @@ import { englishA2Units } from './data/english/englishRegistry.js';
 import { biologyUnits } from './data/biology/bioRegistry.js';
 import { satVocabUnits } from './data/satvocab/satVocabRegistry.js';
 import { satMathUnits } from './data/satmath/satMathUnits.js';
-import { SUBJECTS, getSubject } from './data/catalog.js';
+import { SUBJECTS, getSubject, getTopic } from './data/catalog.js';
 import { VIDEO_DARSLIK_ITEMS, DESMOS_TUTORIAL_ITEMS, ALL_VIDEO_QUIZ_UNITS } from './data/videoLessons.js';
 import { TROPHIES_CATALOG, getCurrentTrophyForGems, getUnlockedTrophiesCount } from './data/trophyCatalog.js';
 import { BackendService } from './services/backendService.js';
@@ -843,7 +843,17 @@ export function App() {
     if (lesson) startLessonSession(lesson);
   };
   const weekKey = getWeekKey();
+  // Har mavzu sahifasi o‘z testini ko‘rsatadi. Test faqat algebra va geometriyada bor.
+  const activeTopicInfo = getTopic(activeSubject, activeTopic) || {};
+  const topicTestSection =
+    activeSubject === 'math' && activeTopic === 'math-algebra'
+      ? 'algebra'
+      : activeSubject === 'math' && activeTopic === 'math-geometry'
+      ? 'geometry'
+      : null;
   const testHub = {
+    section: topicTestSection,
+    topicName: activeTopicInfo.name || 'Bu mavzu',
     weeklies: WEEKLY_TEST_SECTIONS.map((info) => {
       const saved = weeklyResults[info.section];
       return {

@@ -1554,8 +1554,9 @@ function PracticeList({ items = [] }) {
 export function TestCenterView({ tests, mode = 'page' }) {
   if (!tests) return null;
   const isPage = mode === 'page';
-  // Testlar sahifasida ikki alohida sahifa: algebra testi va geometriya testi.
-  const [pageSection, setPageSection] = useState('algebra');
+  // Har mavzu sahifasida faqat shu mavzuning testi. Test hali bo‘lmasa — «Tez orada».
+  const topicSection = tests.section || null;
+  const topicName = tests.topicName || 'Bu mavzu';
   const {
     weekly,
     weeklies,
@@ -1735,6 +1736,27 @@ export function TestCenterView({ tests, mode = 'page' }) {
     );
   }
 
+  // Test hali qo‘shilmagan mavzu: faqat «Tez orada» kartasi.
+  if (!topicSection) {
+    return (
+      <div className="space-y-5 pb-16">
+        <header className="flex flex-wrap items-center justify-between gap-2">
+          <h1 className="text-2xl sm:text-3xl font-black text-gray-800">📝 Testlar</h1>
+          {testLangSwitch}
+        </header>
+        <div className="bg-white border-2 border-gray-200 rounded-2xl p-5 space-y-2">
+          <span className="inline-block text-[10px] font-black uppercase tracking-widest bg-amber-100 text-amber-700 border border-amber-300 px-2.5 py-0.5 rounded-full">
+            ⏳ Tez orada
+          </span>
+          <h2 className="text-lg sm:text-xl font-black text-gray-800">{topicName} testi</h2>
+          <p className="text-[11px] sm:text-sm font-bold text-gray-500">
+            Bu mavzu uchun test hali qo‘shilmagan. Kitob qo‘shilganda test ham shu sahifada chiqadi.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-7 pb-16">
       <header className="space-y-1">
@@ -1743,41 +1765,17 @@ export function TestCenterView({ tests, mode = 'page' }) {
           {testLangSwitch}
         </div>
         <p className="text-xs sm:text-sm font-bold text-gray-500">
-          Ikki alohida sahifa: algebra testi faqat algebra, geometriya testi faqat geometriya. Har test 50 savol.
+          {topicName} — faqat shu mavzuning testi.
         </p>
       </header>
 
-      {/* Ikki sahifa tanlovi */}
-      <div className="grid grid-cols-2 gap-2">
-        {[
-          { key: 'algebra', label: '📐 Algebra testi', sub: '50 savol' },
-          { key: 'geometry', label: '📏 Geometriya testi', sub: '50 savol' }
-        ].map((item) => (
-          <button
-            key={item.key}
-            type="button"
-            onClick={() => setPageSection(item.key)}
-            className={`text-left p-3 rounded-2xl border-2 transition ${
-              pageSection === item.key
-                ? 'bg-[#f0fdf4] border-[#58cc02]'
-                : 'bg-white border-gray-200 hover:border-gray-300'
-            }`}
-          >
-            <span className={`block text-xs sm:text-sm font-black ${pageSection === item.key ? 'text-[#15803d]' : 'text-gray-700'}`}>
-              {item.label}
-            </span>
-            <span className="block text-[10px] font-bold text-gray-400">{item.sub}</span>
-          </button>
-        ))}
-      </div>
-
       <section className="space-y-3">
         <h2 className="text-xs font-black uppercase tracking-wider text-gray-500 px-1">
-          {pageSection === 'geometry' ? '📏 Geometriya testi — 50 savol' : '📐 Algebra testi — 50 savol'}
+          {topicSection === 'geometry' ? '📏 Geometriya testi — 50 savol' : '📐 Algebra testi — 50 savol'}
         </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">{weeklyCards(pageSection)}</div>
-        <TestSetGrid sets={pageSection === 'geometry' ? geometryPrep : algebraPrep} />
-        <TestSetGrid sets={pageSection === 'geometry' ? geometrySets : algebraSets} />
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">{weeklyCards(topicSection)}</div>
+        <TestSetGrid sets={topicSection === 'geometry' ? geometryPrep : algebraPrep} />
+        <TestSetGrid sets={topicSection === 'geometry' ? geometrySets : algebraSets} />
       </section>
 
       <section className="space-y-2">
