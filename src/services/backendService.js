@@ -4,6 +4,31 @@ import { DEFAULT_AVATARS, getCurrentTrophyForGems, getTashkentDateParts } from '
 let supabaseClientCache = null;
 let cloudSchemaUpdatePending = false;
 
+// Mehmon (akkauntsiz) rejim: profil shu brauzerda saqlanadi.
+const GUEST_SESSION_KEY = 'duomath:guest-session';
+const guestProfileKey = (id) => `duomath:guest-profile:${id}`;
+
+function readStoredJson(key) {
+  try {
+    const raw = typeof localStorage === 'undefined' ? null : localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : null;
+  } catch (err) {
+    return null;
+  }
+}
+
+function writeStoredJson(key, value) {
+  try {
+    if (typeof localStorage !== 'undefined') localStorage.setItem(key, JSON.stringify(value));
+  } catch (err) {
+    console.error('Saqlash muvaffaqiyatsiz:', err);
+  }
+}
+
+function isGuestProfileId(id) {
+  return String(id || '').startsWith('guest-');
+}
+
 function getEnvConfig() {
   const env = (typeof window !== 'undefined' && window.__ENV__) || {};
   const url = String(env.SUPABASE_URL || '').trim();
@@ -277,9 +302,67 @@ async function syncSupabaseDailyStreak(client, user) {
   return normalizeProfile(row, user.email || '');
 }
 
+function buildGuestProfile({ name = '', avatar = '🦊' } = {}) {
+  const id = `guest-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+  const cleanName = String(name || '').trim();
+  return {
+    id,
+    name: cleanName || 'Mehmon o‘quvchi',
+    email: '',
+    avatar: avatar || '🦊',
+    xp: 0,
+    weeklyXp: 0,
+    monthlyXp: 0,
+    gems: 50,
+    hearts: 5,
+    streak: 1,
+    lastActiveDate: getTodayISODate(),
+    unlockedLessons: ['1-1'],
+    completedLessons: [],
+    recentQuestions: {},
+    mistakesBank: [],
+    activeTrophy: getCurrentTrophyForGems(50)?.id || null,
+    pendingRewards: [],
+    isGuest: true
+  };
+}
+
+function applyGuestStreak(profile) {
+  if (!profile) return profile;
+  const today = getTodayISODate();
+  if (profile.lastActiveDate === today) return profile;
+  const next = {
+    ...profile,
+    streak: computeClientStreak(profile.lastActiveDate, profile.streak),
+    lastActiveDate: today
+  };
+  writeStoredJson(guestProfileKey(next.id), next);
+  return next;
+}
+
 export const BackendService = {
   isCloudConfigured() {
     return Boolean(getSupabaseClient());
+  },
+
+  isGuest(profile) {
+    return Boolean(profile?.isGuest) || isGuestProfileId(profile?.id);
+  },
+
+  // Akkauntsiz boshlash: barcha natijalar shu brauzerda saqlanadi.
+  createGuestProfile(options) {
+    const profile = buildGuestProfile(options || {});
+    writeStoredJson(guestProfileKey(profile.id), profile);
+    writeStoredJson(GUEST_SESSION_KEY, { id: profile.id });
+    return profile;
+  },
+
+  loadGuestProfile() {
+    const session = readStoredJson(GUEST_SESSION_KEY);
+    if (!session?.id) return null;
+    const profile = readStoredJson(guestProfileKey(session.id));
+    if (!profile || !profile.id) return null;
+    return applyGuestStreak({ ...profile, isGuest: true });
   },
 
   isSchemaUpdatePending() {
@@ -287,6 +370,9 @@ export const BackendService = {
   },
 
   async getCurrentSessionProfile() {
+    const guest = this.loadGuestProfile();
+    if (guest) return guest;
+
     const client = getSupabaseClient();
     if (!client) return null;
     const { data: { session }, error } = await withTimeout(client.auth.getSession());
@@ -380,6 +466,11 @@ export const BackendService = {
   },
 
   async logout() {
+    try {
+      if (typeof localStorage !== 'undefined') localStorage.removeItem(GUEST_SESSION_KEY);
+    } catch (err) {
+      console.error('Mehmon sessiyasi tozalanmadi:', err);
+    }
     const client = getSupabaseClient();
     if (!client) return;
     try {
@@ -391,6 +482,14 @@ export const BackendService = {
 
   async updateProfile(profileId, patch) {
     if (!profileId) return null;
+
+    if (isGuestProfileId(profileId)) {
+      const current = readStoredJson(guestProfileKey(profileId)) || buildGuestProfile();
+      const next = { ...current, ...patch, id: profileId, isGuest: true };
+      writeStoredJson(guestProfileKey(profileId), next);
+      return next;
+    }
+
     const client = getSupabaseClient();
     if (!client) return null;
 
@@ -424,6 +523,19 @@ export const BackendService = {
     if (!currentProfile?.id) return null;
     const safeXp = Math.max(0, Number(xpEarned || 0));
     const safeGems = Math.max(0, Number(gemsEarned || 0));
+
+    if (isGuestProfileId(currentProfile.id)) {
+      return await this.updateProfile(currentProfile.id, {
+        xp: Number(currentProfile.xp || 0) + safeXp,
+        weeklyXp: Number(currentProfile.weeklyXp ?? currentProfile.xp ?? 0) + safeXp,
+        monthlyXp: Number(currentProfile.monthlyXp ?? currentProfile.xp ?? 0) + safeXp,
+        gems: Number(currentProfile.gems || 0) + safeGems,
+        ...(unlockedLessons !== undefined ? { unlockedLessons } : {}),
+        ...(completedLessons !== undefined ? { completedLessons } : {}),
+        ...(recentQuestions !== undefined ? { recentQuestions } : {})
+      });
+    }
+
     const client = requireCloudClient();
 
     if (!cloudSchemaUpdatePending) {
@@ -466,6 +578,7 @@ export const BackendService = {
 
   async acknowledgePendingRewards(currentProfile) {
     if (!currentProfile?.id) return currentProfile;
+    if (isGuestProfileId(currentProfile.id)) return { ...currentProfile, pendingRewards: [] };
     const client = getSupabaseClient();
     if (!client) return { ...currentProfile, pendingRewards: [] };
 
@@ -539,7 +652,9 @@ export const BackendService = {
   },
 
   async getLeaderboard() {
-    const client = requireCloudClient();
+    const client = getSupabaseClient();
+    // Mehmon rejimida bulut yo‘q — reyting faqat raqiblar bilan ko‘rinadi.
+    if (!client) return [];
     let res;
     try {
       if (!cloudSchemaUpdatePending) {

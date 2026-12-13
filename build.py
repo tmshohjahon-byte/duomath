@@ -7,6 +7,9 @@ No Node.js or npm required.
 """
 import os
 import re
+import shutil
+import subprocess
+import tempfile
 
 import json
 
@@ -158,6 +161,59 @@ def build_world2_bundle():
 def build_pro30_bundle():
     build_lazy_bundle(PRO30_FILES, 'dist/pro30.js', '__DUOMATH_PRO30_UNITS__', 'pro30Units', 'Pro 30')
 
+BABEL_STANDALONE_URL = 'https://unpkg.com/@babel/standalone/babel.min.js'
+
+
+def compile_bundle():
+    """dist/bundle.jsx -> dist/bundle.js (brauzerda Babel kerak bo‘lmaydi).
+
+    Node va Babel topilmasa, eski dist/bundle.js olib tashlanadi — sahifa JSX
+    nusxasiga qaytadi, ya’ni hech qachon eskirgan kod ishlamaydi.
+    """
+    src = 'dist/bundle.jsx'
+    dst = 'dist/bundle.js'
+    node = shutil.which('node')
+    if not node or not os.path.exists(src):
+        print('Node topilmadi — dist/bundle.js yangilanmadi')
+        if os.path.exists(dst):
+            os.remove(dst)
+        return
+
+    babel_path = os.path.join(tempfile.gettempdir(), 'duomath-babel-standalone.js')
+    if not os.path.exists(babel_path):
+        try:
+            import urllib.request
+            urllib.request.urlretrieve(BABEL_STANDALONE_URL, babel_path)
+        except Exception as exc:
+            print(f'Babel yuklanmadi: {exc}')
+            if os.path.exists(dst):
+                os.remove(dst)
+            return
+
+    script_path = os.path.join(tempfile.gettempdir(), 'duomath-compile-bundle.js')
+    with open(script_path, 'w', encoding='utf-8') as f:
+        f.write(
+            "const fs = require('fs');\n"
+            "const Babel = require(process.argv[2]);\n"
+            "const out = Babel.transform(fs.readFileSync(process.argv[3], 'utf8'), "
+            "{ presets: [['react', { runtime: 'classic' }]], sourceType: 'script', compact: false });\n"
+            "fs.writeFileSync(process.argv[4], out.code);\n"
+        )
+
+    try:
+        subprocess.run(
+            [node, script_path, babel_path, src, dst],
+            check=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE
+        )
+        print(f"Successfully generated {dst} ({os.path.getsize(dst):,} bytes)")
+    except subprocess.CalledProcessError as exc:
+        print('Bundle kompilyatsiyasi xato:', exc.stderr.decode('utf-8', 'ignore')[:500])
+        if os.path.exists(dst):
+            os.remove(dst)
+
+
 def bundle():
     combined = [
         '// ==========================================',
@@ -176,13 +232,47 @@ def bundle():
         
         combined.append(f'\n// ==========================================\n// Module: {rel_path}\n// ==========================================\n' + code)
 
-    # Mount app code
+    # Mount app code (xato bo‘lsa oq ekran o‘rniga tushunarli xabar)
     combined.append('''
+// Xatoni ushlab, foydalanuvchiga tushunarli xabar ko‘rsatamiz
+class AppErrorBoundary extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = { failed: false };
+  }
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  componentDidCatch(error, info) {
+    console.error('DuoMath xatosi:', error, info);
+  }
+  render() {
+    if (this.state.failed) {
+      return (
+        <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-[#eafcf1] via-white to-[#e8f6ff] p-6 text-center">
+          <div className="w-16 h-16 rounded-2xl bg-[#ff4b4b] text-white font-black text-3xl flex items-center justify-center mb-4">!</div>
+          <h1 className="text-xl font-black text-gray-800">Nimadir buzildi</h1>
+          <p className="text-sm font-bold text-gray-500 mt-2 max-w-sm">
+            Sahifani qayta yuklang. Muammo qaytalanisa, akkauntdan chiqib qayta kiring.
+          </p>
+          <button
+            onClick={() => window.location.reload()}
+            className="mt-5 px-5 py-3 rounded-2xl bg-[#58cc02] text-white font-black shadow-[0_4px_0_#46a302]"
+          >
+            Qayta yuklash
+          </button>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
 // Mount React Root
 const rootElement = document.getElementById("root");
 if (rootElement) {
   const root = ReactDOM.createRoot(rootElement);
-  root.render(<App />);
+  root.render(<AppErrorBoundary><App /></AppErrorBoundary>);
 }
 ''')
 
@@ -193,6 +283,7 @@ if (rootElement) {
         f.write('\n'.join(combined))
     
     print(f"Successfully generated {out_path} ({os.path.getsize(out_path):,} bytes)")
+    compile_bundle()
     build_world2_bundle()
     build_pro30_bundle()
 

@@ -653,6 +653,31 @@ const sound = new SoundFX();
 let supabaseClientCache = null;
 let cloudSchemaUpdatePending = false;
 
+// Mehmon (akkauntsiz) rejim: profil shu brauzerda saqlanadi.
+const GUEST_SESSION_KEY = 'duomath:guest-session';
+const guestProfileKey = (id) => `duomath:guest-profile:${id}`;
+
+function readStoredJson(key) {
+  try {
+    const raw = typeof localStorage === 'undefined' ? null : localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : null;
+  } catch (err) {
+    return null;
+  }
+}
+
+function writeStoredJson(key, value) {
+  try {
+    if (typeof localStorage !== 'undefined') localStorage.setItem(key, JSON.stringify(value));
+  } catch (err) {
+    console.error('Saqlash muvaffaqiyatsiz:', err);
+  }
+}
+
+function isGuestProfileId(id) {
+  return String(id || '').startsWith('guest-');
+}
+
 function getEnvConfig() {
   const env = (typeof window !== 'undefined' && window.__ENV__) || {};
   const url = String(env.SUPABASE_URL || '').trim();
@@ -926,9 +951,67 @@ async function syncSupabaseDailyStreak(client, user) {
   return normalizeProfile(row, user.email || '');
 }
 
+function buildGuestProfile({ name = '', avatar = '🦊' } = {}) {
+  const id = `guest-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+  const cleanName = String(name || '').trim();
+  return {
+    id,
+    name: cleanName || 'Mehmon o‘quvchi',
+    email: '',
+    avatar: avatar || '🦊',
+    xp: 0,
+    weeklyXp: 0,
+    monthlyXp: 0,
+    gems: 50,
+    hearts: 5,
+    streak: 1,
+    lastActiveDate: getTodayISODate(),
+    unlockedLessons: ['1-1'],
+    completedLessons: [],
+    recentQuestions: {},
+    mistakesBank: [],
+    activeTrophy: getCurrentTrophyForGems(50)?.id || null,
+    pendingRewards: [],
+    isGuest: true
+  };
+}
+
+function applyGuestStreak(profile) {
+  if (!profile) return profile;
+  const today = getTodayISODate();
+  if (profile.lastActiveDate === today) return profile;
+  const next = {
+    ...profile,
+    streak: computeClientStreak(profile.lastActiveDate, profile.streak),
+    lastActiveDate: today
+  };
+  writeStoredJson(guestProfileKey(next.id), next);
+  return next;
+}
+
 const BackendService = {
   isCloudConfigured() {
     return Boolean(getSupabaseClient());
+  },
+
+  isGuest(profile) {
+    return Boolean(profile?.isGuest) || isGuestProfileId(profile?.id);
+  },
+
+  // Akkauntsiz boshlash: barcha natijalar shu brauzerda saqlanadi.
+  createGuestProfile(options) {
+    const profile = buildGuestProfile(options || {});
+    writeStoredJson(guestProfileKey(profile.id), profile);
+    writeStoredJson(GUEST_SESSION_KEY, { id: profile.id });
+    return profile;
+  },
+
+  loadGuestProfile() {
+    const session = readStoredJson(GUEST_SESSION_KEY);
+    if (!session?.id) return null;
+    const profile = readStoredJson(guestProfileKey(session.id));
+    if (!profile || !profile.id) return null;
+    return applyGuestStreak({ ...profile, isGuest: true });
   },
 
   isSchemaUpdatePending() {
@@ -936,6 +1019,9 @@ const BackendService = {
   },
 
   async getCurrentSessionProfile() {
+    const guest = this.loadGuestProfile();
+    if (guest) return guest;
+
     const client = getSupabaseClient();
     if (!client) return null;
     const { data: { session }, error } = await withTimeout(client.auth.getSession());
@@ -1029,6 +1115,11 @@ const BackendService = {
   },
 
   async logout() {
+    try {
+      if (typeof localStorage !== 'undefined') localStorage.removeItem(GUEST_SESSION_KEY);
+    } catch (err) {
+      console.error('Mehmon sessiyasi tozalanmadi:', err);
+    }
     const client = getSupabaseClient();
     if (!client) return;
     try {
@@ -1040,6 +1131,14 @@ const BackendService = {
 
   async updateProfile(profileId, patch) {
     if (!profileId) return null;
+
+    if (isGuestProfileId(profileId)) {
+      const current = readStoredJson(guestProfileKey(profileId)) || buildGuestProfile();
+      const next = { ...current, ...patch, id: profileId, isGuest: true };
+      writeStoredJson(guestProfileKey(profileId), next);
+      return next;
+    }
+
     const client = getSupabaseClient();
     if (!client) return null;
 
@@ -1073,6 +1172,19 @@ const BackendService = {
     if (!currentProfile?.id) return null;
     const safeXp = Math.max(0, Number(xpEarned || 0));
     const safeGems = Math.max(0, Number(gemsEarned || 0));
+
+    if (isGuestProfileId(currentProfile.id)) {
+      return await this.updateProfile(currentProfile.id, {
+        xp: Number(currentProfile.xp || 0) + safeXp,
+        weeklyXp: Number(currentProfile.weeklyXp ?? currentProfile.xp ?? 0) + safeXp,
+        monthlyXp: Number(currentProfile.monthlyXp ?? currentProfile.xp ?? 0) + safeXp,
+        gems: Number(currentProfile.gems || 0) + safeGems,
+        ...(unlockedLessons !== undefined ? { unlockedLessons } : {}),
+        ...(completedLessons !== undefined ? { completedLessons } : {}),
+        ...(recentQuestions !== undefined ? { recentQuestions } : {})
+      });
+    }
+
     const client = requireCloudClient();
 
     if (!cloudSchemaUpdatePending) {
@@ -1115,6 +1227,7 @@ const BackendService = {
 
   async acknowledgePendingRewards(currentProfile) {
     if (!currentProfile?.id) return currentProfile;
+    if (isGuestProfileId(currentProfile.id)) return { ...currentProfile, pendingRewards: [] };
     const client = getSupabaseClient();
     if (!client) return { ...currentProfile, pendingRewards: [] };
 
@@ -1188,7 +1301,9 @@ const BackendService = {
   },
 
   async getLeaderboard() {
-    const client = requireCloudClient();
+    const client = getSupabaseClient();
+    // Mehmon rejimida bulut yo‘q — reyting faqat raqiblar bilan ko‘rinadi.
+    if (!client) return [];
     let res;
     try {
       if (!cloudSchemaUpdatePending) {
@@ -8526,6 +8641,12 @@ function TrophyBadgePill({ trophyId = null, gems = 0, compact = false }) {
 
 const AVATARS = ['🦊', '🦁', '🦉', '🐼', '🐨', '🐯', '🚀', '⭐'];
 
+const FEATURES = [
+  { icon: '🗺️', title: '45 dars va xarita', text: 'Har dars 7 savol, tushuntirish va nazariya bilan.' },
+  { icon: '🏫', title: 'Maktab rejimi', text: 'Kunlik baho, GPA va fan reytingi bir joyda.' },
+  { icon: '📈', title: 'Grafik va Desmos', text: 'Funksiya grafigini chizib, javobni tekshiring.' }
+];
+
 function AuthScreen({ onAuthenticated }) {
   const [mode, setMode] = useState('login'); // 'login' | 'register'
   const [name, setName] = useState('');
@@ -8547,6 +8668,12 @@ function AuthScreen({ onAuthenticated }) {
     setMode(nextMode);
     setErrorMsg('');
     setInfoMsg('');
+  };
+
+  const handleGuest = () => {
+    if (submitting || inFlightRef.current) return;
+    const guest = BackendService.createGuestProfile({ name, avatar });
+    onAuthenticated(guest);
   };
 
   const handleSubmit = async (e) => {
@@ -8592,7 +8719,7 @@ function AuthScreen({ onAuthenticated }) {
         });
         if (res.needsEmailConfirmation) {
           setInfoMsg(
-            `Ro‘yxatdan o‘tish muvaffaqiyatli! ${res.email} pochtangizdagi tasdiqlash havolasini bosing va tizimga kiring.`
+            `Ro‘yxatdan o‘tish muvaffaqiyatli! ${res.email} pochtangizdagi tasdiqlash havolasini bosing yoki quyida «Mehmon sifatida kirish»ni tanlang.`
           );
           setMode('login');
           setPassword('');
@@ -8612,193 +8739,239 @@ function AuthScreen({ onAuthenticated }) {
     }
   };
 
+  const inputClass =
+    'w-full px-4 py-3 rounded-2xl border-2 border-gray-200 bg-white font-bold text-sm text-gray-800 placeholder:text-gray-400 focus:border-[#1cb0f6] focus:ring-4 focus:ring-sky-100 outline-none transition';
+
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#f0fdf4] via-white to-[#f0f9ff] flex flex-col items-center justify-center p-4">
-      <div className="w-full max-w-md bg-white rounded-3xl border-2 border-gray-200 shadow-lg p-6 sm:p-8 animate-fade-in">
-        {/* Brand Header */}
-        <div className="flex flex-col items-center text-center mb-6">
-          <div className="w-14 h-14 rounded-2xl bg-[#58cc02] flex items-center justify-center text-white font-black text-3xl shadow-[0_4px_0_#46a302] mb-3">
-            ∑
+    <div className="min-h-screen bg-gradient-to-br from-[#eafcf1] via-white to-[#e8f6ff] flex items-center justify-center p-4 py-8">
+      <div className="w-full max-w-5xl grid lg:grid-cols-[1.05fr_1fr] gap-6 lg:gap-10 items-center animate-fade-in">
+        {/* Brend paneli */}
+        <div className="hidden lg:block">
+          <div className="inline-flex items-center gap-3 mb-5">
+            <div className="w-14 h-14 rounded-2xl bg-[#58cc02] flex items-center justify-center text-white font-black text-3xl shadow-[0_4px_0_#46a302]">
+              ∑
+            </div>
+            <div>
+              <h1 className="text-3xl font-black tracking-tight text-gray-900 leading-none">DuoMath</h1>
+              <p className="text-[11px] font-black uppercase tracking-[0.18em] text-[#58cc02] mt-1">
+                O‘yin kabi o‘qish
+              </p>
+            </div>
           </div>
-          <h1 className="text-3xl font-black tracking-tight text-gray-800">DuoMath SAT</h1>
-          <p className="text-xs font-bold text-gray-400 mt-1">
-            Matematika Part 1 • 7 Unit • 45 Dars • Umumiy Reyting
+
+          <h2 className="text-4xl font-black leading-tight text-gray-900">
+            Matematikani <span className="text-[#1cb0f6]">kundalik</span> odatga aylantiring.
+          </h2>
+          <p className="mt-3 text-sm font-bold text-gray-500 max-w-md">
+            Darslar, testlar, grafika va maktab baholari — bitta ilovada. Har to‘g‘ri javob uchun XP va olmos oling.
           </p>
 
-          <span
-            className={`mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-black border ${
-              isCloud
-                ? 'bg-green-50 text-green-700 border-green-200'
-                : 'bg-red-50 text-red-700 border-red-200'
-            }`}
-          >
-            <span>{isCloud ? '☁️' : '⚠️'}</span>
-            <span>
-              {isCloud ? 'Bulutli baza ulangan (24/7 sinxron)' : 'Supabase ulanmagan (.env tekshiring)'}
-            </span>
-          </span>
-        </div>
-
-        {/* Mode Tabs */}
-        <div className="grid grid-cols-2 gap-2 p-1.5 bg-gray-100 rounded-2xl mb-6">
-          <button
-            type="button"
-            disabled={submitting}
-            onClick={() => switchMode('login')}
-            className={`py-2.5 rounded-xl font-black text-sm transition disabled:opacity-60 ${
-              mode === 'login'
-                ? 'bg-white text-[#1cb0f6] shadow-sm'
-                : 'text-gray-500 hover:text-gray-700'
-            }`}
-          >
-            Kirish
-          </button>
-          <button
-            type="button"
-            disabled={submitting}
-            onClick={() => switchMode('register')}
-            className={`py-2.5 rounded-xl font-black text-sm transition disabled:opacity-60 ${
-              mode === 'register'
-                ? 'bg-white text-[#58cc02] shadow-sm'
-                : 'text-gray-500 hover:text-gray-700'
-            }`}
-          >
-            Ro‘yxatdan o‘tish
-          </button>
-        </div>
-
-        {/* Status Messages */}
-        {errorMsg && (
-          <div className="mb-4 p-3.5 rounded-2xl bg-[#ffdfe0] border-2 border-[#ffb8b8] text-[#cc2929] text-sm font-bold flex items-start gap-2">
-            <span>⚠️</span>
-            <span>{errorMsg}</span>
-          </div>
-        )}
-
-        {infoMsg && (
-          <div className="mb-4 p-3.5 rounded-2xl bg-[#ddf4ff] border-2 border-[#84d8ff] text-[#1876a8] text-sm font-bold flex items-start gap-2">
-            <span>📩</span>
-            <span>{infoMsg}</span>
-          </div>
-        )}
-
-        {/* Auth Form */}
-        <form onSubmit={handleSubmit} noValidate className="space-y-4">
-          {mode === 'register' && (
-            <>
-              <div>
-                <label className="block text-xs font-black uppercase text-gray-500 mb-1.5 tracking-wider">
-                  Ismingiz
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="Masalan: Shohjahon"
-                  className="w-full px-4 py-3 rounded-2xl border-2 border-gray-200 font-bold text-sm focus:border-[#58cc02] outline-none transition"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-black uppercase text-gray-500 mb-1.5 tracking-wider">
-                  Avatar tanlang
-                </label>
-                <div className="grid grid-cols-8 gap-1.5">
-                  {AVATARS.map((av) => (
-                    <button
-                      type="button"
-                      key={av}
-                      onClick={() => setAvatar(av)}
-                      className={`text-xl py-1.5 rounded-xl border-2 transition ${
-                        avatar === av
-                          ? 'border-[#ffc800] bg-amber-50 scale-105'
-                          : 'border-gray-100 hover:bg-gray-50'
-                      }`}
-                    >
-                      {av}
-                    </button>
-                  ))}
+          <div className="mt-7 space-y-3">
+            {FEATURES.map((item) => (
+              <div
+                key={item.title}
+                className="flex items-start gap-3 bg-white/80 backdrop-blur border-2 border-white shadow-[0_6px_24px_-12px_rgba(15,23,42,0.35)] rounded-2xl px-4 py-3"
+              >
+                <span className="text-2xl leading-none">{item.icon}</span>
+                <div>
+                  <p className="text-sm font-black text-gray-800">{item.title}</p>
+                  <p className="text-xs font-bold text-gray-500 mt-0.5">{item.text}</p>
                 </div>
               </div>
-            </>
+            ))}
+          </div>
+        </div>
+
+        {/* Kirish kartasi */}
+        <div className="w-full max-w-md mx-auto bg-white rounded-[28px] border-2 border-gray-100 shadow-[0_24px_60px_-24px_rgba(15,23,42,0.28)] p-6 sm:p-7">
+          <div className="flex flex-col items-center text-center mb-5 lg:hidden">
+            <div className="w-14 h-14 rounded-2xl bg-[#58cc02] flex items-center justify-center text-white font-black text-3xl shadow-[0_4px_0_#46a302] mb-3">
+              ∑
+            </div>
+            <h1 className="text-2xl font-black tracking-tight text-gray-900">DuoMath</h1>
+            <p className="text-xs font-bold text-gray-400 mt-1">Matematika • Testlar • Maktab baholari</p>
+          </div>
+
+          <div className="hidden lg:block mb-5">
+            <h3 className="text-xl font-black text-gray-900">Xush kelibsiz!</h3>
+            <p className="text-xs font-bold text-gray-400 mt-1">Davom etish uchun kiring yoki akkaunt yarating.</p>
+          </div>
+
+          <span
+            className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-black border mb-5 ${
+              isCloud
+                ? 'bg-green-50 text-green-700 border-green-200'
+                : 'bg-amber-50 text-amber-700 border-amber-200'
+            }`}
+          >
+            <span>{isCloud ? '☁️' : '📴'}</span>
+            <span>{isCloud ? 'Bulutli baza ulangan' : 'Bulut yo‘q — mehmon rejimi ishlaydi'}</span>
+          </span>
+
+          {/* Rejim tugmalari */}
+          <div className="grid grid-cols-2 gap-1.5 p-1.5 bg-gray-100 rounded-2xl mb-5">
+            <button
+              type="button"
+              disabled={submitting}
+              onClick={() => switchMode('login')}
+              className={`py-2.5 rounded-xl font-black text-sm transition disabled:opacity-60 ${
+                mode === 'login' ? 'bg-white text-[#1cb0f6] shadow-sm' : 'text-gray-500 hover:text-gray-700'
+              }`}
+            >
+              Kirish
+            </button>
+            <button
+              type="button"
+              disabled={submitting}
+              onClick={() => switchMode('register')}
+              className={`py-2.5 rounded-xl font-black text-sm transition disabled:opacity-60 ${
+                mode === 'register' ? 'bg-white text-[#58cc02] shadow-sm' : 'text-gray-500 hover:text-gray-700'
+              }`}
+            >
+              Ro‘yxatdan o‘tish
+            </button>
+          </div>
+
+          {errorMsg && (
+            <div className="mb-4 p-3.5 rounded-2xl bg-[#ffdfe0] border-2 border-[#ffb8b8] text-[#cc2929] text-sm font-bold flex items-start gap-2">
+              <span>⚠️</span>
+              <span>{errorMsg}</span>
+            </div>
           )}
 
-          <div>
-            <label className="block text-xs font-black uppercase text-gray-500 mb-1.5 tracking-wider">
-              Gmail manzil
-            </label>
-            <input
-              type="email"
-              required
-              autoComplete="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="name@gmail.com"
-              className="w-full px-4 py-3 rounded-2xl border-2 border-gray-200 font-bold text-sm focus:border-[#1cb0f6] outline-none transition"
-            />
-          </div>
-
-          <div>
-            <div className="flex justify-between items-center mb-1.5">
-              <label className="text-xs font-black uppercase text-gray-500 tracking-wider">
-                Parol
-              </label>
-              <button
-                type="button"
-                onClick={() => setShowPassword(s => !s)}
-                className="text-xs font-black text-[#1cb0f6] hover:underline"
-              >
-                {showPassword ? "Yashirish" : "Ko‘rsatish"}
-              </button>
+          {infoMsg && (
+            <div className="mb-4 p-3.5 rounded-2xl bg-[#ddf4ff] border-2 border-[#84d8ff] text-[#1876a8] text-sm font-bold flex items-start gap-2">
+              <span>📩</span>
+              <span>{infoMsg}</span>
             </div>
-            <input
-              type={showPassword ? 'text' : 'password'}
-              required
-              autoComplete={mode === 'register' ? 'new-password' : 'current-password'}
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="Kamida 6 ta belgi"
-              className="w-full px-4 py-3 rounded-2xl border-2 border-gray-200 font-bold text-sm focus:border-[#1cb0f6] outline-none transition"
-            />
-          </div>
+          )}
 
-          {mode === 'register' && (
+          <form onSubmit={handleSubmit} noValidate className="space-y-3.5">
+            {mode === 'register' && (
+              <>
+                <div>
+                  <label className="block text-[11px] font-black uppercase text-gray-500 mb-1.5 tracking-wider">
+                    Ismingiz
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Masalan: Shohjahon"
+                    className={inputClass}
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-black uppercase text-gray-500 mb-1.5 tracking-wider">
+                    Avatar tanlang
+                  </label>
+                  <div className="grid grid-cols-8 gap-1.5">
+                    {AVATARS.map((av) => (
+                      <button
+                        type="button"
+                        key={av}
+                        onClick={() => setAvatar(av)}
+                        className={`text-xl py-1.5 rounded-xl border-2 transition ${
+                          avatar === av
+                            ? 'border-[#ffc800] bg-amber-50 scale-105'
+                            : 'border-gray-100 hover:bg-gray-50'
+                        }`}
+                      >
+                        {av}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </>
+            )}
+
             <div>
-              <label className="block text-xs font-black uppercase text-gray-500 mb-1.5 tracking-wider">
-                Parolni qayta kiriting
+              <label className="block text-[11px] font-black uppercase text-gray-500 mb-1.5 tracking-wider">
+                Gmail manzil
               </label>
+              <input
+                type="email"
+                required
+                autoComplete="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="name@gmail.com"
+                className={inputClass}
+              />
+            </div>
+
+            <div>
+              <div className="flex justify-between items-center mb-1.5">
+                <label className="text-[11px] font-black uppercase text-gray-500 tracking-wider">Parol</label>
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((s) => !s)}
+                  className="text-[11px] font-black text-[#1cb0f6] hover:underline"
+                >
+                  {showPassword ? "Yashirish" : "Ko‘rsatish"}
+                </button>
+              </div>
               <input
                 type={showPassword ? 'text' : 'password'}
                 required
-                autoComplete="new-password"
-                value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
-                placeholder="Parolni takrorlang"
-                className={`w-full px-4 py-3 rounded-2xl border-2 font-bold text-sm outline-none transition ${
-                  confirmPassword && confirmPassword !== password
-                    ? 'border-[#ff4b4b] bg-red-50/40'
-                    : 'border-gray-200 focus:border-[#58cc02]'
-                }`}
+                autoComplete={mode === 'register' ? 'new-password' : 'current-password'}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Kamida 6 ta belgi"
+                className={inputClass}
               />
             </div>
-          )}
 
-          <div className="pt-2">
-            <Button3D
-              type="submit"
-              variant={mode === 'register' ? 'green' : 'blue'}
-              size="lg"
-              disabled={submitting}
-            >
-              {submitting
-                ? 'Yuklanmoqda...'
-                : mode === 'register'
-                ? 'Akkaunt yaratish va boshlash'
-                : 'Tizimga kirish'}
+            {mode === 'register' && (
+              <div>
+                <label className="block text-[11px] font-black uppercase text-gray-500 mb-1.5 tracking-wider">
+                  Parolni qayta kiriting
+                </label>
+                <input
+                  type={showPassword ? 'text' : 'password'}
+                  required
+                  autoComplete="new-password"
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  placeholder="Parolni takrorlang"
+                  className={`${inputClass} ${
+                    confirmPassword && confirmPassword !== password
+                      ? 'border-[#ff4b4b] bg-red-50/40'
+                      : 'focus:border-[#58cc02]'
+                  }`}
+                />
+              </div>
+            )}
+
+            <div className="pt-1">
+              <Button3D
+                type="submit"
+                variant={mode === 'register' ? 'green' : 'blue'}
+                size="lg"
+                className="w-full"
+                disabled={submitting}
+              >
+                {submitting
+                  ? 'Yuklanmoqda...'
+                  : mode === 'register'
+                  ? 'Akkaunt yaratish'
+                  : 'Tizimga kirish'}
+              </Button3D>
+            </div>
+          </form>
+
+          {/* Mehmon rejimi: akkaunt shart emas */}
+          <div className="mt-5 pt-5 border-t-2 border-dashed border-gray-200">
+            <Button3D variant="white" size="lg" onClick={handleGuest} className="w-full" disabled={submitting}>
+              🚀 Mehmon sifatida kirish
             </Button3D>
+            <p className="text-[11px] font-bold text-gray-400 text-center mt-2.5 leading-relaxed">
+              Parol kerak emas. Natijalar shu brauzerda saqlanadi.
+            </p>
           </div>
-        </form>
+        </div>
       </div>
     </div>
   );
@@ -10557,6 +10730,7 @@ function RewardClaimModal({ rewards = [], onAcknowledge }) {
 const GRADES = [2, 3, 4, 5];
 
 function gpaTone(gpa) {
+  if (!gpa) return 'text-gray-300';
   if (gpa >= 4.5) return 'text-[#46a302]';
   if (gpa >= 3.5) return 'text-[#1899d6]';
   if (gpa >= 2.5) return 'text-amber-600';
@@ -10656,12 +10830,12 @@ function SchoolView({ profile, onOpenTopic, onStartLesson }) {
         <div className="bg-white border-2 border-gray-200 rounded-2xl p-4">
           <p className="text-[10px] font-black uppercase tracking-wider text-gray-400">Bu oy GPA</p>
           <p className={`text-3xl font-black ${gpaTone(monthGpa)}`}>{gpaText(monthGpa)}</p>
-          <p className="text-[11px] font-bold text-gray-400">5.00 shkalada</p>
+          <p className="text-[11px] font-bold text-gray-400">{monthGpa ? '5.00 shkalada' : 'Hali baho yo‘q'}</p>
         </div>
         <div className="bg-white border-2 border-gray-200 rounded-2xl p-4">
           <p className="text-[10px] font-black uppercase tracking-wider text-gray-400">Chorak GPA</p>
           <p className={`text-3xl font-black ${gpaTone(quarterGpa)}`}>{gpaText(quarterGpa)}</p>
-          <p className="text-[11px] font-bold text-gray-400">5.00 shkalada</p>
+          <p className="text-[11px] font-bold text-gray-400">{quarterGpa ? '5.00 shkalada' : 'Hali baho yo‘q'}</p>
         </div>
         <div className="bg-white border-2 border-gray-200 rounded-2xl p-4">
           <p className="text-[10px] font-black uppercase tracking-wider text-gray-400">Baho kiritildi</p>
@@ -12973,6 +13147,7 @@ function App() {
   const [promotedTrophy, setPromotedTrophy] = useState(null);
 
   const [activeTab, setActiveTab] = useState("learn"); // learn, glossary, ranking, trophies, review
+  const [mobileMoreOpen, setMobileMoreOpen] = useState(false);
   const [activeSubject, setActiveSubject] = useState('math'); // math, english
   const [activeTopic, setActiveTopic] = useState('math-algebra');
   const [vocabLang, setVocabLang] = useState('en'); // SAT Vocab savol tili: 'en' | 'uz'
@@ -13160,6 +13335,12 @@ function App() {
   }, []);
 
   const refreshLeaderboard = useCallback(async () => {
+    // Mehmon rejimida bulutga so‘rov yubormaymiz.
+    if (BackendService.isGuest(profileRef.current)) {
+      setLeaderboardLoading(false);
+      setLeaderboardError('');
+      return;
+    }
     setLeaderboardLoading(true);
     setLeaderboardError('');
     try {
@@ -13184,7 +13365,7 @@ function App() {
 
   // Preload real leaderboard quietly on login so lesson victory screen has live classmate comparisons
   useEffect(() => {
-    if (!profile?.id) return;
+    if (!profile?.id || BackendService.isGuest(profile)) return;
     let active = true;
     BackendService.getLeaderboard()
       .then(entries => {
@@ -13719,42 +13900,8 @@ function App() {
     }
   };
 
-  if (authLoading) {
-    return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-white text-gray-500 p-6">
-        <div className="w-14 h-14 rounded-2xl bg-[#58cc02] text-white font-black text-3xl flex items-center justify-center shadow-[0_4px_0_#46a302] animate-bounce mb-4">
-          ∑
-        </div>
-        <p className="font-black text-lg text-gray-700">DuoMath yuklanmoqda...</p>
-      </div>
-    );
-  }
-
-  if (!profile) {
-    return (
-      <AuthScreen
-        onAuthenticated={(authenticatedProfile) => {
-          setProfile(authenticatedProfile);
-          setActiveTab("learn");
-        }}
-      />
-    );
-  }
-
-  const mistakesCount = (profile.mistakesBank || []).length;
-  const gems = Number(profile.gems ?? 0);
-  const currentTrophyObj = getCurrentTrophyForGems(gems);
-  const unlockedTrophiesCount = getUnlockedTrophiesCount(gems);
-
-  // Test markazi: haftalik test, xato mavzusi mashqi, 300 va 500 savollik to‘plamlar.
-  const testUnits = [...allUnitsRegistry, ...world2Units, ...pro30Units];
-  const completedTestPool = countCompletedLessonQuestions(testUnits, profile.completedLessons || []);
-  const englishCompletedPool = countCompletedLessonQuestions(englishA2Units, profile.completedLessons || []);
-  const startTest = (builder) => {
-    const lesson = builder();
-    if (lesson) startLessonSession(lesson);
-  };
   // Maktab rejimi: fan -> mavzu ochish va darsni boshlash.
+  // Diqqat: bu hooklar erta `return` lardan OLDIN turishi shart (React qoidasi).
   const subjectForTopic = (topicId) =>
     topicId && topicId.startsWith('en-') ? 'english' : topicId && topicId.startsWith('bio-') ? 'biology' : 'math';
   const openTopicTab = useCallback((topicId, tab) => {
@@ -13800,6 +13947,41 @@ function App() {
     }
   }, []);
 
+  if (authLoading) {
+    return (
+      <div className="min-h-screen flex flex-col items-center justify-center bg-white text-gray-500 p-6">
+        <div className="w-14 h-14 rounded-2xl bg-[#58cc02] text-white font-black text-3xl flex items-center justify-center shadow-[0_4px_0_#46a302] animate-bounce mb-4">
+          ∑
+        </div>
+        <p className="font-black text-lg text-gray-700">DuoMath yuklanmoqda...</p>
+      </div>
+    );
+  }
+
+  if (!profile) {
+    return (
+      <AuthScreen
+        onAuthenticated={(authenticatedProfile) => {
+          setProfile(authenticatedProfile);
+          setActiveTab("learn");
+        }}
+      />
+    );
+  }
+
+  const mistakesCount = (profile.mistakesBank || []).length;
+  const gems = Number(profile.gems ?? 0);
+  const currentTrophyObj = getCurrentTrophyForGems(gems);
+  const unlockedTrophiesCount = getUnlockedTrophiesCount(gems);
+
+  // Test markazi: haftalik test, xato mavzusi mashqi, 300 va 500 savollik to‘plamlar.
+  const testUnits = [...allUnitsRegistry, ...world2Units, ...pro30Units];
+  const completedTestPool = countCompletedLessonQuestions(testUnits, profile.completedLessons || []);
+  const englishCompletedPool = countCompletedLessonQuestions(englishA2Units, profile.completedLessons || []);
+  const startTest = (builder) => {
+    const lesson = builder();
+    if (lesson) startLessonSession(lesson);
+  };
   const weekKey = getWeekKey();
   // Har mavzu sahifasi o‘z testini ko‘rsatadi. Test faqat algebra va geometriyada bor.
   const activeTopicInfo = getTopic(activeSubject, activeTopic) || {};
@@ -14266,19 +14448,13 @@ function App() {
 
             <button
               onClick={() => setSoundOn(!soundOn)}
-              className="p-1 sm:p-2 rounded-xl text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition text-sm sm:text-base"
+              className="hidden sm:block p-1 sm:p-2 rounded-xl text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition text-sm sm:text-base"
               title={soundOn ? "Ovozni o‘chirish" : "Ovozni yoqish"}
             >
               {soundOn ? "🔊" : "🔇"}
             </button>
 
-            <button
-              onClick={handleLogout}
-              className="md:hidden px-2 py-1 rounded-xl text-[11px] font-black text-red-500 bg-red-50 border border-red-200 shrink-0"
-              title="Chiqish"
-            >
-              Chiqish
-            </button>
+
           </div>
         </header>
 
@@ -14445,95 +14621,138 @@ function App() {
       </main>
 
       {/* Mobile Bottom Navigation Bar */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t-2 border-gray-200 px-1.5 py-1.5 flex items-center justify-between overflow-x-auto gap-0.5 z-20">
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t-2 border-gray-200 px-1.5 py-1.5 flex items-stretch justify-between gap-1 z-30">
         <button
           onClick={() => setActiveTab("learn")}
-          className={`shrink-0 min-w-[52px] flex flex-col items-center py-1 px-1.5 font-black text-[10px] ${activeTab === "learn" ? "text-[#1cb0f6]" : "text-gray-400"}`}
+          className={`shrink-0 flex-1 flex flex-col items-center py-1 px-1.5 font-black text-[10px] ${activeTab === "learn" ? "text-[#1cb0f6]" : "text-gray-400"}`}
         >
           <span className="text-lg">🗺️</span>
           <span>Xarita</span>
         </button>
         <button
           onClick={() => setActiveTab("darslik")}
-          className={`shrink-0 min-w-[52px] flex flex-col items-center py-1 px-1.5 font-black text-[10px] ${activeTab === "darslik" ? "text-[#58cc02]" : "text-gray-400"}`}
+          className={`shrink-0 flex-1 flex flex-col items-center py-1 px-1.5 font-black text-[10px] ${activeTab === "darslik" ? "text-[#58cc02]" : "text-gray-400"}`}
         >
           <span className="text-lg">🎬</span>
           <span>Darslik</span>
         </button>
         <button
           onClick={() => setActiveTab("tests")}
-          className={`shrink-0 min-w-[52px] flex flex-col items-center py-1 px-1.5 font-black text-[10px] ${activeTab === "tests" ? "text-[#1cb0f6]" : "text-gray-400"}`}
+          className={`shrink-0 flex-1 flex flex-col items-center py-1 px-1.5 font-black text-[10px] ${activeTab === "tests" ? "text-[#1cb0f6]" : "text-gray-400"}`}
         >
           <span className="text-lg">📝</span>
           <span>Testlar</span>
         </button>
         <button
-          onClick={() => setActiveTab("desmos")}
-          className={`shrink-0 min-w-[52px] flex flex-col items-center py-1 px-1.5 font-black text-[10px] ${activeTab === "desmos" ? "text-[#1cb0f6]" : "text-gray-400"}`}
-        >
-          <span className="text-lg">📈</span>
-          <span>Desmos</span>
-        </button>
-        <button
-          onClick={() => setActiveTab("glossary")}
-          className={`shrink-0 min-w-[48px] flex flex-col items-center py-1 px-1.5 font-black text-[10px] ${activeTab === "glossary" ? "text-[#1cb0f6]" : "text-gray-400"}`}
-        >
-          <span className="text-lg">📖</span>
-          <span>Lug‘at</span>
-        </button>
-        <button
-          onClick={() => setActiveTab("ranking")}
-          className={`shrink-0 min-w-[52px] flex flex-col items-center py-1 px-1.5 font-black text-[10px] ${activeTab === "ranking" ? "text-[#1cb0f6]" : "text-gray-400"}`}
-        >
-          <span className="text-lg">🏆</span>
-          <span>Reyting</span>
-        </button>
-        <button
-          onClick={() => setActiveTab("trophies")}
-          className={`shrink-0 min-w-[54px] flex flex-col items-center py-1 px-1.5 font-black text-[10px] ${activeTab === "trophies" ? "text-amber-600" : "text-gray-400"}`}
-        >
-          <span className="text-lg">🏅</span>
-          <span>Kubok</span>
-        </button>
-        <button
           onClick={() => setActiveTab("school")}
-          className={`shrink-0 min-w-[54px] flex flex-col items-center py-1 px-1.5 font-black text-[10px] ${activeTab === "school" ? "text-[#58cc02]" : "text-gray-400"}`}
+          className={`shrink-0 flex-1 flex flex-col items-center py-1 px-1.5 font-black text-[10px] ${activeTab === "school" ? "text-[#58cc02]" : "text-gray-400"}`}
         >
           <span className="text-lg">🏫</span>
           <span>Maktab</span>
         </button>
         <button
-          onClick={() => setActiveTab("settings")}
-          className={`shrink-0 min-w-[54px] flex flex-col items-center py-1 px-1.5 font-black text-[10px] ${activeTab === "settings" ? "text-[#1cb0f6]" : "text-gray-400"}`}
-        >
-          <span className="text-lg">⚙️</span>
-          <span>Sozlama</span>
-        </button>
-        <button
-          onClick={() => {
-            if (mistakesCount > 0) sound.playWarningAlarm();
-            setActiveTab("review");
-          }}
-          className={`shrink-0 min-w-[56px] relative flex flex-col items-center py-1 px-1.5 rounded-xl font-black text-[10px] ${
-            mistakesCount > 0
-              ? "bg-[#ffdfe0] text-[#cc2929] border border-[#ff4b4b] alert-pulse"
-              : activeTab === "review"
-              ? "text-[#1cb0f6]"
-              : "text-gray-400"
+          onClick={() => setMobileMoreOpen((v) => !v)}
+          className={`shrink-0 flex-1 flex flex-col items-center py-1 px-1.5 font-black text-[10px] relative ${
+            mobileMoreOpen ? "text-[#1cb0f6]" : "text-gray-400"
           }`}
         >
-          <span className="text-lg">{mistakesCount > 0 ? "🚨" : "🔁"}</span>
-          <span>Review{mistakesCount > 0 ? ` (${mistakesCount})` : ""}</span>
+          <span className="text-lg leading-none">☰</span>
+          <span className="mt-0.5">Yana</span>
+          {mistakesCount > 0 && (
+            <span className="absolute top-0.5 right-2 w-2 h-2 rounded-full bg-[#ff4b4b]" />
+          )}
         </button>
       </nav>
+
+      {/* Mobilda qo‘shimcha bo‘limlar oynasi */}
+      {mobileMoreOpen && (
+        <>
+          <div
+            className="md:hidden fixed inset-0 bg-black/30 z-20"
+            onClick={() => setMobileMoreOpen(false)}
+          />
+          <div className="mobile-more-sheet md:hidden fixed bottom-[60px] left-0 right-0 z-30 bg-white rounded-t-3xl border-t-2 border-gray-200 shadow-[0_-12px_30px_-12px_rgba(15,23,42,0.3)] p-4">
+            <div className="flex items-center justify-between mb-3">
+              <p className="text-sm font-black text-gray-800">Bo‘limlar</p>
+              <button
+                onClick={() => setMobileMoreOpen(false)}
+                className="w-8 h-8 rounded-full bg-gray-100 text-gray-500 font-black"
+              >
+                ✕
+              </button>
+            </div>
+            <div className="grid grid-cols-3 gap-2">
+              {[
+                { id: 'desmos', icon: '📈', label: 'Desmos' },
+                { id: 'glossary', icon: '📖', label: 'Lug‘at' },
+                { id: 'ranking', icon: '🏆', label: 'Reyting' },
+                { id: 'trophies', icon: '🏅', label: 'Kuboklar' },
+                { id: 'review', icon: '🔁', label: 'Review' },
+                { id: 'settings', icon: '⚙️', label: 'Sozlama' }
+              ].map((item) => (
+                <button
+                  key={item.id}
+                  onClick={() => {
+                    if (item.id === 'review' && mistakesCount > 0) sound.playWarningAlarm();
+                    setActiveTab(item.id);
+                    setMobileMoreOpen(false);
+                  }}
+                  className={`flex flex-col items-center gap-1 py-3 rounded-2xl border-2 font-black text-[11px] transition ${
+                    activeTab === item.id
+                      ? 'bg-[#ddf4ff] border-[#84d8ff] text-[#1cb0f6]'
+                      : 'bg-gray-50 border-gray-100 text-gray-600'
+                  }`}
+                >
+                  <span className="text-xl">{item.icon}</span>
+                  <span>{item.label}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </>
+      )}
     </div>
   );
 }
 
 
+// Xatoni ushlab, foydalanuvchiga tushunarli xabar ko‘rsatamiz
+class AppErrorBoundary extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = { failed: false };
+  }
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  componentDidCatch(error, info) {
+    console.error('DuoMath xatosi:', error, info);
+  }
+  render() {
+    if (this.state.failed) {
+      return (
+        <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-[#eafcf1] via-white to-[#e8f6ff] p-6 text-center">
+          <div className="w-16 h-16 rounded-2xl bg-[#ff4b4b] text-white font-black text-3xl flex items-center justify-center mb-4">!</div>
+          <h1 className="text-xl font-black text-gray-800">Nimadir buzildi</h1>
+          <p className="text-sm font-bold text-gray-500 mt-2 max-w-sm">
+            Sahifani qayta yuklang. Muammo qaytalanisa, akkauntdan chiqib qayta kiring.
+          </p>
+          <button
+            onClick={() => window.location.reload()}
+            className="mt-5 px-5 py-3 rounded-2xl bg-[#58cc02] text-white font-black shadow-[0_4px_0_#46a302]"
+          >
+            Qayta yuklash
+          </button>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
 // Mount React Root
 const rootElement = document.getElementById("root");
 if (rootElement) {
   const root = ReactDOM.createRoot(rootElement);
-  root.render(<App />);
+  root.render(<AppErrorBoundary><App /></AppErrorBoundary>);
 }

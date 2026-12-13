@@ -85,6 +85,7 @@ export function App() {
   const [promotedTrophy, setPromotedTrophy] = useState(null);
 
   const [activeTab, setActiveTab] = useState("learn"); // learn, glossary, ranking, trophies, review
+  const [mobileMoreOpen, setMobileMoreOpen] = useState(false);
   const [activeSubject, setActiveSubject] = useState('math'); // math, english
   const [activeTopic, setActiveTopic] = useState('math-algebra');
   const [vocabLang, setVocabLang] = useState('en'); // SAT Vocab savol tili: 'en' | 'uz'
@@ -272,6 +273,12 @@ export function App() {
   }, []);
 
   const refreshLeaderboard = useCallback(async () => {
+    // Mehmon rejimida bulutga so‘rov yubormaymiz.
+    if (BackendService.isGuest(profileRef.current)) {
+      setLeaderboardLoading(false);
+      setLeaderboardError('');
+      return;
+    }
     setLeaderboardLoading(true);
     setLeaderboardError('');
     try {
@@ -296,7 +303,7 @@ export function App() {
 
   // Preload real leaderboard quietly on login so lesson victory screen has live classmate comparisons
   useEffect(() => {
-    if (!profile?.id) return;
+    if (!profile?.id || BackendService.isGuest(profile)) return;
     let active = true;
     BackendService.getLeaderboard()
       .then(entries => {
@@ -831,42 +838,8 @@ export function App() {
     }
   };
 
-  if (authLoading) {
-    return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-white text-gray-500 p-6">
-        <div className="w-14 h-14 rounded-2xl bg-[#58cc02] text-white font-black text-3xl flex items-center justify-center shadow-[0_4px_0_#46a302] animate-bounce mb-4">
-          ∑
-        </div>
-        <p className="font-black text-lg text-gray-700">DuoMath yuklanmoqda...</p>
-      </div>
-    );
-  }
-
-  if (!profile) {
-    return (
-      <AuthScreen
-        onAuthenticated={(authenticatedProfile) => {
-          setProfile(authenticatedProfile);
-          setActiveTab("learn");
-        }}
-      />
-    );
-  }
-
-  const mistakesCount = (profile.mistakesBank || []).length;
-  const gems = Number(profile.gems ?? 0);
-  const currentTrophyObj = getCurrentTrophyForGems(gems);
-  const unlockedTrophiesCount = getUnlockedTrophiesCount(gems);
-
-  // Test markazi: haftalik test, xato mavzusi mashqi, 300 va 500 savollik to‘plamlar.
-  const testUnits = [...allUnitsRegistry, ...world2Units, ...pro30Units];
-  const completedTestPool = countCompletedLessonQuestions(testUnits, profile.completedLessons || []);
-  const englishCompletedPool = countCompletedLessonQuestions(englishA2Units, profile.completedLessons || []);
-  const startTest = (builder) => {
-    const lesson = builder();
-    if (lesson) startLessonSession(lesson);
-  };
   // Maktab rejimi: fan -> mavzu ochish va darsni boshlash.
+  // Diqqat: bu hooklar erta `return` lardan OLDIN turishi shart (React qoidasi).
   const subjectForTopic = (topicId) =>
     topicId && topicId.startsWith('en-') ? 'english' : topicId && topicId.startsWith('bio-') ? 'biology' : 'math';
   const openTopicTab = useCallback((topicId, tab) => {
@@ -912,6 +885,41 @@ export function App() {
     }
   }, []);
 
+  if (authLoading) {
+    return (
+      <div className="min-h-screen flex flex-col items-center justify-center bg-white text-gray-500 p-6">
+        <div className="w-14 h-14 rounded-2xl bg-[#58cc02] text-white font-black text-3xl flex items-center justify-center shadow-[0_4px_0_#46a302] animate-bounce mb-4">
+          ∑
+        </div>
+        <p className="font-black text-lg text-gray-700">DuoMath yuklanmoqda...</p>
+      </div>
+    );
+  }
+
+  if (!profile) {
+    return (
+      <AuthScreen
+        onAuthenticated={(authenticatedProfile) => {
+          setProfile(authenticatedProfile);
+          setActiveTab("learn");
+        }}
+      />
+    );
+  }
+
+  const mistakesCount = (profile.mistakesBank || []).length;
+  const gems = Number(profile.gems ?? 0);
+  const currentTrophyObj = getCurrentTrophyForGems(gems);
+  const unlockedTrophiesCount = getUnlockedTrophiesCount(gems);
+
+  // Test markazi: haftalik test, xato mavzusi mashqi, 300 va 500 savollik to‘plamlar.
+  const testUnits = [...allUnitsRegistry, ...world2Units, ...pro30Units];
+  const completedTestPool = countCompletedLessonQuestions(testUnits, profile.completedLessons || []);
+  const englishCompletedPool = countCompletedLessonQuestions(englishA2Units, profile.completedLessons || []);
+  const startTest = (builder) => {
+    const lesson = builder();
+    if (lesson) startLessonSession(lesson);
+  };
   const weekKey = getWeekKey();
   // Har mavzu sahifasi o‘z testini ko‘rsatadi. Test faqat algebra va geometriyada bor.
   const activeTopicInfo = getTopic(activeSubject, activeTopic) || {};
@@ -1378,19 +1386,13 @@ export function App() {
 
             <button
               onClick={() => setSoundOn(!soundOn)}
-              className="p-1 sm:p-2 rounded-xl text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition text-sm sm:text-base"
+              className="hidden sm:block p-1 sm:p-2 rounded-xl text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition text-sm sm:text-base"
               title={soundOn ? "Ovozni o‘chirish" : "Ovozni yoqish"}
             >
               {soundOn ? "🔊" : "🔇"}
             </button>
 
-            <button
-              onClick={handleLogout}
-              className="md:hidden px-2 py-1 rounded-xl text-[11px] font-black text-red-500 bg-red-50 border border-red-200 shrink-0"
-              title="Chiqish"
-            >
-              Chiqish
-            </button>
+
           </div>
         </header>
 
@@ -1557,87 +1559,96 @@ export function App() {
       </main>
 
       {/* Mobile Bottom Navigation Bar */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t-2 border-gray-200 px-1.5 py-1.5 flex items-center justify-between overflow-x-auto gap-0.5 z-20">
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t-2 border-gray-200 px-1.5 py-1.5 flex items-stretch justify-between gap-1 z-30">
         <button
           onClick={() => setActiveTab("learn")}
-          className={`shrink-0 min-w-[52px] flex flex-col items-center py-1 px-1.5 font-black text-[10px] ${activeTab === "learn" ? "text-[#1cb0f6]" : "text-gray-400"}`}
+          className={`shrink-0 flex-1 flex flex-col items-center py-1 px-1.5 font-black text-[10px] ${activeTab === "learn" ? "text-[#1cb0f6]" : "text-gray-400"}`}
         >
           <span className="text-lg">🗺️</span>
           <span>Xarita</span>
         </button>
         <button
           onClick={() => setActiveTab("darslik")}
-          className={`shrink-0 min-w-[52px] flex flex-col items-center py-1 px-1.5 font-black text-[10px] ${activeTab === "darslik" ? "text-[#58cc02]" : "text-gray-400"}`}
+          className={`shrink-0 flex-1 flex flex-col items-center py-1 px-1.5 font-black text-[10px] ${activeTab === "darslik" ? "text-[#58cc02]" : "text-gray-400"}`}
         >
           <span className="text-lg">🎬</span>
           <span>Darslik</span>
         </button>
         <button
           onClick={() => setActiveTab("tests")}
-          className={`shrink-0 min-w-[52px] flex flex-col items-center py-1 px-1.5 font-black text-[10px] ${activeTab === "tests" ? "text-[#1cb0f6]" : "text-gray-400"}`}
+          className={`shrink-0 flex-1 flex flex-col items-center py-1 px-1.5 font-black text-[10px] ${activeTab === "tests" ? "text-[#1cb0f6]" : "text-gray-400"}`}
         >
           <span className="text-lg">📝</span>
           <span>Testlar</span>
         </button>
         <button
-          onClick={() => setActiveTab("desmos")}
-          className={`shrink-0 min-w-[52px] flex flex-col items-center py-1 px-1.5 font-black text-[10px] ${activeTab === "desmos" ? "text-[#1cb0f6]" : "text-gray-400"}`}
-        >
-          <span className="text-lg">📈</span>
-          <span>Desmos</span>
-        </button>
-        <button
-          onClick={() => setActiveTab("glossary")}
-          className={`shrink-0 min-w-[48px] flex flex-col items-center py-1 px-1.5 font-black text-[10px] ${activeTab === "glossary" ? "text-[#1cb0f6]" : "text-gray-400"}`}
-        >
-          <span className="text-lg">📖</span>
-          <span>Lug‘at</span>
-        </button>
-        <button
-          onClick={() => setActiveTab("ranking")}
-          className={`shrink-0 min-w-[52px] flex flex-col items-center py-1 px-1.5 font-black text-[10px] ${activeTab === "ranking" ? "text-[#1cb0f6]" : "text-gray-400"}`}
-        >
-          <span className="text-lg">🏆</span>
-          <span>Reyting</span>
-        </button>
-        <button
-          onClick={() => setActiveTab("trophies")}
-          className={`shrink-0 min-w-[54px] flex flex-col items-center py-1 px-1.5 font-black text-[10px] ${activeTab === "trophies" ? "text-amber-600" : "text-gray-400"}`}
-        >
-          <span className="text-lg">🏅</span>
-          <span>Kubok</span>
-        </button>
-        <button
           onClick={() => setActiveTab("school")}
-          className={`shrink-0 min-w-[54px] flex flex-col items-center py-1 px-1.5 font-black text-[10px] ${activeTab === "school" ? "text-[#58cc02]" : "text-gray-400"}`}
+          className={`shrink-0 flex-1 flex flex-col items-center py-1 px-1.5 font-black text-[10px] ${activeTab === "school" ? "text-[#58cc02]" : "text-gray-400"}`}
         >
           <span className="text-lg">🏫</span>
           <span>Maktab</span>
         </button>
         <button
-          onClick={() => setActiveTab("settings")}
-          className={`shrink-0 min-w-[54px] flex flex-col items-center py-1 px-1.5 font-black text-[10px] ${activeTab === "settings" ? "text-[#1cb0f6]" : "text-gray-400"}`}
-        >
-          <span className="text-lg">⚙️</span>
-          <span>Sozlama</span>
-        </button>
-        <button
-          onClick={() => {
-            if (mistakesCount > 0) sound.playWarningAlarm();
-            setActiveTab("review");
-          }}
-          className={`shrink-0 min-w-[56px] relative flex flex-col items-center py-1 px-1.5 rounded-xl font-black text-[10px] ${
-            mistakesCount > 0
-              ? "bg-[#ffdfe0] text-[#cc2929] border border-[#ff4b4b] alert-pulse"
-              : activeTab === "review"
-              ? "text-[#1cb0f6]"
-              : "text-gray-400"
+          onClick={() => setMobileMoreOpen((v) => !v)}
+          className={`shrink-0 flex-1 flex flex-col items-center py-1 px-1.5 font-black text-[10px] relative ${
+            mobileMoreOpen ? "text-[#1cb0f6]" : "text-gray-400"
           }`}
         >
-          <span className="text-lg">{mistakesCount > 0 ? "🚨" : "🔁"}</span>
-          <span>Review{mistakesCount > 0 ? ` (${mistakesCount})` : ""}</span>
+          <span className="text-lg leading-none">☰</span>
+          <span className="mt-0.5">Yana</span>
+          {mistakesCount > 0 && (
+            <span className="absolute top-0.5 right-2 w-2 h-2 rounded-full bg-[#ff4b4b]" />
+          )}
         </button>
       </nav>
+
+      {/* Mobilda qo‘shimcha bo‘limlar oynasi */}
+      {mobileMoreOpen && (
+        <>
+          <div
+            className="md:hidden fixed inset-0 bg-black/30 z-20"
+            onClick={() => setMobileMoreOpen(false)}
+          />
+          <div className="mobile-more-sheet md:hidden fixed bottom-[60px] left-0 right-0 z-30 bg-white rounded-t-3xl border-t-2 border-gray-200 shadow-[0_-12px_30px_-12px_rgba(15,23,42,0.3)] p-4">
+            <div className="flex items-center justify-between mb-3">
+              <p className="text-sm font-black text-gray-800">Bo‘limlar</p>
+              <button
+                onClick={() => setMobileMoreOpen(false)}
+                className="w-8 h-8 rounded-full bg-gray-100 text-gray-500 font-black"
+              >
+                ✕
+              </button>
+            </div>
+            <div className="grid grid-cols-3 gap-2">
+              {[
+                { id: 'desmos', icon: '📈', label: 'Desmos' },
+                { id: 'glossary', icon: '📖', label: 'Lug‘at' },
+                { id: 'ranking', icon: '🏆', label: 'Reyting' },
+                { id: 'trophies', icon: '🏅', label: 'Kuboklar' },
+                { id: 'review', icon: '🔁', label: 'Review' },
+                { id: 'settings', icon: '⚙️', label: 'Sozlama' }
+              ].map((item) => (
+                <button
+                  key={item.id}
+                  onClick={() => {
+                    if (item.id === 'review' && mistakesCount > 0) sound.playWarningAlarm();
+                    setActiveTab(item.id);
+                    setMobileMoreOpen(false);
+                  }}
+                  className={`flex flex-col items-center gap-1 py-3 rounded-2xl border-2 font-black text-[11px] transition ${
+                    activeTab === item.id
+                      ? 'bg-[#ddf4ff] border-[#84d8ff] text-[#1cb0f6]'
+                      : 'bg-gray-50 border-gray-100 text-gray-600'
+                  }`}
+                >
+                  <span className="text-xl">{item.icon}</span>
+                  <span>{item.label}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </>
+      )}
     </div>
   );
 }

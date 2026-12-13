@@ -5,6 +5,7 @@ import { getSubjectLink } from '../data/schoolSubjects.js';
 const GRADES = [2, 3, 4, 5];
 
 function gpaTone(gpa) {
+  if (!gpa) return 'text-gray-300';
   if (gpa >= 4.5) return 'text-[#46a302]';
   if (gpa >= 3.5) return 'text-[#1899d6]';
   if (gpa >= 2.5) return 'text-amber-600';
@@ -104,12 +105,12 @@ export function SchoolView({ profile, onOpenTopic, onStartLesson }) {
         <div className="bg-white border-2 border-gray-200 rounded-2xl p-4">
           <p className="text-[10px] font-black uppercase tracking-wider text-gray-400">Bu oy GPA</p>
           <p className={`text-3xl font-black ${gpaTone(monthGpa)}`}>{gpaText(monthGpa)}</p>
-          <p className="text-[11px] font-bold text-gray-400">5.00 shkalada</p>
+          <p className="text-[11px] font-bold text-gray-400">{monthGpa ? '5.00 shkalada' : 'Hali baho yo‘q'}</p>
         </div>
         <div className="bg-white border-2 border-gray-200 rounded-2xl p-4">
           <p className="text-[10px] font-black uppercase tracking-wider text-gray-400">Chorak GPA</p>
           <p className={`text-3xl font-black ${gpaTone(quarterGpa)}`}>{gpaText(quarterGpa)}</p>
-          <p className="text-[11px] font-bold text-gray-400">5.00 shkalada</p>
+          <p className="text-[11px] font-bold text-gray-400">{quarterGpa ? '5.00 shkalada' : 'Hali baho yo‘q'}</p>
         </div>
         <div className="bg-white border-2 border-gray-200 rounded-2xl p-4">
           <p className="text-[10px] font-black uppercase tracking-wider text-gray-400">Baho kiritildi</p>
