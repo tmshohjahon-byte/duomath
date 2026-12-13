@@ -5,7 +5,7 @@ import { biologyUnits } from './data/biology/bioRegistry.js';
 import { satVocabUnits } from './data/satvocab/satVocabRegistry.js';
 import { satMathUnits } from './data/satmath/satMathUnits.js';
 import { SUBJECTS, getSubject, getTopic } from './data/catalog.js';
-import { VIDEO_DARSLIK_ITEMS, DESMOS_TUTORIAL_ITEMS, ALL_VIDEO_QUIZ_UNITS } from './data/videoLessons.js';
+import { ALL_VIDEO_QUIZ_UNITS } from './data/videoLessons.js';
 import { TROPHIES_CATALOG, getCurrentTrophyForGems, getUnlockedTrophiesCount } from './data/trophyCatalog.js';
 import { BackendService } from './services/backendService.js';
 import { sound } from './services/audioService.js';
@@ -17,7 +17,6 @@ import { WorldService, WORLD2_INFO } from './services/worldService.js';
 import { HeartCounter, StreakFlame, Button3D } from './components/UI.js';
 import { TrophyBadgePill } from './components/TrophyBadge.js';
 import { LessonModal } from './components/LessonModal.js';
-import { VideoTutorialView } from './components/VideoTutorialView.js';
 import { AuthScreen } from './components/AuthScreen.js';
 import { TrophiesView } from './components/TrophiesView.js';
 import { RewardClaimModal } from './components/RewardClaimModal.js';
@@ -1163,18 +1162,6 @@ export function App() {
             </button>
 
             <button
-              onClick={() => setActiveTab("darslik")}
-              className={`w-full flex items-center gap-4 px-4 py-3 rounded-2xl font-black text-sm uppercase tracking-wider transition-colors ${
-                activeTab === "darslik"
-                  ? "bg-[#d7ffb8] text-[#46a302] border-2 border-[#58cc02]"
-                  : "text-gray-500 hover:bg-gray-100"
-              }`}
-            >
-              <span className="text-xl">🎬</span>
-              <span>Darslik</span>
-            </button>
-
-            <button
               onClick={() => setActiveTab("tests")}
               className={`w-full flex items-center gap-4 px-4 py-3 rounded-2xl font-black text-sm uppercase tracking-wider transition-colors ${
                 activeTab === "tests"
@@ -1184,18 +1171,6 @@ export function App() {
             >
               <span className="text-xl">📝</span>
               <span>Testlar</span>
-            </button>
-
-            <button
-              onClick={() => setActiveTab("desmos")}
-              className={`w-full flex items-center gap-4 px-4 py-3 rounded-2xl font-black text-sm uppercase tracking-wider transition-colors ${
-                activeTab === "desmos"
-                  ? "bg-[#ddf4ff] text-[#1cb0f6] border-2 border-[#84d8ff]"
-                  : "text-gray-500 hover:bg-gray-100"
-              }`}
-            >
-              <span className="text-xl">📈</span>
-              <span>Desmos</span>
             </button>
 
             <button
@@ -1467,26 +1442,6 @@ export function App() {
             </>
           )}
 
-          {activeTab === "darslik" && (
-            <VideoTutorialView
-              mode="darslik"
-              items={VIDEO_DARSLIK_ITEMS}
-              completedLessons={profile.completedLessons || []}
-              userId={profile.id}
-              onStartQuiz={startLessonSession}
-            />
-          )}
-
-          {activeTab === "desmos" && (
-            <VideoTutorialView
-              mode="desmos"
-              items={DESMOS_TUTORIAL_ITEMS}
-              completedLessons={profile.completedLessons || []}
-              userId={profile.id}
-              onStartQuiz={startLessonSession}
-            />
-          )}
-
           {activeTab === "glossary" && (
             <GlossaryView
               units={glossaryUnits}
@@ -1568,13 +1523,6 @@ export function App() {
           <span>Xarita</span>
         </button>
         <button
-          onClick={() => setActiveTab("darslik")}
-          className={`shrink-0 flex-1 flex flex-col items-center py-1 px-1.5 font-black text-[10px] ${activeTab === "darslik" ? "text-[#58cc02]" : "text-gray-400"}`}
-        >
-          <span className="text-lg">🎬</span>
-          <span>Darslik</span>
-        </button>
-        <button
           onClick={() => setActiveTab("tests")}
           className={`shrink-0 flex-1 flex flex-col items-center py-1 px-1.5 font-black text-[10px] ${activeTab === "tests" ? "text-[#1cb0f6]" : "text-gray-400"}`}
         >
@@ -1621,7 +1569,6 @@ export function App() {
             </div>
             <div className="grid grid-cols-3 gap-2">
               {[
-                { id: 'desmos', icon: '📈', label: 'Desmos' },
                 { id: 'glossary', icon: '📖', label: 'Lug‘at' },
                 { id: 'ranking', icon: '🏆', label: 'Reyting' },
                 { id: 'trophies', icon: '🏅', label: 'Kuboklar' },

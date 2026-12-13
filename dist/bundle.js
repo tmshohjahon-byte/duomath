@@ -11919,21 +11919,11 @@ function App() {
   }, /*#__PURE__*/React.createElement("span", {
     className: "text-xl"
   }, "🗺️"), /*#__PURE__*/React.createElement("span", null, "O‘quv Xaritasi")), /*#__PURE__*/React.createElement("button", {
-    onClick: () => setActiveTab("darslik"),
-    className: `w-full flex items-center gap-4 px-4 py-3 rounded-2xl font-black text-sm uppercase tracking-wider transition-colors ${activeTab === "darslik" ? "bg-[#d7ffb8] text-[#46a302] border-2 border-[#58cc02]" : "text-gray-500 hover:bg-gray-100"}`
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "text-xl"
-  }, "🎬"), /*#__PURE__*/React.createElement("span", null, "Darslik")), /*#__PURE__*/React.createElement("button", {
     onClick: () => setActiveTab("tests"),
     className: `w-full flex items-center gap-4 px-4 py-3 rounded-2xl font-black text-sm uppercase tracking-wider transition-colors ${activeTab === "tests" ? "bg-[#ddf4ff] text-[#1cb0f6] border-2 border-[#84d8ff]" : "text-gray-500 hover:bg-gray-100"}`
   }, /*#__PURE__*/React.createElement("span", {
     className: "text-xl"
   }, "📝"), /*#__PURE__*/React.createElement("span", null, "Testlar")), /*#__PURE__*/React.createElement("button", {
-    onClick: () => setActiveTab("desmos"),
-    className: `w-full flex items-center gap-4 px-4 py-3 rounded-2xl font-black text-sm uppercase tracking-wider transition-colors ${activeTab === "desmos" ? "bg-[#ddf4ff] text-[#1cb0f6] border-2 border-[#84d8ff]" : "text-gray-500 hover:bg-gray-100"}`
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "text-xl"
-  }, "📈"), /*#__PURE__*/React.createElement("span", null, "Desmos")), /*#__PURE__*/React.createElement("button", {
     onClick: () => setActiveTab("glossary"),
     className: `w-full flex items-center gap-4 px-4 py-3 rounded-2xl font-black text-sm uppercase tracking-wider transition-colors ${activeTab === "glossary" ? "bg-[#ddf4ff] text-[#1cb0f6] border-2 border-[#84d8ff]" : "text-gray-500 hover:bg-gray-100"}`
   }, /*#__PURE__*/React.createElement("span", {
@@ -12099,19 +12089,7 @@ function App() {
     onStartGateExam: () => startWorld1ExamSession('gate'),
     onStartJumpExam: () => startWorld1ExamSession('jump'),
     tests: englishTests
-  })), activeTab === "darslik" && /*#__PURE__*/React.createElement(VideoTutorialView, {
-    mode: "darslik",
-    items: VIDEO_DARSLIK_ITEMS,
-    completedLessons: profile.completedLessons || [],
-    userId: profile.id,
-    onStartQuiz: startLessonSession
-  }), activeTab === "desmos" && /*#__PURE__*/React.createElement(VideoTutorialView, {
-    mode: "desmos",
-    items: DESMOS_TUTORIAL_ITEMS,
-    completedLessons: profile.completedLessons || [],
-    userId: profile.id,
-    onStartQuiz: startLessonSession
-  }), activeTab === "glossary" && /*#__PURE__*/React.createElement(GlossaryView, {
+  })), activeTab === "glossary" && /*#__PURE__*/React.createElement(GlossaryView, {
     units: glossaryUnits,
     onStartQuiz: startGlossaryQuizSession,
     heading: isSatVocab ? 'SAT Vocab Lug‘ati' : activeSubject === 'biology' ? 'Biologiya Lug‘ati' : activeSubject === 'english' ? 'Ingliz tili Lug‘ati' : 'Matematik Lug‘at'
@@ -12160,11 +12138,6 @@ function App() {
   }, /*#__PURE__*/React.createElement("span", {
     className: "text-lg"
   }, "🗺️"), /*#__PURE__*/React.createElement("span", null, "Xarita")), /*#__PURE__*/React.createElement("button", {
-    onClick: () => setActiveTab("darslik"),
-    className: `shrink-0 flex-1 flex flex-col items-center py-1 px-1.5 font-black text-[10px] ${activeTab === "darslik" ? "text-[#58cc02]" : "text-gray-400"}`
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "text-lg"
-  }, "🎬"), /*#__PURE__*/React.createElement("span", null, "Darslik")), /*#__PURE__*/React.createElement("button", {
     onClick: () => setActiveTab("tests"),
     className: `shrink-0 flex-1 flex flex-col items-center py-1 px-1.5 font-black text-[10px] ${activeTab === "tests" ? "text-[#1cb0f6]" : "text-gray-400"}`
   }, /*#__PURE__*/React.createElement("span", {
@@ -12198,10 +12171,6 @@ function App() {
   }, "✕")), /*#__PURE__*/React.createElement("div", {
     className: "grid grid-cols-3 gap-2"
   }, [{
-    id: 'desmos',
-    icon: '📈',
-    label: 'Desmos'
-  }, {
     id: 'glossary',
     icon: '📖',
     label: 'Lug‘at'
