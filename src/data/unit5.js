@@ -6,7 +6,7 @@ export const unit5Data = {
   titleUz: "Ko‘phadlarni Qo‘shish va Ayirish",
   desc: "O‘xshash hadlarni jamlash, ko‘phadlarni standart shaklda qo‘shish, ayirish va tenglamalar (Kitob 35–38 betlar)",
   color: "green",
-  bannerBg: "bg-gradient-to-r from-[#58cc02] to-[#23ac00]",
+  bannerBg: "bg-gradient-to-r from-[#2563eb] to-[#1e40af]",
   lessons: [
     {
       id: "5-1",

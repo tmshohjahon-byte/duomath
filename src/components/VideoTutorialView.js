@@ -48,7 +48,7 @@ export function VideoTutorialView({
         className={`rounded-3xl p-5 sm:p-6 text-white shadow-md ${
           isDesmos
             ? 'bg-gradient-to-r from-[#1cb0f6] to-[#0284c7]'
-            : 'bg-gradient-to-r from-[#58cc02] to-[#16a34a]'
+            : 'bg-gradient-to-r from-[#2563eb] to-[#2563eb]'
         }`}
       >
         <div className="flex flex-wrap items-center justify-between gap-4">
@@ -89,13 +89,13 @@ export function VideoTutorialView({
                     className={`px-2.5 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider ${
                       isDesmos
                         ? 'bg-[#ddf4ff] text-[#1899d6]'
-                        : 'bg-[#d7ffb8] text-[#46a302]'
+                        : 'bg-[#dbeafe] text-[#1d4ed8]'
                     }`}
                   >
                     {item.badge}
                   </span>
                   {isDone && (
-                    <span className="px-2.5 py-0.5 rounded-full bg-green-100 text-green-700 text-[11px] font-black">
+                    <span className="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 text-[11px] font-black">
                       ✅ Test topshirilgan
                     </span>
                   )}
@@ -196,7 +196,7 @@ export function VideoTutorialView({
                     onClick={() => toggleWatched(item.id)}
                     className={`px-4 py-3 rounded-2xl border-2 font-black text-xs sm:text-sm transition flex items-center justify-center gap-2 ${
                       isWatched
-                        ? 'bg-[#ecfdf3] border-[#58cc02] text-[#15803d]'
+                        ? 'bg-[#eff6ff] border-[#2563eb] text-[#1d4ed8]'
                         : 'bg-white border-gray-300 text-gray-700 hover:bg-gray-50'
                     }`}
                   >

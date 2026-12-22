@@ -11,7 +11,7 @@ export function Button3D({
   type = 'button'
 }) {
   const variantStyles = {
-    green: 'bg-[#58cc02] shadow-[0_4px_0_#46a302] hover:bg-[#61e002] text-white',
+    green: 'bg-[#2563eb] shadow-[0_4px_0_#1d4ed8] hover:bg-[#3b82f6] text-white',
     blue: 'bg-[#1cb0f6] shadow-[0_4px_0_#1899d6] hover:bg-[#2bd0ff] text-white',
     white: 'bg-white border-2 border-gray-200 shadow-[0_4px_0_#e5e5e5] hover:bg-gray-50 text-gray-700',
     outline: 'bg-white border-2 border-gray-200 shadow-[0_4px_0_#e5e5e5] hover:bg-gray-50 text-gray-600',
@@ -48,7 +48,7 @@ export function ProgressBar({ percent = 0 }) {
   return (
     <div className="flex-1 bg-gray-200 h-4 rounded-full overflow-hidden p-0.5 shadow-inner">
       <div
-        className="bg-[#58cc02] h-full rounded-full transition-all duration-300 relative shadow-sm"
+        className="bg-[#2563eb] h-full rounded-full transition-all duration-300 relative shadow-sm"
         style={{ width: `${Math.min(100, Math.max(4, percent))}%` }}
       >
         <div className="absolute top-1 left-2 right-2 h-1 bg-white/30 rounded-full"></div>

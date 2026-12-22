@@ -6,7 +6,7 @@ export const unit1Data = {
   titleUz: "Algebraik Ifodalarni Almashtirish",
   desc: "Qavslarni ochish, o‘xshash hadlarni ixchamlash, GCF va SAT testlari (Kitob 8–11 betlar)",
   color: "green",
-  bannerBg: "bg-gradient-to-r from-[#58cc02] to-[#23ac00]",
+  bannerBg: "bg-gradient-to-r from-[#2563eb] to-[#1e40af]",
   lessons: [
     {
       id: "1-1",

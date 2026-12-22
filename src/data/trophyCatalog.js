@@ -56,12 +56,12 @@ export const TROPHY_TIERS = {
   zumrad: {
     key: 'zumrad',
     label: 'Zumrad Kuboklari',
-    badgeBg: 'bg-emerald-100 border-emerald-400 text-emerald-900',
-    cardAccent: 'border-emerald-200 hover:border-emerald-400',
-    glow: 'from-emerald-100 to-green-50',
-    primary: '#10b981',
-    secondary: '#065f46',
-    highlight: '#a7f3d0'
+    badgeBg: 'bg-blue-100 border-blue-400 text-blue-900',
+    cardAccent: 'border-blue-200 hover:border-blue-400',
+    glow: 'from-blue-100 to-blue-50',
+    primary: '#0ea5e9',
+    secondary: '#1e40af',
+    highlight: '#bfdbfe'
   },
   feruza: {
     key: 'feruza',

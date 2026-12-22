@@ -12,7 +12,7 @@ export const enUnit3 = {
   titleUz: 'Faol hayot: Tana va sport',
   desc: "Tana a’zolari, jismoniy mashg‘ulotlar va sport; can/can’t, ravish uslubi, have to va must (Kitob 46–61-betlar)",
   color: 'green',
-  bannerBg: 'bg-gradient-to-r from-[#58cc02] to-[#23ac00]',
+  bannerBg: 'bg-gradient-to-r from-[#2563eb] to-[#1e40af]',
   lessons: [
     {
       id: 'e3-1',

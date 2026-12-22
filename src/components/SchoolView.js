@@ -6,7 +6,7 @@ const GRADES = [2, 3, 4, 5];
 
 function gpaTone(gpa) {
   if (!gpa) return 'text-gray-300';
-  if (gpa >= 4.5) return 'text-[#46a302]';
+  if (gpa >= 4.5) return 'text-[#1d4ed8]';
   if (gpa >= 3.5) return 'text-[#1899d6]';
   if (gpa >= 2.5) return 'text-amber-600';
   return 'text-[#cc2929]';
@@ -198,7 +198,7 @@ export function SchoolView({ profile, onOpenTopic, onStartLesson }) {
             </span>
           )}
           {strongest && weakest && strongest.id !== weakest.id && (
-            <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-green-100 text-[#15803d] border border-green-300">
+            <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-blue-100 text-[#1d4ed8] border border-blue-300">
               💪 Kuchli: {strongest.name}
             </span>
           )}
@@ -221,7 +221,7 @@ export function SchoolView({ profile, onOpenTopic, onStartLesson }) {
                 </div>
                 <div className="h-2.5 w-full bg-gray-100 rounded-full overflow-hidden">
                   <div
-                    className={`h-full rounded-full ${row.avg >= 4.5 ? 'bg-[#58cc02]' : row.avg >= 3.5 ? 'bg-[#1cb0f6]' : row.avg >= 2.5 ? 'bg-amber-400' : 'bg-[#ff4b4b]'}`}
+                    className={`h-full rounded-full ${row.avg >= 4.5 ? 'bg-[#2563eb]' : row.avg >= 3.5 ? 'bg-[#1cb0f6]' : row.avg >= 2.5 ? 'bg-amber-400' : 'bg-[#ff4b4b]'}`}
                     style={{ width: `${Math.max(4, (row.avg / 5) * 100)}%` }}
                   />
                 </div>
@@ -263,7 +263,7 @@ export function SchoolView({ profile, onOpenTopic, onStartLesson }) {
             <button
               type="button"
               onClick={submitHomework}
-              className="px-3 py-2 rounded-xl font-black text-white bg-[#58cc02] shadow-[0_4px_0_#46a302] active:translate-y-1 active:shadow-none"
+              className="px-3 py-2 rounded-xl font-black text-white bg-[#2563eb] shadow-[0_4px_0_#1d4ed8] active:translate-y-1 active:shadow-none"
             >
               ➕
             </button>
@@ -303,7 +303,7 @@ export function SchoolView({ profile, onOpenTopic, onStartLesson }) {
                 <button
                   type="button"
                   onClick={() => openTest(h.subjectId)}
-                  className="px-3 py-1.5 rounded-xl font-black text-[11px] text-white bg-[#58cc02] shadow-[0_3px_0_#46a302] active:translate-y-1 active:shadow-none"
+                  className="px-3 py-1.5 rounded-xl font-black text-[11px] text-white bg-[#2563eb] shadow-[0_3px_0_#1d4ed8] active:translate-y-1 active:shadow-none"
                 >
                   📝 Test
                 </button>
@@ -361,7 +361,7 @@ export function SchoolView({ profile, onOpenTopic, onStartLesson }) {
           <button
             type="button"
             onClick={submitSubject}
-            className="px-3 py-2 rounded-xl font-black text-white bg-[#58cc02] shadow-[0_4px_0_#46a302] active:translate-y-1 active:shadow-none"
+            className="px-3 py-2 rounded-xl font-black text-white bg-[#2563eb] shadow-[0_4px_0_#1d4ed8] active:translate-y-1 active:shadow-none"
           >
             ➕
           </button>

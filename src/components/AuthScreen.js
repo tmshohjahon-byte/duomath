@@ -7,7 +7,7 @@ const AVATARS = ['🦊', '🦁', '🦉', '🐼', '🐨', '🐯', '🚀', '⭐'];
 const FEATURES = [
   { icon: '🗺️', title: '45 dars va xarita', text: 'Har dars 7 savol, tushuntirish va nazariya bilan.' },
   { icon: '🏫', title: 'Maktab rejimi', text: 'Kunlik baho, GPA va fan reytingi bir joyda.' },
-  { icon: '📈', title: 'Grafik va Desmos', text: 'Funksiya grafigini chizib, javobni tekshiring.' }
+  { icon: '📅', title: 'Chorak test', text: 'Unit 1–6 misollaridan 50 savollik aralash sinov.' }
 ];
 
 export function AuthScreen({ onAuthenticated }) {
@@ -106,17 +106,17 @@ export function AuthScreen({ onAuthenticated }) {
     'w-full px-4 py-3 rounded-2xl border-2 border-gray-200 bg-white font-bold text-sm text-gray-800 placeholder:text-gray-400 focus:border-[#1cb0f6] focus:ring-4 focus:ring-sky-100 outline-none transition';
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#eafcf1] via-white to-[#e8f6ff] flex items-center justify-center p-4 py-8">
+    <div className="min-h-screen bg-gradient-to-br from-[#eff6ff] via-white to-[#e8f6ff] flex items-center justify-center p-4 py-8">
       <div className="w-full max-w-5xl grid lg:grid-cols-[1.05fr_1fr] gap-6 lg:gap-10 items-center animate-fade-in">
         {/* Brend paneli */}
         <div className="hidden lg:block">
           <div className="inline-flex items-center gap-3 mb-5">
-            <div className="w-14 h-14 rounded-2xl bg-[#58cc02] flex items-center justify-center text-white font-black text-3xl shadow-[0_4px_0_#46a302]">
+            <div className="w-14 h-14 rounded-2xl bg-[#2563eb] flex items-center justify-center text-white font-black text-3xl shadow-[0_4px_0_#1d4ed8]">
               ∑
             </div>
             <div>
               <h1 className="text-3xl font-black tracking-tight text-gray-900 leading-none">DuoMath</h1>
-              <p className="text-[11px] font-black uppercase tracking-[0.18em] text-[#58cc02] mt-1">
+              <p className="text-[11px] font-black uppercase tracking-[0.18em] text-[#2563eb] mt-1">
                 O‘yin kabi o‘qish
               </p>
             </div>
@@ -126,7 +126,7 @@ export function AuthScreen({ onAuthenticated }) {
             Matematikani <span className="text-[#1cb0f6]">kundalik</span> odatga aylantiring.
           </h2>
           <p className="mt-3 text-sm font-bold text-gray-500 max-w-md">
-            Darslar, testlar, grafika va maktab baholari — bitta ilovada. Har to‘g‘ri javob uchun XP va olmos oling.
+            Darslar, testlar, chorak imtihon va maktab baholari — bitta ilovada. Har to‘g‘ri javob uchun XP va olmos oling.
           </p>
 
           <div className="mt-7 space-y-3">
@@ -148,7 +148,7 @@ export function AuthScreen({ onAuthenticated }) {
         {/* Kirish kartasi */}
         <div className="w-full max-w-md mx-auto bg-white rounded-[28px] border-2 border-gray-100 shadow-[0_24px_60px_-24px_rgba(15,23,42,0.28)] p-6 sm:p-7">
           <div className="flex flex-col items-center text-center mb-5 lg:hidden">
-            <div className="w-14 h-14 rounded-2xl bg-[#58cc02] flex items-center justify-center text-white font-black text-3xl shadow-[0_4px_0_#46a302] mb-3">
+            <div className="w-14 h-14 rounded-2xl bg-[#2563eb] flex items-center justify-center text-white font-black text-3xl shadow-[0_4px_0_#1d4ed8] mb-3">
               ∑
             </div>
             <h1 className="text-2xl font-black tracking-tight text-gray-900">DuoMath</h1>
@@ -163,7 +163,7 @@ export function AuthScreen({ onAuthenticated }) {
           <span
             className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-black border mb-5 ${
               isCloud
-                ? 'bg-green-50 text-green-700 border-green-200'
+                ? 'bg-blue-50 text-blue-700 border-blue-200'
                 : 'bg-amber-50 text-amber-700 border-amber-200'
             }`}
           >
@@ -188,7 +188,7 @@ export function AuthScreen({ onAuthenticated }) {
               disabled={submitting}
               onClick={() => switchMode('register')}
               className={`py-2.5 rounded-xl font-black text-sm transition disabled:opacity-60 ${
-                mode === 'register' ? 'bg-white text-[#58cc02] shadow-sm' : 'text-gray-500 hover:text-gray-700'
+                mode === 'register' ? 'bg-white text-[#2563eb] shadow-sm' : 'text-gray-500 hover:text-gray-700'
               }`}
             >
               Ro‘yxatdan o‘tish
@@ -302,7 +302,7 @@ export function AuthScreen({ onAuthenticated }) {
                   className={`${inputClass} ${
                     confirmPassword && confirmPassword !== password
                       ? 'border-[#ff4b4b] bg-red-50/40'
-                      : 'focus:border-[#58cc02]'
+                      : 'focus:border-[#2563eb]'
                   }`}
                 />
               </div>

@@ -14,8 +14,8 @@ const EXERCISE_TYPES = {
 };
 
 const COLORS = {
-  GREEN: '#58cc02',
-  GREEN_DARK: '#46a302',
+  GREEN: '#2563eb',
+  GREEN_DARK: '#1d4ed8',
   BLUE: '#1cb0f6',
   BLUE_DARK: '#1899d6',
   RED: '#ff4b4b',

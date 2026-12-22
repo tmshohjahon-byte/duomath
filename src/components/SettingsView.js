@@ -111,7 +111,7 @@ export function SettingsView({
         <button
           type="button"
           onClick={onOpenSchool}
-          className="px-4 py-2.5 rounded-xl font-black text-[11px] uppercase tracking-wider text-white bg-[#58cc02] shadow-[0_4px_0_#46a302] active:translate-y-1 active:shadow-none"
+          className="px-4 py-2.5 rounded-xl font-black text-[11px] uppercase tracking-wider text-white bg-[#2563eb] shadow-[0_4px_0_#1d4ed8] active:translate-y-1 active:shadow-none"
         >
           🏫 Maktab rejimini ochish
         </button>
@@ -140,7 +140,7 @@ export function SettingsView({
                   onClick={() => onUpdateProfile({ avatar: emoji })}
                   className={`w-10 h-10 rounded-xl text-xl border-2 transition ${
                     profile?.avatar === emoji
-                      ? 'border-[#58cc02] bg-[#f0fdf4]'
+                      ? 'border-[#2563eb] bg-[#eff6ff]'
                       : 'border-gray-200 bg-white hover:border-gray-300'
                   }`}
                 >

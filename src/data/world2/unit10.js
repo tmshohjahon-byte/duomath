@@ -7,7 +7,7 @@ export const unit10Data = {
   titleUz: "Kublar Yig‘indisi va Ayirmasi (a³ ± b³)",
   desc: "Kublar yig‘indisi va ayirmasi formulalari, bo‘linish isbotlari, yuqori darajali kubik ajratish va SAT testlari (Kitob 71–79 betlar)",
   color: "green",
-  bannerBg: "bg-gradient-to-r from-[#58cc02] to-[#16a34a]",
+  bannerBg: "bg-gradient-to-r from-[#2563eb] to-[#2563eb]",
   lessons: [
     {
       id: "10-1",

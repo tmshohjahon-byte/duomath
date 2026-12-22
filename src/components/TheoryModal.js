@@ -45,7 +45,7 @@ export function TheoryModal({ lesson, onComplete, onClose }) {
               className="bg-white rounded-3xl border-2 border-[#e5e5e5] p-4 sm:p-5 space-y-2"
             >
               <h3 className="font-black text-gray-800 text-base flex items-start gap-2 leading-snug">
-                <span className="w-6 h-6 shrink-0 rounded-lg bg-[#58cc02] text-white text-xs font-black flex items-center justify-center mt-0.5">
+                <span className="w-6 h-6 shrink-0 rounded-lg bg-[#2563eb] text-white text-xs font-black flex items-center justify-center mt-0.5">
                   {i + 1}
                 </span>
                 <span>{s.heading}</span>
@@ -57,7 +57,7 @@ export function TheoryModal({ lesson, onComplete, onClose }) {
                 <ul className="space-y-1.5 pt-1">
                   {s.bullets.map((b, j) => (
                     <li key={j} className="flex items-start gap-2 text-sm font-bold text-gray-700 leading-snug">
-                      <span className="text-[#58cc02] shrink-0">●</span>
+                      <span className="text-[#2563eb] shrink-0">●</span>
                       <span>{b}</span>
                     </li>
                   ))}

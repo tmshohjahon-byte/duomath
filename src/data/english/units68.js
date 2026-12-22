@@ -112,7 +112,7 @@ export const enUnit7 = {
   titleUz: 'Rejalar: Kelasi zamon',
   desc: "Bo‘sh vaqt rejalari va taklif qilish; be going to, will/won’t, Present Continuous kelasi zamon uchun (Kitob 100–107-betlar)",
   color: 'green',
-  bannerBg: 'bg-gradient-to-r from-[#58cc02] to-[#23ac00]',
+  bannerBg: 'bg-gradient-to-r from-[#2563eb] to-[#1e40af]',
   lessons: [
     {
       id: 'e7-1',

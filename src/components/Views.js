@@ -6,9 +6,9 @@ import { TrophyBadgePill } from './TrophyBadge.js';
 
 const UNIT_NODE_THEMES = {
   green: {
-    active: "bg-[#58cc02] shadow-[0_6px_0_#46a302] hover:bg-[#61e002] text-white",
-    completed: "bg-[#58cc02] shadow-[0_6px_0_#46a302] hover:bg-[#61e002] text-white ring-4 ring-[#d7ffb8]",
-    badgeText: "text-[#58cc02]"
+    active: "bg-[#2563eb] shadow-[0_6px_0_#1d4ed8] hover:bg-[#3b82f6] text-white",
+    completed: "bg-[#2563eb] shadow-[0_6px_0_#1d4ed8] hover:bg-[#3b82f6] text-white ring-4 ring-[#dbeafe]",
+    badgeText: "text-[#2563eb]"
   },
   blue: {
     active: "bg-[#1cb0f6] shadow-[0_6px_0_#1899d6] hover:bg-[#2bd0ff] text-white",
@@ -188,15 +188,15 @@ export function LearningPathView({
             onClick={() => onSelectWorld(1)}
             className={`text-left p-4 rounded-2xl border-2 transition shadow-sm ${
               activeWorld === 1
-                ? 'bg-[#f0fdf4] border-[#58cc02] ring-2 ring-[#bbf7d0]'
+                ? 'bg-[#eff6ff] border-[#2563eb] ring-2 ring-[#bfdbfe]'
                 : 'bg-white border-gray-200 hover:border-gray-300'
             }`}
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full bg-[#58cc02] text-white">
+              <span className="text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full bg-[#2563eb] text-white">
                 {WORLD1_INFO.badge}
               </span>
-              <span className="text-xs font-black text-[#15803d]">
+              <span className="text-xs font-black text-[#1d4ed8]">
                 {world1Stats.doneCount} / {world1Stats.totalCount}
               </span>
             </div>
@@ -247,22 +247,22 @@ export function LearningPathView({
             className={`text-left p-4 rounded-2xl border-2 transition shadow-sm ${
               activeWorld === 3
                 ? activeWeeklyWindow.isOpen
-                  ? 'bg-gradient-to-br from-emerald-50 to-amber-50 border-emerald-500 ring-2 ring-emerald-200'
-                  : 'bg-gradient-to-br from-amber-50 to-orange-50 border-orange-400 ring-2 ring-orange-200'
+                  ? 'bg-gradient-to-br from-blue-50 to-sky-50 border-[#2563eb] ring-2 ring-blue-200'
+                  : 'bg-gradient-to-br from-[#eff6ff] to-[#e0f2fe] border-[#60a5fa] ring-2 ring-blue-100'
                 : activeWeeklyWindow.isOpen
-                ? 'bg-emerald-50/40 border-emerald-300 hover:border-emerald-500'
-                : 'bg-white border-orange-200 hover:border-orange-400'
+                ? 'bg-blue-50/40 border-blue-300 hover:border-blue-500'
+                : 'bg-white border-[#bfdbfe] hover:border-[#60a5fa]'
             }`}
           >
             <div className="flex items-center justify-between gap-2">
               <span className={`text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full text-white ${
                 activeWeeklyWindow.isOpen
-                  ? 'bg-[#58cc02]'
-                  : 'bg-gradient-to-r from-amber-500 to-red-500'
+                  ? 'bg-[#2563eb]'
+                  : 'bg-gradient-to-r from-[#1cb0f6] to-[#2563eb]'
               }`}>
                 {PRO30_INFO.badge}
               </span>
-              <span className={`text-[11px] font-black ${activeWeeklyWindow.isOpen ? 'text-[#15803d]' : 'text-orange-600'}`}>
+              <span className={`text-[11px] font-black ${activeWeeklyWindow.isOpen ? 'text-[#1d4ed8]' : 'text-[#1d4ed8]'}`}>
                 {activeWeeklyWindow.isOpen
                   ? `🟢 OCHIQ • ${activeWeeklyWindow.closesInText}`
                   : `⏳ ${activeWeeklyWindow.opensInText}`}
@@ -319,9 +319,9 @@ export function LearningPathView({
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {/* Path A: Complete all 45 lessons + Final Gate Exam */}
-            <div className="bg-white rounded-2xl border-2 border-[#86efac] p-5 flex flex-col justify-between space-y-4">
+            <div className="bg-white rounded-2xl border-2 border-[#93c5fd] p-5 flex flex-col justify-between space-y-4">
               <div>
-                <span className="text-[11px] font-black uppercase text-[#15803d] tracking-wider">
+                <span className="text-[11px] font-black uppercase text-[#1d4ed8] tracking-wider">
                   1-yo‘l • Bosqichma-bosqich
                 </span>
                 <h3 className="font-black text-lg text-gray-800 mt-1">
@@ -337,7 +337,7 @@ export function LearningPathView({
                   </div>
                   <div className="w-full h-2.5 bg-gray-100 rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-[#58cc02] rounded-full transition-all"
+                      className="h-full bg-[#2563eb] rounded-full transition-all"
                       style={{
                         width: `${Math.min(100, Math.round((world1Stats.doneCount / Math.max(1, world1Stats.totalCount)) * 100))}%`
                       }}
@@ -350,7 +350,7 @@ export function LearningPathView({
                 <button
                   type="button"
                   onClick={onStartGateExam}
-                  className="w-full py-3 px-4 rounded-2xl bg-[#58cc02] hover:bg-[#61e002] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-[0_4px_0_#46a302] active:translate-y-1 active:shadow-none transition"
+                  className="w-full py-3 px-4 rounded-2xl bg-[#2563eb] hover:bg-[#3b82f6] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-[0_4px_0_#1d4ed8] active:translate-y-1 active:shadow-none transition"
                 >
                   🏆 Yakuniy Sinovni Topshirish (8/10)
                 </button>
@@ -358,7 +358,7 @@ export function LearningPathView({
                 <button
                   type="button"
                   onClick={() => onSelectWorld(1)}
-                  className="w-full py-3 px-4 rounded-2xl bg-green-50 hover:bg-green-100 text-[#15803d] border-2 border-[#86efac] font-black text-xs sm:text-sm transition"
+                  className="w-full py-3 px-4 rounded-2xl bg-blue-50 hover:bg-blue-100 text-[#1d4ed8] border-2 border-[#93c5fd] font-black text-xs sm:text-sm transition"
                 >
                   🗺️ {WORLD1_INFO.title} ga qaytish ({world1Stats.remainingCount} dars qoldi)
                 </button>
@@ -422,13 +422,13 @@ export function LearningPathView({
 
       {/* Weekly Pro Exam Locked Countdown Portal (when 1-week timer hasn't entered the 5-hour Sunday window) */}
       {isPro30View && !activeWeeklyWindow.isOpen && (
-        <div className="bg-gradient-to-br from-amber-50 via-white to-red-50 border-2 border-orange-300 rounded-3xl p-6 sm:p-8 shadow-md space-y-6">
+        <div className="bg-gradient-to-br from-[#eff6ff] via-white to-[#e0f2fe] border-2 border-[#93c5fd] rounded-3xl p-6 sm:p-8 shadow-md space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-            <div className="w-16 h-16 rounded-2xl bg-orange-100 border-2 border-orange-300 flex items-center justify-center text-4xl shrink-0">
+            <div className="w-16 h-16 rounded-2xl bg-[#dbeafe] border-2 border-[#93c5fd] flex items-center justify-center text-4xl shrink-0">
               ⏳
             </div>
             <div>
-              <span className="inline-block text-[10px] font-black uppercase tracking-widest bg-gradient-to-r from-amber-500 to-red-500 text-white px-2.5 py-0.5 rounded-full mb-1">
+              <span className="inline-block text-[10px] font-black uppercase tracking-widest bg-gradient-to-r from-[#2563eb] to-[#1d4ed8] text-white px-2.5 py-0.5 rounded-full mb-1">
                 1 Haftalik Sikl • 5 Soatlik Katta Imtihon
               </span>
               <h2 className="text-2xl sm:text-3xl font-black text-gray-800">
@@ -440,12 +440,12 @@ export function LearningPathView({
             </div>
           </div>
 
-          <div className="bg-white rounded-2xl border-2 border-orange-200 p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="bg-white rounded-2xl border-2 border-[#bfdbfe] p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div>
               <span className="text-[11px] font-black uppercase tracking-wider text-gray-400 block">
                 Imtihon ochilishiga qoldi:
               </span>
-              <span className="text-2xl sm:text-3xl font-black text-orange-600">
+              <span className="text-2xl sm:text-3xl font-black text-[#2563eb]">
                 ⏳ {activeWeeklyWindow.opensInText}
               </span>
             </div>
@@ -473,7 +473,7 @@ export function LearningPathView({
             <button
               type="button"
               onClick={() => onSelectWorld(1)}
-              className="px-6 py-3 rounded-2xl bg-[#58cc02] hover:bg-[#61e002] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-[0_4px_0_#46a302] active:translate-y-1 active:shadow-none transition"
+              className="px-6 py-3 rounded-2xl bg-[#2563eb] hover:bg-[#3b82f6] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-[0_4px_0_#1d4ed8] active:translate-y-1 active:shadow-none transition"
             >
               🌱 Ungacha Algebra Asoslarida Tayyorlanish
             </button>
@@ -483,8 +483,8 @@ export function LearningPathView({
 
       {/* Pro 30 Loading / Error State (only when the 5-hour window is open) */}
       {isPro30View && activeWeeklyWindow.isOpen && pro30Loading && (
-        <div className="bg-white border-2 border-orange-200 rounded-3xl p-10 text-center space-y-3 shadow-sm">
-          <div className="w-12 h-12 mx-auto rounded-2xl bg-orange-500 text-white font-black text-2xl flex items-center justify-center animate-bounce">
+        <div className="bg-white border-2 border-[#bfdbfe] rounded-3xl p-10 text-center space-y-3 shadow-sm">
+          <div className="w-12 h-12 mx-auto rounded-2xl bg-[#2563eb] text-white font-black text-2xl flex items-center justify-center animate-bounce">
             🏆
           </div>
           <p className="font-black text-lg text-gray-800">{PRO30_INFO.title} yuklanmoqda...</p>
@@ -514,14 +514,14 @@ export function LearningPathView({
         <>
           <div className={`border-2 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 ${
             isPro30View
-              ? 'bg-emerald-50 border-emerald-300'
+              ? 'bg-blue-50 border-blue-300'
               : 'bg-gray-50 border-gray-200'
           }`}>
             <div className="flex items-center gap-3">
               <span className="text-2xl">{isPro30View ? '🟢' : isWorld2View ? '🔥' : '🧭'}</span>
               <div>
                 <p className={`text-xs font-black uppercase tracking-wider ${
-                  isPro30View ? 'text-[#15803d]' : 'text-gray-500'
+                  isPro30View ? 'text-[#1d4ed8]' : 'text-gray-500'
                 }`}>
                   {isPro30View
                     ? `IMTIHON OCHIQ! Yopilishiga: ${activeWeeklyWindow.closesInText} qoldi`
@@ -704,7 +704,7 @@ export function LearningPathView({
                       <button
                         type="button"
                         onClick={onStartGateExam}
-                        className="px-5 py-3 rounded-2xl bg-[#58cc02] hover:bg-[#61e002] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-[0_4px_0_#46a302] active:translate-y-1 active:shadow-none transition"
+                        className="px-5 py-3 rounded-2xl bg-[#2563eb] hover:bg-[#3b82f6] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-[0_4px_0_#1d4ed8] active:translate-y-1 active:shadow-none transition"
                       >
                         🏆 Yakuniy Sinov (8/10)
                       </button>
@@ -783,7 +783,7 @@ export function GlossaryView({ units = [], onStartQuiz, heading = "Matematik Lug
       </div>
 
       {onStartQuiz && (
-        <div className="p-5 rounded-2xl bg-gradient-to-r from-[#ddf4ff] to-[#f0fdf4] border-2 border-[#84d8ff] flex flex-col sm:flex-row sm:items-center gap-4 sm:justify-between">
+        <div className="p-5 rounded-2xl bg-gradient-to-r from-[#ddf4ff] to-[#eff6ff] border-2 border-[#84d8ff] flex flex-col sm:flex-row sm:items-center gap-4 sm:justify-between">
           <div>
             <h3 className="font-black text-lg text-gray-800">Lug‘at testi</h3>
             <p className="text-xs sm:text-sm font-bold text-gray-500 mt-0.5">
@@ -800,7 +800,7 @@ export function GlossaryView({ units = [], onStartQuiz, heading = "Matematik Lug
             type="button"
             onClick={() => onStartQuiz(selectedUnits)}
             disabled={selectedItems.length < 4}
-            className="shrink-0 px-5 py-3 rounded-2xl bg-[#58cc02] hover:bg-[#61e002] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-[0_4px_0_#46a302] active:translate-y-1 active:shadow-none transition disabled:opacity-50 disabled:cursor-not-allowed"
+            className="shrink-0 px-5 py-3 rounded-2xl bg-[#2563eb] hover:bg-[#3b82f6] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-[0_4px_0_#1d4ed8] active:translate-y-1 active:shadow-none transition disabled:opacity-50 disabled:cursor-not-allowed"
           >
             📝 Testni boshlash
           </button>
@@ -922,7 +922,7 @@ export function LeaderboardView({
               onClick={() => setShowRivalConfig(prev => !prev)}
               className={`px-4 py-1.5 rounded-xl border-2 text-xs font-black shadow-sm transition ${
                 rivalsEnabled
-                  ? 'bg-emerald-50 border-emerald-300 text-emerald-700 hover:bg-emerald-100'
+                  ? 'bg-blue-50 border-blue-300 text-blue-700 hover:bg-blue-100'
                   : 'bg-gray-50 border-gray-200 text-gray-500 hover:bg-gray-100'
               }`}
             >
@@ -934,7 +934,7 @@ export function LeaderboardView({
 
       {/* Collapsible AI Rivals Settings Panel */}
       {showRivalConfig && onChangeRivalSettings && (
-        <div className="bg-white rounded-3xl border-2 border-emerald-200 p-4 sm:p-5 space-y-3 shadow-sm animate-fade-in">
+        <div className="bg-white rounded-3xl border-2 border-blue-200 p-4 sm:p-5 space-y-3 shadow-sm animate-fade-in">
           <div className="flex items-center justify-between gap-3 flex-wrap">
             <div>
               <h3 className="font-black text-sm sm:text-base text-gray-800 flex items-center gap-2">
@@ -955,7 +955,7 @@ export function LeaderboardView({
               }
               className={`px-3.5 py-2 rounded-xl font-black text-xs transition border-2 ${
                 rivalsEnabled
-                  ? 'bg-[#58cc02] text-white border-[#46a302]'
+                  ? 'bg-[#2563eb] text-white border-[#1d4ed8]'
                   : 'bg-gray-100 text-gray-600 border-gray-300'
               }`}
             >
@@ -1028,7 +1028,7 @@ export function LeaderboardView({
           onClick={() => setLeagueTab('alltime')}
           className={`py-2.5 px-2 rounded-xl font-black text-xs sm:text-sm transition ${
             leagueTab === 'alltime'
-              ? 'bg-white text-[#58cc02] shadow-sm'
+              ? 'bg-white text-[#2563eb] shadow-sm'
               : 'text-gray-500 hover:text-gray-800'
           }`}
         >
@@ -1091,7 +1091,7 @@ export function LeaderboardView({
         <div
           className={`rounded-3xl border-2 p-4 sm:p-5 shadow-sm space-y-2.5 ${
             raceInsight.myRank === 1
-              ? 'bg-gradient-to-r from-[#f0fdf4] via-white to-[#ecfdf5] border-[#86efac]'
+              ? 'bg-gradient-to-r from-[#eff6ff] via-white to-[#eff6ff] border-[#93c5fd]'
               : 'bg-gradient-to-r from-[#eef9ff] via-white to-[#fffbeb] border-[#84d8ff]'
           }`}
         >
@@ -1112,7 +1112,7 @@ export function LeaderboardView({
                     <span className="font-black text-[#1cb0f6]">{raceInsight.xpToOvertake} XP</span> kerak (~{Math.max(1, Math.ceil(raceInsight.xpToOvertake / 15))} ta dars)!
                   </p>
                 ) : raceInsight.belowEntry ? (
-                  <p className="text-xs sm:text-sm font-bold text-[#15803d]">
+                  <p className="text-xs sm:text-sm font-bold text-[#1d4ed8]">
                     🔥 Peshqadamlik sizda! Eng yaqin raqib{' '}
                     <span className="font-black">{raceInsight.belowEntry.avatar} {raceInsight.belowEntry.name}</span> dan{' '}
                     <span className="font-black">+{raceInsight.xpLeadOverBelow} XP</span> oldindasiz!
@@ -1136,7 +1136,7 @@ export function LeaderboardView({
             <div className="space-y-1">
               <div className="w-full bg-gray-200 h-2.5 rounded-full overflow-hidden">
                 <div
-                  className="bg-gradient-to-r from-[#1cb0f6] to-[#58cc02] h-full rounded-full transition-all duration-500"
+                  className="bg-gradient-to-r from-[#1cb0f6] to-[#2563eb] h-full rounded-full transition-all duration-500"
                   style={{
                     width: `${Math.min(
                       96,
@@ -1200,7 +1200,7 @@ export function LeaderboardView({
                       <span
                         className={`text-[10px] font-black px-2 py-0.5 rounded-full ${
                           user.isActiveNow
-                            ? 'bg-emerald-100 text-emerald-700'
+                            ? 'bg-blue-100 text-blue-700'
                             : 'bg-gray-100 text-gray-500'
                         }`}
                         title={user.title || "Sun'iy raqib"}
@@ -1231,7 +1231,7 @@ export function LeaderboardView({
 
                 <div className="text-right shrink-0">
                   <span className={`font-black whitespace-nowrap block ${
-                    leagueTab === 'monthly' ? 'text-amber-600' : leagueTab === 'alltime' ? 'text-[#58cc02]' : 'text-[#1cb0f6]'
+                    leagueTab === 'monthly' ? 'text-amber-600' : leagueTab === 'alltime' ? 'text-[#2563eb]' : 'text-[#1cb0f6]'
                   }`}>
                     {displayedXp} XP
                   </span>
@@ -1335,11 +1335,11 @@ export function ReviewView({
           </div>
         </div>
       ) : (
-        <div className="p-8 rounded-3xl bg-[#f0fdf4] border-2 border-[#86efac] text-center space-y-4 shadow-sm">
-          <div className="w-16 h-16 mx-auto rounded-full bg-[#58cc02] text-white text-3xl flex items-center justify-center shadow-[0_4px_0_#46a302]">
+        <div className="p-8 rounded-3xl bg-[#eff6ff] border-2 border-[#93c5fd] text-center space-y-4 shadow-sm">
+          <div className="w-16 h-16 mx-auto rounded-full bg-[#2563eb] text-white text-3xl flex items-center justify-center shadow-[0_4px_0_#1d4ed8]">
             ✓
           </div>
-          <h2 className="text-2xl sm:text-3xl font-black text-[#15803d]">
+          <h2 className="text-2xl sm:text-3xl font-black text-[#1d4ed8]">
             Review Toza! (0 ta xato)
           </h2>
           <p className="text-sm font-bold text-gray-600 max-w-md mx-auto">
@@ -1349,7 +1349,7 @@ export function ReviewView({
             <button
               type="button"
               onClick={onGoToLearn}
-              className="px-6 py-3 rounded-2xl bg-[#58cc02] hover:bg-[#61e002] text-white font-black text-sm uppercase tracking-wider shadow-[0_4px_0_#46a302] active:translate-y-1 active:shadow-none transition"
+              className="px-6 py-3 rounded-2xl bg-[#2563eb] hover:bg-[#3b82f6] text-white font-black text-sm uppercase tracking-wider shadow-[0_4px_0_#1d4ed8] active:translate-y-1 active:shadow-none transition"
             >
               🗺️ O‘quv Xaritasiga Qaytish
             </button>
@@ -1415,7 +1415,7 @@ export function ReviewView({
                     {item.missedPair ? (
                       <p className="font-bold text-gray-800">
                         To‘g‘ri tarjima: <span className="font-black">{item.missedPair.en}</span> —{" "}
-                        <span className="font-black text-[#15803d]">{item.missedPair.uz}</span>
+                        <span className="font-black text-[#1d4ed8]">{item.missedPair.uz}</span>
                       </p>
                     ) : qObj ? (
                       <>
@@ -1425,13 +1425,13 @@ export function ReviewView({
                           </div>
                         )}
                         {qObj.options && (
-                          <p className="font-bold text-[#15803d]">
+                          <p className="font-bold text-[#1d4ed8]">
                             To‘g‘ri javob:{" "}
                             <SafeMath tex={(qObj.options.find(o => o.correct) || {}).text || ""} />
                           </p>
                         )}
                         {qObj.formulaSlotCorrect && (
-                          <p className="font-bold text-[#15803d]">
+                          <p className="font-bold text-[#1d4ed8]">
                             To‘g‘ri formula:{" "}
                             <SafeMath
                               tex={`${qObj.formulaPrefix || ""}${qObj.formulaSlotCorrect}${qObj.formulaSuffix || ""}`}
@@ -1466,7 +1466,7 @@ function TestStartButton({ onClick, disabled = false, tone = 'green', children }
     ? 'bg-gray-200 text-gray-500 cursor-not-allowed'
     : tone === 'blue'
     ? 'bg-[#1cb0f6] hover:bg-[#2bd0ff] shadow-[0_4px_0_#1899d6] text-white active:translate-y-1 active:shadow-none'
-    : 'bg-[#58cc02] hover:bg-[#61e002] shadow-[0_4px_0_#46a302] text-white active:translate-y-1 active:shadow-none';
+    : 'bg-[#2563eb] hover:bg-[#3b82f6] shadow-[0_4px_0_#1d4ed8] text-white active:translate-y-1 active:shadow-none';
   return (
     <button
       type="button"
@@ -1483,10 +1483,10 @@ function TestStartCard({ title, subtitle, note, badge, badgeTone = 'sky', onStar
   const badgeColor = badgeTone === 'amber'
     ? 'bg-amber-100 text-amber-700 border border-amber-300'
     : badgeTone === 'green'
-    ? 'bg-green-100 text-[#15803d] border border-green-300'
+    ? 'bg-blue-100 text-[#1d4ed8] border border-blue-300'
     : 'bg-sky-100 text-[#1899d6] border border-sky-300';
   return (
-    <div className="bg-white border-2 border-gray-200 rounded-2xl p-4 flex flex-col gap-3">
+    <div className="bg-white border-2 border-gray-200 hover:border-[#93c5fd] hover:shadow-[0_10px_28px_-18px_rgba(37,99,235,0.55)] rounded-2xl p-4 flex flex-col gap-3 transition">
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           <h3 className="font-black text-sm sm:text-base text-gray-800">{title}</h3>
@@ -1510,7 +1510,7 @@ function TestSetGrid({ sets = [], tone = 'green', disabled = false }) {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
       {sets.map((set) => (
-        <div key={set.id} className="bg-white border-2 border-gray-200 rounded-2xl p-4 flex flex-col gap-3">
+        <div key={set.id} className="bg-white border-2 border-gray-200 hover:border-[#93c5fd] hover:shadow-[0_10px_28px_-18px_rgba(37,99,235,0.55)] rounded-2xl p-4 flex flex-col gap-3 transition">
           <div>
             <h3 className="font-black text-sm text-gray-800">{set.title}</h3>
             <p className="text-[11px] font-bold text-gray-500 mt-0.5">
@@ -1566,52 +1566,56 @@ export function QuarterTestView({ poolCount = 0, result = null, onStart }) {
 
   return (
     <div className="space-y-5 pb-16">
-      <header className="space-y-1">
-        <span className="inline-block text-[10px] font-black uppercase tracking-widest bg-[#ffc800] text-[#7a4f01] px-2.5 py-0.5 rounded-full">
+      <header className="space-y-1.5">
+        <span className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest bg-[#dbeafe] text-[#1d4ed8] border-2 border-[#93c5fd] px-2.5 py-1 rounded-full">
           🏆 Chorak imtihoni
         </span>
-        <h1 className="text-2xl sm:text-3xl font-black text-gray-800">📅 Chorak test</h1>
+        <h1 className="text-2xl sm:text-3xl font-black text-gray-900">📅 Chorak test</h1>
         <p className="text-xs sm:text-sm font-bold text-gray-500">
           Chorak imtihoniga qattiq tayyorgarlik. Savollar Unit 1–6 kitob misollaridan olinadi.
         </p>
       </header>
 
-      <section className="rounded-3xl border-2 border-[#ffd54a] bg-gradient-to-br from-[#fff8e1] via-white to-[#f0fdf4] p-5 sm:p-6 space-y-4 shadow-sm">
-        <div className="flex flex-wrap gap-2">
-          {[`${TOTAL} savol`, 'Unit 1–6', 'Aralash', 'Xatolar tahlili'].map((chip) => (
-            <span
-              key={chip}
-              className="text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-white border-2 border-[#ffe08a] text-[#7a4f01]"
-            >
-              {chip}
-            </span>
-          ))}
-        </div>
-        <div className="space-y-1">
-          <h2 className="text-lg sm:text-2xl font-black text-gray-800">Testga tayyormisiz?</h2>
-          <p className="text-xs sm:text-sm font-bold text-gray-500">
-            Tugmani bosing: 50 ta misol ketma-ket keladi. Xato javob ham tushuntiriladi, test to‘xtamaydi.
+      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#2563eb] via-[#1d4ed8] to-[#1e40af] text-white p-5 sm:p-8 space-y-5 shadow-[0_16px_40px_-20px_rgba(37,99,235,0.8)]">
+        <div className="pointer-events-none absolute -right-16 -top-16 w-56 h-56 rounded-full bg-white/10" />
+        <div className="pointer-events-none absolute -left-10 -bottom-20 w-48 h-48 rounded-full bg-[#1cb0f6]/20" />
+        <div className="relative space-y-4">
+          <div className="flex flex-wrap gap-2">
+            {[`${TOTAL} savol`, 'Unit 1–6', 'Aralash', 'Xatolar tahlili'].map((chip) => (
+              <span
+                key={chip}
+                className="text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/15 border border-white/25 text-white"
+              >
+                {chip}
+              </span>
+            ))}
+          </div>
+          <div className="space-y-1.5">
+            <h2 className="text-xl sm:text-3xl font-black leading-tight">Testga tayyormisiz?</h2>
+            <p className="text-sm sm:text-base font-bold text-blue-100 max-w-xl">
+              50 ta misol ketma-ket keladi. Xato javob ham tushuntiriladi, test to‘xtamaydi.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={onStart}
+            disabled={!ready}
+            className="w-full sm:w-auto px-7 py-4 rounded-2xl bg-white hover:bg-[#eff6ff] text-[#1d4ed8] font-black text-base sm:text-lg uppercase tracking-wider shadow-[0_6px_0_#93c5fd] active:translate-y-1 active:shadow-none transition disabled:bg-white/40 disabled:text-white/70 disabled:shadow-none disabled:cursor-not-allowed"
+          >
+            🚀 Testni boshlaymizmi?
+          </button>
+          <p className="text-[11px] font-bold text-blue-200">
+            Hozir bazada {poolCount} ta misol bor. Har urinishda 50 tasi tasodifiy tanlanadi.
           </p>
         </div>
-        <button
-          type="button"
-          onClick={onStart}
-          disabled={!ready}
-          className="w-full sm:w-auto px-6 py-4 rounded-2xl bg-[#58cc02] hover:bg-[#61e002] text-white font-black text-base sm:text-lg uppercase tracking-wider shadow-[0_5px_0_#46a302] active:translate-y-1 active:shadow-none transition disabled:bg-gray-200 disabled:text-gray-500 disabled:shadow-none disabled:cursor-not-allowed"
-        >
-          🚀 Testni boshlaymizmi?
-        </button>
-        <p className="text-[11px] font-bold text-gray-400">
-          Hozir bazada {poolCount} ta misol bor. Har urinishda 50 tasi tasodifiy tanlanadi.
-        </p>
       </section>
 
-      <section className="bg-white border-2 border-gray-200 rounded-2xl p-5 space-y-2">
+      <section className="bg-white border-2 border-[#dbeafe] rounded-3xl p-5 space-y-2 shadow-sm">
         <h2 className="text-xs font-black uppercase tracking-wider text-gray-500">📊 Oxirgi natijangiz</h2>
         {result ? (
           <>
             <div className="flex items-end gap-3">
-              <p className="text-4xl font-black text-[#58cc02]">
+              <p className="text-4xl font-black text-[#2563eb]">
                 {result.correct}/{result.total}
               </p>
               <p className="text-sm font-black text-gray-500 pb-1">{result.accuracy}%</p>
@@ -1624,7 +1628,7 @@ export function QuarterTestView({ poolCount = 0, result = null, onStart }) {
         )}
       </section>
 
-      <section className="bg-white border-2 border-gray-200 rounded-2xl p-5 space-y-3">
+      <section className="bg-gradient-to-br from-[#f8fbff] to-white border-2 border-[#dbeafe] rounded-3xl p-5 space-y-3 shadow-sm">
         <h2 className="text-xs font-black uppercase tracking-wider text-gray-500">📚 Qanday tayyorlanamiz</h2>
         <ol className="space-y-2 text-xs sm:text-sm font-bold text-gray-600 list-decimal pl-5">
           <li>O‘quv xaritasida Unit 1–6 mavzularini birma-bir takrorlang.</li>
@@ -1730,7 +1734,7 @@ export function TestCenterView({ tests, mode = 'page' }) {
   // Ingliz tili sahifasi: faqat ingliz tili testlari.
   if (!isPage && tests.kind === 'english') {
     return (
-      <div className="rounded-3xl border-2 border-[#84d8ff] bg-gradient-to-br from-[#eef9ff] via-white to-[#f0fdf4] p-5 sm:p-6 space-y-4 shadow-sm">
+      <div className="rounded-3xl border-2 border-[#84d8ff] bg-gradient-to-br from-[#eef9ff] via-white to-[#eff6ff] p-5 sm:p-6 space-y-4 shadow-sm">
         <div>
           <span className="inline-block text-[10px] font-black uppercase tracking-widest bg-[#1cb0f6] text-white px-2.5 py-0.5 rounded-full mb-2">
             🇬🇧 Ingliz tili
@@ -1758,7 +1762,7 @@ export function TestCenterView({ tests, mode = 'page' }) {
 
   if (!isPage) {
     return (
-      <div className="rounded-3xl border-2 border-[#84d8ff] bg-gradient-to-br from-[#eef9ff] via-white to-[#f0fdf4] p-5 sm:p-6 space-y-4 shadow-sm">
+      <div className="rounded-3xl border-2 border-[#84d8ff] bg-gradient-to-br from-[#eef9ff] via-white to-[#eff6ff] p-5 sm:p-6 space-y-4 shadow-sm">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <span className="inline-block text-[10px] font-black uppercase tracking-widest bg-[#1cb0f6] text-white px-2.5 py-0.5 rounded-full mb-2">

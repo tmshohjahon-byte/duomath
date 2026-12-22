@@ -15,8 +15,8 @@ const EXERCISE_TYPES = {
 };
 
 const COLORS = {
-  GREEN: '#58cc02',
-  GREEN_DARK: '#46a302',
+  GREEN: '#2563eb',
+  GREEN_DARK: '#1d4ed8',
   BLUE: '#1cb0f6',
   BLUE_DARK: '#1899d6',
   RED: '#ff4b4b',
@@ -91,12 +91,12 @@ const TROPHY_TIERS = {
   zumrad: {
     key: 'zumrad',
     label: 'Zumrad Kuboklari',
-    badgeBg: 'bg-emerald-100 border-emerald-400 text-emerald-900',
-    cardAccent: 'border-emerald-200 hover:border-emerald-400',
-    glow: 'from-emerald-100 to-green-50',
-    primary: '#10b981',
-    secondary: '#065f46',
-    highlight: '#a7f3d0'
+    badgeBg: 'bg-blue-100 border-blue-400 text-blue-900',
+    cardAccent: 'border-blue-200 hover:border-blue-400',
+    glow: 'from-blue-100 to-blue-50',
+    primary: '#0ea5e9',
+    secondary: '#1e40af',
+    highlight: '#bfdbfe'
   },
   feruza: {
     key: 'feruza',
@@ -2804,9 +2804,9 @@ const SUBJECTS = [
     short: 'Math',
     icon: '📐',
     color: 'green',
-    accent: 'text-[#15803d]',
-    chipBg: 'bg-[#f0fdf4]',
-    chipBorder: 'border-[#58cc02]',
+    accent: 'text-[#1d4ed8]',
+    chipBg: 'bg-[#eff6ff]',
+    chipBorder: 'border-[#2563eb]',
     topics: [
       {
         id: 'math-algebra',
@@ -2882,9 +2882,9 @@ const SUBJECTS = [
     short: 'Biology',
     icon: '🧬',
     color: 'green',
-    accent: 'text-[#15803d]',
-    chipBg: 'bg-[#f0fdf4]',
-    chipBorder: 'border-[#58cc02]',
+    accent: 'text-[#1d4ed8]',
+    chipBg: 'bg-[#eff6ff]',
+    chipBorder: 'border-[#2563eb]',
     topics: [
       {
         id: 'bio-9-sinf',
@@ -3118,7 +3118,7 @@ const enStarterUnit = {
   titleUz: 'Boshlang‘ich Bo‘lim: Birinchi Qadamlar',
   desc: "Sinf jihozlari, davlatlar va millatlar, oila, to be fe'li, have got (Kitob 6–13-betlar)",
   color: 'green',
-  bannerBg: 'bg-gradient-to-r from-[#58cc02] to-[#23ac00]',
+  bannerBg: 'bg-gradient-to-r from-[#2563eb] to-[#1e40af]',
   lessons: [
     {
       id: 'es-1',
@@ -3427,7 +3427,7 @@ const enUnit3 = {
   titleUz: 'Faol hayot: Tana va sport',
   desc: "Tana a’zolari, jismoniy mashg‘ulotlar va sport; can/can’t, ravish uslubi, have to va must (Kitob 46–61-betlar)",
   color: 'green',
-  bannerBg: 'bg-gradient-to-r from-[#58cc02] to-[#23ac00]',
+  bannerBg: 'bg-gradient-to-r from-[#2563eb] to-[#1e40af]',
   lessons: [
     {
       id: 'e3-1',
@@ -3836,7 +3836,7 @@ const enUnit7 = {
   titleUz: 'Rejalar: Kelasi zamon',
   desc: "Bo‘sh vaqt rejalari va taklif qilish; be going to, will/won’t, Present Continuous kelasi zamon uchun (Kitob 100–107-betlar)",
   color: 'green',
-  bannerBg: 'bg-gradient-to-r from-[#58cc02] to-[#23ac00]',
+  bannerBg: 'bg-gradient-to-r from-[#2563eb] to-[#1e40af]',
   lessons: [
     {
       id: 'e7-1',
@@ -4298,7 +4298,7 @@ const bioUnit1 = {
   titleUz: 'Tirik va jonsiz tabiat, organizmlar dunyosi',
   desc: '1–8-§: tiriklik belgilari, tuzilish darajalari, viruslar, prokariot va eukariotlar (Kitob 5–32-betlar)',
   color: 'green',
-  bannerBg: 'bg-gradient-to-r from-[#58cc02] to-[#23ac00]',
+  bannerBg: 'bg-gradient-to-r from-[#2563eb] to-[#1e40af]',
   lessons: [
     {
       id: 'bio1-t',
@@ -4859,7 +4859,7 @@ const bioUnit5 = {
   titleUz: 'Mendel qonunlari, irsiyat va o‘zgaruvchanlik',
   desc: '43–59-§: irsiyat, Mendel qonunlari, meyozning sitologik asoslari, jins genetikasi, mutatsiyalar, odam genetikasi (Kitob 103–140-betlar)',
   color: 'green',
-  bannerBg: 'bg-gradient-to-r from-[#58cc02] to-[#23ac00]',
+  bannerBg: 'bg-gradient-to-r from-[#2563eb] to-[#1e40af]',
   lessons: [
     {
       id: 'bio5-t',
@@ -5457,7 +5457,7 @@ const satMathUnits = [
     titleUz: 'Algebra',
     desc: 'SAT MathBook • Expressions (9–13-betlar)',
     color: 'green',
-    bannerBg: 'bg-gradient-to-r from-[#58cc02] to-[#23ac00]',
+    bannerBg: 'bg-gradient-to-r from-[#2563eb] to-[#1e40af]',
     lessons: [
       {
         id: 'sm-alg-1',
@@ -6900,7 +6900,7 @@ const unit1Data = {
   titleUz: "Algebraik Ifodalarni Almashtirish",
   desc: "Qavslarni ochish, o‘xshash hadlarni ixchamlash, GCF va SAT testlari (Kitob 8–11 betlar)",
   color: "green",
-  bannerBg: "bg-gradient-to-r from-[#58cc02] to-[#23ac00]",
+  bannerBg: "bg-gradient-to-r from-[#2563eb] to-[#1e40af]",
   lessons: [
     {
       id: "1-1",
@@ -7544,7 +7544,7 @@ const unit5Data = {
   titleUz: "Ko‘phadlarni Qo‘shish va Ayirish",
   desc: "O‘xshash hadlarni jamlash, ko‘phadlarni standart shaklda qo‘shish, ayirish va tenglamalar (Kitob 35–38 betlar)",
   color: "green",
-  bannerBg: "bg-gradient-to-r from-[#58cc02] to-[#23ac00]",
+  bannerBg: "bg-gradient-to-r from-[#2563eb] to-[#1e40af]",
   lessons: [
     {
       id: "5-1",
@@ -8411,7 +8411,7 @@ function Button3D({
   type = 'button'
 }) {
   const variantStyles = {
-    green: 'bg-[#58cc02] shadow-[0_4px_0_#46a302] hover:bg-[#61e002] text-white',
+    green: 'bg-[#2563eb] shadow-[0_4px_0_#1d4ed8] hover:bg-[#3b82f6] text-white',
     blue: 'bg-[#1cb0f6] shadow-[0_4px_0_#1899d6] hover:bg-[#2bd0ff] text-white',
     white: 'bg-white border-2 border-gray-200 shadow-[0_4px_0_#e5e5e5] hover:bg-gray-50 text-gray-700',
     outline: 'bg-white border-2 border-gray-200 shadow-[0_4px_0_#e5e5e5] hover:bg-gray-50 text-gray-600',
@@ -8448,7 +8448,7 @@ function ProgressBar({ percent = 0 }) {
   return (
     <div className="flex-1 bg-gray-200 h-4 rounded-full overflow-hidden p-0.5 shadow-inner">
       <div
-        className="bg-[#58cc02] h-full rounded-full transition-all duration-300 relative shadow-sm"
+        className="bg-[#2563eb] h-full rounded-full transition-all duration-300 relative shadow-sm"
         style={{ width: `${Math.min(100, Math.max(4, percent))}%` }}
       >
         <div className="absolute top-1 left-2 right-2 h-1 bg-white/30 rounded-full"></div>
@@ -8537,7 +8537,7 @@ function TheoryModal({ lesson, onComplete, onClose }) {
               className="bg-white rounded-3xl border-2 border-[#e5e5e5] p-4 sm:p-5 space-y-2"
             >
               <h3 className="font-black text-gray-800 text-base flex items-start gap-2 leading-snug">
-                <span className="w-6 h-6 shrink-0 rounded-lg bg-[#58cc02] text-white text-xs font-black flex items-center justify-center mt-0.5">
+                <span className="w-6 h-6 shrink-0 rounded-lg bg-[#2563eb] text-white text-xs font-black flex items-center justify-center mt-0.5">
                   {i + 1}
                 </span>
                 <span>{s.heading}</span>
@@ -8549,7 +8549,7 @@ function TheoryModal({ lesson, onComplete, onClose }) {
                 <ul className="space-y-1.5 pt-1">
                   {s.bullets.map((b, j) => (
                     <li key={j} className="flex items-start gap-2 text-sm font-bold text-gray-700 leading-snug">
-                      <span className="text-[#58cc02] shrink-0">●</span>
+                      <span className="text-[#2563eb] shrink-0">●</span>
                       <span>{b}</span>
                     </li>
                   ))}
@@ -8696,7 +8696,7 @@ const AVATARS = ['🦊', '🦁', '🦉', '🐼', '🐨', '🐯', '🚀', '⭐'];
 const FEATURES = [
   { icon: '🗺️', title: '45 dars va xarita', text: 'Har dars 7 savol, tushuntirish va nazariya bilan.' },
   { icon: '🏫', title: 'Maktab rejimi', text: 'Kunlik baho, GPA va fan reytingi bir joyda.' },
-  { icon: '📈', title: 'Grafik va Desmos', text: 'Funksiya grafigini chizib, javobni tekshiring.' }
+  { icon: '📅', title: 'Chorak test', text: 'Unit 1–6 misollaridan 50 savollik aralash sinov.' }
 ];
 
 function AuthScreen({ onAuthenticated }) {
@@ -8795,17 +8795,17 @@ function AuthScreen({ onAuthenticated }) {
     'w-full px-4 py-3 rounded-2xl border-2 border-gray-200 bg-white font-bold text-sm text-gray-800 placeholder:text-gray-400 focus:border-[#1cb0f6] focus:ring-4 focus:ring-sky-100 outline-none transition';
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#eafcf1] via-white to-[#e8f6ff] flex items-center justify-center p-4 py-8">
+    <div className="min-h-screen bg-gradient-to-br from-[#eff6ff] via-white to-[#e8f6ff] flex items-center justify-center p-4 py-8">
       <div className="w-full max-w-5xl grid lg:grid-cols-[1.05fr_1fr] gap-6 lg:gap-10 items-center animate-fade-in">
         {/* Brend paneli */}
         <div className="hidden lg:block">
           <div className="inline-flex items-center gap-3 mb-5">
-            <div className="w-14 h-14 rounded-2xl bg-[#58cc02] flex items-center justify-center text-white font-black text-3xl shadow-[0_4px_0_#46a302]">
+            <div className="w-14 h-14 rounded-2xl bg-[#2563eb] flex items-center justify-center text-white font-black text-3xl shadow-[0_4px_0_#1d4ed8]">
               ∑
             </div>
             <div>
               <h1 className="text-3xl font-black tracking-tight text-gray-900 leading-none">DuoMath</h1>
-              <p className="text-[11px] font-black uppercase tracking-[0.18em] text-[#58cc02] mt-1">
+              <p className="text-[11px] font-black uppercase tracking-[0.18em] text-[#2563eb] mt-1">
                 O‘yin kabi o‘qish
               </p>
             </div>
@@ -8815,7 +8815,7 @@ function AuthScreen({ onAuthenticated }) {
             Matematikani <span className="text-[#1cb0f6]">kundalik</span> odatga aylantiring.
           </h2>
           <p className="mt-3 text-sm font-bold text-gray-500 max-w-md">
-            Darslar, testlar, grafika va maktab baholari — bitta ilovada. Har to‘g‘ri javob uchun XP va olmos oling.
+            Darslar, testlar, chorak imtihon va maktab baholari — bitta ilovada. Har to‘g‘ri javob uchun XP va olmos oling.
           </p>
 
           <div className="mt-7 space-y-3">
@@ -8837,7 +8837,7 @@ function AuthScreen({ onAuthenticated }) {
         {/* Kirish kartasi */}
         <div className="w-full max-w-md mx-auto bg-white rounded-[28px] border-2 border-gray-100 shadow-[0_24px_60px_-24px_rgba(15,23,42,0.28)] p-6 sm:p-7">
           <div className="flex flex-col items-center text-center mb-5 lg:hidden">
-            <div className="w-14 h-14 rounded-2xl bg-[#58cc02] flex items-center justify-center text-white font-black text-3xl shadow-[0_4px_0_#46a302] mb-3">
+            <div className="w-14 h-14 rounded-2xl bg-[#2563eb] flex items-center justify-center text-white font-black text-3xl shadow-[0_4px_0_#1d4ed8] mb-3">
               ∑
             </div>
             <h1 className="text-2xl font-black tracking-tight text-gray-900">DuoMath</h1>
@@ -8852,7 +8852,7 @@ function AuthScreen({ onAuthenticated }) {
           <span
             className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-black border mb-5 ${
               isCloud
-                ? 'bg-green-50 text-green-700 border-green-200'
+                ? 'bg-blue-50 text-blue-700 border-blue-200'
                 : 'bg-amber-50 text-amber-700 border-amber-200'
             }`}
           >
@@ -8877,7 +8877,7 @@ function AuthScreen({ onAuthenticated }) {
               disabled={submitting}
               onClick={() => switchMode('register')}
               className={`py-2.5 rounded-xl font-black text-sm transition disabled:opacity-60 ${
-                mode === 'register' ? 'bg-white text-[#58cc02] shadow-sm' : 'text-gray-500 hover:text-gray-700'
+                mode === 'register' ? 'bg-white text-[#2563eb] shadow-sm' : 'text-gray-500 hover:text-gray-700'
               }`}
             >
               Ro‘yxatdan o‘tish
@@ -8991,7 +8991,7 @@ function AuthScreen({ onAuthenticated }) {
                   className={`${inputClass} ${
                     confirmPassword && confirmPassword !== password
                       ? 'border-[#ff4b4b] bg-red-50/40'
-                      : 'focus:border-[#58cc02]'
+                      : 'focus:border-[#2563eb]'
                   }`}
                 />
               </div>
@@ -9071,7 +9071,7 @@ function MultipleChoiceExercise({
 
           if (answerStatus !== null) {
             if (opt.correct) {
-              cardStyle = "bg-[#d7ffb8] border-2 border-[#58cc02] shadow-[0_4px_0_#46a302] text-[#46a302]";
+              cardStyle = "bg-[#dbeafe] border-2 border-[#2563eb] shadow-[0_4px_0_#1d4ed8] text-[#1d4ed8]";
             } else if (isSelected && !opt.correct) {
               cardStyle = "bg-[#ffdfe0] border-2 border-[#ff4b4b] shadow-[0_4px_0_#ea2b2b] text-[#ea2b2b]";
             }
@@ -9113,7 +9113,7 @@ function FormulaBuilderExercise({
 }) {
   const slotColor =
     answerStatus === "correct"
-      ? "#58cc02"
+      ? "#2563eb"
       : answerStatus === "wrong"
       ? "#ff4b4b"
       : "#1cb0f6";
@@ -9127,7 +9127,7 @@ function FormulaBuilderExercise({
   return (
     <div className="space-y-6">
       <div>
-        <span className="text-xs uppercase tracking-widest font-black text-[#58cc02]">
+        <span className="text-xs uppercase tracking-widest font-black text-[#2563eb]">
           Formulani To‘ldiring
         </span>
         <h3 className="text-2xl font-black text-gray-800 mt-1">
@@ -9274,7 +9274,7 @@ function GlossaryMatchExercise({
             <p className="font-black">Mos kelmadi — Review ro‘yxatiga qo‘shildi!</p>
             <p className="text-xs text-gray-700 mt-0.5">
               To‘g‘ri tarjima: <span className="font-black text-gray-900">{mismatchHint.en}</span> ={" "}
-              <span className="font-black text-[#58cc02]">{mismatchHint.uz}</span>
+              <span className="font-black text-[#2563eb]">{mismatchHint.uz}</span>
             </p>
           </div>
         </div>
@@ -9325,7 +9325,7 @@ function WrongExplanationCard({ question, selectedOption, en = false }) {
   const correctOpt = isMC ? question.options?.find(o => o.correct) : null;
   const pickedOpt = isMC && selectedOption !== null ? question.options?.[selectedOption] : null;
   const completedFormula = isFB
-    ? `${question.formulaPrefix || ""}\\color{#15803d}{\\boxed{${question.formulaSlotCorrect || ""}}}${question.formulaSuffix || ""}`
+    ? `${question.formulaPrefix || ""}\\color{#1d4ed8}{\\boxed{${question.formulaSlotCorrect || ""}}}${question.formulaSuffix || ""}`
     : "";
 
   return (
@@ -9355,9 +9355,9 @@ function WrongExplanationCard({ question, selectedOption, en = false }) {
               </div>
             )}
             {correctOpt && (
-              <div className="p-2.5 bg-[#ecfdf3] border border-[#86efac] rounded-xl">
-                <span className="block text-[11px] font-black uppercase text-[#15803d]">{en ? 'Correct answer:' : 'To‘g‘ri javob:'}</span>
-                <div className="font-bold text-[#15803d] mt-0.5">
+              <div className="p-2.5 bg-[#eff6ff] border border-[#93c5fd] rounded-xl">
+                <span className="block text-[11px] font-black uppercase text-[#1d4ed8]">{en ? 'Correct answer:' : 'To‘g‘ri javob:'}</span>
+                <div className="font-bold text-[#1d4ed8] mt-0.5">
                   {correctOpt.isPlainText ? correctOpt.text : <SafeMath tex={correctOpt.text} />}
                 </div>
               </div>
@@ -9373,11 +9373,11 @@ function WrongExplanationCard({ question, selectedOption, en = false }) {
               {en ? 'You picked:' : 'Siz tanladingiz:'} <SafeMath tex={selectedOption} />
             </p>
           )}
-          <div className="p-3 bg-[#ecfdf3] border border-[#86efac] rounded-xl flex flex-col items-center">
-            <span className="text-[11px] font-black uppercase text-[#15803d] self-start mb-1">
+          <div className="p-3 bg-[#eff6ff] border border-[#93c5fd] rounded-xl flex flex-col items-center">
+            <span className="text-[11px] font-black uppercase text-[#1d4ed8] self-start mb-1">
               {en ? 'Complete formula:' : 'To‘liq to‘g‘ri formula:'}
             </span>
-            <SafeMath tex={completedFormula} inline={false} className="text-lg font-extrabold text-[#15803d]" />
+            <SafeMath tex={completedFormula} inline={false} className="text-lg font-extrabold text-[#1d4ed8]" />
           </div>
         </div>
       )}
@@ -9829,7 +9829,7 @@ function LessonModal({
           <div className="h-8 w-0.5 bg-gray-200" />
           <div>
             <span className="block text-[10px] font-black uppercase text-gray-400">Talab qilinadi</span>
-            <span className="text-2xl font-black text-[#58cc02]">
+            <span className="text-2xl font-black text-[#2563eb]">
               {examFailed.required} / {examFailed.total}
             </span>
           </div>
@@ -9859,7 +9859,7 @@ function LessonModal({
         <div className="w-24 h-24 rounded-full bg-[#ffc800] text-white text-5xl flex items-center justify-center mb-6 shadow-[0_6px_0_#e6a800]">
           {unlockedNewWorld ? "🔥" : "🏆"}
         </div>
-        <h2 className="text-3xl font-black text-[#58cc02] mb-2">
+        <h2 className="text-3xl font-black text-[#2563eb] mb-2">
           {unlockedNewWorld
             ? "Tabriklaymiz! Yangi Bo‘lim Ochildi!"
             : isReviewMode
@@ -9893,9 +9893,9 @@ function LessonModal({
             <span className="text-[11px] uppercase font-black text-[#1cb0f6]">{enTest ? 'Gems' : 'Olmos'}</span>
             <p className="text-xl sm:text-2xl font-black text-[#1cb0f6]">+{gemsEarned} 💎</p>
           </div>
-          <div className="bg-green-50 border-2 border-green-200 p-3.5 rounded-2xl">
-            <span className="text-[11px] uppercase font-black text-green-500">{enTest ? 'Accuracy' : 'Aniqlik'}</span>
-            <p className="text-xl sm:text-2xl font-black text-green-600">{accuracy}%</p>
+          <div className="bg-blue-50 border-2 border-blue-200 p-3.5 rounded-2xl">
+            <span className="text-[11px] uppercase font-black text-blue-500">{enTest ? 'Accuracy' : 'Aniqlik'}</span>
+            <p className="text-xl sm:text-2xl font-black text-blue-600">{accuracy}%</p>
           </div>
         </div>
 
@@ -9904,7 +9904,7 @@ function LessonModal({
           <div
             className={`w-full max-w-md mb-6 p-4 rounded-2xl border-2 text-left space-y-1.5 ${
               raceOutcome.overtaken?.length > 0
-                ? 'bg-[#f0fdf4] border-[#86efac]'
+                ? 'bg-[#eff6ff] border-[#93c5fd]'
                 : 'bg-[#eef9ff] border-[#84d8ff]'
             }`}
           >
@@ -9918,13 +9918,13 @@ function LessonModal({
             </div>
 
             {raceOutcome.overtaken && raceOutcome.overtaken.length > 0 ? (
-              <p className="text-sm font-black text-[#15803d]">
+              <p className="text-sm font-black text-[#1d4ed8]">
                 🚀 Qoyil! Siz {raceOutcome.overtaken.slice(0, 2).map(u => `${u.avatar} ${u.name}`).join(', ')}
                 {raceOutcome.overtaken.length > 2 ? ` va yana ${raceOutcome.overtaken.length - 2} kishi` : ''}dan o‘zib ketib,{' '}
                 {raceOutcome.newRank}-o‘ringa ko‘tarildingiz!
               </p>
             ) : raceOutcome.newRank === 1 ? (
-              <p className="text-sm font-black text-[#15803d]">
+              <p className="text-sm font-black text-[#1d4ed8]">
                 👑 Siz 1-o‘rindasiz!
                 {raceOutcome.secondPlace
                   ? ` ${raceOutcome.secondPlace.avatar} ${raceOutcome.secondPlace.name} dan +${raceOutcome.secondPlace.xpLead} XP oldindasiz!`
@@ -10116,7 +10116,7 @@ function LessonModal({
       <div
         className={`border-t-2 py-4 px-6 transition-colors duration-200 ${
           answerStatus === "correct"
-            ? "bg-[#d7ffb8] border-[#b8f28b]"
+            ? "bg-[#dbeafe] border-[#93c5fd]"
             : answerStatus === "wrong"
             ? "bg-[#ffdfe0] border-[#ffb8b8]"
             : "bg-white border-gray-200"
@@ -10126,11 +10126,11 @@ function LessonModal({
           <div className="flex-1 min-w-0">
             {answerStatus === "correct" && (
               <div className="flex items-center gap-3">
-                <span className="w-10 h-10 rounded-full bg-white text-[#58cc02] flex items-center justify-center text-2xl font-black shadow-sm shrink-0">
+                <span className="w-10 h-10 rounded-full bg-white text-[#2563eb] flex items-center justify-center text-2xl font-black shadow-sm shrink-0">
                   ✓
                 </span>
                 <div>
-                  <p className="font-black text-xl text-[#58cc02]">
+                  <p className="font-black text-xl text-[#2563eb]">
                     {enTest ? 'Correct!' : 'Ajoyib! To‘g‘ri javob!'}
                   </p>
                   {currentQ?.explanation && (
@@ -10241,7 +10241,7 @@ function VideoTutorialView({
         className={`rounded-3xl p-5 sm:p-6 text-white shadow-md ${
           isDesmos
             ? 'bg-gradient-to-r from-[#1cb0f6] to-[#0284c7]'
-            : 'bg-gradient-to-r from-[#58cc02] to-[#16a34a]'
+            : 'bg-gradient-to-r from-[#2563eb] to-[#2563eb]'
         }`}
       >
         <div className="flex flex-wrap items-center justify-between gap-4">
@@ -10282,13 +10282,13 @@ function VideoTutorialView({
                     className={`px-2.5 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider ${
                       isDesmos
                         ? 'bg-[#ddf4ff] text-[#1899d6]'
-                        : 'bg-[#d7ffb8] text-[#46a302]'
+                        : 'bg-[#dbeafe] text-[#1d4ed8]'
                     }`}
                   >
                     {item.badge}
                   </span>
                   {isDone && (
-                    <span className="px-2.5 py-0.5 rounded-full bg-green-100 text-green-700 text-[11px] font-black">
+                    <span className="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 text-[11px] font-black">
                       ✅ Test topshirilgan
                     </span>
                   )}
@@ -10389,7 +10389,7 @@ function VideoTutorialView({
                     onClick={() => toggleWatched(item.id)}
                     className={`px-4 py-3 rounded-2xl border-2 font-black text-xs sm:text-sm transition flex items-center justify-center gap-2 ${
                       isWatched
-                        ? 'bg-[#ecfdf3] border-[#58cc02] text-[#15803d]'
+                        ? 'bg-[#eff6ff] border-[#2563eb] text-[#1d4ed8]'
                         : 'bg-white border-gray-300 text-gray-700 hover:bg-gray-50'
                     }`}
                   >
@@ -10527,7 +10527,7 @@ function TrophiesView({ profile, onChangeAvatar }) {
             </div>
             <div className="w-full sm:w-52 bg-gray-200 h-3.5 rounded-full overflow-hidden shrink-0">
               <div
-                className="bg-gradient-to-r from-[#58cc02] to-[#1cb0f6] h-full rounded-full transition-all duration-300"
+                className="bg-gradient-to-r from-[#2563eb] to-[#1cb0f6] h-full rounded-full transition-all duration-300"
                 style={{ width: `${progressPct}%` }}
               />
             </div>
@@ -10545,7 +10545,7 @@ function TrophiesView({ profile, onChangeAvatar }) {
           <h3 className="text-xs font-black uppercase tracking-wider text-gray-500">
             🎭 Profil Avataringiz (Bepul almashtiring)
           </h3>
-          {avatarMsg && <span className="text-xs font-black text-[#58cc02]">{avatarMsg}</span>}
+          {avatarMsg && <span className="text-xs font-black text-[#2563eb]">{avatarMsg}</span>}
         </div>
         <div className="flex flex-wrap gap-2">
           {DEFAULT_AVATARS.map(av => {
@@ -10558,7 +10558,7 @@ function TrophiesView({ profile, onChangeAvatar }) {
                 onClick={() => handleAvatarPick(av)}
                 className={`w-11 h-11 rounded-2xl text-2xl border-2 transition flex items-center justify-center ${
                   isActive
-                    ? 'border-[#58cc02] bg-[#f0fdf4] scale-105 shadow-xs'
+                    ? 'border-[#2563eb] bg-[#eff6ff] scale-105 shadow-xs'
                     : 'border-gray-200 hover:bg-gray-50'
                 }`}
               >
@@ -10600,7 +10600,7 @@ function TrophiesView({ profile, onChangeAvatar }) {
               key={trophy.id}
               className={`rounded-3xl border-2 p-4 flex flex-col justify-between gap-3 transition shadow-sm bg-gradient-to-b ${
                 isCurrent
-                  ? `${tier.glow} border-[#58cc02] ring-2 ring-[#b8f28b]`
+                  ? `${tier.glow} border-[#2563eb] ring-2 ring-[#93c5fd]`
                   : isUnlocked
                   ? `${tier.glow} ${tier.cardAccent}`
                   : 'from-white to-gray-50/80 border-gray-200'
@@ -10612,11 +10612,11 @@ function TrophiesView({ profile, onChangeAvatar }) {
                     {trophy.rankIndex}-pog‘ona • {tier.label}
                   </span>
                   {isCurrent ? (
-                    <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-[#58cc02] text-white">
+                    <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-[#2563eb] text-white">
                       👑 Joriy daraja
                     </span>
                   ) : isUnlocked ? (
-                    <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-green-600 text-white">
+                    <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-blue-600 text-white">
                       ✓ Ochilgan
                     </span>
                   ) : (
@@ -10648,7 +10648,7 @@ function TrophiesView({ profile, onChangeAvatar }) {
 
               <div className="space-y-1.5 pt-1">
                 <div className="flex items-center justify-between text-xs font-black">
-                  <span className={isUnlocked ? 'text-[#15803d]' : 'text-[#1cb0f6]'}>
+                  <span className={isUnlocked ? 'text-[#1d4ed8]' : 'text-[#1cb0f6]'}>
                     💎 {trophy.requiredGems.toLocaleString()} olmosda ochiladi
                   </span>
                   <span className="text-gray-400">{pct}%</span>
@@ -10656,7 +10656,7 @@ function TrophiesView({ profile, onChangeAvatar }) {
                 <div className="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
                   <div
                     className={`h-full rounded-full transition-all ${
-                      isUnlocked ? 'bg-[#58cc02]' : 'bg-[#1cb0f6]'
+                      isUnlocked ? 'bg-[#2563eb]' : 'bg-[#1cb0f6]'
                     }`}
                     style={{ width: `${Math.max(4, pct)}%` }}
                   />
@@ -10783,7 +10783,7 @@ const GRADES = [2, 3, 4, 5];
 
 function gpaTone(gpa) {
   if (!gpa) return 'text-gray-300';
-  if (gpa >= 4.5) return 'text-[#46a302]';
+  if (gpa >= 4.5) return 'text-[#1d4ed8]';
   if (gpa >= 3.5) return 'text-[#1899d6]';
   if (gpa >= 2.5) return 'text-amber-600';
   return 'text-[#cc2929]';
@@ -10975,7 +10975,7 @@ function SchoolView({ profile, onOpenTopic, onStartLesson }) {
             </span>
           )}
           {strongest && weakest && strongest.id !== weakest.id && (
-            <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-green-100 text-[#15803d] border border-green-300">
+            <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-blue-100 text-[#1d4ed8] border border-blue-300">
               💪 Kuchli: {strongest.name}
             </span>
           )}
@@ -10998,7 +10998,7 @@ function SchoolView({ profile, onOpenTopic, onStartLesson }) {
                 </div>
                 <div className="h-2.5 w-full bg-gray-100 rounded-full overflow-hidden">
                   <div
-                    className={`h-full rounded-full ${row.avg >= 4.5 ? 'bg-[#58cc02]' : row.avg >= 3.5 ? 'bg-[#1cb0f6]' : row.avg >= 2.5 ? 'bg-amber-400' : 'bg-[#ff4b4b]'}`}
+                    className={`h-full rounded-full ${row.avg >= 4.5 ? 'bg-[#2563eb]' : row.avg >= 3.5 ? 'bg-[#1cb0f6]' : row.avg >= 2.5 ? 'bg-amber-400' : 'bg-[#ff4b4b]'}`}
                     style={{ width: `${Math.max(4, (row.avg / 5) * 100)}%` }}
                   />
                 </div>
@@ -11040,7 +11040,7 @@ function SchoolView({ profile, onOpenTopic, onStartLesson }) {
             <button
               type="button"
               onClick={submitHomework}
-              className="px-3 py-2 rounded-xl font-black text-white bg-[#58cc02] shadow-[0_4px_0_#46a302] active:translate-y-1 active:shadow-none"
+              className="px-3 py-2 rounded-xl font-black text-white bg-[#2563eb] shadow-[0_4px_0_#1d4ed8] active:translate-y-1 active:shadow-none"
             >
               ➕
             </button>
@@ -11080,7 +11080,7 @@ function SchoolView({ profile, onOpenTopic, onStartLesson }) {
                 <button
                   type="button"
                   onClick={() => openTest(h.subjectId)}
-                  className="px-3 py-1.5 rounded-xl font-black text-[11px] text-white bg-[#58cc02] shadow-[0_3px_0_#46a302] active:translate-y-1 active:shadow-none"
+                  className="px-3 py-1.5 rounded-xl font-black text-[11px] text-white bg-[#2563eb] shadow-[0_3px_0_#1d4ed8] active:translate-y-1 active:shadow-none"
                 >
                   📝 Test
                 </button>
@@ -11138,7 +11138,7 @@ function SchoolView({ profile, onOpenTopic, onStartLesson }) {
           <button
             type="button"
             onClick={submitSubject}
-            className="px-3 py-2 rounded-xl font-black text-white bg-[#58cc02] shadow-[0_4px_0_#46a302] active:translate-y-1 active:shadow-none"
+            className="px-3 py-2 rounded-xl font-black text-white bg-[#2563eb] shadow-[0_4px_0_#1d4ed8] active:translate-y-1 active:shadow-none"
           >
             ➕
           </button>
@@ -11283,7 +11283,7 @@ function SettingsView({
         <button
           type="button"
           onClick={onOpenSchool}
-          className="px-4 py-2.5 rounded-xl font-black text-[11px] uppercase tracking-wider text-white bg-[#58cc02] shadow-[0_4px_0_#46a302] active:translate-y-1 active:shadow-none"
+          className="px-4 py-2.5 rounded-xl font-black text-[11px] uppercase tracking-wider text-white bg-[#2563eb] shadow-[0_4px_0_#1d4ed8] active:translate-y-1 active:shadow-none"
         >
           🏫 Maktab rejimini ochish
         </button>
@@ -11312,7 +11312,7 @@ function SettingsView({
                   onClick={() => onUpdateProfile({ avatar: emoji })}
                   className={`w-10 h-10 rounded-xl text-xl border-2 transition ${
                     profile?.avatar === emoji
-                      ? 'border-[#58cc02] bg-[#f0fdf4]'
+                      ? 'border-[#2563eb] bg-[#eff6ff]'
                       : 'border-gray-200 bg-white hover:border-gray-300'
                   }`}
                 >
@@ -11344,9 +11344,9 @@ function SettingsView({
 
 const UNIT_NODE_THEMES = {
   green: {
-    active: "bg-[#58cc02] shadow-[0_6px_0_#46a302] hover:bg-[#61e002] text-white",
-    completed: "bg-[#58cc02] shadow-[0_6px_0_#46a302] hover:bg-[#61e002] text-white ring-4 ring-[#d7ffb8]",
-    badgeText: "text-[#58cc02]"
+    active: "bg-[#2563eb] shadow-[0_6px_0_#1d4ed8] hover:bg-[#3b82f6] text-white",
+    completed: "bg-[#2563eb] shadow-[0_6px_0_#1d4ed8] hover:bg-[#3b82f6] text-white ring-4 ring-[#dbeafe]",
+    badgeText: "text-[#2563eb]"
   },
   blue: {
     active: "bg-[#1cb0f6] shadow-[0_6px_0_#1899d6] hover:bg-[#2bd0ff] text-white",
@@ -11526,15 +11526,15 @@ function LearningPathView({
             onClick={() => onSelectWorld(1)}
             className={`text-left p-4 rounded-2xl border-2 transition shadow-sm ${
               activeWorld === 1
-                ? 'bg-[#f0fdf4] border-[#58cc02] ring-2 ring-[#bbf7d0]'
+                ? 'bg-[#eff6ff] border-[#2563eb] ring-2 ring-[#bfdbfe]'
                 : 'bg-white border-gray-200 hover:border-gray-300'
             }`}
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full bg-[#58cc02] text-white">
+              <span className="text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full bg-[#2563eb] text-white">
                 {WORLD1_INFO.badge}
               </span>
-              <span className="text-xs font-black text-[#15803d]">
+              <span className="text-xs font-black text-[#1d4ed8]">
                 {world1Stats.doneCount} / {world1Stats.totalCount}
               </span>
             </div>
@@ -11585,22 +11585,22 @@ function LearningPathView({
             className={`text-left p-4 rounded-2xl border-2 transition shadow-sm ${
               activeWorld === 3
                 ? activeWeeklyWindow.isOpen
-                  ? 'bg-gradient-to-br from-emerald-50 to-amber-50 border-emerald-500 ring-2 ring-emerald-200'
-                  : 'bg-gradient-to-br from-amber-50 to-orange-50 border-orange-400 ring-2 ring-orange-200'
+                  ? 'bg-gradient-to-br from-blue-50 to-sky-50 border-[#2563eb] ring-2 ring-blue-200'
+                  : 'bg-gradient-to-br from-[#eff6ff] to-[#e0f2fe] border-[#60a5fa] ring-2 ring-blue-100'
                 : activeWeeklyWindow.isOpen
-                ? 'bg-emerald-50/40 border-emerald-300 hover:border-emerald-500'
-                : 'bg-white border-orange-200 hover:border-orange-400'
+                ? 'bg-blue-50/40 border-blue-300 hover:border-blue-500'
+                : 'bg-white border-[#bfdbfe] hover:border-[#60a5fa]'
             }`}
           >
             <div className="flex items-center justify-between gap-2">
               <span className={`text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full text-white ${
                 activeWeeklyWindow.isOpen
-                  ? 'bg-[#58cc02]'
-                  : 'bg-gradient-to-r from-amber-500 to-red-500'
+                  ? 'bg-[#2563eb]'
+                  : 'bg-gradient-to-r from-[#1cb0f6] to-[#2563eb]'
               }`}>
                 {PRO30_INFO.badge}
               </span>
-              <span className={`text-[11px] font-black ${activeWeeklyWindow.isOpen ? 'text-[#15803d]' : 'text-orange-600'}`}>
+              <span className={`text-[11px] font-black ${activeWeeklyWindow.isOpen ? 'text-[#1d4ed8]' : 'text-[#1d4ed8]'}`}>
                 {activeWeeklyWindow.isOpen
                   ? `🟢 OCHIQ • ${activeWeeklyWindow.closesInText}`
                   : `⏳ ${activeWeeklyWindow.opensInText}`}
@@ -11657,9 +11657,9 @@ function LearningPathView({
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {/* Path A: Complete all 45 lessons + Final Gate Exam */}
-            <div className="bg-white rounded-2xl border-2 border-[#86efac] p-5 flex flex-col justify-between space-y-4">
+            <div className="bg-white rounded-2xl border-2 border-[#93c5fd] p-5 flex flex-col justify-between space-y-4">
               <div>
-                <span className="text-[11px] font-black uppercase text-[#15803d] tracking-wider">
+                <span className="text-[11px] font-black uppercase text-[#1d4ed8] tracking-wider">
                   1-yo‘l • Bosqichma-bosqich
                 </span>
                 <h3 className="font-black text-lg text-gray-800 mt-1">
@@ -11675,7 +11675,7 @@ function LearningPathView({
                   </div>
                   <div className="w-full h-2.5 bg-gray-100 rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-[#58cc02] rounded-full transition-all"
+                      className="h-full bg-[#2563eb] rounded-full transition-all"
                       style={{
                         width: `${Math.min(100, Math.round((world1Stats.doneCount / Math.max(1, world1Stats.totalCount)) * 100))}%`
                       }}
@@ -11688,7 +11688,7 @@ function LearningPathView({
                 <button
                   type="button"
                   onClick={onStartGateExam}
-                  className="w-full py-3 px-4 rounded-2xl bg-[#58cc02] hover:bg-[#61e002] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-[0_4px_0_#46a302] active:translate-y-1 active:shadow-none transition"
+                  className="w-full py-3 px-4 rounded-2xl bg-[#2563eb] hover:bg-[#3b82f6] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-[0_4px_0_#1d4ed8] active:translate-y-1 active:shadow-none transition"
                 >
                   🏆 Yakuniy Sinovni Topshirish (8/10)
                 </button>
@@ -11696,7 +11696,7 @@ function LearningPathView({
                 <button
                   type="button"
                   onClick={() => onSelectWorld(1)}
-                  className="w-full py-3 px-4 rounded-2xl bg-green-50 hover:bg-green-100 text-[#15803d] border-2 border-[#86efac] font-black text-xs sm:text-sm transition"
+                  className="w-full py-3 px-4 rounded-2xl bg-blue-50 hover:bg-blue-100 text-[#1d4ed8] border-2 border-[#93c5fd] font-black text-xs sm:text-sm transition"
                 >
                   🗺️ {WORLD1_INFO.title} ga qaytish ({world1Stats.remainingCount} dars qoldi)
                 </button>
@@ -11760,13 +11760,13 @@ function LearningPathView({
 
       {/* Weekly Pro Exam Locked Countdown Portal (when 1-week timer hasn't entered the 5-hour Sunday window) */}
       {isPro30View && !activeWeeklyWindow.isOpen && (
-        <div className="bg-gradient-to-br from-amber-50 via-white to-red-50 border-2 border-orange-300 rounded-3xl p-6 sm:p-8 shadow-md space-y-6">
+        <div className="bg-gradient-to-br from-[#eff6ff] via-white to-[#e0f2fe] border-2 border-[#93c5fd] rounded-3xl p-6 sm:p-8 shadow-md space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-            <div className="w-16 h-16 rounded-2xl bg-orange-100 border-2 border-orange-300 flex items-center justify-center text-4xl shrink-0">
+            <div className="w-16 h-16 rounded-2xl bg-[#dbeafe] border-2 border-[#93c5fd] flex items-center justify-center text-4xl shrink-0">
               ⏳
             </div>
             <div>
-              <span className="inline-block text-[10px] font-black uppercase tracking-widest bg-gradient-to-r from-amber-500 to-red-500 text-white px-2.5 py-0.5 rounded-full mb-1">
+              <span className="inline-block text-[10px] font-black uppercase tracking-widest bg-gradient-to-r from-[#2563eb] to-[#1d4ed8] text-white px-2.5 py-0.5 rounded-full mb-1">
                 1 Haftalik Sikl • 5 Soatlik Katta Imtihon
               </span>
               <h2 className="text-2xl sm:text-3xl font-black text-gray-800">
@@ -11778,12 +11778,12 @@ function LearningPathView({
             </div>
           </div>
 
-          <div className="bg-white rounded-2xl border-2 border-orange-200 p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="bg-white rounded-2xl border-2 border-[#bfdbfe] p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div>
               <span className="text-[11px] font-black uppercase tracking-wider text-gray-400 block">
                 Imtihon ochilishiga qoldi:
               </span>
-              <span className="text-2xl sm:text-3xl font-black text-orange-600">
+              <span className="text-2xl sm:text-3xl font-black text-[#2563eb]">
                 ⏳ {activeWeeklyWindow.opensInText}
               </span>
             </div>
@@ -11811,7 +11811,7 @@ function LearningPathView({
             <button
               type="button"
               onClick={() => onSelectWorld(1)}
-              className="px-6 py-3 rounded-2xl bg-[#58cc02] hover:bg-[#61e002] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-[0_4px_0_#46a302] active:translate-y-1 active:shadow-none transition"
+              className="px-6 py-3 rounded-2xl bg-[#2563eb] hover:bg-[#3b82f6] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-[0_4px_0_#1d4ed8] active:translate-y-1 active:shadow-none transition"
             >
               🌱 Ungacha Algebra Asoslarida Tayyorlanish
             </button>
@@ -11821,8 +11821,8 @@ function LearningPathView({
 
       {/* Pro 30 Loading / Error State (only when the 5-hour window is open) */}
       {isPro30View && activeWeeklyWindow.isOpen && pro30Loading && (
-        <div className="bg-white border-2 border-orange-200 rounded-3xl p-10 text-center space-y-3 shadow-sm">
-          <div className="w-12 h-12 mx-auto rounded-2xl bg-orange-500 text-white font-black text-2xl flex items-center justify-center animate-bounce">
+        <div className="bg-white border-2 border-[#bfdbfe] rounded-3xl p-10 text-center space-y-3 shadow-sm">
+          <div className="w-12 h-12 mx-auto rounded-2xl bg-[#2563eb] text-white font-black text-2xl flex items-center justify-center animate-bounce">
             🏆
           </div>
           <p className="font-black text-lg text-gray-800">{PRO30_INFO.title} yuklanmoqda...</p>
@@ -11852,14 +11852,14 @@ function LearningPathView({
         <>
           <div className={`border-2 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 ${
             isPro30View
-              ? 'bg-emerald-50 border-emerald-300'
+              ? 'bg-blue-50 border-blue-300'
               : 'bg-gray-50 border-gray-200'
           }`}>
             <div className="flex items-center gap-3">
               <span className="text-2xl">{isPro30View ? '🟢' : isWorld2View ? '🔥' : '🧭'}</span>
               <div>
                 <p className={`text-xs font-black uppercase tracking-wider ${
-                  isPro30View ? 'text-[#15803d]' : 'text-gray-500'
+                  isPro30View ? 'text-[#1d4ed8]' : 'text-gray-500'
                 }`}>
                   {isPro30View
                     ? `IMTIHON OCHIQ! Yopilishiga: ${activeWeeklyWindow.closesInText} qoldi`
@@ -12042,7 +12042,7 @@ function LearningPathView({
                       <button
                         type="button"
                         onClick={onStartGateExam}
-                        className="px-5 py-3 rounded-2xl bg-[#58cc02] hover:bg-[#61e002] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-[0_4px_0_#46a302] active:translate-y-1 active:shadow-none transition"
+                        className="px-5 py-3 rounded-2xl bg-[#2563eb] hover:bg-[#3b82f6] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-[0_4px_0_#1d4ed8] active:translate-y-1 active:shadow-none transition"
                       >
                         🏆 Yakuniy Sinov (8/10)
                       </button>
@@ -12121,7 +12121,7 @@ function GlossaryView({ units = [], onStartQuiz, heading = "Matematik Lug‘at" 
       </div>
 
       {onStartQuiz && (
-        <div className="p-5 rounded-2xl bg-gradient-to-r from-[#ddf4ff] to-[#f0fdf4] border-2 border-[#84d8ff] flex flex-col sm:flex-row sm:items-center gap-4 sm:justify-between">
+        <div className="p-5 rounded-2xl bg-gradient-to-r from-[#ddf4ff] to-[#eff6ff] border-2 border-[#84d8ff] flex flex-col sm:flex-row sm:items-center gap-4 sm:justify-between">
           <div>
             <h3 className="font-black text-lg text-gray-800">Lug‘at testi</h3>
             <p className="text-xs sm:text-sm font-bold text-gray-500 mt-0.5">
@@ -12138,7 +12138,7 @@ function GlossaryView({ units = [], onStartQuiz, heading = "Matematik Lug‘at" 
             type="button"
             onClick={() => onStartQuiz(selectedUnits)}
             disabled={selectedItems.length < 4}
-            className="shrink-0 px-5 py-3 rounded-2xl bg-[#58cc02] hover:bg-[#61e002] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-[0_4px_0_#46a302] active:translate-y-1 active:shadow-none transition disabled:opacity-50 disabled:cursor-not-allowed"
+            className="shrink-0 px-5 py-3 rounded-2xl bg-[#2563eb] hover:bg-[#3b82f6] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-[0_4px_0_#1d4ed8] active:translate-y-1 active:shadow-none transition disabled:opacity-50 disabled:cursor-not-allowed"
           >
             📝 Testni boshlash
           </button>
@@ -12260,7 +12260,7 @@ function LeaderboardView({
               onClick={() => setShowRivalConfig(prev => !prev)}
               className={`px-4 py-1.5 rounded-xl border-2 text-xs font-black shadow-sm transition ${
                 rivalsEnabled
-                  ? 'bg-emerald-50 border-emerald-300 text-emerald-700 hover:bg-emerald-100'
+                  ? 'bg-blue-50 border-blue-300 text-blue-700 hover:bg-blue-100'
                   : 'bg-gray-50 border-gray-200 text-gray-500 hover:bg-gray-100'
               }`}
             >
@@ -12272,7 +12272,7 @@ function LeaderboardView({
 
       {/* Collapsible AI Rivals Settings Panel */}
       {showRivalConfig && onChangeRivalSettings && (
-        <div className="bg-white rounded-3xl border-2 border-emerald-200 p-4 sm:p-5 space-y-3 shadow-sm animate-fade-in">
+        <div className="bg-white rounded-3xl border-2 border-blue-200 p-4 sm:p-5 space-y-3 shadow-sm animate-fade-in">
           <div className="flex items-center justify-between gap-3 flex-wrap">
             <div>
               <h3 className="font-black text-sm sm:text-base text-gray-800 flex items-center gap-2">
@@ -12293,7 +12293,7 @@ function LeaderboardView({
               }
               className={`px-3.5 py-2 rounded-xl font-black text-xs transition border-2 ${
                 rivalsEnabled
-                  ? 'bg-[#58cc02] text-white border-[#46a302]'
+                  ? 'bg-[#2563eb] text-white border-[#1d4ed8]'
                   : 'bg-gray-100 text-gray-600 border-gray-300'
               }`}
             >
@@ -12366,7 +12366,7 @@ function LeaderboardView({
           onClick={() => setLeagueTab('alltime')}
           className={`py-2.5 px-2 rounded-xl font-black text-xs sm:text-sm transition ${
             leagueTab === 'alltime'
-              ? 'bg-white text-[#58cc02] shadow-sm'
+              ? 'bg-white text-[#2563eb] shadow-sm'
               : 'text-gray-500 hover:text-gray-800'
           }`}
         >
@@ -12429,7 +12429,7 @@ function LeaderboardView({
         <div
           className={`rounded-3xl border-2 p-4 sm:p-5 shadow-sm space-y-2.5 ${
             raceInsight.myRank === 1
-              ? 'bg-gradient-to-r from-[#f0fdf4] via-white to-[#ecfdf5] border-[#86efac]'
+              ? 'bg-gradient-to-r from-[#eff6ff] via-white to-[#eff6ff] border-[#93c5fd]'
               : 'bg-gradient-to-r from-[#eef9ff] via-white to-[#fffbeb] border-[#84d8ff]'
           }`}
         >
@@ -12450,7 +12450,7 @@ function LeaderboardView({
                     <span className="font-black text-[#1cb0f6]">{raceInsight.xpToOvertake} XP</span> kerak (~{Math.max(1, Math.ceil(raceInsight.xpToOvertake / 15))} ta dars)!
                   </p>
                 ) : raceInsight.belowEntry ? (
-                  <p className="text-xs sm:text-sm font-bold text-[#15803d]">
+                  <p className="text-xs sm:text-sm font-bold text-[#1d4ed8]">
                     🔥 Peshqadamlik sizda! Eng yaqin raqib{' '}
                     <span className="font-black">{raceInsight.belowEntry.avatar} {raceInsight.belowEntry.name}</span> dan{' '}
                     <span className="font-black">+{raceInsight.xpLeadOverBelow} XP</span> oldindasiz!
@@ -12474,7 +12474,7 @@ function LeaderboardView({
             <div className="space-y-1">
               <div className="w-full bg-gray-200 h-2.5 rounded-full overflow-hidden">
                 <div
-                  className="bg-gradient-to-r from-[#1cb0f6] to-[#58cc02] h-full rounded-full transition-all duration-500"
+                  className="bg-gradient-to-r from-[#1cb0f6] to-[#2563eb] h-full rounded-full transition-all duration-500"
                   style={{
                     width: `${Math.min(
                       96,
@@ -12538,7 +12538,7 @@ function LeaderboardView({
                       <span
                         className={`text-[10px] font-black px-2 py-0.5 rounded-full ${
                           user.isActiveNow
-                            ? 'bg-emerald-100 text-emerald-700'
+                            ? 'bg-blue-100 text-blue-700'
                             : 'bg-gray-100 text-gray-500'
                         }`}
                         title={user.title || "Sun'iy raqib"}
@@ -12569,7 +12569,7 @@ function LeaderboardView({
 
                 <div className="text-right shrink-0">
                   <span className={`font-black whitespace-nowrap block ${
-                    leagueTab === 'monthly' ? 'text-amber-600' : leagueTab === 'alltime' ? 'text-[#58cc02]' : 'text-[#1cb0f6]'
+                    leagueTab === 'monthly' ? 'text-amber-600' : leagueTab === 'alltime' ? 'text-[#2563eb]' : 'text-[#1cb0f6]'
                   }`}>
                     {displayedXp} XP
                   </span>
@@ -12673,11 +12673,11 @@ function ReviewView({
           </div>
         </div>
       ) : (
-        <div className="p-8 rounded-3xl bg-[#f0fdf4] border-2 border-[#86efac] text-center space-y-4 shadow-sm">
-          <div className="w-16 h-16 mx-auto rounded-full bg-[#58cc02] text-white text-3xl flex items-center justify-center shadow-[0_4px_0_#46a302]">
+        <div className="p-8 rounded-3xl bg-[#eff6ff] border-2 border-[#93c5fd] text-center space-y-4 shadow-sm">
+          <div className="w-16 h-16 mx-auto rounded-full bg-[#2563eb] text-white text-3xl flex items-center justify-center shadow-[0_4px_0_#1d4ed8]">
             ✓
           </div>
-          <h2 className="text-2xl sm:text-3xl font-black text-[#15803d]">
+          <h2 className="text-2xl sm:text-3xl font-black text-[#1d4ed8]">
             Review Toza! (0 ta xato)
           </h2>
           <p className="text-sm font-bold text-gray-600 max-w-md mx-auto">
@@ -12687,7 +12687,7 @@ function ReviewView({
             <button
               type="button"
               onClick={onGoToLearn}
-              className="px-6 py-3 rounded-2xl bg-[#58cc02] hover:bg-[#61e002] text-white font-black text-sm uppercase tracking-wider shadow-[0_4px_0_#46a302] active:translate-y-1 active:shadow-none transition"
+              className="px-6 py-3 rounded-2xl bg-[#2563eb] hover:bg-[#3b82f6] text-white font-black text-sm uppercase tracking-wider shadow-[0_4px_0_#1d4ed8] active:translate-y-1 active:shadow-none transition"
             >
               🗺️ O‘quv Xaritasiga Qaytish
             </button>
@@ -12753,7 +12753,7 @@ function ReviewView({
                     {item.missedPair ? (
                       <p className="font-bold text-gray-800">
                         To‘g‘ri tarjima: <span className="font-black">{item.missedPair.en}</span> —{" "}
-                        <span className="font-black text-[#15803d]">{item.missedPair.uz}</span>
+                        <span className="font-black text-[#1d4ed8]">{item.missedPair.uz}</span>
                       </p>
                     ) : qObj ? (
                       <>
@@ -12763,13 +12763,13 @@ function ReviewView({
                           </div>
                         )}
                         {qObj.options && (
-                          <p className="font-bold text-[#15803d]">
+                          <p className="font-bold text-[#1d4ed8]">
                             To‘g‘ri javob:{" "}
                             <SafeMath tex={(qObj.options.find(o => o.correct) || {}).text || ""} />
                           </p>
                         )}
                         {qObj.formulaSlotCorrect && (
-                          <p className="font-bold text-[#15803d]">
+                          <p className="font-bold text-[#1d4ed8]">
                             To‘g‘ri formula:{" "}
                             <SafeMath
                               tex={`${qObj.formulaPrefix || ""}${qObj.formulaSlotCorrect}${qObj.formulaSuffix || ""}`}
@@ -12804,7 +12804,7 @@ function TestStartButton({ onClick, disabled = false, tone = 'green', children }
     ? 'bg-gray-200 text-gray-500 cursor-not-allowed'
     : tone === 'blue'
     ? 'bg-[#1cb0f6] hover:bg-[#2bd0ff] shadow-[0_4px_0_#1899d6] text-white active:translate-y-1 active:shadow-none'
-    : 'bg-[#58cc02] hover:bg-[#61e002] shadow-[0_4px_0_#46a302] text-white active:translate-y-1 active:shadow-none';
+    : 'bg-[#2563eb] hover:bg-[#3b82f6] shadow-[0_4px_0_#1d4ed8] text-white active:translate-y-1 active:shadow-none';
   return (
     <button
       type="button"
@@ -12821,10 +12821,10 @@ function TestStartCard({ title, subtitle, note, badge, badgeTone = 'sky', onStar
   const badgeColor = badgeTone === 'amber'
     ? 'bg-amber-100 text-amber-700 border border-amber-300'
     : badgeTone === 'green'
-    ? 'bg-green-100 text-[#15803d] border border-green-300'
+    ? 'bg-blue-100 text-[#1d4ed8] border border-blue-300'
     : 'bg-sky-100 text-[#1899d6] border border-sky-300';
   return (
-    <div className="bg-white border-2 border-gray-200 rounded-2xl p-4 flex flex-col gap-3">
+    <div className="bg-white border-2 border-gray-200 hover:border-[#93c5fd] hover:shadow-[0_10px_28px_-18px_rgba(37,99,235,0.55)] rounded-2xl p-4 flex flex-col gap-3 transition">
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           <h3 className="font-black text-sm sm:text-base text-gray-800">{title}</h3>
@@ -12848,7 +12848,7 @@ function TestSetGrid({ sets = [], tone = 'green', disabled = false }) {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
       {sets.map((set) => (
-        <div key={set.id} className="bg-white border-2 border-gray-200 rounded-2xl p-4 flex flex-col gap-3">
+        <div key={set.id} className="bg-white border-2 border-gray-200 hover:border-[#93c5fd] hover:shadow-[0_10px_28px_-18px_rgba(37,99,235,0.55)] rounded-2xl p-4 flex flex-col gap-3 transition">
           <div>
             <h3 className="font-black text-sm text-gray-800">{set.title}</h3>
             <p className="text-[11px] font-bold text-gray-500 mt-0.5">
@@ -12904,52 +12904,56 @@ function QuarterTestView({ poolCount = 0, result = null, onStart }) {
 
   return (
     <div className="space-y-5 pb-16">
-      <header className="space-y-1">
-        <span className="inline-block text-[10px] font-black uppercase tracking-widest bg-[#ffc800] text-[#7a4f01] px-2.5 py-0.5 rounded-full">
+      <header className="space-y-1.5">
+        <span className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest bg-[#dbeafe] text-[#1d4ed8] border-2 border-[#93c5fd] px-2.5 py-1 rounded-full">
           🏆 Chorak imtihoni
         </span>
-        <h1 className="text-2xl sm:text-3xl font-black text-gray-800">📅 Chorak test</h1>
+        <h1 className="text-2xl sm:text-3xl font-black text-gray-900">📅 Chorak test</h1>
         <p className="text-xs sm:text-sm font-bold text-gray-500">
           Chorak imtihoniga qattiq tayyorgarlik. Savollar Unit 1–6 kitob misollaridan olinadi.
         </p>
       </header>
 
-      <section className="rounded-3xl border-2 border-[#ffd54a] bg-gradient-to-br from-[#fff8e1] via-white to-[#f0fdf4] p-5 sm:p-6 space-y-4 shadow-sm">
-        <div className="flex flex-wrap gap-2">
-          {[`${TOTAL} savol`, 'Unit 1–6', 'Aralash', 'Xatolar tahlili'].map((chip) => (
-            <span
-              key={chip}
-              className="text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-white border-2 border-[#ffe08a] text-[#7a4f01]"
-            >
-              {chip}
-            </span>
-          ))}
-        </div>
-        <div className="space-y-1">
-          <h2 className="text-lg sm:text-2xl font-black text-gray-800">Testga tayyormisiz?</h2>
-          <p className="text-xs sm:text-sm font-bold text-gray-500">
-            Tugmani bosing: 50 ta misol ketma-ket keladi. Xato javob ham tushuntiriladi, test to‘xtamaydi.
+      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#2563eb] via-[#1d4ed8] to-[#1e40af] text-white p-5 sm:p-8 space-y-5 shadow-[0_16px_40px_-20px_rgba(37,99,235,0.8)]">
+        <div className="pointer-events-none absolute -right-16 -top-16 w-56 h-56 rounded-full bg-white/10" />
+        <div className="pointer-events-none absolute -left-10 -bottom-20 w-48 h-48 rounded-full bg-[#1cb0f6]/20" />
+        <div className="relative space-y-4">
+          <div className="flex flex-wrap gap-2">
+            {[`${TOTAL} savol`, 'Unit 1–6', 'Aralash', 'Xatolar tahlili'].map((chip) => (
+              <span
+                key={chip}
+                className="text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/15 border border-white/25 text-white"
+              >
+                {chip}
+              </span>
+            ))}
+          </div>
+          <div className="space-y-1.5">
+            <h2 className="text-xl sm:text-3xl font-black leading-tight">Testga tayyormisiz?</h2>
+            <p className="text-sm sm:text-base font-bold text-blue-100 max-w-xl">
+              50 ta misol ketma-ket keladi. Xato javob ham tushuntiriladi, test to‘xtamaydi.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={onStart}
+            disabled={!ready}
+            className="w-full sm:w-auto px-7 py-4 rounded-2xl bg-white hover:bg-[#eff6ff] text-[#1d4ed8] font-black text-base sm:text-lg uppercase tracking-wider shadow-[0_6px_0_#93c5fd] active:translate-y-1 active:shadow-none transition disabled:bg-white/40 disabled:text-white/70 disabled:shadow-none disabled:cursor-not-allowed"
+          >
+            🚀 Testni boshlaymizmi?
+          </button>
+          <p className="text-[11px] font-bold text-blue-200">
+            Hozir bazada {poolCount} ta misol bor. Har urinishda 50 tasi tasodifiy tanlanadi.
           </p>
         </div>
-        <button
-          type="button"
-          onClick={onStart}
-          disabled={!ready}
-          className="w-full sm:w-auto px-6 py-4 rounded-2xl bg-[#58cc02] hover:bg-[#61e002] text-white font-black text-base sm:text-lg uppercase tracking-wider shadow-[0_5px_0_#46a302] active:translate-y-1 active:shadow-none transition disabled:bg-gray-200 disabled:text-gray-500 disabled:shadow-none disabled:cursor-not-allowed"
-        >
-          🚀 Testni boshlaymizmi?
-        </button>
-        <p className="text-[11px] font-bold text-gray-400">
-          Hozir bazada {poolCount} ta misol bor. Har urinishda 50 tasi tasodifiy tanlanadi.
-        </p>
       </section>
 
-      <section className="bg-white border-2 border-gray-200 rounded-2xl p-5 space-y-2">
+      <section className="bg-white border-2 border-[#dbeafe] rounded-3xl p-5 space-y-2 shadow-sm">
         <h2 className="text-xs font-black uppercase tracking-wider text-gray-500">📊 Oxirgi natijangiz</h2>
         {result ? (
           <>
             <div className="flex items-end gap-3">
-              <p className="text-4xl font-black text-[#58cc02]">
+              <p className="text-4xl font-black text-[#2563eb]">
                 {result.correct}/{result.total}
               </p>
               <p className="text-sm font-black text-gray-500 pb-1">{result.accuracy}%</p>
@@ -12962,7 +12966,7 @@ function QuarterTestView({ poolCount = 0, result = null, onStart }) {
         )}
       </section>
 
-      <section className="bg-white border-2 border-gray-200 rounded-2xl p-5 space-y-3">
+      <section className="bg-gradient-to-br from-[#f8fbff] to-white border-2 border-[#dbeafe] rounded-3xl p-5 space-y-3 shadow-sm">
         <h2 className="text-xs font-black uppercase tracking-wider text-gray-500">📚 Qanday tayyorlanamiz</h2>
         <ol className="space-y-2 text-xs sm:text-sm font-bold text-gray-600 list-decimal pl-5">
           <li>O‘quv xaritasida Unit 1–6 mavzularini birma-bir takrorlang.</li>
@@ -13068,7 +13072,7 @@ function TestCenterView({ tests, mode = 'page' }) {
   // Ingliz tili sahifasi: faqat ingliz tili testlari.
   if (!isPage && tests.kind === 'english') {
     return (
-      <div className="rounded-3xl border-2 border-[#84d8ff] bg-gradient-to-br from-[#eef9ff] via-white to-[#f0fdf4] p-5 sm:p-6 space-y-4 shadow-sm">
+      <div className="rounded-3xl border-2 border-[#84d8ff] bg-gradient-to-br from-[#eef9ff] via-white to-[#eff6ff] p-5 sm:p-6 space-y-4 shadow-sm">
         <div>
           <span className="inline-block text-[10px] font-black uppercase tracking-widest bg-[#1cb0f6] text-white px-2.5 py-0.5 rounded-full mb-2">
             🇬🇧 Ingliz tili
@@ -13096,7 +13100,7 @@ function TestCenterView({ tests, mode = 'page' }) {
 
   if (!isPage) {
     return (
-      <div className="rounded-3xl border-2 border-[#84d8ff] bg-gradient-to-br from-[#eef9ff] via-white to-[#f0fdf4] p-5 sm:p-6 space-y-4 shadow-sm">
+      <div className="rounded-3xl border-2 border-[#84d8ff] bg-gradient-to-br from-[#eef9ff] via-white to-[#eff6ff] p-5 sm:p-6 space-y-4 shadow-sm">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <span className="inline-block text-[10px] font-black uppercase tracking-widest bg-[#1cb0f6] text-white px-2.5 py-0.5 rounded-full mb-2">
@@ -13375,7 +13379,7 @@ function App() {
     if (isSatVocab) return satVocabUnits;
     if (activeSubject === 'english') return englishA2Units;
     if (activeSubject === 'biology') return biologyUnits;
-    return [...allUnitsRegistry, ...world2Units, ...pro30Units, ...ALL_VIDEO_QUIZ_UNITS];
+    return [...allUnitsRegistry, ...world2Units, ...pro30Units];
   }, [activeSubject, activeTopic, world2Units, pro30Units]);
 
   const ensureWorld2Loaded = useCallback(async () => {
@@ -14030,7 +14034,7 @@ function App() {
   const startReviewSession = () => {
     const latest = profileRef.current;
     if (!latest) return;
-    const allQuestionUnits = [...allLoadedUnits, ...ALL_VIDEO_QUIZ_UNITS];
+    const allQuestionUnits = [...allLoadedUnits];
     const reviewQuestions = LessonService.buildReviewSession(latest.mistakesBank || [], allQuestionUnits, 10);
     if (reviewQuestions.length === 0) {
       setActiveTab("review");
@@ -14118,7 +14122,7 @@ function App() {
   if (authLoading) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-white text-gray-500 p-6">
-        <div className="w-14 h-14 rounded-2xl bg-[#58cc02] text-white font-black text-3xl flex items-center justify-center shadow-[0_4px_0_#46a302] animate-bounce mb-4">
+        <div className="w-14 h-14 rounded-2xl bg-[#2563eb] text-white font-black text-3xl flex items-center justify-center shadow-[0_4px_0_#1d4ed8] animate-bounce mb-4">
           ∑
         </div>
         <p className="font-black text-lg text-gray-700">DuoMath yuklanmoqda...</p>
@@ -14274,9 +14278,9 @@ function App() {
       {/* Automatic Trophy Promotion Celebration Banner/Modal */}
       {promotedTrophy && !activeSession && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 flex items-center justify-center p-4 animate-fade-in">
-          <div className="w-full max-w-sm bg-white rounded-3xl border-4 border-[#58cc02] p-6 text-center shadow-2xl space-y-4">
+          <div className="w-full max-w-sm bg-white rounded-3xl border-4 border-[#2563eb] p-6 text-center shadow-2xl space-y-4">
             <div className="text-5xl">{promotedTrophy.emoji}</div>
-            <span className="inline-block px-3 py-1 rounded-full bg-green-100 text-[#15803d] text-xs font-black uppercase tracking-wider">
+            <span className="inline-block px-3 py-1 rounded-full bg-blue-100 text-[#1d4ed8] text-xs font-black uppercase tracking-wider">
               🎉 Yangi Kubok Darajasi ({promotedTrophy.rankIndex}/25)
             </span>
             <h3 className="text-2xl font-black text-gray-800">{promotedTrophy.name}</h3>
@@ -14361,15 +14365,15 @@ function App() {
       )}
 
       {/* Left Navigation Sidebar (Desktop) */}
-      <aside className="hidden md:flex flex-col w-64 border-r-2 border-[#e5e5e5] px-4 py-6 justify-between shrink-0 h-screen sticky top-0 bg-white">
+      <aside className="sidebar-shell hidden md:flex flex-col w-64 border-r-2 border-[#e5e5e5] px-4 py-6 justify-between shrink-0 h-screen sticky top-0 bg-gradient-to-b from-white to-[#f8fbff]">
         <div>
           {/* Brand */}
           <div className="flex items-center gap-3 px-3 mb-8 cursor-pointer" onClick={() => setActiveTab("learn")}>
-            <div className="w-10 h-10 rounded-2xl bg-[#58cc02] flex items-center justify-center text-white font-black text-2xl shadow-[0_3px_0_#46a302]">
+            <div className="w-10 h-10 rounded-2xl bg-[#2563eb] flex items-center justify-center text-white font-black text-2xl shadow-[0_3px_0_#1d4ed8]">
               ∑
             </div>
             <div>
-              <h1 className="font-black text-2xl tracking-wider text-[#58cc02]">DuoMath</h1>
+              <h1 className="font-black text-2xl tracking-wider text-[#2563eb]">DuoMath</h1>
               <span className="text-xs font-bold text-gray-400 uppercase tracking-widest">
                 {isSatVocab
                   ? 'SAT Vocab • Sattashkent'
@@ -14386,7 +14390,7 @@ function App() {
           <nav className="space-y-1.5">
             <button
               onClick={() => setActiveTab("learn")}
-              className={`w-full flex items-center gap-4 px-4 py-3 rounded-2xl font-black text-sm uppercase tracking-wider transition-colors ${
+              className={`w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl font-black text-[13px] uppercase tracking-wide transition-colors ${
                 activeTab === "learn"
                   ? "bg-[#ddf4ff] text-[#1cb0f6] border-2 border-[#84d8ff]"
                   : "text-gray-500 hover:bg-gray-100"
@@ -14398,7 +14402,7 @@ function App() {
 
             <button
               onClick={() => setActiveTab("tests")}
-              className={`w-full flex items-center gap-4 px-4 py-3 rounded-2xl font-black text-sm uppercase tracking-wider transition-colors ${
+              className={`w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl font-black text-[13px] uppercase tracking-wide transition-colors ${
                 activeTab === "tests"
                   ? "bg-[#ddf4ff] text-[#1cb0f6] border-2 border-[#84d8ff]"
                   : "text-gray-500 hover:bg-gray-100"
@@ -14410,9 +14414,9 @@ function App() {
 
             <button
               onClick={() => setActiveTab("quarter")}
-              className={`w-full flex items-center gap-4 px-4 py-3 rounded-2xl font-black text-sm uppercase tracking-wider transition-colors ${
+              className={`w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl font-black text-[13px] uppercase tracking-wide transition-colors ${
                 activeTab === "quarter"
-                  ? "bg-[#fff8e1] text-[#b7791f] border-2 border-[#ffd54a]"
+                  ? "bg-[#dbeafe] text-[#1d4ed8] border-2 border-[#2563eb]"
                   : "text-gray-500 hover:bg-gray-100"
               }`}
             >
@@ -14422,7 +14426,7 @@ function App() {
 
             <button
               onClick={() => setActiveTab("glossary")}
-              className={`w-full flex items-center gap-4 px-4 py-3 rounded-2xl font-black text-sm uppercase tracking-wider transition-colors ${
+              className={`w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl font-black text-[13px] uppercase tracking-wide transition-colors ${
                 activeTab === "glossary"
                   ? "bg-[#ddf4ff] text-[#1cb0f6] border-2 border-[#84d8ff]"
                   : "text-gray-500 hover:bg-gray-100"
@@ -14434,7 +14438,7 @@ function App() {
 
             <button
               onClick={() => setActiveTab("ranking")}
-              className={`w-full flex items-center gap-4 px-4 py-3 rounded-2xl font-black text-sm uppercase tracking-wider transition-colors ${
+              className={`w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl font-black text-[13px] uppercase tracking-wide transition-colors ${
                 activeTab === "ranking"
                   ? "bg-[#ddf4ff] text-[#1cb0f6] border-2 border-[#84d8ff]"
                   : "text-gray-500 hover:bg-gray-100"
@@ -14446,13 +14450,13 @@ function App() {
 
             <button
               onClick={() => setActiveTab("trophies")}
-              className={`w-full flex items-center justify-between gap-2 px-4 py-3 rounded-2xl font-black text-sm uppercase tracking-wider transition-colors ${
+              className={`w-full flex items-center justify-between gap-2 px-3.5 py-3 rounded-2xl font-black text-[13px] uppercase tracking-wide transition-colors ${
                 activeTab === "trophies"
                   ? "bg-amber-50 text-amber-600 border-2 border-amber-300"
                   : "text-gray-500 hover:bg-gray-100"
               }`}
             >
-              <span className="flex items-center gap-4">
+              <span className="flex items-center gap-3">
                 <span className="text-xl">🏅</span>
                 <span>Kuboklar</span>
               </span>
@@ -14463,9 +14467,9 @@ function App() {
 
             <button
               onClick={() => setActiveTab("school")}
-              className={`w-full flex items-center gap-4 px-4 py-3 rounded-2xl font-black text-sm uppercase tracking-wider transition-colors ${
+              className={`w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl font-black text-[13px] uppercase tracking-wide transition-colors ${
                 activeTab === "school"
-                  ? "bg-[#d7ffb8] text-[#46a302] border-2 border-[#58cc02]"
+                  ? "bg-[#dbeafe] text-[#1d4ed8] border-2 border-[#2563eb]"
                   : "text-gray-500 hover:bg-gray-100"
               }`}
             >
@@ -14475,7 +14479,7 @@ function App() {
 
             <button
               onClick={() => setActiveTab("settings")}
-              className={`w-full flex items-center gap-4 px-4 py-3 rounded-2xl font-black text-sm uppercase tracking-wider transition-colors ${
+              className={`w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl font-black text-[13px] uppercase tracking-wide transition-colors ${
                 activeTab === "settings"
                   ? "bg-[#ddf4ff] text-[#1cb0f6] border-2 border-[#84d8ff]"
                   : "text-gray-500 hover:bg-gray-100"
@@ -14500,7 +14504,7 @@ function App() {
                   : "text-gray-500 hover:bg-gray-100"
               }`}
             >
-              <span className="flex items-center gap-4">
+              <span className="flex items-center gap-3">
                 <span className="text-xl">{mistakesCount > 0 ? "🚨" : "🔁"}</span>
                 <span>Review</span>
               </span>
@@ -14524,7 +14528,7 @@ function App() {
           onChangeSubject={handleChangeSubject}
           onChangeTopic={handleChangeTopic}
         />
-        <div className="p-3.5 bg-gray-50 rounded-2xl border-2 border-gray-200 space-y-2.5">
+        <div className="sidebar-profile p-3.5 bg-gradient-to-br from-[#f8fbff] to-[#eff6ff] rounded-2xl border-2 border-[#dbeafe] space-y-2.5">
           <div className="flex items-center gap-2.5">
             <span className="text-2xl shrink-0">{profile.avatar || "🦊"}</span>
             <div className="min-w-0">
@@ -14572,10 +14576,10 @@ function App() {
       {/* Main Content Area */}
       <main className="flex-1 min-w-0 flex flex-col pb-20 md:pb-8">
         {/* Top Header Bar */}
-        <header className="sticky top-0 bg-white/95 backdrop-blur z-20 border-b-2 border-gray-100 px-3 sm:px-4 md:px-8 py-2.5 sm:py-3 flex items-center justify-between gap-2">
+        <header className="sticky top-0 bg-white/95 backdrop-blur z-20 border-b-2 border-[#e8f0fe] shadow-[0_2px_14px_-8px_rgba(37,99,235,0.25)] px-3 sm:px-4 md:px-8 py-2.5 sm:py-3 flex items-center justify-between gap-2">
           {/* Mobile Brand & Profile */}
           <div className="flex md:hidden items-center gap-1.5 min-w-0 flex-1">
-            <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-[#58cc02] text-white font-black flex items-center justify-center text-base sm:text-lg shrink-0">∑</span>
+            <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-[#2563eb] text-white font-black flex items-center justify-center text-base sm:text-lg shrink-0 shadow-[0_2px_0_#1d4ed8]">∑</span>
             <span className="font-extrabold text-xs sm:text-sm text-gray-800 truncate">
               {profile.avatar || "🦊"} {profile.name}
             </span>
@@ -14762,7 +14766,7 @@ function App() {
           {activeTab === "review" && (
             <ReviewView
               mistakesBank={profile.mistakesBank || []}
-              units={[...allLoadedUnits, ...ALL_VIDEO_QUIZ_UNITS]}
+              units={[...allLoadedUnits]}
               onStartReview={startReviewSession}
               onGoToLearn={() => setActiveTab("learn")}
             />
@@ -14771,7 +14775,7 @@ function App() {
       </main>
 
       {/* Mobile Bottom Navigation Bar */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t-2 border-gray-200 px-1.5 py-1.5 flex items-stretch justify-between gap-1 z-30">
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur border-t-2 border-[#e8f0fe] shadow-[0_-4px_16px_-10px_rgba(37,99,235,0.35)] px-1.5 py-1.5 flex items-stretch justify-between gap-1 z-30">
         <button
           onClick={() => setActiveTab("learn")}
           className={`shrink-0 flex-1 flex flex-col items-center py-1 px-1.5 font-black text-[10px] ${activeTab === "learn" ? "text-[#1cb0f6]" : "text-gray-400"}`}
@@ -14788,7 +14792,7 @@ function App() {
         </button>
         <button
           onClick={() => setActiveTab("school")}
-          className={`shrink-0 flex-1 flex flex-col items-center py-1 px-1.5 font-black text-[10px] ${activeTab === "school" ? "text-[#58cc02]" : "text-gray-400"}`}
+          className={`shrink-0 flex-1 flex flex-col items-center py-1 px-1.5 font-black text-[10px] ${activeTab === "school" ? "text-[#2563eb]" : "text-gray-400"}`}
         >
           <span className="text-lg">🏫</span>
           <span>Maktab</span>
@@ -14824,7 +14828,7 @@ function App() {
                 ✕
               </button>
             </div>
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-2 gap-2">
               {[
                 { id: 'quarter', icon: '📅', label: 'Chorak test' },
                 { id: 'glossary', icon: '📖', label: 'Lug‘at' },
@@ -14874,7 +14878,7 @@ class AppErrorBoundary extends React.Component {
   render() {
     if (this.state.failed) {
       return (
-        <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-[#eafcf1] via-white to-[#e8f6ff] p-6 text-center">
+        <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-[#eff6ff] via-white to-[#e8f6ff] p-6 text-center">
           <div className="w-16 h-16 rounded-2xl bg-[#ff4b4b] text-white font-black text-3xl flex items-center justify-center mb-4">!</div>
           <h1 className="text-xl font-black text-gray-800">Nimadir buzildi</h1>
           <p className="text-sm font-bold text-gray-500 mt-2 max-w-sm">
@@ -14882,7 +14886,7 @@ class AppErrorBoundary extends React.Component {
           </p>
           <button
             onClick={() => window.location.reload()}
-            className="mt-5 px-5 py-3 rounded-2xl bg-[#58cc02] text-white font-black shadow-[0_4px_0_#46a302]"
+            className="mt-5 px-5 py-3 rounded-2xl bg-[#2563eb] text-white font-black shadow-[0_4px_0_#1d4ed8]"
           >
             Qayta yuklash
           </button>

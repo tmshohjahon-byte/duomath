@@ -16,7 +16,7 @@ function WrongExplanationCard({ question, selectedOption, en = false }) {
   const correctOpt = isMC ? question.options?.find(o => o.correct) : null;
   const pickedOpt = isMC && selectedOption !== null ? question.options?.[selectedOption] : null;
   const completedFormula = isFB
-    ? `${question.formulaPrefix || ""}\\color{#15803d}{\\boxed{${question.formulaSlotCorrect || ""}}}${question.formulaSuffix || ""}`
+    ? `${question.formulaPrefix || ""}\\color{#1d4ed8}{\\boxed{${question.formulaSlotCorrect || ""}}}${question.formulaSuffix || ""}`
     : "";
 
   return (
@@ -46,9 +46,9 @@ function WrongExplanationCard({ question, selectedOption, en = false }) {
               </div>
             )}
             {correctOpt && (
-              <div className="p-2.5 bg-[#ecfdf3] border border-[#86efac] rounded-xl">
-                <span className="block text-[11px] font-black uppercase text-[#15803d]">{en ? 'Correct answer:' : 'To‘g‘ri javob:'}</span>
-                <div className="font-bold text-[#15803d] mt-0.5">
+              <div className="p-2.5 bg-[#eff6ff] border border-[#93c5fd] rounded-xl">
+                <span className="block text-[11px] font-black uppercase text-[#1d4ed8]">{en ? 'Correct answer:' : 'To‘g‘ri javob:'}</span>
+                <div className="font-bold text-[#1d4ed8] mt-0.5">
                   {correctOpt.isPlainText ? correctOpt.text : <SafeMath tex={correctOpt.text} />}
                 </div>
               </div>
@@ -64,11 +64,11 @@ function WrongExplanationCard({ question, selectedOption, en = false }) {
               {en ? 'You picked:' : 'Siz tanladingiz:'} <SafeMath tex={selectedOption} />
             </p>
           )}
-          <div className="p-3 bg-[#ecfdf3] border border-[#86efac] rounded-xl flex flex-col items-center">
-            <span className="text-[11px] font-black uppercase text-[#15803d] self-start mb-1">
+          <div className="p-3 bg-[#eff6ff] border border-[#93c5fd] rounded-xl flex flex-col items-center">
+            <span className="text-[11px] font-black uppercase text-[#1d4ed8] self-start mb-1">
               {en ? 'Complete formula:' : 'To‘liq to‘g‘ri formula:'}
             </span>
-            <SafeMath tex={completedFormula} inline={false} className="text-lg font-extrabold text-[#15803d]" />
+            <SafeMath tex={completedFormula} inline={false} className="text-lg font-extrabold text-[#1d4ed8]" />
           </div>
         </div>
       )}
@@ -520,7 +520,7 @@ export function LessonModal({
           <div className="h-8 w-0.5 bg-gray-200" />
           <div>
             <span className="block text-[10px] font-black uppercase text-gray-400">Talab qilinadi</span>
-            <span className="text-2xl font-black text-[#58cc02]">
+            <span className="text-2xl font-black text-[#2563eb]">
               {examFailed.required} / {examFailed.total}
             </span>
           </div>
@@ -550,7 +550,7 @@ export function LessonModal({
         <div className="w-24 h-24 rounded-full bg-[#ffc800] text-white text-5xl flex items-center justify-center mb-6 shadow-[0_6px_0_#e6a800]">
           {unlockedNewWorld ? "🔥" : "🏆"}
         </div>
-        <h2 className="text-3xl font-black text-[#58cc02] mb-2">
+        <h2 className="text-3xl font-black text-[#2563eb] mb-2">
           {unlockedNewWorld
             ? "Tabriklaymiz! Yangi Bo‘lim Ochildi!"
             : isReviewMode
@@ -584,9 +584,9 @@ export function LessonModal({
             <span className="text-[11px] uppercase font-black text-[#1cb0f6]">{enTest ? 'Gems' : 'Olmos'}</span>
             <p className="text-xl sm:text-2xl font-black text-[#1cb0f6]">+{gemsEarned} 💎</p>
           </div>
-          <div className="bg-green-50 border-2 border-green-200 p-3.5 rounded-2xl">
-            <span className="text-[11px] uppercase font-black text-green-500">{enTest ? 'Accuracy' : 'Aniqlik'}</span>
-            <p className="text-xl sm:text-2xl font-black text-green-600">{accuracy}%</p>
+          <div className="bg-blue-50 border-2 border-blue-200 p-3.5 rounded-2xl">
+            <span className="text-[11px] uppercase font-black text-blue-500">{enTest ? 'Accuracy' : 'Aniqlik'}</span>
+            <p className="text-xl sm:text-2xl font-black text-blue-600">{accuracy}%</p>
           </div>
         </div>
 
@@ -595,7 +595,7 @@ export function LessonModal({
           <div
             className={`w-full max-w-md mb-6 p-4 rounded-2xl border-2 text-left space-y-1.5 ${
               raceOutcome.overtaken?.length > 0
-                ? 'bg-[#f0fdf4] border-[#86efac]'
+                ? 'bg-[#eff6ff] border-[#93c5fd]'
                 : 'bg-[#eef9ff] border-[#84d8ff]'
             }`}
           >
@@ -609,13 +609,13 @@ export function LessonModal({
             </div>
 
             {raceOutcome.overtaken && raceOutcome.overtaken.length > 0 ? (
-              <p className="text-sm font-black text-[#15803d]">
+              <p className="text-sm font-black text-[#1d4ed8]">
                 🚀 Qoyil! Siz {raceOutcome.overtaken.slice(0, 2).map(u => `${u.avatar} ${u.name}`).join(', ')}
                 {raceOutcome.overtaken.length > 2 ? ` va yana ${raceOutcome.overtaken.length - 2} kishi` : ''}dan o‘zib ketib,{' '}
                 {raceOutcome.newRank}-o‘ringa ko‘tarildingiz!
               </p>
             ) : raceOutcome.newRank === 1 ? (
-              <p className="text-sm font-black text-[#15803d]">
+              <p className="text-sm font-black text-[#1d4ed8]">
                 👑 Siz 1-o‘rindasiz!
                 {raceOutcome.secondPlace
                   ? ` ${raceOutcome.secondPlace.avatar} ${raceOutcome.secondPlace.name} dan +${raceOutcome.secondPlace.xpLead} XP oldindasiz!`
@@ -807,7 +807,7 @@ export function LessonModal({
       <div
         className={`border-t-2 py-4 px-6 transition-colors duration-200 ${
           answerStatus === "correct"
-            ? "bg-[#d7ffb8] border-[#b8f28b]"
+            ? "bg-[#dbeafe] border-[#93c5fd]"
             : answerStatus === "wrong"
             ? "bg-[#ffdfe0] border-[#ffb8b8]"
             : "bg-white border-gray-200"
@@ -817,11 +817,11 @@ export function LessonModal({
           <div className="flex-1 min-w-0">
             {answerStatus === "correct" && (
               <div className="flex items-center gap-3">
-                <span className="w-10 h-10 rounded-full bg-white text-[#58cc02] flex items-center justify-center text-2xl font-black shadow-sm shrink-0">
+                <span className="w-10 h-10 rounded-full bg-white text-[#2563eb] flex items-center justify-center text-2xl font-black shadow-sm shrink-0">
                   ✓
                 </span>
                 <div>
-                  <p className="font-black text-xl text-[#58cc02]">
+                  <p className="font-black text-xl text-[#2563eb]">
                     {enTest ? 'Correct!' : 'Ajoyib! To‘g‘ri javob!'}
                   </p>
                   {currentQ?.explanation && (

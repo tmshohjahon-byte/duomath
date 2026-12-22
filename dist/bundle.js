@@ -21,8 +21,8 @@ const EXERCISE_TYPES = {
   FORMULA_BUILDER: 'formula_builder'
 };
 const COLORS = {
-  GREEN: '#58cc02',
-  GREEN_DARK: '#46a302',
+  GREEN: '#2563eb',
+  GREEN_DARK: '#1d4ed8',
   BLUE: '#1cb0f6',
   BLUE_DARK: '#1899d6',
   RED: '#ff4b4b',
@@ -95,12 +95,12 @@ const TROPHY_TIERS = {
   zumrad: {
     key: 'zumrad',
     label: 'Zumrad Kuboklari',
-    badgeBg: 'bg-emerald-100 border-emerald-400 text-emerald-900',
-    cardAccent: 'border-emerald-200 hover:border-emerald-400',
-    glow: 'from-emerald-100 to-green-50',
-    primary: '#10b981',
-    secondary: '#065f46',
-    highlight: '#a7f3d0'
+    badgeBg: 'bg-blue-100 border-blue-400 text-blue-900',
+    cardAccent: 'border-blue-200 hover:border-blue-400',
+    glow: 'from-blue-100 to-blue-50',
+    primary: '#0ea5e9',
+    secondary: '#1e40af',
+    highlight: '#bfdbfe'
   },
   feruza: {
     key: 'feruza',
@@ -2715,9 +2715,9 @@ const SUBJECTS = [{
   short: 'Math',
   icon: '📐',
   color: 'green',
-  accent: 'text-[#15803d]',
-  chipBg: 'bg-[#f0fdf4]',
-  chipBorder: 'border-[#58cc02]',
+  accent: 'text-[#1d4ed8]',
+  chipBg: 'bg-[#eff6ff]',
+  chipBorder: 'border-[#2563eb]',
   topics: [{
     id: 'math-algebra',
     name: 'Algebra (Registon)',
@@ -2780,9 +2780,9 @@ const SUBJECTS = [{
   short: 'Biology',
   icon: '🧬',
   color: 'green',
-  accent: 'text-[#15803d]',
-  chipBg: 'bg-[#f0fdf4]',
-  chipBorder: 'border-[#58cc02]',
+  accent: 'text-[#1d4ed8]',
+  chipBg: 'bg-[#eff6ff]',
+  chipBorder: 'border-[#2563eb]',
   topics: [{
     id: 'bio-9-sinf',
     name: '9-sinf Biologiya (2014)',
@@ -2994,7 +2994,7 @@ const enStarterUnit = {
   titleUz: 'Boshlang‘ich Bo‘lim: Birinchi Qadamlar',
   desc: "Sinf jihozlari, davlatlar va millatlar, oila, to be fe'li, have got (Kitob 6–13-betlar)",
   color: 'green',
-  bannerBg: 'bg-gradient-to-r from-[#58cc02] to-[#23ac00]',
+  bannerBg: 'bg-gradient-to-r from-[#2563eb] to-[#1e40af]',
   lessons: [{
     id: 'es-1',
     title: 'Lug‘at: Sinf va dunyo',
@@ -3240,7 +3240,7 @@ const enUnit3 = {
   titleUz: 'Faol hayot: Tana va sport',
   desc: "Tana a’zolari, jismoniy mashg‘ulotlar va sport; can/can’t, ravish uslubi, have to va must (Kitob 46–61-betlar)",
   color: 'green',
-  bannerBg: 'bg-gradient-to-r from-[#58cc02] to-[#23ac00]',
+  bannerBg: 'bg-gradient-to-r from-[#2563eb] to-[#1e40af]',
   lessons: [{
     id: 'e3-1',
     title: 'Lug‘at: Tana a’zolari',
@@ -3565,7 +3565,7 @@ const enUnit7 = {
   titleUz: 'Rejalar: Kelasi zamon',
   desc: "Bo‘sh vaqt rejalari va taklif qilish; be going to, will/won’t, Present Continuous kelasi zamon uchun (Kitob 100–107-betlar)",
   color: 'green',
-  bannerBg: 'bg-gradient-to-r from-[#58cc02] to-[#23ac00]',
+  bannerBg: 'bg-gradient-to-r from-[#2563eb] to-[#1e40af]',
   lessons: [{
     id: 'e7-1',
     title: 'Lug‘at: Reja va takliflar',
@@ -3948,7 +3948,7 @@ const bioUnit1 = {
   titleUz: 'Tirik va jonsiz tabiat, organizmlar dunyosi',
   desc: '1–8-§: tiriklik belgilari, tuzilish darajalari, viruslar, prokariot va eukariotlar (Kitob 5–32-betlar)',
   color: 'green',
-  bannerBg: 'bg-gradient-to-r from-[#58cc02] to-[#23ac00]',
+  bannerBg: 'bg-gradient-to-r from-[#2563eb] to-[#1e40af]',
   lessons: [{
     id: 'bio1-t',
     title: 'Tushuntirish: Tiriklik belgilari va tuzilish darajalari',
@@ -4216,7 +4216,7 @@ const bioUnit5 = {
   titleUz: 'Mendel qonunlari, irsiyat va o‘zgaruvchanlik',
   desc: '43–59-§: irsiyat, Mendel qonunlari, meyozning sitologik asoslari, jins genetikasi, mutatsiyalar, odam genetikasi (Kitob 103–140-betlar)',
   color: 'green',
-  bannerBg: 'bg-gradient-to-r from-[#58cc02] to-[#23ac00]',
+  bannerBg: 'bg-gradient-to-r from-[#2563eb] to-[#1e40af]',
   lessons: [{
     id: 'bio5-t',
     title: 'Tushuntirish: Mendel qonunlari va irsiyat',
@@ -4934,7 +4934,7 @@ const satMathUnits = [{
   titleUz: 'Algebra',
   desc: 'SAT MathBook • Expressions (9–13-betlar)',
   color: 'green',
-  bannerBg: 'bg-gradient-to-r from-[#58cc02] to-[#23ac00]',
+  bannerBg: 'bg-gradient-to-r from-[#2563eb] to-[#1e40af]',
   lessons: [{
     id: 'sm-alg-1',
     title: 'Algebra formulas',
@@ -6386,7 +6386,7 @@ const unit1Data = {
   titleUz: "Algebraik Ifodalarni Almashtirish",
   desc: "Qavslarni ochish, o‘xshash hadlarni ixchamlash, GCF va SAT testlari (Kitob 8–11 betlar)",
   color: "green",
-  bannerBg: "bg-gradient-to-r from-[#58cc02] to-[#23ac00]",
+  bannerBg: "bg-gradient-to-r from-[#2563eb] to-[#1e40af]",
   lessons: [{
     id: "1-1",
     title: "Qavslarni ochish (+ / - qavslar)",
@@ -6834,7 +6834,7 @@ const unit5Data = {
   titleUz: "Ko‘phadlarni Qo‘shish va Ayirish",
   desc: "O‘xshash hadlarni jamlash, ko‘phadlarni standart shaklda qo‘shish, ayirish va tenglamalar (Kitob 35–38 betlar)",
   color: "green",
-  bannerBg: "bg-gradient-to-r from-[#58cc02] to-[#23ac00]",
+  bannerBg: "bg-gradient-to-r from-[#2563eb] to-[#1e40af]",
   lessons: [{
     id: "5-1",
     title: "Ko‘phad va o‘xshash hadlarni jamlash",
@@ -7372,7 +7372,7 @@ function Button3D({
   type = 'button'
 }) {
   const variantStyles = {
-    green: 'bg-[#58cc02] shadow-[0_4px_0_#46a302] hover:bg-[#61e002] text-white',
+    green: 'bg-[#2563eb] shadow-[0_4px_0_#1d4ed8] hover:bg-[#3b82f6] text-white',
     blue: 'bg-[#1cb0f6] shadow-[0_4px_0_#1899d6] hover:bg-[#2bd0ff] text-white',
     white: 'bg-white border-2 border-gray-200 shadow-[0_4px_0_#e5e5e5] hover:bg-gray-50 text-gray-700',
     outline: 'bg-white border-2 border-gray-200 shadow-[0_4px_0_#e5e5e5] hover:bg-gray-50 text-gray-600',
@@ -7403,7 +7403,7 @@ function ProgressBar({
   return /*#__PURE__*/React.createElement("div", {
     className: "flex-1 bg-gray-200 h-4 rounded-full overflow-hidden p-0.5 shadow-inner"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "bg-[#58cc02] h-full rounded-full transition-all duration-300 relative shadow-sm",
+    className: "bg-[#2563eb] h-full rounded-full transition-all duration-300 relative shadow-sm",
     style: {
       width: `${Math.min(100, Math.max(4, percent))}%`
     }
@@ -7490,7 +7490,7 @@ function TheoryModal({
   }, /*#__PURE__*/React.createElement("h3", {
     className: "font-black text-gray-800 text-base flex items-start gap-2 leading-snug"
   }, /*#__PURE__*/React.createElement("span", {
-    className: "w-6 h-6 shrink-0 rounded-lg bg-[#58cc02] text-white text-xs font-black flex items-center justify-center mt-0.5"
+    className: "w-6 h-6 shrink-0 rounded-lg bg-[#2563eb] text-white text-xs font-black flex items-center justify-center mt-0.5"
   }, i + 1), /*#__PURE__*/React.createElement("span", null, s.heading)), s.text && /*#__PURE__*/React.createElement("p", {
     className: "text-sm font-bold text-gray-600 leading-relaxed"
   }, s.text), Array.isArray(s.bullets) && s.bullets.length > 0 && /*#__PURE__*/React.createElement("ul", {
@@ -7499,7 +7499,7 @@ function TheoryModal({
     key: j,
     className: "flex items-start gap-2 text-sm font-bold text-gray-700 leading-snug"
   }, /*#__PURE__*/React.createElement("span", {
-    className: "text-[#58cc02] shrink-0"
+    className: "text-[#2563eb] shrink-0"
   }, "●"), /*#__PURE__*/React.createElement("span", null, b)))))), /*#__PURE__*/React.createElement("div", {
     className: "bg-[#eef9ff] border-2 border-[#b9e6fe] rounded-3xl p-4"
   }, /*#__PURE__*/React.createElement("p", {
@@ -7770,9 +7770,9 @@ const FEATURES = [{
   title: 'Maktab rejimi',
   text: 'Kunlik baho, GPA va fan reytingi bir joyda.'
 }, {
-  icon: '📈',
-  title: 'Grafik va Desmos',
-  text: 'Funksiya grafigini chizib, javobni tekshiring.'
+  icon: '📅',
+  title: 'Chorak test',
+  text: 'Unit 1–6 misollaridan 50 savollik aralash sinov.'
 }];
 function AuthScreen({
   onAuthenticated
@@ -7864,7 +7864,7 @@ function AuthScreen({
   };
   const inputClass = 'w-full px-4 py-3 rounded-2xl border-2 border-gray-200 bg-white font-bold text-sm text-gray-800 placeholder:text-gray-400 focus:border-[#1cb0f6] focus:ring-4 focus:ring-sky-100 outline-none transition';
   return /*#__PURE__*/React.createElement("div", {
-    className: "min-h-screen bg-gradient-to-br from-[#eafcf1] via-white to-[#e8f6ff] flex items-center justify-center p-4 py-8"
+    className: "min-h-screen bg-gradient-to-br from-[#eff6ff] via-white to-[#e8f6ff] flex items-center justify-center p-4 py-8"
   }, /*#__PURE__*/React.createElement("div", {
     className: "w-full max-w-5xl grid lg:grid-cols-[1.05fr_1fr] gap-6 lg:gap-10 items-center animate-fade-in"
   }, /*#__PURE__*/React.createElement("div", {
@@ -7872,18 +7872,18 @@ function AuthScreen({
   }, /*#__PURE__*/React.createElement("div", {
     className: "inline-flex items-center gap-3 mb-5"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "w-14 h-14 rounded-2xl bg-[#58cc02] flex items-center justify-center text-white font-black text-3xl shadow-[0_4px_0_#46a302]"
+    className: "w-14 h-14 rounded-2xl bg-[#2563eb] flex items-center justify-center text-white font-black text-3xl shadow-[0_4px_0_#1d4ed8]"
   }, "∑"), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h1", {
     className: "text-3xl font-black tracking-tight text-gray-900 leading-none"
   }, "DuoMath"), /*#__PURE__*/React.createElement("p", {
-    className: "text-[11px] font-black uppercase tracking-[0.18em] text-[#58cc02] mt-1"
+    className: "text-[11px] font-black uppercase tracking-[0.18em] text-[#2563eb] mt-1"
   }, "O‘yin kabi o‘qish"))), /*#__PURE__*/React.createElement("h2", {
     className: "text-4xl font-black leading-tight text-gray-900"
   }, "Matematikani ", /*#__PURE__*/React.createElement("span", {
     className: "text-[#1cb0f6]"
   }, "kundalik"), " odatga aylantiring."), /*#__PURE__*/React.createElement("p", {
     className: "mt-3 text-sm font-bold text-gray-500 max-w-md"
-  }, "Darslar, testlar, grafika va maktab baholari — bitta ilovada. Har to‘g‘ri javob uchun XP va olmos oling."), /*#__PURE__*/React.createElement("div", {
+  }, "Darslar, testlar, chorak imtihon va maktab baholari — bitta ilovada. Har to‘g‘ri javob uchun XP va olmos oling."), /*#__PURE__*/React.createElement("div", {
     className: "mt-7 space-y-3"
   }, FEATURES.map(item => /*#__PURE__*/React.createElement("div", {
     key: item.title,
@@ -7899,7 +7899,7 @@ function AuthScreen({
   }, /*#__PURE__*/React.createElement("div", {
     className: "flex flex-col items-center text-center mb-5 lg:hidden"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "w-14 h-14 rounded-2xl bg-[#58cc02] flex items-center justify-center text-white font-black text-3xl shadow-[0_4px_0_#46a302] mb-3"
+    className: "w-14 h-14 rounded-2xl bg-[#2563eb] flex items-center justify-center text-white font-black text-3xl shadow-[0_4px_0_#1d4ed8] mb-3"
   }, "∑"), /*#__PURE__*/React.createElement("h1", {
     className: "text-2xl font-black tracking-tight text-gray-900"
   }, "DuoMath"), /*#__PURE__*/React.createElement("p", {
@@ -7911,7 +7911,7 @@ function AuthScreen({
   }, "Xush kelibsiz!"), /*#__PURE__*/React.createElement("p", {
     className: "text-xs font-bold text-gray-400 mt-1"
   }, "Davom etish uchun kiring yoki akkaunt yarating.")), /*#__PURE__*/React.createElement("span", {
-    className: `inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-black border mb-5 ${isCloud ? 'bg-green-50 text-green-700 border-green-200' : 'bg-amber-50 text-amber-700 border-amber-200'}`
+    className: `inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-black border mb-5 ${isCloud ? 'bg-blue-50 text-blue-700 border-blue-200' : 'bg-amber-50 text-amber-700 border-amber-200'}`
   }, /*#__PURE__*/React.createElement("span", null, isCloud ? '☁️' : '📴'), /*#__PURE__*/React.createElement("span", null, isCloud ? 'Bulutli baza ulangan' : 'Bulut yo‘q — mehmon rejimi ishlaydi')), /*#__PURE__*/React.createElement("div", {
     className: "grid grid-cols-2 gap-1.5 p-1.5 bg-gray-100 rounded-2xl mb-5"
   }, /*#__PURE__*/React.createElement("button", {
@@ -7923,7 +7923,7 @@ function AuthScreen({
     type: "button",
     disabled: submitting,
     onClick: () => switchMode('register'),
-    className: `py-2.5 rounded-xl font-black text-sm transition disabled:opacity-60 ${mode === 'register' ? 'bg-white text-[#58cc02] shadow-sm' : 'text-gray-500 hover:text-gray-700'}`
+    className: `py-2.5 rounded-xl font-black text-sm transition disabled:opacity-60 ${mode === 'register' ? 'bg-white text-[#2563eb] shadow-sm' : 'text-gray-500 hover:text-gray-700'}`
   }, "Ro‘yxatdan o‘tish")), errorMsg && /*#__PURE__*/React.createElement("div", {
     className: "mb-4 p-3.5 rounded-2xl bg-[#ffdfe0] border-2 border-[#ffb8b8] text-[#cc2929] text-sm font-bold flex items-start gap-2"
   }, /*#__PURE__*/React.createElement("span", null, "⚠️"), /*#__PURE__*/React.createElement("span", null, errorMsg)), infoMsg && /*#__PURE__*/React.createElement("div", {
@@ -7985,7 +7985,7 @@ function AuthScreen({
     value: confirmPassword,
     onChange: e => setConfirmPassword(e.target.value),
     placeholder: "Parolni takrorlang",
-    className: `${inputClass} ${confirmPassword && confirmPassword !== password ? 'border-[#ff4b4b] bg-red-50/40' : 'focus:border-[#58cc02]'}`
+    className: `${inputClass} ${confirmPassword && confirmPassword !== password ? 'border-[#ff4b4b] bg-red-50/40' : 'focus:border-[#2563eb]'}`
   })), /*#__PURE__*/React.createElement("div", {
     className: "pt-1"
   }, /*#__PURE__*/React.createElement(Button3D, {
@@ -8041,7 +8041,7 @@ function MultipleChoiceExercise({
     let cardStyle = "bg-white border-2 border-gray-200 shadow-[0_4px_0_#e5e5e5] hover:bg-gray-50 text-gray-700";
     if (answerStatus !== null) {
       if (opt.correct) {
-        cardStyle = "bg-[#d7ffb8] border-2 border-[#58cc02] shadow-[0_4px_0_#46a302] text-[#46a302]";
+        cardStyle = "bg-[#dbeafe] border-2 border-[#2563eb] shadow-[0_4px_0_#1d4ed8] text-[#1d4ed8]";
       } else if (isSelected && !opt.correct) {
         cardStyle = "bg-[#ffdfe0] border-2 border-[#ff4b4b] shadow-[0_4px_0_#ea2b2b] text-[#ea2b2b]";
       }
@@ -8072,13 +8072,13 @@ function FormulaBuilderExercise({
   onSelectOption,
   answerStatus
 }) {
-  const slotColor = answerStatus === "correct" ? "#58cc02" : answerStatus === "wrong" ? "#ff4b4b" : "#1cb0f6";
+  const slotColor = answerStatus === "correct" ? "#2563eb" : answerStatus === "wrong" ? "#ff4b4b" : "#1cb0f6";
   const slotTex = selectedOption ? `\\color{${slotColor}}{\\boxed{${selectedOption}}}` : `\\color{#9ca3af}{\\square}`;
   const combinedFormula = `${question.formulaPrefix || ""}${slotTex}${question.formulaSuffix || ""}`;
   return /*#__PURE__*/React.createElement("div", {
     className: "space-y-6"
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
-    className: "text-xs uppercase tracking-widest font-black text-[#58cc02]"
+    className: "text-xs uppercase tracking-widest font-black text-[#2563eb]"
   }, "Formulani To‘ldiring"), /*#__PURE__*/React.createElement("h3", {
     className: "text-2xl font-black text-gray-800 mt-1"
   }, question.promptEn || question.question), question.promptEn && question.promptEn !== question.question && /*#__PURE__*/React.createElement("p", {
@@ -8199,7 +8199,7 @@ function GlossaryMatchExercise({
   }, "To‘g‘ri tarjima: ", /*#__PURE__*/React.createElement("span", {
     className: "font-black text-gray-900"
   }, mismatchHint.en), " =", " ", /*#__PURE__*/React.createElement("span", {
-    className: "font-black text-[#58cc02]"
+    className: "font-black text-[#2563eb]"
   }, mismatchHint.uz)))), /*#__PURE__*/React.createElement("div", {
     className: "grid grid-cols-2 gap-3 pt-2"
   }, chips.map(chip => {
@@ -8230,7 +8230,7 @@ function WrongExplanationCard({
   const isGL = question.type === EXERCISE_TYPES.GLOSSARY_MATCH;
   const correctOpt = isMC ? question.options?.find(o => o.correct) : null;
   const pickedOpt = isMC && selectedOption !== null ? question.options?.[selectedOption] : null;
-  const completedFormula = isFB ? `${question.formulaPrefix || ""}\\color{#15803d}{\\boxed{${question.formulaSlotCorrect || ""}}}${question.formulaSuffix || ""}` : "";
+  const completedFormula = isFB ? `${question.formulaPrefix || ""}\\color{#1d4ed8}{\\boxed{${question.formulaSlotCorrect || ""}}}${question.formulaSuffix || ""}` : "";
   return /*#__PURE__*/React.createElement("div", {
     className: "mt-5 p-4 sm:p-5 rounded-2xl bg-[#fff8e6] border-2 border-[#ffd43b] text-left space-y-3 shadow-sm"
   }, /*#__PURE__*/React.createElement("div", {
@@ -8259,11 +8259,11 @@ function WrongExplanationCard({
   }, pickedOpt.isPlainText ? pickedOpt.text : /*#__PURE__*/React.createElement(SafeMath, {
     tex: pickedOpt.text
   }))), correctOpt && /*#__PURE__*/React.createElement("div", {
-    className: "p-2.5 bg-[#ecfdf3] border border-[#86efac] rounded-xl"
+    className: "p-2.5 bg-[#eff6ff] border border-[#93c5fd] rounded-xl"
   }, /*#__PURE__*/React.createElement("span", {
-    className: "block text-[11px] font-black uppercase text-[#15803d]"
+    className: "block text-[11px] font-black uppercase text-[#1d4ed8]"
   }, en ? 'Correct answer:' : 'To‘g‘ri javob:'), /*#__PURE__*/React.createElement("div", {
-    className: "font-bold text-[#15803d] mt-0.5"
+    className: "font-bold text-[#1d4ed8] mt-0.5"
   }, correctOpt.isPlainText ? correctOpt.text : /*#__PURE__*/React.createElement(SafeMath, {
     tex: correctOpt.text
   }))))), isFB && /*#__PURE__*/React.createElement("div", {
@@ -8273,13 +8273,13 @@ function WrongExplanationCard({
   }, en ? 'You picked:' : 'Siz tanladingiz:', " ", /*#__PURE__*/React.createElement(SafeMath, {
     tex: selectedOption
   })), /*#__PURE__*/React.createElement("div", {
-    className: "p-3 bg-[#ecfdf3] border border-[#86efac] rounded-xl flex flex-col items-center"
+    className: "p-3 bg-[#eff6ff] border border-[#93c5fd] rounded-xl flex flex-col items-center"
   }, /*#__PURE__*/React.createElement("span", {
-    className: "text-[11px] font-black uppercase text-[#15803d] self-start mb-1"
+    className: "text-[11px] font-black uppercase text-[#1d4ed8] self-start mb-1"
   }, en ? 'Complete formula:' : 'To‘liq to‘g‘ri formula:'), /*#__PURE__*/React.createElement(SafeMath, {
     tex: completedFormula,
     inline: false,
-    className: "text-lg font-extrabold text-[#15803d]"
+    className: "text-lg font-extrabold text-[#1d4ed8]"
   }))), isGL && Array.isArray(question.pairs) && /*#__PURE__*/React.createElement("div", {
     className: "grid grid-cols-1 sm:grid-cols-2 gap-1.5 bg-white p-3 rounded-xl border border-amber-200"
   }, question.pairs.map((p, i) => /*#__PURE__*/React.createElement("div", {
@@ -8724,7 +8724,7 @@ function LessonModal({
     }), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
       className: "block text-[10px] font-black uppercase text-gray-400"
     }, "Talab qilinadi"), /*#__PURE__*/React.createElement("span", {
-      className: "text-2xl font-black text-[#58cc02]"
+      className: "text-2xl font-black text-[#2563eb]"
     }, examFailed.required, " / ", examFailed.total))), /*#__PURE__*/React.createElement("div", {
       className: "w-full max-w-sm space-y-3"
     }, onPlayAnotherRound && /*#__PURE__*/React.createElement(Button3D, {
@@ -8748,7 +8748,7 @@ function LessonModal({
     }, /*#__PURE__*/React.createElement("div", {
       className: "w-24 h-24 rounded-full bg-[#ffc800] text-white text-5xl flex items-center justify-center mb-6 shadow-[0_6px_0_#e6a800]"
     }, unlockedNewWorld ? "🔥" : "🏆"), /*#__PURE__*/React.createElement("h2", {
-      className: "text-3xl font-black text-[#58cc02] mb-2"
+      className: "text-3xl font-black text-[#2563eb] mb-2"
     }, unlockedNewWorld ? "Tabriklaymiz! Yangi Bo‘lim Ochildi!" : isReviewMode ? "Review Yakunlandi!" : enTest ? "Test finished!" : "Dars Yakunlandi!"), /*#__PURE__*/React.createElement("p", {
       className: "text-gray-500 font-bold mb-2"
     }, unlockedNewWorld ? "Siz sinovdan muvaffaqiyatli o‘tdingiz! Endi «Chuqur Algebra & SAT Pro» bo‘limi siz uchun to‘liq ochiq." : isReviewMode ? `Ajoyib! Siz ${initialTotal} ta xato savolni qayta ishlab tozaladingiz.` : enTest ? `You answered ${initialTotal} questions in «${lesson.title}».` : `Siz ${lesson.title} darsidagi ${initialTotal} ta mashqni bajardingiz!`), poolSize > initialTotal && /*#__PURE__*/React.createElement("p", {
@@ -8768,13 +8768,13 @@ function LessonModal({
     }, enTest ? 'Gems' : 'Olmos'), /*#__PURE__*/React.createElement("p", {
       className: "text-xl sm:text-2xl font-black text-[#1cb0f6]"
     }, "+", gemsEarned, " 💎")), /*#__PURE__*/React.createElement("div", {
-      className: "bg-green-50 border-2 border-green-200 p-3.5 rounded-2xl"
+      className: "bg-blue-50 border-2 border-blue-200 p-3.5 rounded-2xl"
     }, /*#__PURE__*/React.createElement("span", {
-      className: "text-[11px] uppercase font-black text-green-500"
+      className: "text-[11px] uppercase font-black text-blue-500"
     }, enTest ? 'Accuracy' : 'Aniqlik'), /*#__PURE__*/React.createElement("p", {
-      className: "text-xl sm:text-2xl font-black text-green-600"
+      className: "text-xl sm:text-2xl font-black text-blue-600"
     }, accuracy, "%"))), raceOutcome && raceOutcome.totalCount > 1 && /*#__PURE__*/React.createElement("div", {
-      className: `w-full max-w-md mb-6 p-4 rounded-2xl border-2 text-left space-y-1.5 ${raceOutcome.overtaken?.length > 0 ? 'bg-[#f0fdf4] border-[#86efac]' : 'bg-[#eef9ff] border-[#84d8ff]'}`
+      className: `w-full max-w-md mb-6 p-4 rounded-2xl border-2 text-left space-y-1.5 ${raceOutcome.overtaken?.length > 0 ? 'bg-[#eff6ff] border-[#93c5fd]' : 'bg-[#eef9ff] border-[#84d8ff]'}`
     }, /*#__PURE__*/React.createElement("div", {
       className: "flex items-center justify-between gap-2"
     }, /*#__PURE__*/React.createElement("span", {
@@ -8782,9 +8782,9 @@ function LessonModal({
     }, "🏁 Haftalik Liga Poygasi"), /*#__PURE__*/React.createElement("span", {
       className: "text-xs font-black px-2 py-0.5 rounded-full bg-white border border-gray-200 text-gray-700"
     }, "#", raceOutcome.newRank, "-o‘rin")), raceOutcome.overtaken && raceOutcome.overtaken.length > 0 ? /*#__PURE__*/React.createElement("p", {
-      className: "text-sm font-black text-[#15803d]"
+      className: "text-sm font-black text-[#1d4ed8]"
     }, "🚀 Qoyil! Siz ", raceOutcome.overtaken.slice(0, 2).map(u => `${u.avatar} ${u.name}`).join(', '), raceOutcome.overtaken.length > 2 ? ` va yana ${raceOutcome.overtaken.length - 2} kishi` : '', "dan o‘zib ketib,", ' ', raceOutcome.newRank, "-o‘ringa ko‘tarildingiz!") : raceOutcome.newRank === 1 ? /*#__PURE__*/React.createElement("p", {
-      className: "text-sm font-black text-[#15803d]"
+      className: "text-sm font-black text-[#1d4ed8]"
     }, "👑 Siz 1-o‘rindasiz!", raceOutcome.secondPlace ? ` ${raceOutcome.secondPlace.avatar} ${raceOutcome.secondPlace.name} dan +${raceOutcome.secondPlace.xpLead} XP oldindasiz!` : '') : /*#__PURE__*/React.createElement("p", {
       className: "text-sm font-black text-[#0369a1]"
     }, "📊 Siz hozir ", raceOutcome.newRank, "-o‘rindasiz — poygada faol oldinga intilyapsiz!"), raceOutcome.nextTarget && /*#__PURE__*/React.createElement("p", {
@@ -8902,7 +8902,7 @@ function LessonModal({
     selectedOption: selectedOption,
     en: enTest
   })), /*#__PURE__*/React.createElement("div", {
-    className: `border-t-2 py-4 px-6 transition-colors duration-200 ${answerStatus === "correct" ? "bg-[#d7ffb8] border-[#b8f28b]" : answerStatus === "wrong" ? "bg-[#ffdfe0] border-[#ffb8b8]" : "bg-white border-gray-200"}`
+    className: `border-t-2 py-4 px-6 transition-colors duration-200 ${answerStatus === "correct" ? "bg-[#dbeafe] border-[#93c5fd]" : answerStatus === "wrong" ? "bg-[#ffdfe0] border-[#ffb8b8]" : "bg-white border-gray-200"}`
   }, /*#__PURE__*/React.createElement("div", {
     className: "max-w-2xl mx-auto flex items-center justify-between gap-4"
   }, /*#__PURE__*/React.createElement("div", {
@@ -8910,9 +8910,9 @@ function LessonModal({
   }, answerStatus === "correct" && /*#__PURE__*/React.createElement("div", {
     className: "flex items-center gap-3"
   }, /*#__PURE__*/React.createElement("span", {
-    className: "w-10 h-10 rounded-full bg-white text-[#58cc02] flex items-center justify-center text-2xl font-black shadow-sm shrink-0"
+    className: "w-10 h-10 rounded-full bg-white text-[#2563eb] flex items-center justify-center text-2xl font-black shadow-sm shrink-0"
   }, "✓"), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("p", {
-    className: "font-black text-xl text-[#58cc02]"
+    className: "font-black text-xl text-[#2563eb]"
   }, enTest ? 'Correct!' : 'Ajoyib! To‘g‘ri javob!'), currentQ?.explanation && /*#__PURE__*/React.createElement("p", {
     className: "text-xs font-bold text-gray-600 mt-0.5"
   }, currentQ.explanation))), answerStatus === "wrong" && /*#__PURE__*/React.createElement("div", {
@@ -8981,7 +8981,7 @@ function VideoTutorialView({
   return /*#__PURE__*/React.createElement("div", {
     className: "space-y-6 pb-16 max-w-4xl mx-auto"
   }, /*#__PURE__*/React.createElement("div", {
-    className: `rounded-3xl p-5 sm:p-6 text-white shadow-md ${isDesmos ? 'bg-gradient-to-r from-[#1cb0f6] to-[#0284c7]' : 'bg-gradient-to-r from-[#58cc02] to-[#16a34a]'}`
+    className: `rounded-3xl p-5 sm:p-6 text-white shadow-md ${isDesmos ? 'bg-gradient-to-r from-[#1cb0f6] to-[#0284c7]' : 'bg-gradient-to-r from-[#2563eb] to-[#2563eb]'}`
   }, /*#__PURE__*/React.createElement("div", {
     className: "flex flex-wrap items-center justify-between gap-4"
   }, /*#__PURE__*/React.createElement("div", {
@@ -9007,9 +9007,9 @@ function VideoTutorialView({
     }, /*#__PURE__*/React.createElement("div", {
       className: "flex items-center gap-2 flex-wrap"
     }, /*#__PURE__*/React.createElement("span", {
-      className: `px-2.5 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider ${isDesmos ? 'bg-[#ddf4ff] text-[#1899d6]' : 'bg-[#d7ffb8] text-[#46a302]'}`
+      className: `px-2.5 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider ${isDesmos ? 'bg-[#ddf4ff] text-[#1899d6]' : 'bg-[#dbeafe] text-[#1d4ed8]'}`
     }, item.badge), isDone && /*#__PURE__*/React.createElement("span", {
-      className: "px-2.5 py-0.5 rounded-full bg-green-100 text-green-700 text-[11px] font-black"
+      className: "px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 text-[11px] font-black"
     }, "✅ Test topshirilgan")), /*#__PURE__*/React.createElement("h3", {
       className: "text-lg sm:text-xl font-black text-gray-800"
     }, item.titleUz), /*#__PURE__*/React.createElement("p", {
@@ -9073,7 +9073,7 @@ function VideoTutorialView({
     }, !isDone && /*#__PURE__*/React.createElement("button", {
       type: "button",
       onClick: () => toggleWatched(item.id),
-      className: `px-4 py-3 rounded-2xl border-2 font-black text-xs sm:text-sm transition flex items-center justify-center gap-2 ${isWatched ? 'bg-[#ecfdf3] border-[#58cc02] text-[#15803d]' : 'bg-white border-gray-300 text-gray-700 hover:bg-gray-50'}`
+      className: `px-4 py-3 rounded-2xl border-2 font-black text-xs sm:text-sm transition flex items-center justify-center gap-2 ${isWatched ? 'bg-[#eff6ff] border-[#2563eb] text-[#1d4ed8]' : 'bg-white border-gray-300 text-gray-700 hover:bg-gray-50'}`
     }, /*#__PURE__*/React.createElement("span", null, isWatched ? '✅' : '⬜'), /*#__PURE__*/React.createElement("span", null, isWatched ? 'Video ko‘rildi' : 'Videoni ko‘rib bo‘ldim')), /*#__PURE__*/React.createElement(Button3D, {
       variant: isDesmos ? 'blue' : 'green',
       size: "md",
@@ -9198,7 +9198,7 @@ function TrophiesView({
   }, "Yana ", (nextTrophy.requiredGems - gems).toLocaleString(), " 💎 yig‘sangiz avtomatik ko‘tarilasiz!"))), /*#__PURE__*/React.createElement("div", {
     className: "w-full sm:w-52 bg-gray-200 h-3.5 rounded-full overflow-hidden shrink-0"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "bg-gradient-to-r from-[#58cc02] to-[#1cb0f6] h-full rounded-full transition-all duration-300",
+    className: "bg-gradient-to-r from-[#2563eb] to-[#1cb0f6] h-full rounded-full transition-all duration-300",
     style: {
       width: `${progressPct}%`
     }
@@ -9211,7 +9211,7 @@ function TrophiesView({
   }, /*#__PURE__*/React.createElement("h3", {
     className: "text-xs font-black uppercase tracking-wider text-gray-500"
   }, "🎭 Profil Avataringiz (Bepul almashtiring)"), avatarMsg && /*#__PURE__*/React.createElement("span", {
-    className: "text-xs font-black text-[#58cc02]"
+    className: "text-xs font-black text-[#2563eb]"
   }, avatarMsg)), /*#__PURE__*/React.createElement("div", {
     className: "flex flex-wrap gap-2"
   }, DEFAULT_AVATARS.map(av => {
@@ -9221,7 +9221,7 @@ function TrophiesView({
       type: "button",
       disabled: isActive || Boolean(savingAvatar),
       onClick: () => handleAvatarPick(av),
-      className: `w-11 h-11 rounded-2xl text-2xl border-2 transition flex items-center justify-center ${isActive ? 'border-[#58cc02] bg-[#f0fdf4] scale-105 shadow-xs' : 'border-gray-200 hover:bg-gray-50'}`
+      className: `w-11 h-11 rounded-2xl text-2xl border-2 transition flex items-center justify-center ${isActive ? 'border-[#2563eb] bg-[#eff6ff] scale-105 shadow-xs' : 'border-gray-200 hover:bg-gray-50'}`
     }, av);
   }))), /*#__PURE__*/React.createElement("div", {
     className: "flex gap-2 flex-wrap"
@@ -9239,15 +9239,15 @@ function TrophiesView({
     const pct = Math.min(100, Math.round(gems / trophy.requiredGems * 100));
     return /*#__PURE__*/React.createElement("div", {
       key: trophy.id,
-      className: `rounded-3xl border-2 p-4 flex flex-col justify-between gap-3 transition shadow-sm bg-gradient-to-b ${isCurrent ? `${tier.glow} border-[#58cc02] ring-2 ring-[#b8f28b]` : isUnlocked ? `${tier.glow} ${tier.cardAccent}` : 'from-white to-gray-50/80 border-gray-200'}`
+      className: `rounded-3xl border-2 p-4 flex flex-col justify-between gap-3 transition shadow-sm bg-gradient-to-b ${isCurrent ? `${tier.glow} border-[#2563eb] ring-2 ring-[#93c5fd]` : isUnlocked ? `${tier.glow} ${tier.cardAccent}` : 'from-white to-gray-50/80 border-gray-200'}`
     }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
       className: "flex items-start justify-between gap-2 mb-3"
     }, /*#__PURE__*/React.createElement("span", {
       className: `text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full border ${tier.badgeBg}`
     }, trophy.rankIndex, "-pog‘ona • ", tier.label), isCurrent ? /*#__PURE__*/React.createElement("span", {
-      className: "text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-[#58cc02] text-white"
+      className: "text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-[#2563eb] text-white"
     }, "👑 Joriy daraja") : isUnlocked ? /*#__PURE__*/React.createElement("span", {
-      className: "text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-green-600 text-white"
+      className: "text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-blue-600 text-white"
     }, "✓ Ochilgan") : /*#__PURE__*/React.createElement("span", {
       className: "text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-gray-100 text-gray-500"
     }, "🔒 Qulfda")), /*#__PURE__*/React.createElement("div", {
@@ -9270,13 +9270,13 @@ function TrophiesView({
     }, /*#__PURE__*/React.createElement("div", {
       className: "flex items-center justify-between text-xs font-black"
     }, /*#__PURE__*/React.createElement("span", {
-      className: isUnlocked ? 'text-[#15803d]' : 'text-[#1cb0f6]'
+      className: isUnlocked ? 'text-[#1d4ed8]' : 'text-[#1cb0f6]'
     }, "💎 ", trophy.requiredGems.toLocaleString(), " olmosda ochiladi"), /*#__PURE__*/React.createElement("span", {
       className: "text-gray-400"
     }, pct, "%")), /*#__PURE__*/React.createElement("div", {
       className: "w-full h-2 bg-gray-200 rounded-full overflow-hidden"
     }, /*#__PURE__*/React.createElement("div", {
-      className: `h-full rounded-full transition-all ${isUnlocked ? 'bg-[#58cc02]' : 'bg-[#1cb0f6]'}`,
+      className: `h-full rounded-full transition-all ${isUnlocked ? 'bg-[#2563eb]' : 'bg-[#1cb0f6]'}`,
       style: {
         width: `${Math.max(4, pct)}%`
       }
@@ -9378,7 +9378,7 @@ function RewardClaimModal({
 const GRADES = [2, 3, 4, 5];
 function gpaTone(gpa) {
   if (!gpa) return 'text-gray-300';
-  if (gpa >= 4.5) return 'text-[#46a302]';
+  if (gpa >= 4.5) return 'text-[#1d4ed8]';
   if (gpa >= 3.5) return 'text-[#1899d6]';
   if (gpa >= 2.5) return 'text-amber-600';
   return 'text-[#cc2929]';
@@ -9550,7 +9550,7 @@ function SchoolView({
   }, "📊 Fan reytingi (chorak)"), weakest && /*#__PURE__*/React.createElement("span", {
     className: "text-[10px] font-black px-2 py-0.5 rounded-full bg-red-100 text-[#cc2929] border border-red-300"
   }, "⚠️ Sust: ", weakest.name), strongest && weakest && strongest.id !== weakest.id && /*#__PURE__*/React.createElement("span", {
-    className: "text-[10px] font-black px-2 py-0.5 rounded-full bg-green-100 text-[#15803d] border border-green-300"
+    className: "text-[10px] font-black px-2 py-0.5 rounded-full bg-blue-100 text-[#1d4ed8] border border-blue-300"
   }, "💪 Kuchli: ", strongest.name)), stats.length === 0 ? /*#__PURE__*/React.createElement("p", {
     className: "text-xs font-bold text-gray-400"
   }, "Hali baho yo‘q. Yuqorida birinchi bahoni kiriting.") : /*#__PURE__*/React.createElement("div", {
@@ -9567,7 +9567,7 @@ function SchoolView({
   }, row.avg.toFixed(2), " • ", row.count, " ta")), /*#__PURE__*/React.createElement("div", {
     className: "h-2.5 w-full bg-gray-100 rounded-full overflow-hidden"
   }, /*#__PURE__*/React.createElement("div", {
-    className: `h-full rounded-full ${row.avg >= 4.5 ? 'bg-[#58cc02]' : row.avg >= 3.5 ? 'bg-[#1cb0f6]' : row.avg >= 2.5 ? 'bg-amber-400' : 'bg-[#ff4b4b]'}`,
+    className: `h-full rounded-full ${row.avg >= 4.5 ? 'bg-[#2563eb]' : row.avg >= 3.5 ? 'bg-[#1cb0f6]' : row.avg >= 2.5 ? 'bg-amber-400' : 'bg-[#ff4b4b]'}`,
     style: {
       width: `${Math.max(4, row.avg / 5 * 100)}%`
     }
@@ -9600,7 +9600,7 @@ function SchoolView({
   }), /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: submitHomework,
-    className: "px-3 py-2 rounded-xl font-black text-white bg-[#58cc02] shadow-[0_4px_0_#46a302] active:translate-y-1 active:shadow-none"
+    className: "px-3 py-2 rounded-xl font-black text-white bg-[#2563eb] shadow-[0_4px_0_#1d4ed8] active:translate-y-1 active:shadow-none"
   }, "➕"))), pendingHomework.length === 0 && doneHomework.length === 0 && /*#__PURE__*/React.createElement("p", {
     className: "text-xs font-bold text-gray-400"
   }, "Hali vazifa yo‘q."), /*#__PURE__*/React.createElement("div", {
@@ -9629,7 +9629,7 @@ function SchoolView({
   }, "📖 O‘rganish"), /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: () => openTest(h.subjectId),
-    className: "px-3 py-1.5 rounded-xl font-black text-[11px] text-white bg-[#58cc02] shadow-[0_3px_0_#46a302] active:translate-y-1 active:shadow-none"
+    className: "px-3 py-1.5 rounded-xl font-black text-[11px] text-white bg-[#2563eb] shadow-[0_3px_0_#1d4ed8] active:translate-y-1 active:shadow-none"
   }, "📝 Test"), /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: () => update(SchoolService.toggleHomework(data, h.id)),
@@ -9667,7 +9667,7 @@ function SchoolView({
   }), /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: submitSubject,
-    className: "px-3 py-2 rounded-xl font-black text-white bg-[#58cc02] shadow-[0_4px_0_#46a302] active:translate-y-1 active:shadow-none"
+    className: "px-3 py-2 rounded-xl font-black text-white bg-[#2563eb] shadow-[0_4px_0_#1d4ed8] active:translate-y-1 active:shadow-none"
   }, "➕")), /*#__PURE__*/React.createElement("div", {
     className: "flex flex-wrap gap-2"
   }, data.subjects.map(s => /*#__PURE__*/React.createElement("span", {
@@ -9797,7 +9797,7 @@ function SettingsView({
   }, "Kunlik baholar, GPA, fan reytingi va uy ishlari shu rejimda."), /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: onOpenSchool,
-    className: "px-4 py-2.5 rounded-xl font-black text-[11px] uppercase tracking-wider text-white bg-[#58cc02] shadow-[0_4px_0_#46a302] active:translate-y-1 active:shadow-none"
+    className: "px-4 py-2.5 rounded-xl font-black text-[11px] uppercase tracking-wider text-white bg-[#2563eb] shadow-[0_4px_0_#1d4ed8] active:translate-y-1 active:shadow-none"
   }, "🏫 Maktab rejimini ochish")), /*#__PURE__*/React.createElement("section", {
     className: "bg-white border-2 border-gray-200 rounded-2xl p-4 space-y-3"
   }, /*#__PURE__*/React.createElement("h2", {
@@ -9822,7 +9822,7 @@ function SettingsView({
     onClick: () => onUpdateProfile({
       avatar: emoji
     }),
-    className: `w-10 h-10 rounded-xl text-xl border-2 transition ${profile?.avatar === emoji ? 'border-[#58cc02] bg-[#f0fdf4]' : 'border-gray-200 bg-white hover:border-gray-300'}`
+    className: `w-10 h-10 rounded-xl text-xl border-2 transition ${profile?.avatar === emoji ? 'border-[#2563eb] bg-[#eff6ff]' : 'border-gray-200 bg-white hover:border-gray-300'}`
   }, emoji)))), profile?.email && /*#__PURE__*/React.createElement("p", {
     className: "text-[11px] font-bold text-gray-400"
   }, "Email: ", profile.email)), /*#__PURE__*/React.createElement("button", {
@@ -9838,9 +9838,9 @@ function SettingsView({
 
 const UNIT_NODE_THEMES = {
   green: {
-    active: "bg-[#58cc02] shadow-[0_6px_0_#46a302] hover:bg-[#61e002] text-white",
-    completed: "bg-[#58cc02] shadow-[0_6px_0_#46a302] hover:bg-[#61e002] text-white ring-4 ring-[#d7ffb8]",
-    badgeText: "text-[#58cc02]"
+    active: "bg-[#2563eb] shadow-[0_6px_0_#1d4ed8] hover:bg-[#3b82f6] text-white",
+    completed: "bg-[#2563eb] shadow-[0_6px_0_#1d4ed8] hover:bg-[#3b82f6] text-white ring-4 ring-[#dbeafe]",
+    badgeText: "text-[#2563eb]"
   },
   blue: {
     active: "bg-[#1cb0f6] shadow-[0_6px_0_#1899d6] hover:bg-[#2bd0ff] text-white",
@@ -10003,13 +10003,13 @@ function LearningPathView({
   }, /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: () => onSelectWorld(1),
-    className: `text-left p-4 rounded-2xl border-2 transition shadow-sm ${activeWorld === 1 ? 'bg-[#f0fdf4] border-[#58cc02] ring-2 ring-[#bbf7d0]' : 'bg-white border-gray-200 hover:border-gray-300'}`
+    className: `text-left p-4 rounded-2xl border-2 transition shadow-sm ${activeWorld === 1 ? 'bg-[#eff6ff] border-[#2563eb] ring-2 ring-[#bfdbfe]' : 'bg-white border-gray-200 hover:border-gray-300'}`
   }, /*#__PURE__*/React.createElement("div", {
     className: "flex items-center justify-between gap-2"
   }, /*#__PURE__*/React.createElement("span", {
-    className: "text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full bg-[#58cc02] text-white"
+    className: "text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full bg-[#2563eb] text-white"
   }, WORLD1_INFO.badge), /*#__PURE__*/React.createElement("span", {
-    className: "text-xs font-black text-[#15803d]"
+    className: "text-xs font-black text-[#1d4ed8]"
   }, world1Stats.doneCount, " / ", world1Stats.totalCount)), /*#__PURE__*/React.createElement("h3", {
     className: "font-black text-base text-gray-800 mt-2"
   }, "🌱 ", WORLD1_INFO.title), /*#__PURE__*/React.createElement("p", {
@@ -10031,13 +10031,13 @@ function LearningPathView({
   }, WORLD2_INFO.subtitle)), /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: () => onSelectWorld(3),
-    className: `text-left p-4 rounded-2xl border-2 transition shadow-sm ${activeWorld === 3 ? activeWeeklyWindow.isOpen ? 'bg-gradient-to-br from-emerald-50 to-amber-50 border-emerald-500 ring-2 ring-emerald-200' : 'bg-gradient-to-br from-amber-50 to-orange-50 border-orange-400 ring-2 ring-orange-200' : activeWeeklyWindow.isOpen ? 'bg-emerald-50/40 border-emerald-300 hover:border-emerald-500' : 'bg-white border-orange-200 hover:border-orange-400'}`
+    className: `text-left p-4 rounded-2xl border-2 transition shadow-sm ${activeWorld === 3 ? activeWeeklyWindow.isOpen ? 'bg-gradient-to-br from-blue-50 to-sky-50 border-[#2563eb] ring-2 ring-blue-200' : 'bg-gradient-to-br from-[#eff6ff] to-[#e0f2fe] border-[#60a5fa] ring-2 ring-blue-100' : activeWeeklyWindow.isOpen ? 'bg-blue-50/40 border-blue-300 hover:border-blue-500' : 'bg-white border-[#bfdbfe] hover:border-[#60a5fa]'}`
   }, /*#__PURE__*/React.createElement("div", {
     className: "flex items-center justify-between gap-2"
   }, /*#__PURE__*/React.createElement("span", {
-    className: `text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full text-white ${activeWeeklyWindow.isOpen ? 'bg-[#58cc02]' : 'bg-gradient-to-r from-amber-500 to-red-500'}`
+    className: `text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full text-white ${activeWeeklyWindow.isOpen ? 'bg-[#2563eb]' : 'bg-gradient-to-r from-[#1cb0f6] to-[#2563eb]'}`
   }, PRO30_INFO.badge), /*#__PURE__*/React.createElement("span", {
-    className: `text-[11px] font-black ${activeWeeklyWindow.isOpen ? 'text-[#15803d]' : 'text-orange-600'}`
+    className: `text-[11px] font-black ${activeWeeklyWindow.isOpen ? 'text-[#1d4ed8]' : 'text-[#1d4ed8]'}`
   }, activeWeeklyWindow.isOpen ? `🟢 OCHIQ • ${activeWeeklyWindow.closesInText}` : `⏳ ${activeWeeklyWindow.opensInText}`)), /*#__PURE__*/React.createElement("h3", {
     className: "font-black text-base text-gray-800 mt-2"
   }, activeWeeklyWindow.isOpen ? '🏆' : '⏳', " ", PRO30_INFO.title), /*#__PURE__*/React.createElement("p", {
@@ -10070,9 +10070,9 @@ function LearningPathView({
   }, "📘"), /*#__PURE__*/React.createElement("span", null, title)))), /*#__PURE__*/React.createElement("div", {
     className: "grid grid-cols-1 md:grid-cols-2 gap-4"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "bg-white rounded-2xl border-2 border-[#86efac] p-5 flex flex-col justify-between space-y-4"
+    className: "bg-white rounded-2xl border-2 border-[#93c5fd] p-5 flex flex-col justify-between space-y-4"
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
-    className: "text-[11px] font-black uppercase text-[#15803d] tracking-wider"
+    className: "text-[11px] font-black uppercase text-[#1d4ed8] tracking-wider"
   }, "1-yo‘l • Bosqichma-bosqich"), /*#__PURE__*/React.createElement("h3", {
     className: "font-black text-lg text-gray-800 mt-1"
   }, "45 ta dars + Yakuniy Sinov"), /*#__PURE__*/React.createElement("p", {
@@ -10084,18 +10084,18 @@ function LearningPathView({
   }, /*#__PURE__*/React.createElement("span", null, WORLD1_INFO.title, " jarayoni"), /*#__PURE__*/React.createElement("span", null, world1Stats.doneCount, " / ", world1Stats.totalCount)), /*#__PURE__*/React.createElement("div", {
     className: "w-full h-2.5 bg-gray-100 rounded-full overflow-hidden"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "h-full bg-[#58cc02] rounded-full transition-all",
+    className: "h-full bg-[#2563eb] rounded-full transition-all",
     style: {
       width: `${Math.min(100, Math.round(world1Stats.doneCount / Math.max(1, world1Stats.totalCount) * 100))}%`
     }
   })))), world1Stats.allLessonsDone && onStartGateExam ? /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: onStartGateExam,
-    className: "w-full py-3 px-4 rounded-2xl bg-[#58cc02] hover:bg-[#61e002] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-[0_4px_0_#46a302] active:translate-y-1 active:shadow-none transition"
+    className: "w-full py-3 px-4 rounded-2xl bg-[#2563eb] hover:bg-[#3b82f6] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-[0_4px_0_#1d4ed8] active:translate-y-1 active:shadow-none transition"
   }, "🏆 Yakuniy Sinovni Topshirish (8/10)") : /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: () => onSelectWorld(1),
-    className: "w-full py-3 px-4 rounded-2xl bg-green-50 hover:bg-green-100 text-[#15803d] border-2 border-[#86efac] font-black text-xs sm:text-sm transition"
+    className: "w-full py-3 px-4 rounded-2xl bg-blue-50 hover:bg-blue-100 text-[#1d4ed8] border-2 border-[#93c5fd] font-black text-xs sm:text-sm transition"
   }, "🗺️ ", WORLD1_INFO.title, " ga qaytish (", world1Stats.remainingCount, " dars qoldi)")), /*#__PURE__*/React.createElement("div", {
     className: "bg-white rounded-2xl border-2 border-purple-300 p-5 flex flex-col justify-between space-y-4"
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
@@ -10127,23 +10127,23 @@ function LearningPathView({
     onClick: () => onSelectWorld && onSelectWorld(2, true),
     className: "px-5 py-2.5 rounded-2xl bg-[#ff4b4b] text-white font-black text-xs uppercase tracking-wider"
   }, "🔄 Qayta yuklash")), isPro30View && !activeWeeklyWindow.isOpen && /*#__PURE__*/React.createElement("div", {
-    className: "bg-gradient-to-br from-amber-50 via-white to-red-50 border-2 border-orange-300 rounded-3xl p-6 sm:p-8 shadow-md space-y-6"
+    className: "bg-gradient-to-br from-[#eff6ff] via-white to-[#e0f2fe] border-2 border-[#93c5fd] rounded-3xl p-6 sm:p-8 shadow-md space-y-6"
   }, /*#__PURE__*/React.createElement("div", {
     className: "flex flex-col sm:flex-row sm:items-center gap-4"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "w-16 h-16 rounded-2xl bg-orange-100 border-2 border-orange-300 flex items-center justify-center text-4xl shrink-0"
+    className: "w-16 h-16 rounded-2xl bg-[#dbeafe] border-2 border-[#93c5fd] flex items-center justify-center text-4xl shrink-0"
   }, "⏳"), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
-    className: "inline-block text-[10px] font-black uppercase tracking-widest bg-gradient-to-r from-amber-500 to-red-500 text-white px-2.5 py-0.5 rounded-full mb-1"
+    className: "inline-block text-[10px] font-black uppercase tracking-widest bg-gradient-to-r from-[#2563eb] to-[#1d4ed8] text-white px-2.5 py-0.5 rounded-full mb-1"
   }, "1 Haftalik Sikl • 5 Soatlik Katta Imtihon"), /*#__PURE__*/React.createElement("h2", {
     className: "text-2xl sm:text-3xl font-black text-gray-800"
   }, "Haftalik 30 Savollik Imtihon Hali Ochilmadi!"), /*#__PURE__*/React.createElement("p", {
     className: "text-xs sm:text-sm font-bold text-gray-600 mt-1"
   }, "Haftalik reyting sikli yakuniga yetganda imtihon atigi ", /*#__PURE__*/React.createElement("strong", null, "5 soatga"), " ochiladi — barcha o‘quvchilar bir vaqtda kuch sinashadi."))), /*#__PURE__*/React.createElement("div", {
-    className: "bg-white rounded-2xl border-2 border-orange-200 p-5 flex flex-col sm:flex-row items-center justify-between gap-4"
+    className: "bg-white rounded-2xl border-2 border-[#bfdbfe] p-5 flex flex-col sm:flex-row items-center justify-between gap-4"
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
     className: "text-[11px] font-black uppercase tracking-wider text-gray-400 block"
   }, "Imtihon ochilishiga qoldi:"), /*#__PURE__*/React.createElement("span", {
-    className: "text-2xl sm:text-3xl font-black text-orange-600"
+    className: "text-2xl sm:text-3xl font-black text-[#2563eb]"
   }, "⏳ ", activeWeeklyWindow.opensInText)), /*#__PURE__*/React.createElement("div", {
     className: "text-left sm:text-right"
   }, /*#__PURE__*/React.createElement("span", {
@@ -10161,11 +10161,11 @@ function LearningPathView({
   }, /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: () => onSelectWorld(1),
-    className: "px-6 py-3 rounded-2xl bg-[#58cc02] hover:bg-[#61e002] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-[0_4px_0_#46a302] active:translate-y-1 active:shadow-none transition"
+    className: "px-6 py-3 rounded-2xl bg-[#2563eb] hover:bg-[#3b82f6] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-[0_4px_0_#1d4ed8] active:translate-y-1 active:shadow-none transition"
   }, "🌱 Ungacha Algebra Asoslarida Tayyorlanish"))), isPro30View && activeWeeklyWindow.isOpen && pro30Loading && /*#__PURE__*/React.createElement("div", {
-    className: "bg-white border-2 border-orange-200 rounded-3xl p-10 text-center space-y-3 shadow-sm"
+    className: "bg-white border-2 border-[#bfdbfe] rounded-3xl p-10 text-center space-y-3 shadow-sm"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "w-12 h-12 mx-auto rounded-2xl bg-orange-500 text-white font-black text-2xl flex items-center justify-center animate-bounce"
+    className: "w-12 h-12 mx-auto rounded-2xl bg-[#2563eb] text-white font-black text-2xl flex items-center justify-center animate-bounce"
   }, "🏆"), /*#__PURE__*/React.createElement("p", {
     className: "font-black text-lg text-gray-800"
   }, PRO30_INFO.title, " yuklanmoqda..."), /*#__PURE__*/React.createElement("p", {
@@ -10179,13 +10179,13 @@ function LearningPathView({
     onClick: () => onSelectWorld && onSelectWorld(3),
     className: "px-5 py-2.5 rounded-2xl bg-[#ff4b4b] text-white font-black text-xs uppercase tracking-wider"
   }, "🔄 Qayta yuklash")), (!isWorld2View && !isPro30View || isWorld2View && world2Unlocked && !world2Loading && !world2Error || isPro30View && activeWeeklyWindow.isOpen && !pro30Loading && !pro30Error) && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
-    className: `border-2 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 ${isPro30View ? 'bg-emerald-50 border-emerald-300' : 'bg-gray-50 border-gray-200'}`
+    className: `border-2 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 ${isPro30View ? 'bg-blue-50 border-blue-300' : 'bg-gray-50 border-gray-200'}`
   }, /*#__PURE__*/React.createElement("div", {
     className: "flex items-center gap-3"
   }, /*#__PURE__*/React.createElement("span", {
     className: "text-2xl"
   }, isPro30View ? '🟢' : isWorld2View ? '🔥' : '🧭'), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("p", {
-    className: `text-xs font-black uppercase tracking-wider ${isPro30View ? 'text-[#15803d]' : 'text-gray-500'}`
+    className: `text-xs font-black uppercase tracking-wider ${isPro30View ? 'text-[#1d4ed8]' : 'text-gray-500'}`
   }, isPro30View ? `IMTIHON OCHIQ! Yopilishiga: ${activeWeeklyWindow.closesInText} qoldi` : `${isWorld2View ? WORLD2_INFO.title : courseLabel}: ${doneCount} / ${totalNodes} bosqich tugallandi`), /*#__PURE__*/React.createElement("p", {
     className: "text-[11px] font-bold text-gray-500"
   }, isPro30View ? '🛡️ Anti-Cheat faol: sayt/oynadan chiqsangiz testdan darhol chiqarilasiz!' : 'Darslar bosqichma-bosqich ochiladi • Har tugmada mavzudan random savollar tushadi')))), units.map((unit, uIdx) => {
@@ -10267,7 +10267,7 @@ function LearningPathView({
   }, "🔥 «", WORLD2_INFO.title, "» ga O‘tish") : /*#__PURE__*/React.createElement(React.Fragment, null, world1Stats.allLessonsDone && onStartGateExam && /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: onStartGateExam,
-    className: "px-5 py-3 rounded-2xl bg-[#58cc02] hover:bg-[#61e002] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-[0_4px_0_#46a302] active:translate-y-1 active:shadow-none transition"
+    className: "px-5 py-3 rounded-2xl bg-[#2563eb] hover:bg-[#3b82f6] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-[0_4px_0_#1d4ed8] active:translate-y-1 active:shadow-none transition"
   }, "🏆 Yakuniy Sinov (8/10)"), onStartJumpExam && /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: onStartJumpExam,
@@ -10322,7 +10322,7 @@ function GlossaryView({
   }, "Kitobdagi ", units.length, " ta bo‘lim bo‘yicha ", glossaryItems.length, " ta termin")), /*#__PURE__*/React.createElement("span", {
     className: "text-4xl"
   }, "📖")), onStartQuiz && /*#__PURE__*/React.createElement("div", {
-    className: "p-5 rounded-2xl bg-gradient-to-r from-[#ddf4ff] to-[#f0fdf4] border-2 border-[#84d8ff] flex flex-col sm:flex-row sm:items-center gap-4 sm:justify-between"
+    className: "p-5 rounded-2xl bg-gradient-to-r from-[#ddf4ff] to-[#eff6ff] border-2 border-[#84d8ff] flex flex-col sm:flex-row sm:items-center gap-4 sm:justify-between"
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h3", {
     className: "font-black text-lg text-gray-800"
   }, "Lug‘at testi"), /*#__PURE__*/React.createElement("p", {
@@ -10333,7 +10333,7 @@ function GlossaryView({
     type: "button",
     onClick: () => onStartQuiz(selectedUnits),
     disabled: selectedItems.length < 4,
-    className: "shrink-0 px-5 py-3 rounded-2xl bg-[#58cc02] hover:bg-[#61e002] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-[0_4px_0_#46a302] active:translate-y-1 active:shadow-none transition disabled:opacity-50 disabled:cursor-not-allowed"
+    className: "shrink-0 px-5 py-3 rounded-2xl bg-[#2563eb] hover:bg-[#3b82f6] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-[0_4px_0_#1d4ed8] active:translate-y-1 active:shadow-none transition disabled:opacity-50 disabled:cursor-not-allowed"
   }, "📝 Testni boshlash")), /*#__PURE__*/React.createElement("input", {
     type: "text",
     placeholder: "Atama qidirish (masalan: balance method, monomial)...",
@@ -10417,9 +10417,9 @@ function LeaderboardView({
   }, "🏅 Kuboklar Yo‘li (25 daraja)"), onChangeRivalSettings && /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: () => setShowRivalConfig(prev => !prev),
-    className: `px-4 py-1.5 rounded-xl border-2 text-xs font-black shadow-sm transition ${rivalsEnabled ? 'bg-emerald-50 border-emerald-300 text-emerald-700 hover:bg-emerald-100' : 'bg-gray-50 border-gray-200 text-gray-500 hover:bg-gray-100'}`
+    className: `px-4 py-1.5 rounded-xl border-2 text-xs font-black shadow-sm transition ${rivalsEnabled ? 'bg-blue-50 border-blue-300 text-blue-700 hover:bg-blue-100' : 'bg-gray-50 border-gray-200 text-gray-500 hover:bg-gray-100'}`
   }, "⚙️ Raqiblar: ", rivalsEnabled ? `${activePace.label}` : 'O‘chirilgan'))), showRivalConfig && onChangeRivalSettings && /*#__PURE__*/React.createElement("div", {
-    className: "bg-white rounded-3xl border-2 border-emerald-200 p-4 sm:p-5 space-y-3 shadow-sm animate-fade-in"
+    className: "bg-white rounded-3xl border-2 border-blue-200 p-4 sm:p-5 space-y-3 shadow-sm animate-fade-in"
   }, /*#__PURE__*/React.createElement("div", {
     className: "flex items-center justify-between gap-3 flex-wrap"
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h3", {
@@ -10432,7 +10432,7 @@ function LeaderboardView({
       ...rivalSettings,
       enabled: !rivalsEnabled
     }),
-    className: `px-3.5 py-2 rounded-xl font-black text-xs transition border-2 ${rivalsEnabled ? 'bg-[#58cc02] text-white border-[#46a302]' : 'bg-gray-100 text-gray-600 border-gray-300'}`
+    className: `px-3.5 py-2 rounded-xl font-black text-xs transition border-2 ${rivalsEnabled ? 'bg-[#2563eb] text-white border-[#1d4ed8]' : 'bg-gray-100 text-gray-600 border-gray-300'}`
   }, rivalsEnabled ? '✓ Yoqilgan' : '✕ O‘chirilgan')), rivalsEnabled && /*#__PURE__*/React.createElement("div", {
     className: "space-y-2 pt-1 border-t border-gray-100"
   }, /*#__PURE__*/React.createElement("p", {
@@ -10468,7 +10468,7 @@ function LeaderboardView({
   }, "👑 Oylik Musobaqa"), /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: () => setLeagueTab('alltime'),
-    className: `py-2.5 px-2 rounded-xl font-black text-xs sm:text-sm transition ${leagueTab === 'alltime' ? 'bg-white text-[#58cc02] shadow-sm' : 'text-gray-500 hover:text-gray-800'}`
+    className: `py-2.5 px-2 rounded-xl font-black text-xs sm:text-sm transition ${leagueTab === 'alltime' ? 'bg-white text-[#2563eb] shadow-sm' : 'text-gray-500 hover:text-gray-800'}`
   }, "🏅 Barcha Vaqt")), activePrizes && /*#__PURE__*/React.createElement("div", {
     className: `rounded-3xl border-2 p-4 sm:p-5 space-y-3 shadow-sm ${leagueTab === 'monthly' ? 'bg-gradient-to-br from-amber-50 via-white to-yellow-50 border-amber-300' : 'bg-gradient-to-br from-sky-50 via-white to-indigo-50 border-sky-200'}`
   }, /*#__PURE__*/React.createElement("div", {
@@ -10493,7 +10493,7 @@ function LeaderboardView({
   }, p.label))))), error && /*#__PURE__*/React.createElement("div", {
     className: "p-4 rounded-2xl bg-[#ffdfe0] border-2 border-[#ffb8b8] text-[#cc2929] text-sm font-bold text-center"
   }, error), raceInsight && raceInsight.totalCount > 1 && /*#__PURE__*/React.createElement("div", {
-    className: `rounded-3xl border-2 p-4 sm:p-5 shadow-sm space-y-2.5 ${raceInsight.myRank === 1 ? 'bg-gradient-to-r from-[#f0fdf4] via-white to-[#ecfdf5] border-[#86efac]' : 'bg-gradient-to-r from-[#eef9ff] via-white to-[#fffbeb] border-[#84d8ff]'}`
+    className: `rounded-3xl border-2 p-4 sm:p-5 shadow-sm space-y-2.5 ${raceInsight.myRank === 1 ? 'bg-gradient-to-r from-[#eff6ff] via-white to-[#eff6ff] border-[#93c5fd]' : 'bg-gradient-to-r from-[#eef9ff] via-white to-[#fffbeb] border-[#84d8ff]'}`
   }, /*#__PURE__*/React.createElement("div", {
     className: "flex items-center justify-between gap-3 flex-wrap"
   }, /*#__PURE__*/React.createElement("div", {
@@ -10511,7 +10511,7 @@ function LeaderboardView({
   }, raceInsight.aboveEntry.avatar, " ", raceInsight.aboveEntry.name), ") chiqish uchun yana", ' ', /*#__PURE__*/React.createElement("span", {
     className: "font-black text-[#1cb0f6]"
   }, raceInsight.xpToOvertake, " XP"), " kerak (~", Math.max(1, Math.ceil(raceInsight.xpToOvertake / 15)), " ta dars)!") : raceInsight.belowEntry ? /*#__PURE__*/React.createElement("p", {
-    className: "text-xs sm:text-sm font-bold text-[#15803d]"
+    className: "text-xs sm:text-sm font-bold text-[#1d4ed8]"
   }, "🔥 Peshqadamlik sizda! Eng yaqin raqib", ' ', /*#__PURE__*/React.createElement("span", {
     className: "font-black"
   }, raceInsight.belowEntry.avatar, " ", raceInsight.belowEntry.name), " dan", ' ', /*#__PURE__*/React.createElement("span", {
@@ -10529,7 +10529,7 @@ function LeaderboardView({
   }, /*#__PURE__*/React.createElement("div", {
     className: "w-full bg-gray-200 h-2.5 rounded-full overflow-hidden"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "bg-gradient-to-r from-[#1cb0f6] to-[#58cc02] h-full rounded-full transition-all duration-500",
+    className: "bg-gradient-to-r from-[#1cb0f6] to-[#2563eb] h-full rounded-full transition-all duration-500",
     style: {
       width: `${Math.min(96, Math.max(6, Math.round(raceInsight.myXp / Math.max(1, raceInsight.aboveXp || 1) * 100)))}%`
     }
@@ -10561,7 +10561,7 @@ function LeaderboardView({
     }, user.name), isMe && /*#__PURE__*/React.createElement("span", {
       className: "text-[10px] font-black uppercase bg-[#1cb0f6] text-white px-2 py-0.5 rounded-full"
     }, "Siz"), user.isRival && /*#__PURE__*/React.createElement("span", {
-      className: `text-[10px] font-black px-2 py-0.5 rounded-full ${user.isActiveNow ? 'bg-emerald-100 text-emerald-700' : 'bg-gray-100 text-gray-500'}`,
+      className: `text-[10px] font-black px-2 py-0.5 rounded-full ${user.isActiveNow ? 'bg-blue-100 text-blue-700' : 'bg-gray-100 text-gray-500'}`,
       title: user.title || "Sun'iy raqib"
     }, user.isActiveNow ? '🟢 Darsda' : '🤖 Raqib'), user.activeTrophy && /*#__PURE__*/React.createElement(TrophyBadgePill, {
       trophyId: user.activeTrophy,
@@ -10572,7 +10572,7 @@ function LeaderboardView({
     }, user.streak || 1, " kunlik streak 🔥 • ", user.completedCount || 0, " dars •", ' ', user.isRival ? /*#__PURE__*/React.createElement(React.Fragment, null, "❤️ ", user.heartsLeft ?? 5, "/5", user.todayXp > 0 ? ` • Bugun +${user.todayXp} XP` : user.heartsLeft === 0 ? ' • Bugun yuragi tugadi' : user.restedToday ? ' • Bugun dam oldi' : '') : /*#__PURE__*/React.createElement(React.Fragment, null, "💎 ", user.gems ?? 50))), /*#__PURE__*/React.createElement("div", {
       className: "text-right shrink-0"
     }, /*#__PURE__*/React.createElement("span", {
-      className: `font-black whitespace-nowrap block ${leagueTab === 'monthly' ? 'text-amber-600' : leagueTab === 'alltime' ? 'text-[#58cc02]' : 'text-[#1cb0f6]'}`
+      className: `font-black whitespace-nowrap block ${leagueTab === 'monthly' ? 'text-amber-600' : leagueTab === 'alltime' ? 'text-[#2563eb]' : 'text-[#1cb0f6]'}`
     }, displayedXp, " XP"), prizeForSlot && /*#__PURE__*/React.createElement("span", {
       className: `text-[10px] font-black px-2 py-0.5 rounded-full inline-block mt-0.5 ${prizeForSlot.hearts > 0 ? 'bg-red-100 text-[#cc2929]' : 'bg-sky-100 text-[#0284c7]'}`
     }, "🎁 ", prizeForSlot.label)));
@@ -10638,17 +10638,17 @@ function ReviewView({
     onClick: onStartReview,
     className: "px-5 py-3 rounded-2xl bg-[#ff4b4b] hover:bg-[#ff6161] text-white font-black text-sm uppercase tracking-wider shadow-[0_4px_0_#cc2929] active:translate-y-1 active:shadow-none transition"
   }, "🚨 Review Testni Boshlash (", reviewGoalTarget, ")"))) : /*#__PURE__*/React.createElement("div", {
-    className: "p-8 rounded-3xl bg-[#f0fdf4] border-2 border-[#86efac] text-center space-y-4 shadow-sm"
+    className: "p-8 rounded-3xl bg-[#eff6ff] border-2 border-[#93c5fd] text-center space-y-4 shadow-sm"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "w-16 h-16 mx-auto rounded-full bg-[#58cc02] text-white text-3xl flex items-center justify-center shadow-[0_4px_0_#46a302]"
+    className: "w-16 h-16 mx-auto rounded-full bg-[#2563eb] text-white text-3xl flex items-center justify-center shadow-[0_4px_0_#1d4ed8]"
   }, "✓"), /*#__PURE__*/React.createElement("h2", {
-    className: "text-2xl sm:text-3xl font-black text-[#15803d]"
+    className: "text-2xl sm:text-3xl font-black text-[#1d4ed8]"
   }, "Review Toza! (0 ta xato)"), /*#__PURE__*/React.createElement("p", {
     className: "text-sm font-bold text-gray-600 max-w-md mx-auto"
   }, "Sizda hozircha yechilmagan xato savollar yo‘q. Darslarda yoki lug‘at mashqlarida xato qilsangiz, ular avtomatik shu yerga tushadi."), onGoToLearn && /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: onGoToLearn,
-    className: "px-6 py-3 rounded-2xl bg-[#58cc02] hover:bg-[#61e002] text-white font-black text-sm uppercase tracking-wider shadow-[0_4px_0_#46a302] active:translate-y-1 active:shadow-none transition"
+    className: "px-6 py-3 rounded-2xl bg-[#2563eb] hover:bg-[#3b82f6] text-white font-black text-sm uppercase tracking-wider shadow-[0_4px_0_#1d4ed8] active:translate-y-1 active:shadow-none transition"
   }, "🗺️ O‘quv Xaritasiga Qaytish")), hasMistakes && /*#__PURE__*/React.createElement("div", {
     className: "space-y-3"
   }, /*#__PURE__*/React.createElement("h3", {
@@ -10686,18 +10686,18 @@ function ReviewView({
     }, "To‘g‘ri tarjima: ", /*#__PURE__*/React.createElement("span", {
       className: "font-black"
     }, item.missedPair.en), " —", " ", /*#__PURE__*/React.createElement("span", {
-      className: "font-black text-[#15803d]"
+      className: "font-black text-[#1d4ed8]"
     }, item.missedPair.uz)) : qObj ? /*#__PURE__*/React.createElement(React.Fragment, null, qObj.math && /*#__PURE__*/React.createElement("div", {
       className: "py-1"
     }, /*#__PURE__*/React.createElement(SafeMath, {
       tex: qObj.math,
       className: "text-blue-700 font-extrabold"
     })), qObj.options && /*#__PURE__*/React.createElement("p", {
-      className: "font-bold text-[#15803d]"
+      className: "font-bold text-[#1d4ed8]"
     }, "To‘g‘ri javob:", " ", /*#__PURE__*/React.createElement(SafeMath, {
       tex: (qObj.options.find(o => o.correct) || {}).text || ""
     })), qObj.formulaSlotCorrect && /*#__PURE__*/React.createElement("p", {
-      className: "font-bold text-[#15803d]"
+      className: "font-bold text-[#1d4ed8]"
     }, "To‘g‘ri formula:", " ", /*#__PURE__*/React.createElement(SafeMath, {
       tex: `${qObj.formulaPrefix || ""}${qObj.formulaSlotCorrect}${qObj.formulaSuffix || ""}`
     })), qObj.explanation && /*#__PURE__*/React.createElement("p", {
@@ -10717,7 +10717,7 @@ function TestStartButton({
   tone = 'green',
   children
 }) {
-  const color = disabled ? 'bg-gray-200 text-gray-500 cursor-not-allowed' : tone === 'blue' ? 'bg-[#1cb0f6] hover:bg-[#2bd0ff] shadow-[0_4px_0_#1899d6] text-white active:translate-y-1 active:shadow-none' : 'bg-[#58cc02] hover:bg-[#61e002] shadow-[0_4px_0_#46a302] text-white active:translate-y-1 active:shadow-none';
+  const color = disabled ? 'bg-gray-200 text-gray-500 cursor-not-allowed' : tone === 'blue' ? 'bg-[#1cb0f6] hover:bg-[#2bd0ff] shadow-[0_4px_0_#1899d6] text-white active:translate-y-1 active:shadow-none' : 'bg-[#2563eb] hover:bg-[#3b82f6] shadow-[0_4px_0_#1d4ed8] text-white active:translate-y-1 active:shadow-none';
   return /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: onClick,
@@ -10736,9 +10736,9 @@ function TestStartCard({
   startLabel = 'Boshlash',
   tone = 'green'
 }) {
-  const badgeColor = badgeTone === 'amber' ? 'bg-amber-100 text-amber-700 border border-amber-300' : badgeTone === 'green' ? 'bg-green-100 text-[#15803d] border border-green-300' : 'bg-sky-100 text-[#1899d6] border border-sky-300';
+  const badgeColor = badgeTone === 'amber' ? 'bg-amber-100 text-amber-700 border border-amber-300' : badgeTone === 'green' ? 'bg-blue-100 text-[#1d4ed8] border border-blue-300' : 'bg-sky-100 text-[#1899d6] border border-sky-300';
   return /*#__PURE__*/React.createElement("div", {
-    className: "bg-white border-2 border-gray-200 rounded-2xl p-4 flex flex-col gap-3"
+    className: "bg-white border-2 border-gray-200 hover:border-[#93c5fd] hover:shadow-[0_10px_28px_-18px_rgba(37,99,235,0.55)] rounded-2xl p-4 flex flex-col gap-3 transition"
   }, /*#__PURE__*/React.createElement("div", {
     className: "flex items-start justify-between gap-2"
   }, /*#__PURE__*/React.createElement("div", {
@@ -10766,7 +10766,7 @@ function TestSetGrid({
     className: "grid grid-cols-1 sm:grid-cols-2 gap-3"
   }, sets.map(set => /*#__PURE__*/React.createElement("div", {
     key: set.id,
-    className: "bg-white border-2 border-gray-200 rounded-2xl p-4 flex flex-col gap-3"
+    className: "bg-white border-2 border-gray-200 hover:border-[#93c5fd] hover:shadow-[0_10px_28px_-18px_rgba(37,99,235,0.55)] rounded-2xl p-4 flex flex-col gap-3 transition"
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h3", {
     className: "font-black text-sm text-gray-800"
   }, set.title), /*#__PURE__*/React.createElement("p", {
@@ -10810,41 +10810,47 @@ function QuarterTestView({
   return /*#__PURE__*/React.createElement("div", {
     className: "space-y-5 pb-16"
   }, /*#__PURE__*/React.createElement("header", {
-    className: "space-y-1"
+    className: "space-y-1.5"
   }, /*#__PURE__*/React.createElement("span", {
-    className: "inline-block text-[10px] font-black uppercase tracking-widest bg-[#ffc800] text-[#7a4f01] px-2.5 py-0.5 rounded-full"
+    className: "inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest bg-[#dbeafe] text-[#1d4ed8] border-2 border-[#93c5fd] px-2.5 py-1 rounded-full"
   }, "🏆 Chorak imtihoni"), /*#__PURE__*/React.createElement("h1", {
-    className: "text-2xl sm:text-3xl font-black text-gray-800"
+    className: "text-2xl sm:text-3xl font-black text-gray-900"
   }, "📅 Chorak test"), /*#__PURE__*/React.createElement("p", {
     className: "text-xs sm:text-sm font-bold text-gray-500"
   }, "Chorak imtihoniga qattiq tayyorgarlik. Savollar Unit 1–6 kitob misollaridan olinadi.")), /*#__PURE__*/React.createElement("section", {
-    className: "rounded-3xl border-2 border-[#ffd54a] bg-gradient-to-br from-[#fff8e1] via-white to-[#f0fdf4] p-5 sm:p-6 space-y-4 shadow-sm"
+    className: "relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#2563eb] via-[#1d4ed8] to-[#1e40af] text-white p-5 sm:p-8 space-y-5 shadow-[0_16px_40px_-20px_rgba(37,99,235,0.8)]"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "pointer-events-none absolute -right-16 -top-16 w-56 h-56 rounded-full bg-white/10"
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "pointer-events-none absolute -left-10 -bottom-20 w-48 h-48 rounded-full bg-[#1cb0f6]/20"
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "relative space-y-4"
   }, /*#__PURE__*/React.createElement("div", {
     className: "flex flex-wrap gap-2"
   }, [`${TOTAL} savol`, 'Unit 1–6', 'Aralash', 'Xatolar tahlili'].map(chip => /*#__PURE__*/React.createElement("span", {
     key: chip,
-    className: "text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-white border-2 border-[#ffe08a] text-[#7a4f01]"
+    className: "text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/15 border border-white/25 text-white"
   }, chip))), /*#__PURE__*/React.createElement("div", {
-    className: "space-y-1"
+    className: "space-y-1.5"
   }, /*#__PURE__*/React.createElement("h2", {
-    className: "text-lg sm:text-2xl font-black text-gray-800"
+    className: "text-xl sm:text-3xl font-black leading-tight"
   }, "Testga tayyormisiz?"), /*#__PURE__*/React.createElement("p", {
-    className: "text-xs sm:text-sm font-bold text-gray-500"
-  }, "Tugmani bosing: 50 ta misol ketma-ket keladi. Xato javob ham tushuntiriladi, test to‘xtamaydi.")), /*#__PURE__*/React.createElement("button", {
+    className: "text-sm sm:text-base font-bold text-blue-100 max-w-xl"
+  }, "50 ta misol ketma-ket keladi. Xato javob ham tushuntiriladi, test to‘xtamaydi.")), /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: onStart,
     disabled: !ready,
-    className: "w-full sm:w-auto px-6 py-4 rounded-2xl bg-[#58cc02] hover:bg-[#61e002] text-white font-black text-base sm:text-lg uppercase tracking-wider shadow-[0_5px_0_#46a302] active:translate-y-1 active:shadow-none transition disabled:bg-gray-200 disabled:text-gray-500 disabled:shadow-none disabled:cursor-not-allowed"
+    className: "w-full sm:w-auto px-7 py-4 rounded-2xl bg-white hover:bg-[#eff6ff] text-[#1d4ed8] font-black text-base sm:text-lg uppercase tracking-wider shadow-[0_6px_0_#93c5fd] active:translate-y-1 active:shadow-none transition disabled:bg-white/40 disabled:text-white/70 disabled:shadow-none disabled:cursor-not-allowed"
   }, "🚀 Testni boshlaymizmi?"), /*#__PURE__*/React.createElement("p", {
-    className: "text-[11px] font-bold text-gray-400"
-  }, "Hozir bazada ", poolCount, " ta misol bor. Har urinishda 50 tasi tasodifiy tanlanadi.")), /*#__PURE__*/React.createElement("section", {
-    className: "bg-white border-2 border-gray-200 rounded-2xl p-5 space-y-2"
+    className: "text-[11px] font-bold text-blue-200"
+  }, "Hozir bazada ", poolCount, " ta misol bor. Har urinishda 50 tasi tasodifiy tanlanadi."))), /*#__PURE__*/React.createElement("section", {
+    className: "bg-white border-2 border-[#dbeafe] rounded-3xl p-5 space-y-2 shadow-sm"
   }, /*#__PURE__*/React.createElement("h2", {
     className: "text-xs font-black uppercase tracking-wider text-gray-500"
   }, "📊 Oxirgi natijangiz"), result ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
     className: "flex items-end gap-3"
   }, /*#__PURE__*/React.createElement("p", {
-    className: "text-4xl font-black text-[#58cc02]"
+    className: "text-4xl font-black text-[#2563eb]"
   }, result.correct, "/", result.total), /*#__PURE__*/React.createElement("p", {
     className: "text-sm font-black text-gray-500 pb-1"
   }, result.accuracy, "%")), dateText && /*#__PURE__*/React.createElement("p", {
@@ -10854,7 +10860,7 @@ function QuarterTestView({
   }, advice)) : /*#__PURE__*/React.createElement("p", {
     className: "text-xs sm:text-sm font-bold text-gray-500"
   }, advice)), /*#__PURE__*/React.createElement("section", {
-    className: "bg-white border-2 border-gray-200 rounded-2xl p-5 space-y-3"
+    className: "bg-gradient-to-br from-[#f8fbff] to-white border-2 border-[#dbeafe] rounded-3xl p-5 space-y-3 shadow-sm"
   }, /*#__PURE__*/React.createElement("h2", {
     className: "text-xs font-black uppercase tracking-wider text-gray-500"
   }, "📚 Qanday tayyorlanamiz"), /*#__PURE__*/React.createElement("ol", {
@@ -10941,7 +10947,7 @@ function TestCenterView({
   // Ingliz tili sahifasi: faqat ingliz tili testlari.
   if (!isPage && tests.kind === 'english') {
     return /*#__PURE__*/React.createElement("div", {
-      className: "rounded-3xl border-2 border-[#84d8ff] bg-gradient-to-br from-[#eef9ff] via-white to-[#f0fdf4] p-5 sm:p-6 space-y-4 shadow-sm"
+      className: "rounded-3xl border-2 border-[#84d8ff] bg-gradient-to-br from-[#eef9ff] via-white to-[#eff6ff] p-5 sm:p-6 space-y-4 shadow-sm"
     }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
       className: "inline-block text-[10px] font-black uppercase tracking-widest bg-[#1cb0f6] text-white px-2.5 py-0.5 rounded-full mb-2"
     }, "🇬🇧 Ingliz tili"), /*#__PURE__*/React.createElement("h2", {
@@ -10958,7 +10964,7 @@ function TestCenterView({
   }
   if (!isPage) {
     return /*#__PURE__*/React.createElement("div", {
-      className: "rounded-3xl border-2 border-[#84d8ff] bg-gradient-to-br from-[#eef9ff] via-white to-[#f0fdf4] p-5 sm:p-6 space-y-4 shadow-sm"
+      className: "rounded-3xl border-2 border-[#84d8ff] bg-gradient-to-br from-[#eef9ff] via-white to-[#eff6ff] p-5 sm:p-6 space-y-4 shadow-sm"
     }, /*#__PURE__*/React.createElement("div", {
       className: "flex flex-wrap items-start justify-between gap-3"
     }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
@@ -11194,7 +11200,7 @@ function App() {
     if (isSatVocab) return satVocabUnits;
     if (activeSubject === 'english') return englishA2Units;
     if (activeSubject === 'biology') return biologyUnits;
-    return [...allUnitsRegistry, ...world2Units, ...pro30Units, ...ALL_VIDEO_QUIZ_UNITS];
+    return [...allUnitsRegistry, ...world2Units, ...pro30Units];
   }, [activeSubject, activeTopic, world2Units, pro30Units]);
   const ensureWorld2Loaded = useCallback(async () => {
     const cached = WorldService.getLoadedWorld2Units();
@@ -11801,7 +11807,7 @@ function App() {
   const startReviewSession = () => {
     const latest = profileRef.current;
     if (!latest) return;
-    const allQuestionUnits = [...allLoadedUnits, ...ALL_VIDEO_QUIZ_UNITS];
+    const allQuestionUnits = [...allLoadedUnits];
     const reviewQuestions = LessonService.buildReviewSession(latest.mistakesBank || [], allQuestionUnits, 10);
     if (reviewQuestions.length === 0) {
       setActiveTab("review");
@@ -11876,7 +11882,7 @@ function App() {
     return /*#__PURE__*/React.createElement("div", {
       className: "min-h-screen flex flex-col items-center justify-center bg-white text-gray-500 p-6"
     }, /*#__PURE__*/React.createElement("div", {
-      className: "w-14 h-14 rounded-2xl bg-[#58cc02] text-white font-black text-3xl flex items-center justify-center shadow-[0_4px_0_#46a302] animate-bounce mb-4"
+      className: "w-14 h-14 rounded-2xl bg-[#2563eb] text-white font-black text-3xl flex items-center justify-center shadow-[0_4px_0_#1d4ed8] animate-bounce mb-4"
     }, "∑"), /*#__PURE__*/React.createElement("p", {
       className: "font-black text-lg text-gray-700"
     }, "DuoMath yuklanmoqda..."));
@@ -11989,11 +11995,11 @@ function App() {
   }), promotedTrophy && !activeSession && /*#__PURE__*/React.createElement("div", {
     className: "fixed inset-0 bg-black/50 backdrop-blur-xs z-50 flex items-center justify-center p-4 animate-fade-in"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "w-full max-w-sm bg-white rounded-3xl border-4 border-[#58cc02] p-6 text-center shadow-2xl space-y-4"
+    className: "w-full max-w-sm bg-white rounded-3xl border-4 border-[#2563eb] p-6 text-center shadow-2xl space-y-4"
   }, /*#__PURE__*/React.createElement("div", {
     className: "text-5xl"
   }, promotedTrophy.emoji), /*#__PURE__*/React.createElement("span", {
-    className: "inline-block px-3 py-1 rounded-full bg-green-100 text-[#15803d] text-xs font-black uppercase tracking-wider"
+    className: "inline-block px-3 py-1 rounded-full bg-blue-100 text-[#1d4ed8] text-xs font-black uppercase tracking-wider"
   }, "🎉 Yangi Kubok Darajasi (", promotedTrophy.rankIndex, "/25)"), /*#__PURE__*/React.createElement("h3", {
     className: "text-2xl font-black text-gray-800"
   }, promotedTrophy.name), /*#__PURE__*/React.createElement("p", {
@@ -12048,60 +12054,60 @@ function App() {
     onReviewCorrect: handleReviewCorrect,
     onPlayAnotherRound: activeSession.isReview ? (profile.mistakesBank || []).length > 0 ? startReviewSession : null : activeSession.isGlossaryQuiz ? startGlossaryQuizSession : activeSession.lesson?.examMode ? () => startWorld1ExamSession(activeSession.lesson.examMode) : () => startLessonSession(activeSession.lesson)
   }), /*#__PURE__*/React.createElement("aside", {
-    className: "hidden md:flex flex-col w-64 border-r-2 border-[#e5e5e5] px-4 py-6 justify-between shrink-0 h-screen sticky top-0 bg-white"
+    className: "sidebar-shell hidden md:flex flex-col w-64 border-r-2 border-[#e5e5e5] px-4 py-6 justify-between shrink-0 h-screen sticky top-0 bg-gradient-to-b from-white to-[#f8fbff]"
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
     className: "flex items-center gap-3 px-3 mb-8 cursor-pointer",
     onClick: () => setActiveTab("learn")
   }, /*#__PURE__*/React.createElement("div", {
-    className: "w-10 h-10 rounded-2xl bg-[#58cc02] flex items-center justify-center text-white font-black text-2xl shadow-[0_3px_0_#46a302]"
+    className: "w-10 h-10 rounded-2xl bg-[#2563eb] flex items-center justify-center text-white font-black text-2xl shadow-[0_3px_0_#1d4ed8]"
   }, "∑"), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h1", {
-    className: "font-black text-2xl tracking-wider text-[#58cc02]"
+    className: "font-black text-2xl tracking-wider text-[#2563eb]"
   }, "DuoMath"), /*#__PURE__*/React.createElement("span", {
     className: "text-xs font-bold text-gray-400 uppercase tracking-widest"
   }, isSatVocab ? 'SAT Vocab • Sattashkent' : activeSubject === 'english' ? 'Ingliz tili • A2' : activeSubject === 'biology' ? 'Biologiya • 9-sinf' : 'SAT Matematika'))), /*#__PURE__*/React.createElement("nav", {
     className: "space-y-1.5"
   }, /*#__PURE__*/React.createElement("button", {
     onClick: () => setActiveTab("learn"),
-    className: `w-full flex items-center gap-4 px-4 py-3 rounded-2xl font-black text-sm uppercase tracking-wider transition-colors ${activeTab === "learn" ? "bg-[#ddf4ff] text-[#1cb0f6] border-2 border-[#84d8ff]" : "text-gray-500 hover:bg-gray-100"}`
+    className: `w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl font-black text-[13px] uppercase tracking-wide transition-colors ${activeTab === "learn" ? "bg-[#ddf4ff] text-[#1cb0f6] border-2 border-[#84d8ff]" : "text-gray-500 hover:bg-gray-100"}`
   }, /*#__PURE__*/React.createElement("span", {
     className: "text-xl"
   }, "🗺️"), /*#__PURE__*/React.createElement("span", null, "O‘quv Xaritasi")), /*#__PURE__*/React.createElement("button", {
     onClick: () => setActiveTab("tests"),
-    className: `w-full flex items-center gap-4 px-4 py-3 rounded-2xl font-black text-sm uppercase tracking-wider transition-colors ${activeTab === "tests" ? "bg-[#ddf4ff] text-[#1cb0f6] border-2 border-[#84d8ff]" : "text-gray-500 hover:bg-gray-100"}`
+    className: `w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl font-black text-[13px] uppercase tracking-wide transition-colors ${activeTab === "tests" ? "bg-[#ddf4ff] text-[#1cb0f6] border-2 border-[#84d8ff]" : "text-gray-500 hover:bg-gray-100"}`
   }, /*#__PURE__*/React.createElement("span", {
     className: "text-xl"
   }, "📝"), /*#__PURE__*/React.createElement("span", null, "Testlar")), /*#__PURE__*/React.createElement("button", {
     onClick: () => setActiveTab("quarter"),
-    className: `w-full flex items-center gap-4 px-4 py-3 rounded-2xl font-black text-sm uppercase tracking-wider transition-colors ${activeTab === "quarter" ? "bg-[#fff8e1] text-[#b7791f] border-2 border-[#ffd54a]" : "text-gray-500 hover:bg-gray-100"}`
+    className: `w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl font-black text-[13px] uppercase tracking-wide transition-colors ${activeTab === "quarter" ? "bg-[#dbeafe] text-[#1d4ed8] border-2 border-[#2563eb]" : "text-gray-500 hover:bg-gray-100"}`
   }, /*#__PURE__*/React.createElement("span", {
     className: "text-xl"
   }, "📅"), /*#__PURE__*/React.createElement("span", null, "Chorak test")), /*#__PURE__*/React.createElement("button", {
     onClick: () => setActiveTab("glossary"),
-    className: `w-full flex items-center gap-4 px-4 py-3 rounded-2xl font-black text-sm uppercase tracking-wider transition-colors ${activeTab === "glossary" ? "bg-[#ddf4ff] text-[#1cb0f6] border-2 border-[#84d8ff]" : "text-gray-500 hover:bg-gray-100"}`
+    className: `w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl font-black text-[13px] uppercase tracking-wide transition-colors ${activeTab === "glossary" ? "bg-[#ddf4ff] text-[#1cb0f6] border-2 border-[#84d8ff]" : "text-gray-500 hover:bg-gray-100"}`
   }, /*#__PURE__*/React.createElement("span", {
     className: "text-xl"
   }, "📖"), /*#__PURE__*/React.createElement("span", null, "Lug‘at & Qoidalar")), /*#__PURE__*/React.createElement("button", {
     onClick: () => setActiveTab("ranking"),
-    className: `w-full flex items-center gap-4 px-4 py-3 rounded-2xl font-black text-sm uppercase tracking-wider transition-colors ${activeTab === "ranking" ? "bg-[#ddf4ff] text-[#1cb0f6] border-2 border-[#84d8ff]" : "text-gray-500 hover:bg-gray-100"}`
+    className: `w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl font-black text-[13px] uppercase tracking-wide transition-colors ${activeTab === "ranking" ? "bg-[#ddf4ff] text-[#1cb0f6] border-2 border-[#84d8ff]" : "text-gray-500 hover:bg-gray-100"}`
   }, /*#__PURE__*/React.createElement("span", {
     className: "text-xl"
   }, "🏆"), /*#__PURE__*/React.createElement("span", null, "Sinfdoshlar")), /*#__PURE__*/React.createElement("button", {
     onClick: () => setActiveTab("trophies"),
-    className: `w-full flex items-center justify-between gap-2 px-4 py-3 rounded-2xl font-black text-sm uppercase tracking-wider transition-colors ${activeTab === "trophies" ? "bg-amber-50 text-amber-600 border-2 border-amber-300" : "text-gray-500 hover:bg-gray-100"}`
+    className: `w-full flex items-center justify-between gap-2 px-3.5 py-3 rounded-2xl font-black text-[13px] uppercase tracking-wide transition-colors ${activeTab === "trophies" ? "bg-amber-50 text-amber-600 border-2 border-amber-300" : "text-gray-500 hover:bg-gray-100"}`
   }, /*#__PURE__*/React.createElement("span", {
-    className: "flex items-center gap-4"
+    className: "flex items-center gap-3"
   }, /*#__PURE__*/React.createElement("span", {
     className: "text-xl"
   }, "🏅"), /*#__PURE__*/React.createElement("span", null, "Kuboklar")), /*#__PURE__*/React.createElement("span", {
     className: "text-[11px] font-black px-2 py-0.5 rounded-full bg-amber-100 text-amber-700"
   }, unlockedTrophiesCount, "/", TROPHIES_CATALOG.length)), /*#__PURE__*/React.createElement("button", {
     onClick: () => setActiveTab("school"),
-    className: `w-full flex items-center gap-4 px-4 py-3 rounded-2xl font-black text-sm uppercase tracking-wider transition-colors ${activeTab === "school" ? "bg-[#d7ffb8] text-[#46a302] border-2 border-[#58cc02]" : "text-gray-500 hover:bg-gray-100"}`
+    className: `w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl font-black text-[13px] uppercase tracking-wide transition-colors ${activeTab === "school" ? "bg-[#dbeafe] text-[#1d4ed8] border-2 border-[#2563eb]" : "text-gray-500 hover:bg-gray-100"}`
   }, /*#__PURE__*/React.createElement("span", {
     className: "text-xl"
   }, "🏫"), /*#__PURE__*/React.createElement("span", null, "Maktab")), /*#__PURE__*/React.createElement("button", {
     onClick: () => setActiveTab("settings"),
-    className: `w-full flex items-center gap-4 px-4 py-3 rounded-2xl font-black text-sm uppercase tracking-wider transition-colors ${activeTab === "settings" ? "bg-[#ddf4ff] text-[#1cb0f6] border-2 border-[#84d8ff]" : "text-gray-500 hover:bg-gray-100"}`
+    className: `w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl font-black text-[13px] uppercase tracking-wide transition-colors ${activeTab === "settings" ? "bg-[#ddf4ff] text-[#1cb0f6] border-2 border-[#84d8ff]" : "text-gray-500 hover:bg-gray-100"}`
   }, /*#__PURE__*/React.createElement("span", {
     className: "text-xl"
   }, "⚙️"), /*#__PURE__*/React.createElement("span", null, "Sozlamalar")), /*#__PURE__*/React.createElement("button", {
@@ -12111,7 +12117,7 @@ function App() {
     },
     className: `w-full flex items-center justify-between gap-2 px-4 py-3 rounded-2xl font-black text-sm uppercase tracking-wider transition-all ${mistakesCount > 0 ? activeTab === "review" ? "bg-[#ff4b4b] text-white border-2 border-[#cc2929] alert-pulse" : "bg-[#ffdfe0] text-[#cc2929] border-2 border-[#ff4b4b] alert-pulse" : activeTab === "review" ? "bg-[#ddf4ff] text-[#1cb0f6] border-2 border-[#84d8ff]" : "text-gray-500 hover:bg-gray-100"}`
   }, /*#__PURE__*/React.createElement("span", {
-    className: "flex items-center gap-4"
+    className: "flex items-center gap-3"
   }, /*#__PURE__*/React.createElement("span", {
     className: "text-xl"
   }, mistakesCount > 0 ? "🚨" : "🔁"), /*#__PURE__*/React.createElement("span", null, "Review")), mistakesCount > 0 && /*#__PURE__*/React.createElement("span", {
@@ -12125,7 +12131,7 @@ function App() {
     onChangeSubject: handleChangeSubject,
     onChangeTopic: handleChangeTopic
   }), /*#__PURE__*/React.createElement("div", {
-    className: "p-3.5 bg-gray-50 rounded-2xl border-2 border-gray-200 space-y-2.5"
+    className: "sidebar-profile p-3.5 bg-gradient-to-br from-[#f8fbff] to-[#eff6ff] rounded-2xl border-2 border-[#dbeafe] space-y-2.5"
   }, /*#__PURE__*/React.createElement("div", {
     className: "flex items-center gap-2.5"
   }, /*#__PURE__*/React.createElement("span", {
@@ -12159,11 +12165,11 @@ function App() {
   }, "🚪 Akkauntdan chiqish")))), /*#__PURE__*/React.createElement("main", {
     className: "flex-1 min-w-0 flex flex-col pb-20 md:pb-8"
   }, /*#__PURE__*/React.createElement("header", {
-    className: "sticky top-0 bg-white/95 backdrop-blur z-20 border-b-2 border-gray-100 px-3 sm:px-4 md:px-8 py-2.5 sm:py-3 flex items-center justify-between gap-2"
+    className: "sticky top-0 bg-white/95 backdrop-blur z-20 border-b-2 border-[#e8f0fe] shadow-[0_2px_14px_-8px_rgba(37,99,235,0.25)] px-3 sm:px-4 md:px-8 py-2.5 sm:py-3 flex items-center justify-between gap-2"
   }, /*#__PURE__*/React.createElement("div", {
     className: "flex md:hidden items-center gap-1.5 min-w-0 flex-1"
   }, /*#__PURE__*/React.createElement("span", {
-    className: "w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-[#58cc02] text-white font-black flex items-center justify-center text-base sm:text-lg shrink-0"
+    className: "w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-[#2563eb] text-white font-black flex items-center justify-center text-base sm:text-lg shrink-0 shadow-[0_2px_0_#1d4ed8]"
   }, "∑"), /*#__PURE__*/React.createElement("span", {
     className: "font-extrabold text-xs sm:text-sm text-gray-800 truncate"
   }, profile.avatar || "🦊", " ", profile.name), currentTrophyObj && /*#__PURE__*/React.createElement("span", {
@@ -12283,11 +12289,11 @@ function App() {
     onChangeAvatar: handleChangeAvatar
   }), activeTab === "review" && /*#__PURE__*/React.createElement(ReviewView, {
     mistakesBank: profile.mistakesBank || [],
-    units: [...allLoadedUnits, ...ALL_VIDEO_QUIZ_UNITS],
+    units: [...allLoadedUnits],
     onStartReview: startReviewSession,
     onGoToLearn: () => setActiveTab("learn")
   }))), /*#__PURE__*/React.createElement("nav", {
-    className: "md:hidden fixed bottom-0 left-0 right-0 bg-white border-t-2 border-gray-200 px-1.5 py-1.5 flex items-stretch justify-between gap-1 z-30"
+    className: "md:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur border-t-2 border-[#e8f0fe] shadow-[0_-4px_16px_-10px_rgba(37,99,235,0.35)] px-1.5 py-1.5 flex items-stretch justify-between gap-1 z-30"
   }, /*#__PURE__*/React.createElement("button", {
     onClick: () => setActiveTab("learn"),
     className: `shrink-0 flex-1 flex flex-col items-center py-1 px-1.5 font-black text-[10px] ${activeTab === "learn" ? "text-[#1cb0f6]" : "text-gray-400"}`
@@ -12300,7 +12306,7 @@ function App() {
     className: "text-lg"
   }, "📝"), /*#__PURE__*/React.createElement("span", null, "Testlar")), /*#__PURE__*/React.createElement("button", {
     onClick: () => setActiveTab("school"),
-    className: `shrink-0 flex-1 flex flex-col items-center py-1 px-1.5 font-black text-[10px] ${activeTab === "school" ? "text-[#58cc02]" : "text-gray-400"}`
+    className: `shrink-0 flex-1 flex flex-col items-center py-1 px-1.5 font-black text-[10px] ${activeTab === "school" ? "text-[#2563eb]" : "text-gray-400"}`
   }, /*#__PURE__*/React.createElement("span", {
     className: "text-lg"
   }, "🏫"), /*#__PURE__*/React.createElement("span", null, "Maktab")), /*#__PURE__*/React.createElement("button", {
@@ -12325,7 +12331,7 @@ function App() {
     onClick: () => setMobileMoreOpen(false),
     className: "w-8 h-8 rounded-full bg-gray-100 text-gray-500 font-black"
   }, "✕")), /*#__PURE__*/React.createElement("div", {
-    className: "grid grid-cols-3 gap-2"
+    className: "grid grid-cols-2 gap-2"
   }, [{
     id: 'quarter',
     icon: '📅',
@@ -12382,7 +12388,7 @@ class AppErrorBoundary extends React.Component {
   render() {
     if (this.state.failed) {
       return /*#__PURE__*/React.createElement("div", {
-        className: "min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-[#eafcf1] via-white to-[#e8f6ff] p-6 text-center"
+        className: "min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-[#eff6ff] via-white to-[#e8f6ff] p-6 text-center"
       }, /*#__PURE__*/React.createElement("div", {
         className: "w-16 h-16 rounded-2xl bg-[#ff4b4b] text-white font-black text-3xl flex items-center justify-center mb-4"
       }, "!"), /*#__PURE__*/React.createElement("h1", {
@@ -12391,7 +12397,7 @@ class AppErrorBoundary extends React.Component {
         className: "text-sm font-bold text-gray-500 mt-2 max-w-sm"
       }, "Sahifani qayta yuklang. Muammo qaytalanisa, akkauntdan chiqib qayta kiring."), /*#__PURE__*/React.createElement("button", {
         onClick: () => window.location.reload(),
-        className: "mt-5 px-5 py-3 rounded-2xl bg-[#58cc02] text-white font-black shadow-[0_4px_0_#46a302]"
+        className: "mt-5 px-5 py-3 rounded-2xl bg-[#2563eb] text-white font-black shadow-[0_4px_0_#1d4ed8]"
       }, "Qayta yuklash"));
     }
     return this.props.children;

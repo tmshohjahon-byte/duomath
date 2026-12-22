@@ -8,9 +8,9 @@ export const SUBJECTS = [
     short: 'Math',
     icon: '📐',
     color: 'green',
-    accent: 'text-[#15803d]',
-    chipBg: 'bg-[#f0fdf4]',
-    chipBorder: 'border-[#58cc02]',
+    accent: 'text-[#1d4ed8]',
+    chipBg: 'bg-[#eff6ff]',
+    chipBorder: 'border-[#2563eb]',
     topics: [
       {
         id: 'math-algebra',
@@ -86,9 +86,9 @@ export const SUBJECTS = [
     short: 'Biology',
     icon: '🧬',
     color: 'green',
-    accent: 'text-[#15803d]',
-    chipBg: 'bg-[#f0fdf4]',
-    chipBorder: 'border-[#58cc02]',
+    accent: 'text-[#1d4ed8]',
+    chipBg: 'bg-[#eff6ff]',
+    chipBorder: 'border-[#2563eb]',
     topics: [
       {
         id: 'bio-9-sinf',

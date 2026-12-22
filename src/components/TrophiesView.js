@@ -106,7 +106,7 @@ export function TrophiesView({ profile, onChangeAvatar }) {
             </div>
             <div className="w-full sm:w-52 bg-gray-200 h-3.5 rounded-full overflow-hidden shrink-0">
               <div
-                className="bg-gradient-to-r from-[#58cc02] to-[#1cb0f6] h-full rounded-full transition-all duration-300"
+                className="bg-gradient-to-r from-[#2563eb] to-[#1cb0f6] h-full rounded-full transition-all duration-300"
                 style={{ width: `${progressPct}%` }}
               />
             </div>
@@ -124,7 +124,7 @@ export function TrophiesView({ profile, onChangeAvatar }) {
           <h3 className="text-xs font-black uppercase tracking-wider text-gray-500">
             🎭 Profil Avataringiz (Bepul almashtiring)
           </h3>
-          {avatarMsg && <span className="text-xs font-black text-[#58cc02]">{avatarMsg}</span>}
+          {avatarMsg && <span className="text-xs font-black text-[#2563eb]">{avatarMsg}</span>}
         </div>
         <div className="flex flex-wrap gap-2">
           {DEFAULT_AVATARS.map(av => {
@@ -137,7 +137,7 @@ export function TrophiesView({ profile, onChangeAvatar }) {
                 onClick={() => handleAvatarPick(av)}
                 className={`w-11 h-11 rounded-2xl text-2xl border-2 transition flex items-center justify-center ${
                   isActive
-                    ? 'border-[#58cc02] bg-[#f0fdf4] scale-105 shadow-xs'
+                    ? 'border-[#2563eb] bg-[#eff6ff] scale-105 shadow-xs'
                     : 'border-gray-200 hover:bg-gray-50'
                 }`}
               >
@@ -179,7 +179,7 @@ export function TrophiesView({ profile, onChangeAvatar }) {
               key={trophy.id}
               className={`rounded-3xl border-2 p-4 flex flex-col justify-between gap-3 transition shadow-sm bg-gradient-to-b ${
                 isCurrent
-                  ? `${tier.glow} border-[#58cc02] ring-2 ring-[#b8f28b]`
+                  ? `${tier.glow} border-[#2563eb] ring-2 ring-[#93c5fd]`
                   : isUnlocked
                   ? `${tier.glow} ${tier.cardAccent}`
                   : 'from-white to-gray-50/80 border-gray-200'
@@ -191,11 +191,11 @@ export function TrophiesView({ profile, onChangeAvatar }) {
                     {trophy.rankIndex}-pog‘ona • {tier.label}
                   </span>
                   {isCurrent ? (
-                    <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-[#58cc02] text-white">
+                    <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-[#2563eb] text-white">
                       👑 Joriy daraja
                     </span>
                   ) : isUnlocked ? (
-                    <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-green-600 text-white">
+                    <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-blue-600 text-white">
                       ✓ Ochilgan
                     </span>
                   ) : (
@@ -227,7 +227,7 @@ export function TrophiesView({ profile, onChangeAvatar }) {
 
               <div className="space-y-1.5 pt-1">
                 <div className="flex items-center justify-between text-xs font-black">
-                  <span className={isUnlocked ? 'text-[#15803d]' : 'text-[#1cb0f6]'}>
+                  <span className={isUnlocked ? 'text-[#1d4ed8]' : 'text-[#1cb0f6]'}>
                     💎 {trophy.requiredGems.toLocaleString()} olmosda ochiladi
                   </span>
                   <span className="text-gray-400">{pct}%</span>
@@ -235,7 +235,7 @@ export function TrophiesView({ profile, onChangeAvatar }) {
                 <div className="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
                   <div
                     className={`h-full rounded-full transition-all ${
-                      isUnlocked ? 'bg-[#58cc02]' : 'bg-[#1cb0f6]'
+                      isUnlocked ? 'bg-[#2563eb]' : 'bg-[#1cb0f6]'
                     }`}
                     style={{ width: `${Math.max(4, pct)}%` }}
                   />

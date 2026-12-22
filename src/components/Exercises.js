@@ -39,7 +39,7 @@ export function MultipleChoiceExercise({
 
           if (answerStatus !== null) {
             if (opt.correct) {
-              cardStyle = "bg-[#d7ffb8] border-2 border-[#58cc02] shadow-[0_4px_0_#46a302] text-[#46a302]";
+              cardStyle = "bg-[#dbeafe] border-2 border-[#2563eb] shadow-[0_4px_0_#1d4ed8] text-[#1d4ed8]";
             } else if (isSelected && !opt.correct) {
               cardStyle = "bg-[#ffdfe0] border-2 border-[#ff4b4b] shadow-[0_4px_0_#ea2b2b] text-[#ea2b2b]";
             }
@@ -81,7 +81,7 @@ export function FormulaBuilderExercise({
 }) {
   const slotColor =
     answerStatus === "correct"
-      ? "#58cc02"
+      ? "#2563eb"
       : answerStatus === "wrong"
       ? "#ff4b4b"
       : "#1cb0f6";
@@ -95,7 +95,7 @@ export function FormulaBuilderExercise({
   return (
     <div className="space-y-6">
       <div>
-        <span className="text-xs uppercase tracking-widest font-black text-[#58cc02]">
+        <span className="text-xs uppercase tracking-widest font-black text-[#2563eb]">
           Formulani To‘ldiring
         </span>
         <h3 className="text-2xl font-black text-gray-800 mt-1">
@@ -242,7 +242,7 @@ export function GlossaryMatchExercise({
             <p className="font-black">Mos kelmadi — Review ro‘yxatiga qo‘shildi!</p>
             <p className="text-xs text-gray-700 mt-0.5">
               To‘g‘ri tarjima: <span className="font-black text-gray-900">{mismatchHint.en}</span> ={" "}
-              <span className="font-black text-[#58cc02]">{mismatchHint.uz}</span>
+              <span className="font-black text-[#2563eb]">{mismatchHint.uz}</span>
             </p>
           </div>
         </div>

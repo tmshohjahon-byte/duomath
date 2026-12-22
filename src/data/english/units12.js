@@ -12,7 +12,7 @@ export const enStarterUnit = {
   titleUz: 'Boshlang‘ich Bo‘lim: Birinchi Qadamlar',
   desc: "Sinf jihozlari, davlatlar va millatlar, oila, to be fe'li, have got (Kitob 6–13-betlar)",
   color: 'green',
-  bannerBg: 'bg-gradient-to-r from-[#58cc02] to-[#23ac00]',
+  bannerBg: 'bg-gradient-to-r from-[#2563eb] to-[#1e40af]',
   lessons: [
     {
       id: 'es-1',

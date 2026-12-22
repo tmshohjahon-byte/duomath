@@ -5,7 +5,6 @@ import { biologyUnits } from './data/biology/bioRegistry.js';
 import { satVocabUnits } from './data/satvocab/satVocabRegistry.js';
 import { satMathUnits } from './data/satmath/satMathUnits.js';
 import { SUBJECTS, getSubject, getTopic } from './data/catalog.js';
-import { ALL_VIDEO_QUIZ_UNITS } from './data/videoLessons.js';
 import { TROPHIES_CATALOG, getCurrentTrophyForGems, getUnlockedTrophiesCount } from './data/trophyCatalog.js';
 import { BackendService } from './services/backendService.js';
 import { sound } from './services/audioService.js';
@@ -171,7 +170,7 @@ export function App() {
     if (isSatVocab) return satVocabUnits;
     if (activeSubject === 'english') return englishA2Units;
     if (activeSubject === 'biology') return biologyUnits;
-    return [...allUnitsRegistry, ...world2Units, ...pro30Units, ...ALL_VIDEO_QUIZ_UNITS];
+    return [...allUnitsRegistry, ...world2Units, ...pro30Units];
   }, [activeSubject, activeTopic, world2Units, pro30Units]);
 
   const ensureWorld2Loaded = useCallback(async () => {
@@ -826,7 +825,7 @@ export function App() {
   const startReviewSession = () => {
     const latest = profileRef.current;
     if (!latest) return;
-    const allQuestionUnits = [...allLoadedUnits, ...ALL_VIDEO_QUIZ_UNITS];
+    const allQuestionUnits = [...allLoadedUnits];
     const reviewQuestions = LessonService.buildReviewSession(latest.mistakesBank || [], allQuestionUnits, 10);
     if (reviewQuestions.length === 0) {
       setActiveTab("review");
@@ -914,7 +913,7 @@ export function App() {
   if (authLoading) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-white text-gray-500 p-6">
-        <div className="w-14 h-14 rounded-2xl bg-[#58cc02] text-white font-black text-3xl flex items-center justify-center shadow-[0_4px_0_#46a302] animate-bounce mb-4">
+        <div className="w-14 h-14 rounded-2xl bg-[#2563eb] text-white font-black text-3xl flex items-center justify-center shadow-[0_4px_0_#1d4ed8] animate-bounce mb-4">
           ∑
         </div>
         <p className="font-black text-lg text-gray-700">DuoMath yuklanmoqda...</p>
@@ -1070,9 +1069,9 @@ export function App() {
       {/* Automatic Trophy Promotion Celebration Banner/Modal */}
       {promotedTrophy && !activeSession && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 flex items-center justify-center p-4 animate-fade-in">
-          <div className="w-full max-w-sm bg-white rounded-3xl border-4 border-[#58cc02] p-6 text-center shadow-2xl space-y-4">
+          <div className="w-full max-w-sm bg-white rounded-3xl border-4 border-[#2563eb] p-6 text-center shadow-2xl space-y-4">
             <div className="text-5xl">{promotedTrophy.emoji}</div>
-            <span className="inline-block px-3 py-1 rounded-full bg-green-100 text-[#15803d] text-xs font-black uppercase tracking-wider">
+            <span className="inline-block px-3 py-1 rounded-full bg-blue-100 text-[#1d4ed8] text-xs font-black uppercase tracking-wider">
               🎉 Yangi Kubok Darajasi ({promotedTrophy.rankIndex}/25)
             </span>
             <h3 className="text-2xl font-black text-gray-800">{promotedTrophy.name}</h3>
@@ -1157,15 +1156,15 @@ export function App() {
       )}
 
       {/* Left Navigation Sidebar (Desktop) */}
-      <aside className="hidden md:flex flex-col w-64 border-r-2 border-[#e5e5e5] px-4 py-6 justify-between shrink-0 h-screen sticky top-0 bg-white">
+      <aside className="sidebar-shell hidden md:flex flex-col w-64 border-r-2 border-[#e5e5e5] px-4 py-6 justify-between shrink-0 h-screen sticky top-0 bg-gradient-to-b from-white to-[#f8fbff]">
         <div>
           {/* Brand */}
           <div className="flex items-center gap-3 px-3 mb-8 cursor-pointer" onClick={() => setActiveTab("learn")}>
-            <div className="w-10 h-10 rounded-2xl bg-[#58cc02] flex items-center justify-center text-white font-black text-2xl shadow-[0_3px_0_#46a302]">
+            <div className="w-10 h-10 rounded-2xl bg-[#2563eb] flex items-center justify-center text-white font-black text-2xl shadow-[0_3px_0_#1d4ed8]">
               ∑
             </div>
             <div>
-              <h1 className="font-black text-2xl tracking-wider text-[#58cc02]">DuoMath</h1>
+              <h1 className="font-black text-2xl tracking-wider text-[#2563eb]">DuoMath</h1>
               <span className="text-xs font-bold text-gray-400 uppercase tracking-widest">
                 {isSatVocab
                   ? 'SAT Vocab • Sattashkent'
@@ -1182,7 +1181,7 @@ export function App() {
           <nav className="space-y-1.5">
             <button
               onClick={() => setActiveTab("learn")}
-              className={`w-full flex items-center gap-4 px-4 py-3 rounded-2xl font-black text-sm uppercase tracking-wider transition-colors ${
+              className={`w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl font-black text-[13px] uppercase tracking-wide transition-colors ${
                 activeTab === "learn"
                   ? "bg-[#ddf4ff] text-[#1cb0f6] border-2 border-[#84d8ff]"
                   : "text-gray-500 hover:bg-gray-100"
@@ -1194,7 +1193,7 @@ export function App() {
 
             <button
               onClick={() => setActiveTab("tests")}
-              className={`w-full flex items-center gap-4 px-4 py-3 rounded-2xl font-black text-sm uppercase tracking-wider transition-colors ${
+              className={`w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl font-black text-[13px] uppercase tracking-wide transition-colors ${
                 activeTab === "tests"
                   ? "bg-[#ddf4ff] text-[#1cb0f6] border-2 border-[#84d8ff]"
                   : "text-gray-500 hover:bg-gray-100"
@@ -1206,9 +1205,9 @@ export function App() {
 
             <button
               onClick={() => setActiveTab("quarter")}
-              className={`w-full flex items-center gap-4 px-4 py-3 rounded-2xl font-black text-sm uppercase tracking-wider transition-colors ${
+              className={`w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl font-black text-[13px] uppercase tracking-wide transition-colors ${
                 activeTab === "quarter"
-                  ? "bg-[#fff8e1] text-[#b7791f] border-2 border-[#ffd54a]"
+                  ? "bg-[#dbeafe] text-[#1d4ed8] border-2 border-[#2563eb]"
                   : "text-gray-500 hover:bg-gray-100"
               }`}
             >
@@ -1218,7 +1217,7 @@ export function App() {
 
             <button
               onClick={() => setActiveTab("glossary")}
-              className={`w-full flex items-center gap-4 px-4 py-3 rounded-2xl font-black text-sm uppercase tracking-wider transition-colors ${
+              className={`w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl font-black text-[13px] uppercase tracking-wide transition-colors ${
                 activeTab === "glossary"
                   ? "bg-[#ddf4ff] text-[#1cb0f6] border-2 border-[#84d8ff]"
                   : "text-gray-500 hover:bg-gray-100"
@@ -1230,7 +1229,7 @@ export function App() {
 
             <button
               onClick={() => setActiveTab("ranking")}
-              className={`w-full flex items-center gap-4 px-4 py-3 rounded-2xl font-black text-sm uppercase tracking-wider transition-colors ${
+              className={`w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl font-black text-[13px] uppercase tracking-wide transition-colors ${
                 activeTab === "ranking"
                   ? "bg-[#ddf4ff] text-[#1cb0f6] border-2 border-[#84d8ff]"
                   : "text-gray-500 hover:bg-gray-100"
@@ -1242,13 +1241,13 @@ export function App() {
 
             <button
               onClick={() => setActiveTab("trophies")}
-              className={`w-full flex items-center justify-between gap-2 px-4 py-3 rounded-2xl font-black text-sm uppercase tracking-wider transition-colors ${
+              className={`w-full flex items-center justify-between gap-2 px-3.5 py-3 rounded-2xl font-black text-[13px] uppercase tracking-wide transition-colors ${
                 activeTab === "trophies"
                   ? "bg-amber-50 text-amber-600 border-2 border-amber-300"
                   : "text-gray-500 hover:bg-gray-100"
               }`}
             >
-              <span className="flex items-center gap-4">
+              <span className="flex items-center gap-3">
                 <span className="text-xl">🏅</span>
                 <span>Kuboklar</span>
               </span>
@@ -1259,9 +1258,9 @@ export function App() {
 
             <button
               onClick={() => setActiveTab("school")}
-              className={`w-full flex items-center gap-4 px-4 py-3 rounded-2xl font-black text-sm uppercase tracking-wider transition-colors ${
+              className={`w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl font-black text-[13px] uppercase tracking-wide transition-colors ${
                 activeTab === "school"
-                  ? "bg-[#d7ffb8] text-[#46a302] border-2 border-[#58cc02]"
+                  ? "bg-[#dbeafe] text-[#1d4ed8] border-2 border-[#2563eb]"
                   : "text-gray-500 hover:bg-gray-100"
               }`}
             >
@@ -1271,7 +1270,7 @@ export function App() {
 
             <button
               onClick={() => setActiveTab("settings")}
-              className={`w-full flex items-center gap-4 px-4 py-3 rounded-2xl font-black text-sm uppercase tracking-wider transition-colors ${
+              className={`w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl font-black text-[13px] uppercase tracking-wide transition-colors ${
                 activeTab === "settings"
                   ? "bg-[#ddf4ff] text-[#1cb0f6] border-2 border-[#84d8ff]"
                   : "text-gray-500 hover:bg-gray-100"
@@ -1296,7 +1295,7 @@ export function App() {
                   : "text-gray-500 hover:bg-gray-100"
               }`}
             >
-              <span className="flex items-center gap-4">
+              <span className="flex items-center gap-3">
                 <span className="text-xl">{mistakesCount > 0 ? "🚨" : "🔁"}</span>
                 <span>Review</span>
               </span>
@@ -1320,7 +1319,7 @@ export function App() {
           onChangeSubject={handleChangeSubject}
           onChangeTopic={handleChangeTopic}
         />
-        <div className="p-3.5 bg-gray-50 rounded-2xl border-2 border-gray-200 space-y-2.5">
+        <div className="sidebar-profile p-3.5 bg-gradient-to-br from-[#f8fbff] to-[#eff6ff] rounded-2xl border-2 border-[#dbeafe] space-y-2.5">
           <div className="flex items-center gap-2.5">
             <span className="text-2xl shrink-0">{profile.avatar || "🦊"}</span>
             <div className="min-w-0">
@@ -1368,10 +1367,10 @@ export function App() {
       {/* Main Content Area */}
       <main className="flex-1 min-w-0 flex flex-col pb-20 md:pb-8">
         {/* Top Header Bar */}
-        <header className="sticky top-0 bg-white/95 backdrop-blur z-20 border-b-2 border-gray-100 px-3 sm:px-4 md:px-8 py-2.5 sm:py-3 flex items-center justify-between gap-2">
+        <header className="sticky top-0 bg-white/95 backdrop-blur z-20 border-b-2 border-[#e8f0fe] shadow-[0_2px_14px_-8px_rgba(37,99,235,0.25)] px-3 sm:px-4 md:px-8 py-2.5 sm:py-3 flex items-center justify-between gap-2">
           {/* Mobile Brand & Profile */}
           <div className="flex md:hidden items-center gap-1.5 min-w-0 flex-1">
-            <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-[#58cc02] text-white font-black flex items-center justify-center text-base sm:text-lg shrink-0">∑</span>
+            <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-[#2563eb] text-white font-black flex items-center justify-center text-base sm:text-lg shrink-0 shadow-[0_2px_0_#1d4ed8]">∑</span>
             <span className="font-extrabold text-xs sm:text-sm text-gray-800 truncate">
               {profile.avatar || "🦊"} {profile.name}
             </span>
@@ -1558,7 +1557,7 @@ export function App() {
           {activeTab === "review" && (
             <ReviewView
               mistakesBank={profile.mistakesBank || []}
-              units={[...allLoadedUnits, ...ALL_VIDEO_QUIZ_UNITS]}
+              units={[...allLoadedUnits]}
               onStartReview={startReviewSession}
               onGoToLearn={() => setActiveTab("learn")}
             />
@@ -1567,7 +1566,7 @@ export function App() {
       </main>
 
       {/* Mobile Bottom Navigation Bar */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t-2 border-gray-200 px-1.5 py-1.5 flex items-stretch justify-between gap-1 z-30">
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur border-t-2 border-[#e8f0fe] shadow-[0_-4px_16px_-10px_rgba(37,99,235,0.35)] px-1.5 py-1.5 flex items-stretch justify-between gap-1 z-30">
         <button
           onClick={() => setActiveTab("learn")}
           className={`shrink-0 flex-1 flex flex-col items-center py-1 px-1.5 font-black text-[10px] ${activeTab === "learn" ? "text-[#1cb0f6]" : "text-gray-400"}`}
@@ -1584,7 +1583,7 @@ export function App() {
         </button>
         <button
           onClick={() => setActiveTab("school")}
-          className={`shrink-0 flex-1 flex flex-col items-center py-1 px-1.5 font-black text-[10px] ${activeTab === "school" ? "text-[#58cc02]" : "text-gray-400"}`}
+          className={`shrink-0 flex-1 flex flex-col items-center py-1 px-1.5 font-black text-[10px] ${activeTab === "school" ? "text-[#2563eb]" : "text-gray-400"}`}
         >
           <span className="text-lg">🏫</span>
           <span>Maktab</span>
@@ -1620,7 +1619,7 @@ export function App() {
                 ✕
               </button>
             </div>
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-2 gap-2">
               {[
                 { id: 'quarter', icon: '📅', label: 'Chorak test' },
                 { id: 'glossary', icon: '📖', label: 'Lug‘at' },

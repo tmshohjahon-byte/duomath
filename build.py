@@ -249,7 +249,7 @@ class AppErrorBoundary extends React.Component {
   render() {
     if (this.state.failed) {
       return (
-        <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-[#eafcf1] via-white to-[#e8f6ff] p-6 text-center">
+        <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-[#eff6ff] via-white to-[#e8f6ff] p-6 text-center">
           <div className="w-16 h-16 rounded-2xl bg-[#ff4b4b] text-white font-black text-3xl flex items-center justify-center mb-4">!</div>
           <h1 className="text-xl font-black text-gray-800">Nimadir buzildi</h1>
           <p className="text-sm font-bold text-gray-500 mt-2 max-w-sm">
@@ -257,7 +257,7 @@ class AppErrorBoundary extends React.Component {
           </p>
           <button
             onClick={() => window.location.reload()}
-            className="mt-5 px-5 py-3 rounded-2xl bg-[#58cc02] text-white font-black shadow-[0_4px_0_#46a302]"
+            className="mt-5 px-5 py-3 rounded-2xl bg-[#2563eb] text-white font-black shadow-[0_4px_0_#1d4ed8]"
           >
             Qayta yuklash
           </button>

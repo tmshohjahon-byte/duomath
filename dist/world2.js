@@ -14,8 +14,8 @@ const EXERCISE_TYPES = {
 };
 
 const COLORS = {
-  GREEN: '#58cc02',
-  GREEN_DARK: '#46a302',
+  GREEN: '#2563eb',
+  GREEN_DARK: '#1d4ed8',
   BLUE: '#1cb0f6',
   BLUE_DARK: '#1899d6',
   RED: '#ff4b4b',
@@ -415,7 +415,7 @@ const unit10Data = {
   titleUz: "Kublar Yig‘indisi va Ayirmasi (a³ ± b³)",
   desc: "Kublar yig‘indisi va ayirmasi formulalari, bo‘linish isbotlari, yuqori darajali kubik ajratish va SAT testlari (Kitob 71–79 betlar)",
   color: "green",
-  bannerBg: "bg-gradient-to-r from-[#58cc02] to-[#16a34a]",
+  bannerBg: "bg-gradient-to-r from-[#2563eb] to-[#2563eb]",
   lessons: [
     {
       id: "10-1",
