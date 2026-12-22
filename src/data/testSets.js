@@ -1,6 +1,7 @@
 import { EXERCISE_TYPES } from '../types.js';
 import { buildBankLesson, getBankTopic, bankTopicIds, makeRng } from './testBank.js';
 import { buildGrade9TestLesson } from './grade9Tests.js';
+import { buildAlgebra160Lesson, countAlgebra160Pool } from './algebra160.js';
 
 // Test markazi uchun to‘plamlar:
 // - haftalik test: algebra va geometriya alohida (har biri 50 savol),
@@ -33,8 +34,8 @@ export const WEEKLY_TEST_SECTIONS = [
 
 export const QUARTER_TEST_INFO = {
   title: "Quarter test",
-  subtitle: "Unit 1–6 • 50 mixed questions",
-  note: "Preparation for the quarterly exam. Questions are updated on each attempt."
+  subtitle: "Algebra160 • 50 of 160 questions • 16 topics",
+  note: "Preparation for the quarterly exam. 50 questions are picked at random from the 160-question Algebra160 bank on each attempt."
 };
 
 export const OPTIONAL_TEST_SETS = [
@@ -197,56 +198,14 @@ export function countUnitTestQuestions(unit) {
   return seen.size;
 }
 
-// Chorak test: Unit 1–6 kitob misollaridan 50 ta aralash savol.
-export function buildQuarterTestLesson(units = [], seed = Date.now(), count = 50) {
-  const pool = [];
-  const seen = new Set();
-  (units || []).forEach((unit) => {
-    (unit?.lessons || []).forEach((lesson) => {
-      if (lesson.kind === 'theory') return;
-      (lesson.questions || []).forEach((q) => {
-        if (q.type !== EXERCISE_TYPES.SAT_MC) return;
-        if (seen.has(q.id)) return;
-        seen.add(q.id);
-        pool.push(q);
-      });
-    });
-  });
-  if (!pool.length) return null;
-
-  const rng = makeRng(seed);
-  const shuffled = [...pool];
-  for (let i = shuffled.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(rng() * (i + 1));
-    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-  }
-  const picked = shuffled.slice(0, Math.min(count, shuffled.length));
-
-  return {
-    id: 'quarter_test',
-    title: "Quarter test",
-    subtitle: `${picked.length} question • Unit 1–6 mixed`,
-    kind: 'chest',
-    isTest: true,
-    forgiving: true,
-    sessionSize: picked.length,
-    xp: 100,
-    questions: picked
-  };
+// Quarter test: 50 random questions from the Algebra160 bank (16 topics).
+export function buildQuarterTestLesson(seed = Date.now(), count = 50) {
+  return buildAlgebra160Lesson(seed, count);
 }
 
-// Chorak test hovuzida nechta savol bor (Unit 1–6).
-export function countQuarterTestPool(units = []) {
-  const seen = new Set();
-  (units || []).forEach((unit) => {
-    (unit?.lessons || []).forEach((lesson) => {
-      if (lesson.kind === 'theory') return;
-      (lesson.questions || []).forEach((q) => {
-        if (q.type === EXERCISE_TYPES.SAT_MC) seen.add(q.id);
-      });
-    });
-  });
-  return seen.size;
+// Number of questions in the Algebra160 bank used by the quarter test.
+export function countQuarterTestPool() {
+  return countAlgebra160Pool();
 }
 
 export function countCompletedLessonQuestions(units = [], completedLessons = []) {

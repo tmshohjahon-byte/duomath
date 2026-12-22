@@ -945,9 +945,8 @@ export function App() {
     const lesson = builder();
     if (lesson) startLessonSession(lesson);
   };
-  // Chorak test: faqat Unit 1–6 savollari.
-  const quarterUnits = allUnitsRegistry.filter((unit) => Number(unit.id) <= 6);
-  const quarterPoolCount = countQuarterTestPool(quarterUnits);
+  // Quarter test: 160-question Algebra160 bank (16 topics).
+  const quarterPoolCount = countQuarterTestPool();
   const weekKey = getWeekKey();
   // Har mavzu sahifasi o‘z testini ko‘rsatadi. Test faqat algebra va geometriyada bor.
   const activeTopicInfo = getTopic(activeSubject, activeTopic) || {};
@@ -1507,7 +1506,7 @@ export function App() {
               poolCount={quarterPoolCount}
               result={quarterResult}
               onStart={() =>
-                startTest(() => buildQuarterTestLesson(quarterUnits, Date.now()))
+                startTest(() => buildQuarterTestLesson(Date.now()))
               }
             />
           )}

@@ -7,7 +7,7 @@ const AVATARS = ['🦊', '🦁', '🦉', '🐼', '🐨', '🐯', '🚀', '⭐'];
 const FEATURES = [
   { icon: '🗺️', title: "45 lessons and maps", text: "Each lesson with 7 questions, explanation and theory." },
   { icon: '🏫', title: "School mode", text: "Daily grade, GPA and subject ranking in one place." },
-  { icon: '📅', title: "Quarter test", text: "A 50-question mixed test from Unit 1–6." }
+  { icon: '📅', title: "Quarter test", text: "A 50-question algebra test from the 160-question bank." }
 ];
 
 export function AuthScreen({ onAuthenticated }) {

@@ -1572,7 +1572,7 @@ export function QuarterTestView({ poolCount = 0, result = null, onStart }) {
         </span>
         <h1 className="text-2xl sm:text-3xl font-black text-gray-900">📅 Quarter test</h1>
         <p className="text-xs sm:text-sm font-bold text-gray-500">
-          Hard preparation for the quarter exam. Questions are taken from Unit 1–6 book examples.
+          Hard preparation for the quarter exam. 50 questions are picked at random from the 160-question Algebra160 bank (16 topics).
         </p>
       </header>
 
@@ -1581,7 +1581,7 @@ export function QuarterTestView({ poolCount = 0, result = null, onStart }) {
         <div className="pointer-events-none absolute -left-10 -bottom-20 w-48 h-48 rounded-full bg-[#1cb0f6]/20" />
         <div className="relative space-y-4">
           <div className="flex flex-wrap gap-2">
-            {[`${TOTAL} question`, 'Unit 1–6', "Mixed", "Error analysis"].map((chip) => (
+            {[`${TOTAL} question`, '16 algebra topics', "Mixed", "Error analysis"].map((chip) => (
               <span
                 key={chip}
                 className="text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/15 border border-white/25 text-white"
@@ -1605,7 +1605,7 @@ export function QuarterTestView({ poolCount = 0, result = null, onStart }) {
             🚀 Shall we start the test?
           </button>
           <p className="text-[11px] font-bold text-blue-200">
-            Now at the base {poolCount} there is an example. 50 are randomly selected in each trial.
+            Question bank: {poolCount} questions. 50 are picked at random on each attempt.
           </p>
         </div>
       </section>
@@ -1631,7 +1631,7 @@ export function QuarterTestView({ poolCount = 0, result = null, onStart }) {
       <section className="bg-gradient-to-br from-[#f8fbff] to-white border-2 border-[#dbeafe] rounded-3xl p-5 space-y-3 shadow-sm">
         <h2 className="text-xs font-black uppercase tracking-wider text-gray-500">📚 How do we prepare?</h2>
         <ol className="space-y-2 text-xs sm:text-sm font-bold text-gray-600 list-decimal pl-5">
-          <li>Review Unit 1–6 topics one by one on the study map.</li>
+          <li>Review the 16 algebra topics one by one.</li>
           <li>Solve the quarter test: 50 mixed examples.</li>
           <li>Rework your mistakes in the Review section.</li>
           <li>Try again until the result is above 90%.</li>

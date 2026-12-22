@@ -43,6 +43,7 @@ SRC_FILES = [
     'src/data/satmath/satMathUnits.js',
     'src/data/testBank.js',
     'src/data/grade9Tests.js',
+    'src/data/algebra160.js',
     'src/data/testSets.js',
     'src/data/unit1.js',
     'src/data/unit2.js',
