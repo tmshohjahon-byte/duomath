@@ -20,15 +20,16 @@ import { LessonModal } from './components/LessonModal.js';
 import { AuthScreen } from './components/AuthScreen.js';
 import { TrophiesView } from './components/TrophiesView.js';
 import { RewardClaimModal } from './components/RewardClaimModal.js';
-import { LearningPathView, GlossaryView, LeaderboardView, ReviewView, SubjectTopicBar, TestCenterView } from './components/Views.js';
+import { LearningPathView, GlossaryView, LeaderboardView, ReviewView, SubjectTopicBar, TestCenterView, QuarterTestView } from './components/Views.js';
 import { SchoolView } from './components/SchoolView.js';
 import { SettingsView } from './components/SettingsView.js';
 import { TheoryModal } from './components/TheoryModal.js';
 import { getBankTopic } from './data/testBank.js';
-import { WEEKLY_TEST_INFO, WEEKLY_TEST_SECTIONS, QUARTER_TEST_INFO, OPTIONAL_TEST_SETS, PREP_TEST_SETS, buildWeeklyTestLesson, buildOptionalTestLesson, buildPrepTestLesson, buildUnitTestLesson, countUnitTestQuestions, buildPracticeLesson, buildCompletedLessonsTest, countCompletedLessonQuestions } from './data/testSets.js';
+import { WEEKLY_TEST_INFO, WEEKLY_TEST_SECTIONS, QUARTER_TEST_INFO, OPTIONAL_TEST_SETS, PREP_TEST_SETS, buildWeeklyTestLesson, buildOptionalTestLesson, buildPrepTestLesson, buildUnitTestLesson, countUnitTestQuestions, buildPracticeLesson, buildCompletedLessonsTest, countCompletedLessonQuestions, buildQuarterTestLesson, countQuarterTestPool } from './data/testSets.js';
 
 const missedTopicsKey = (userId) => `duomath:test-missed:${userId}`;
 const weeklyResultKey = (userId) => `duomath:test-weekly:${userId}`;
+const quarterResultKey = (userId) => `duomath:test-quarter:${userId}`;
 // Test oynasining tili: 'en' (standart) yoki 'uz'.
 const testLangKey = 'duomath:test-lang';
 function loadTestLang() {
@@ -92,6 +93,7 @@ export function App() {
   const [soundOn, setSoundOn] = useState(true);
   const [missedTopics, setMissedTopics] = useState({});
   const [weeklyResults, setWeeklyResults] = useState({});
+  const [quarterResult, setQuarterResult] = useState(null);
   const [theme, setTheme] = useState(loadTheme);
   const [testLang, setTestLang] = useState(loadTestLang);
   const changeTestLang = (next) => {
@@ -113,7 +115,14 @@ export function App() {
     if (!profile?.id) {
       setMissedTopics({});
       setWeeklyResults({});
+      setQuarterResult(null);
       return;
+    }
+    try {
+      const rawQuarter = localStorage.getItem(quarterResultKey(profile.id));
+      setQuarterResult(rawQuarter ? JSON.parse(rawQuarter) : null);
+    } catch (err) {
+      setQuarterResult(null);
     }
     try {
       const rawMissed = localStorage.getItem(missedTopicsKey(profile.id));
@@ -404,6 +413,24 @@ export function App() {
         }
         return next;
       });
+    }
+
+    // Chorak test natijasi saqlanadi.
+    if (lessonId === 'quarter_test') {
+      const total = 50;
+      const accuracy = Math.max(0, Math.min(100, Number(meta?.accuracy ?? 0)));
+      const result = {
+        correct: Math.round((accuracy / 100) * total),
+        total,
+        accuracy,
+        completedAt: new Date().toISOString()
+      };
+      setQuarterResult(result);
+      try {
+        localStorage.setItem(quarterResultKey(latest.id), JSON.stringify(result));
+      } catch (err) {
+        console.error('Quarter result save failed:', err);
+      }
     }
 
     let newUnlocked = [...(latest.unlockedLessons || ['1-1'])];
@@ -919,6 +946,9 @@ export function App() {
     const lesson = builder();
     if (lesson) startLessonSession(lesson);
   };
+  // Chorak test: faqat Unit 1–6 savollari.
+  const quarterUnits = allUnitsRegistry.filter((unit) => Number(unit.id) <= 6);
+  const quarterPoolCount = countQuarterTestPool(quarterUnits);
   const weekKey = getWeekKey();
   // Har mavzu sahifasi o‘z testini ko‘rsatadi. Test faqat algebra va geometriyada bor.
   const activeTopicInfo = getTopic(activeSubject, activeTopic) || {};
@@ -943,7 +973,8 @@ export function App() {
     quarter: {
       title: QUARTER_TEST_INFO.title,
       subtitle: QUARTER_TEST_INFO.subtitle,
-      note: QUARTER_TEST_INFO.note
+      note: QUARTER_TEST_INFO.note,
+      onOpen: () => setActiveTab('quarter')
     },
     completed: {
       title: 'Tugatgan darslarimdan test',
@@ -1171,6 +1202,18 @@ export function App() {
             >
               <span className="text-xl">📝</span>
               <span>Testlar</span>
+            </button>
+
+            <button
+              onClick={() => setActiveTab("quarter")}
+              className={`w-full flex items-center gap-4 px-4 py-3 rounded-2xl font-black text-sm uppercase tracking-wider transition-colors ${
+                activeTab === "quarter"
+                  ? "bg-[#fff8e1] text-[#b7791f] border-2 border-[#ffd54a]"
+                  : "text-gray-500 hover:bg-gray-100"
+              }`}
+            >
+              <span className="text-xl">📅</span>
+              <span>Chorak test</span>
             </button>
 
             <button
@@ -1460,6 +1503,16 @@ export function App() {
 
           {activeTab === "tests" && <TestCenterView tests={testHub} />}
 
+          {activeTab === "quarter" && (
+            <QuarterTestView
+              poolCount={quarterPoolCount}
+              result={quarterResult}
+              onStart={() =>
+                startTest(() => buildQuarterTestLesson(quarterUnits, Date.now()))
+              }
+            />
+          )}
+
           {activeTab === "school" && (
             <SchoolView profile={profile} onOpenTopic={openTopicTab} onStartLesson={startTopicLesson} />
           )}
@@ -1569,6 +1622,7 @@ export function App() {
             </div>
             <div className="grid grid-cols-3 gap-2">
               {[
+                { id: 'quarter', icon: '📅', label: 'Chorak test' },
                 { id: 'glossary', icon: '📖', label: 'Lug‘at' },
                 { id: 'ranking', icon: '🏆', label: 'Reyting' },
                 { id: 'trophies', icon: '🏅', label: 'Kuboklar' },

@@ -33,8 +33,8 @@ export const WEEKLY_TEST_SECTIONS = [
 
 export const QUARTER_TEST_INFO = {
   title: 'Chorak test',
-  subtitle: 'Har oy • maktab chorak testi',
-  note: '7 ta o‘rin — stipendiya. Tez orada ochiladi.'
+  subtitle: 'Unit 1–6 • 50 ta aralash savol',
+  note: 'Chorak imtihoniga tayyorgarlik. Har urinishda savollar yangilanadi.'
 };
 
 export const OPTIONAL_TEST_SETS = [
@@ -192,6 +192,58 @@ export function countUnitTestQuestions(unit) {
     if (lesson.kind === 'theory') return;
     (lesson.questions || []).forEach((q) => {
       if (q.type === EXERCISE_TYPES.SAT_MC) seen.add(q.id);
+    });
+  });
+  return seen.size;
+}
+
+// Chorak test: Unit 1–6 kitob misollaridan 50 ta aralash savol.
+export function buildQuarterTestLesson(units = [], seed = Date.now(), count = 50) {
+  const pool = [];
+  const seen = new Set();
+  (units || []).forEach((unit) => {
+    (unit?.lessons || []).forEach((lesson) => {
+      if (lesson.kind === 'theory') return;
+      (lesson.questions || []).forEach((q) => {
+        if (q.type !== EXERCISE_TYPES.SAT_MC) return;
+        if (seen.has(q.id)) return;
+        seen.add(q.id);
+        pool.push(q);
+      });
+    });
+  });
+  if (!pool.length) return null;
+
+  const rng = makeRng(seed);
+  const shuffled = [...pool];
+  for (let i = shuffled.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(rng() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  const picked = shuffled.slice(0, Math.min(count, shuffled.length));
+
+  return {
+    id: 'quarter_test',
+    title: 'Chorak test',
+    subtitle: `${picked.length} savol • Unit 1–6 aralash`,
+    kind: 'chest',
+    isTest: true,
+    forgiving: true,
+    sessionSize: picked.length,
+    xp: 100,
+    questions: picked
+  };
+}
+
+// Chorak test hovuzida nechta savol bor (Unit 1–6).
+export function countQuarterTestPool(units = []) {
+  const seen = new Set();
+  (units || []).forEach((unit) => {
+    (unit?.lessons || []).forEach((lesson) => {
+      if (lesson.kind === 'theory') return;
+      (lesson.questions || []).forEach((q) => {
+        if (q.type === EXERCISE_TYPES.SAT_MC) seen.add(q.id);
+      });
     });
   });
   return seen.size;

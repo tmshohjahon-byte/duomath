@@ -1549,6 +1549,94 @@ function PracticeList({ items = [] }) {
   );
 }
 
+// «Chorak test» sahifasi: maktab chorak imtihoniga tayyorgarlik.
+export function QuarterTestView({ poolCount = 0, result = null, onStart }) {
+  const TOTAL = 50;
+  const ready = poolCount >= TOTAL && !!onStart;
+  const dateText = result?.completedAt
+    ? new Date(result.completedAt).toLocaleDateString('uz-UZ')
+    : '';
+  const advice = !result
+    ? 'Hali topshirmadingiz. Birinchi urinishni qiling.'
+    : result.accuracy >= 90
+    ? 'Ajoyib! Imtihonga tayyorsiz.'
+    : result.accuracy >= 70
+    ? 'Yaxshi. Yana bir marta urinib, 90% dan oshiring.'
+    : 'Xatolarni Review bo‘limida qayta ishlang va yana sinab ko‘ring.';
+
+  return (
+    <div className="space-y-5 pb-16">
+      <header className="space-y-1">
+        <span className="inline-block text-[10px] font-black uppercase tracking-widest bg-[#ffc800] text-[#7a4f01] px-2.5 py-0.5 rounded-full">
+          🏆 Chorak imtihoni
+        </span>
+        <h1 className="text-2xl sm:text-3xl font-black text-gray-800">📅 Chorak test</h1>
+        <p className="text-xs sm:text-sm font-bold text-gray-500">
+          Chorak imtihoniga qattiq tayyorgarlik. Savollar Unit 1–6 kitob misollaridan olinadi.
+        </p>
+      </header>
+
+      <section className="rounded-3xl border-2 border-[#ffd54a] bg-gradient-to-br from-[#fff8e1] via-white to-[#f0fdf4] p-5 sm:p-6 space-y-4 shadow-sm">
+        <div className="flex flex-wrap gap-2">
+          {[`${TOTAL} savol`, 'Unit 1–6', 'Aralash', 'Xatolar tahlili'].map((chip) => (
+            <span
+              key={chip}
+              className="text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-white border-2 border-[#ffe08a] text-[#7a4f01]"
+            >
+              {chip}
+            </span>
+          ))}
+        </div>
+        <div className="space-y-1">
+          <h2 className="text-lg sm:text-2xl font-black text-gray-800">Testga tayyormisiz?</h2>
+          <p className="text-xs sm:text-sm font-bold text-gray-500">
+            Tugmani bosing: 50 ta misol ketma-ket keladi. Xato javob ham tushuntiriladi, test to‘xtamaydi.
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={onStart}
+          disabled={!ready}
+          className="w-full sm:w-auto px-6 py-4 rounded-2xl bg-[#58cc02] hover:bg-[#61e002] text-white font-black text-base sm:text-lg uppercase tracking-wider shadow-[0_5px_0_#46a302] active:translate-y-1 active:shadow-none transition disabled:bg-gray-200 disabled:text-gray-500 disabled:shadow-none disabled:cursor-not-allowed"
+        >
+          🚀 Testni boshlaymizmi?
+        </button>
+        <p className="text-[11px] font-bold text-gray-400">
+          Hozir bazada {poolCount} ta misol bor. Har urinishda 50 tasi tasodifiy tanlanadi.
+        </p>
+      </section>
+
+      <section className="bg-white border-2 border-gray-200 rounded-2xl p-5 space-y-2">
+        <h2 className="text-xs font-black uppercase tracking-wider text-gray-500">📊 Oxirgi natijangiz</h2>
+        {result ? (
+          <>
+            <div className="flex items-end gap-3">
+              <p className="text-4xl font-black text-[#58cc02]">
+                {result.correct}/{result.total}
+              </p>
+              <p className="text-sm font-black text-gray-500 pb-1">{result.accuracy}%</p>
+            </div>
+            {dateText && <p className="text-[11px] font-bold text-gray-400">{dateText}</p>}
+            <p className="text-xs sm:text-sm font-bold text-gray-600">{advice}</p>
+          </>
+        ) : (
+          <p className="text-xs sm:text-sm font-bold text-gray-500">{advice}</p>
+        )}
+      </section>
+
+      <section className="bg-white border-2 border-gray-200 rounded-2xl p-5 space-y-3">
+        <h2 className="text-xs font-black uppercase tracking-wider text-gray-500">📚 Qanday tayyorlanamiz</h2>
+        <ol className="space-y-2 text-xs sm:text-sm font-bold text-gray-600 list-decimal pl-5">
+          <li>O‘quv xaritasida Unit 1–6 mavzularini birma-bir takrorlang.</li>
+          <li>Chorak testni yeching: 50 ta aralash misol.</li>
+          <li>Xato qilgan savollaringizni Review bo‘limida qayta ishlang.</li>
+          <li>Natija 90% dan oshguncha yana urinib ko‘ring.</li>
+        </ol>
+      </section>
+    </div>
+  );
+}
+
 // `mode="page"` — to‘liq «Testga tayyorgarlik» sahifasi.
 // `mode="algebra"` — Algebra (Registon) sahifasidagi ixcham blok.
 export function TestCenterView({ tests, mode = 'page' }) {
@@ -1618,10 +1706,11 @@ export function TestCenterView({ tests, mode = 'page' }) {
       title={`📅 ${quarter.title}`}
       subtitle={quarter.subtitle}
       note={quarter.note}
-      badge="TEZ ORADA"
-      badgeTone="amber"
-      disabled
-      startLabel="🔒 Tez orada"
+      badge="YANGI"
+      badgeTone="green"
+      onStart={quarter.onOpen}
+      disabled={!quarter.onOpen}
+      startLabel="▶️ Ochish"
     />
   );
 

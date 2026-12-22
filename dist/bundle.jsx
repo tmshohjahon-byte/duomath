@@ -6659,8 +6659,8 @@ const WEEKLY_TEST_SECTIONS = [
 
 const QUARTER_TEST_INFO = {
   title: 'Chorak test',
-  subtitle: 'Har oy • maktab chorak testi',
-  note: '7 ta o‘rin — stipendiya. Tez orada ochiladi.'
+  subtitle: 'Unit 1–6 • 50 ta aralash savol',
+  note: 'Chorak imtihoniga tayyorgarlik. Har urinishda savollar yangilanadi.'
 };
 
 const OPTIONAL_TEST_SETS = [
@@ -6818,6 +6818,58 @@ function countUnitTestQuestions(unit) {
     if (lesson.kind === 'theory') return;
     (lesson.questions || []).forEach((q) => {
       if (q.type === EXERCISE_TYPES.SAT_MC) seen.add(q.id);
+    });
+  });
+  return seen.size;
+}
+
+// Chorak test: Unit 1–6 kitob misollaridan 50 ta aralash savol.
+function buildQuarterTestLesson(units = [], seed = Date.now(), count = 50) {
+  const pool = [];
+  const seen = new Set();
+  (units || []).forEach((unit) => {
+    (unit?.lessons || []).forEach((lesson) => {
+      if (lesson.kind === 'theory') return;
+      (lesson.questions || []).forEach((q) => {
+        if (q.type !== EXERCISE_TYPES.SAT_MC) return;
+        if (seen.has(q.id)) return;
+        seen.add(q.id);
+        pool.push(q);
+      });
+    });
+  });
+  if (!pool.length) return null;
+
+  const rng = makeRng(seed);
+  const shuffled = [...pool];
+  for (let i = shuffled.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(rng() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  const picked = shuffled.slice(0, Math.min(count, shuffled.length));
+
+  return {
+    id: 'quarter_test',
+    title: 'Chorak test',
+    subtitle: `${picked.length} savol • Unit 1–6 aralash`,
+    kind: 'chest',
+    isTest: true,
+    forgiving: true,
+    sessionSize: picked.length,
+    xp: 100,
+    questions: picked
+  };
+}
+
+// Chorak test hovuzida nechta savol bor (Unit 1–6).
+function countQuarterTestPool(units = []) {
+  const seen = new Set();
+  (units || []).forEach((unit) => {
+    (unit?.lessons || []).forEach((lesson) => {
+      if (lesson.kind === 'theory') return;
+      (lesson.questions || []).forEach((q) => {
+        if (q.type === EXERCISE_TYPES.SAT_MC) seen.add(q.id);
+      });
     });
   });
   return seen.size;
@@ -12835,6 +12887,94 @@ function PracticeList({ items = [] }) {
   );
 }
 
+// «Chorak test» sahifasi: maktab chorak imtihoniga tayyorgarlik.
+function QuarterTestView({ poolCount = 0, result = null, onStart }) {
+  const TOTAL = 50;
+  const ready = poolCount >= TOTAL && !!onStart;
+  const dateText = result?.completedAt
+    ? new Date(result.completedAt).toLocaleDateString('uz-UZ')
+    : '';
+  const advice = !result
+    ? 'Hali topshirmadingiz. Birinchi urinishni qiling.'
+    : result.accuracy >= 90
+    ? 'Ajoyib! Imtihonga tayyorsiz.'
+    : result.accuracy >= 70
+    ? 'Yaxshi. Yana bir marta urinib, 90% dan oshiring.'
+    : 'Xatolarni Review bo‘limida qayta ishlang va yana sinab ko‘ring.';
+
+  return (
+    <div className="space-y-5 pb-16">
+      <header className="space-y-1">
+        <span className="inline-block text-[10px] font-black uppercase tracking-widest bg-[#ffc800] text-[#7a4f01] px-2.5 py-0.5 rounded-full">
+          🏆 Chorak imtihoni
+        </span>
+        <h1 className="text-2xl sm:text-3xl font-black text-gray-800">📅 Chorak test</h1>
+        <p className="text-xs sm:text-sm font-bold text-gray-500">
+          Chorak imtihoniga qattiq tayyorgarlik. Savollar Unit 1–6 kitob misollaridan olinadi.
+        </p>
+      </header>
+
+      <section className="rounded-3xl border-2 border-[#ffd54a] bg-gradient-to-br from-[#fff8e1] via-white to-[#f0fdf4] p-5 sm:p-6 space-y-4 shadow-sm">
+        <div className="flex flex-wrap gap-2">
+          {[`${TOTAL} savol`, 'Unit 1–6', 'Aralash', 'Xatolar tahlili'].map((chip) => (
+            <span
+              key={chip}
+              className="text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-white border-2 border-[#ffe08a] text-[#7a4f01]"
+            >
+              {chip}
+            </span>
+          ))}
+        </div>
+        <div className="space-y-1">
+          <h2 className="text-lg sm:text-2xl font-black text-gray-800">Testga tayyormisiz?</h2>
+          <p className="text-xs sm:text-sm font-bold text-gray-500">
+            Tugmani bosing: 50 ta misol ketma-ket keladi. Xato javob ham tushuntiriladi, test to‘xtamaydi.
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={onStart}
+          disabled={!ready}
+          className="w-full sm:w-auto px-6 py-4 rounded-2xl bg-[#58cc02] hover:bg-[#61e002] text-white font-black text-base sm:text-lg uppercase tracking-wider shadow-[0_5px_0_#46a302] active:translate-y-1 active:shadow-none transition disabled:bg-gray-200 disabled:text-gray-500 disabled:shadow-none disabled:cursor-not-allowed"
+        >
+          🚀 Testni boshlaymizmi?
+        </button>
+        <p className="text-[11px] font-bold text-gray-400">
+          Hozir bazada {poolCount} ta misol bor. Har urinishda 50 tasi tasodifiy tanlanadi.
+        </p>
+      </section>
+
+      <section className="bg-white border-2 border-gray-200 rounded-2xl p-5 space-y-2">
+        <h2 className="text-xs font-black uppercase tracking-wider text-gray-500">📊 Oxirgi natijangiz</h2>
+        {result ? (
+          <>
+            <div className="flex items-end gap-3">
+              <p className="text-4xl font-black text-[#58cc02]">
+                {result.correct}/{result.total}
+              </p>
+              <p className="text-sm font-black text-gray-500 pb-1">{result.accuracy}%</p>
+            </div>
+            {dateText && <p className="text-[11px] font-bold text-gray-400">{dateText}</p>}
+            <p className="text-xs sm:text-sm font-bold text-gray-600">{advice}</p>
+          </>
+        ) : (
+          <p className="text-xs sm:text-sm font-bold text-gray-500">{advice}</p>
+        )}
+      </section>
+
+      <section className="bg-white border-2 border-gray-200 rounded-2xl p-5 space-y-3">
+        <h2 className="text-xs font-black uppercase tracking-wider text-gray-500">📚 Qanday tayyorlanamiz</h2>
+        <ol className="space-y-2 text-xs sm:text-sm font-bold text-gray-600 list-decimal pl-5">
+          <li>O‘quv xaritasida Unit 1–6 mavzularini birma-bir takrorlang.</li>
+          <li>Chorak testni yeching: 50 ta aralash misol.</li>
+          <li>Xato qilgan savollaringizni Review bo‘limida qayta ishlang.</li>
+          <li>Natija 90% dan oshguncha yana urinib ko‘ring.</li>
+        </ol>
+      </section>
+    </div>
+  );
+}
+
 // `mode="page"` — to‘liq «Testga tayyorgarlik» sahifasi.
 // `mode="algebra"` — Algebra (Registon) sahifasidagi ixcham blok.
 function TestCenterView({ tests, mode = 'page' }) {
@@ -12904,10 +13044,11 @@ function TestCenterView({ tests, mode = 'page' }) {
       title={`📅 ${quarter.title}`}
       subtitle={quarter.subtitle}
       note={quarter.note}
-      badge="TEZ ORADA"
-      badgeTone="amber"
-      disabled
-      startLabel="🔒 Tez orada"
+      badge="YANGI"
+      badgeTone="green"
+      onStart={quarter.onOpen}
+      disabled={!quarter.onOpen}
+      startLabel="▶️ Ochish"
     />
   );
 
@@ -13092,6 +13233,7 @@ function TestCenterView({ tests, mode = 'page' }) {
 
 const missedTopicsKey = (userId) => `duomath:test-missed:${userId}`;
 const weeklyResultKey = (userId) => `duomath:test-weekly:${userId}`;
+const quarterResultKey = (userId) => `duomath:test-quarter:${userId}`;
 // Test oynasining tili: 'en' (standart) yoki 'uz'.
 const testLangKey = 'duomath:test-lang';
 function loadTestLang() {
@@ -13155,6 +13297,7 @@ function App() {
   const [soundOn, setSoundOn] = useState(true);
   const [missedTopics, setMissedTopics] = useState({});
   const [weeklyResults, setWeeklyResults] = useState({});
+  const [quarterResult, setQuarterResult] = useState(null);
   const [theme, setTheme] = useState(loadTheme);
   const [testLang, setTestLang] = useState(loadTestLang);
   const changeTestLang = (next) => {
@@ -13176,7 +13319,14 @@ function App() {
     if (!profile?.id) {
       setMissedTopics({});
       setWeeklyResults({});
+      setQuarterResult(null);
       return;
+    }
+    try {
+      const rawQuarter = localStorage.getItem(quarterResultKey(profile.id));
+      setQuarterResult(rawQuarter ? JSON.parse(rawQuarter) : null);
+    } catch (err) {
+      setQuarterResult(null);
     }
     try {
       const rawMissed = localStorage.getItem(missedTopicsKey(profile.id));
@@ -13467,6 +13617,24 @@ function App() {
         }
         return next;
       });
+    }
+
+    // Chorak test natijasi saqlanadi.
+    if (lessonId === 'quarter_test') {
+      const total = 50;
+      const accuracy = Math.max(0, Math.min(100, Number(meta?.accuracy ?? 0)));
+      const result = {
+        correct: Math.round((accuracy / 100) * total),
+        total,
+        accuracy,
+        completedAt: new Date().toISOString()
+      };
+      setQuarterResult(result);
+      try {
+        localStorage.setItem(quarterResultKey(latest.id), JSON.stringify(result));
+      } catch (err) {
+        console.error('Quarter result save failed:', err);
+      }
     }
 
     let newUnlocked = [...(latest.unlockedLessons || ['1-1'])];
@@ -13982,6 +14150,9 @@ function App() {
     const lesson = builder();
     if (lesson) startLessonSession(lesson);
   };
+  // Chorak test: faqat Unit 1–6 savollari.
+  const quarterUnits = allUnitsRegistry.filter((unit) => Number(unit.id) <= 6);
+  const quarterPoolCount = countQuarterTestPool(quarterUnits);
   const weekKey = getWeekKey();
   // Har mavzu sahifasi o‘z testini ko‘rsatadi. Test faqat algebra va geometriyada bor.
   const activeTopicInfo = getTopic(activeSubject, activeTopic) || {};
@@ -14006,7 +14177,8 @@ function App() {
     quarter: {
       title: QUARTER_TEST_INFO.title,
       subtitle: QUARTER_TEST_INFO.subtitle,
-      note: QUARTER_TEST_INFO.note
+      note: QUARTER_TEST_INFO.note,
+      onOpen: () => setActiveTab('quarter')
     },
     completed: {
       title: 'Tugatgan darslarimdan test',
@@ -14234,6 +14406,18 @@ function App() {
             >
               <span className="text-xl">📝</span>
               <span>Testlar</span>
+            </button>
+
+            <button
+              onClick={() => setActiveTab("quarter")}
+              className={`w-full flex items-center gap-4 px-4 py-3 rounded-2xl font-black text-sm uppercase tracking-wider transition-colors ${
+                activeTab === "quarter"
+                  ? "bg-[#fff8e1] text-[#b7791f] border-2 border-[#ffd54a]"
+                  : "text-gray-500 hover:bg-gray-100"
+              }`}
+            >
+              <span className="text-xl">📅</span>
+              <span>Chorak test</span>
             </button>
 
             <button
@@ -14523,6 +14707,16 @@ function App() {
 
           {activeTab === "tests" && <TestCenterView tests={testHub} />}
 
+          {activeTab === "quarter" && (
+            <QuarterTestView
+              poolCount={quarterPoolCount}
+              result={quarterResult}
+              onStart={() =>
+                startTest(() => buildQuarterTestLesson(quarterUnits, Date.now()))
+              }
+            />
+          )}
+
           {activeTab === "school" && (
             <SchoolView profile={profile} onOpenTopic={openTopicTab} onStartLesson={startTopicLesson} />
           )}
@@ -14632,6 +14826,7 @@ function App() {
             </div>
             <div className="grid grid-cols-3 gap-2">
               {[
+                { id: 'quarter', icon: '📅', label: 'Chorak test' },
                 { id: 'glossary', icon: '📖', label: 'Lug‘at' },
                 { id: 'ranking', icon: '🏆', label: 'Reyting' },
                 { id: 'trophies', icon: '🏅', label: 'Kuboklar' },
