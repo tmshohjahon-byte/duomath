@@ -13,7 +13,7 @@ export function MultipleChoiceExercise({
     <div className="space-y-6">
       <div>
         <span className="text-xs uppercase tracking-widest font-black text-[#1cb0f6]">
-          {question.mathPlain ? "To‘g‘ri javobni tanlang" : "SAT Multiple Choice"}
+          {question.mathPlain ? "Choose the correct answer" : "SAT Multiple Choice"}
         </span>
         <h3 className="text-2xl font-black text-gray-800 mt-1">
           {question.promptEn || question.question}
@@ -96,7 +96,7 @@ export function FormulaBuilderExercise({
     <div className="space-y-6">
       <div>
         <span className="text-xs uppercase tracking-widest font-black text-[#2563eb]">
-          Formulani To‘ldiring
+          Fill in the formula
         </span>
         <h3 className="text-2xl font-black text-gray-800 mt-1">
           {question.promptEn || question.question}
@@ -116,7 +116,7 @@ export function FormulaBuilderExercise({
             ? "border-[#84d8ff] bg-[#f7fcff] cursor-pointer"
             : "border-gray-200"
         }`}
-        title={selectedOption && answerStatus === null ? "Tozalash uchun bosing" : ""}
+        title={selectedOption && answerStatus === null ? "Click to clear" : ""}
       >
         <SafeMath
           tex={combinedFormula}
@@ -126,8 +126,8 @@ export function FormulaBuilderExercise({
         {answerStatus === null && (
           <span className="text-[11px] font-bold text-gray-400">
             {selectedOption
-              ? "Boshqa variant tanlash yoki bo‘shatish uchun formula ustiga bosing"
-              : "Pastdagi tugmalardan □ o‘rniga mos ifodani tanlang"}
+              ? "Click on the formula to select or clear another option"
+              : "Choose the appropriate expression instead of □ from the buttons below"}
           </span>
         )}
       </div>
@@ -228,7 +228,7 @@ export function GlossaryMatchExercise({
           Glossary Matching
         </span>
         <h3 className="text-2xl font-black text-gray-800 mt-1">
-          {question.promptEn || question.question || "Atamalarni o‘zbekcha tarjimasi bilan juftlang:"}
+          {question.promptEn || question.question || "Match each term with its meaning:"}
         </h3>
         {question.promptEn && question.promptEn !== question.question && (
           <p className="text-sm font-bold text-gray-400 mt-1">{question.question}</p>
@@ -239,9 +239,9 @@ export function GlossaryMatchExercise({
         <div className="p-3.5 rounded-2xl bg-[#fff0f0] border-2 border-[#ffb8b8] text-sm font-bold text-[#cc2929] flex items-start gap-2.5">
           <span className="text-lg leading-none">💡</span>
           <div>
-            <p className="font-black">Mos kelmadi — Review ro‘yxatiga qo‘shildi!</p>
+            <p className="font-black">Did not match - added to the Review list!</p>
             <p className="text-xs text-gray-700 mt-0.5">
-              To‘g‘ri tarjima: <span className="font-black text-gray-900">{mismatchHint.en}</span> ={" "}
+              Correct answer: <span className="font-black text-gray-900">{mismatchHint.en}</span> ={" "}
               <span className="font-black text-[#2563eb]">{mismatchHint.uz}</span>
             </p>
           </div>

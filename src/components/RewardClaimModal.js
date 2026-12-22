@@ -38,13 +38,13 @@ export function RewardClaimModal({ rewards = [], onAcknowledge }) {
 
         <div>
           <span className="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 font-black text-xs uppercase tracking-wider mb-2">
-            Tabriklaymiz, Chempion!
+            Congratulations, Champion!
           </span>
           <h2 className="text-2xl sm:text-3xl font-black text-gray-800">
-            Musobaqa Sovrini Keldi!
+            The prize of the competition has arrived!
           </h2>
           <p className="text-xs sm:text-sm font-bold text-gray-500 mt-1">
-            Quyidagi mukofotlar hisobingizga muvaffaqiyatli qo‘shildi:
+            The following rewards have been successfully added to your account:
           </p>
         </div>
 
@@ -64,10 +64,10 @@ export function RewardClaimModal({ rewards = [], onAcknowledge }) {
                   <span className="text-2xl shrink-0">{medal}</span>
                   <div className="min-w-0">
                     <p className="font-black text-sm text-gray-800 truncate">
-                      {isMonthly ? '👑 Oylik Musobaqa' : '⚡ Haftalik Liga'} • {r.rank}-o‘rin
+                      {isMonthly ? "👑 Monthly Competition" : "⚡ Weekly League"} • {r.rank}-place
                     </p>
                     <p className="text-[11px] font-bold text-gray-500">
-                      Davr: {r.periodKey} • {r.scoreXp || 0} XP bilan
+                      Period: {r.periodKey} • {r.scoreXp || 0} with XP
                     </p>
                   </div>
                 </div>
@@ -85,15 +85,15 @@ export function RewardClaimModal({ rewards = [], onAcknowledge }) {
         </div>
 
         <div className="bg-gray-50 rounded-2xl p-3 border border-gray-200 text-xs font-black text-gray-600">
-          Jami qo‘shildi:{' '}
-          {totalGems > 0 && <span className="text-[#1cb0f6]">+{totalGems} 💎 Olmos</span>}
+          Total added:{' '}
+          {totalGems > 0 && <span className="text-[#1cb0f6]">+{totalGems} 💎 Diamond</span>}
           {totalGems > 0 && totalHearts > 0 && ' va '}
-          {totalHearts > 0 && <span className="text-[#ff4b4b]">+{totalHearts} ❤️ Yurakcha</span>}
-          {' — Olmoslaringiz kubok darajangizni avtomatik ko‘taradi!'}
+          {totalHearts > 0 && <span className="text-[#ff4b4b]">+{totalHearts} ❤️ Heart</span>}
+          {" — Your diamonds automatically raise your trophy level!"}
         </div>
 
         <Button3D variant="green" size="lg" disabled={claiming} onClick={handleClose}>
-          {claiming ? 'Tasdiqlanmoqda...' : '🎉 Ajoyib! Qabul qildim'}
+          {claiming ? "Confirming..." : "🎉 Awesome! I accepted"}
         </Button3D>
       </div>
     </div>

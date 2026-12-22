@@ -86,39 +86,39 @@ const gl = (id, question, pairs, explanation) => ({
 const proPart1Questions = [
   mc(
     "pro_q1",
-    "Kasr va o‘nlik qism aralashmasi: Ifodaning qiymatini eng sodda oddiy kasr shaklida toping:",
+    "Mixture of fractions and decimals: Find the value of the expression in the simplest common fraction form:",
     "\\frac{11}{25} \\cdot 40\\% + 0.35 \\cdot \\frac{2}{7}",
     "\\frac{69}{250}",
     ["\\frac{27}{100}", "\\frac{71}{250}", "\\frac{33}{125}"],
-    "40% = 2/5 => 11/25 · 2/5 = 22/125. 0.35 = 7/20 => 7/20 · 2/7 = 1/10. Yig‘indi: 44/250 + 25/250 = 69/250."
+    "40% = 2/5 => 11/25 · 2/5 = 22/125. 0.35 = 7/20 => 7/20 · 2/7 = 1/10. Sum: 44/250 + 25/250 = 69/250."
   ),
   mc(
     "pro_q2",
-    "Aralash kasrning foizi: 2 3/8 sonining 16% ini eng sodda kasr ko‘rinishida toping:",
+    "Mixed Fraction Percent: Find 16% of 2 3/8 in simplest fraction form:",
     "16\\% \\text{ of } 2\\frac{3}{8} = ?",
     "\\frac{19}{50}",
     ["\\frac{19}{25}", "\\frac{38}{125}", "\\frac{17}{50}"],
-    "2 3/8 = 19/8; 16% = 16/100 = 4/25. Ko‘paytma: (19/8) · (4/25) = 19/50."
+    "2 3/8 = 19/8; 16% = 16/100 = 4/25. Multiplication: (19/8) · (4/25) = 19/50."
   ),
   mc(
     "pro_q3",
-    "Ketma-ket foiz tuzog‘i: Mahsulot narxi avval 25% ga oshirilib, so‘ng yangi narx 20% ga tushirildi. Boshlang‘ich narxga nisbatan qanday o‘zgardi?",
+    "Sequential interest trap: The price of the product is first increased by 25%, and then the new price is reduced by 20%. How has it changed from the original price?",
     "100\\% \\xrightarrow{+25\\%} \\dots \\xrightarrow{-20\\%} ?",
-    "\\text{O‘zgarmadi (}0\\%\\text{)}",
-    ["5\\% \\text{ oshdi}", "5\\% \\text{ tushdi}", "4\\% \\text{ tushdi}"],
-    "1.25 · 0.80 = 1.00 — ya’ni boshlang‘ich narxning aynan 100% iga teng bo‘lib qoldi."
+    "\\text{Unchanged (}0\\%\\text{)}",
+    ["5\\% \\text{ increased}", "5\\% \\text{ Toast}", "4\\% \\text{ Toast}"],
+    "1.25 · 0.80 = 1.00 — that is, it was equal to exactly 100% of the initial price."
   ),
   mc(
     "pro_q4",
-    "Ikki bosqichli foiz: Kitob narxi avval 30% ga ko‘tarildi, keyin yangi narxdan 30% chegirma qilindi. Yakuniy narx asl narxdan necha foiz kam?",
+    "Two-step percentage: The price of the book is first increased by 30%, then the new price is discounted by 30%. What percentage is the final price less than the original price?",
     "P \\xrightarrow{+30\\%} \\dots \\xrightarrow{-30\\%} ?",
     "9\\%",
     ["0\\%", "6\\%", "12\\%"],
-    "1.30 · 0.70 = 0.91 => 100% - 91% = 9% kam."
+    "1.30 · 0.70 = 0.91 => 100% - 91% = 9% less."
   ),
   mc(
     "pro_q5",
-    "Ikki bosqichli teskari foiz: Kurtkaga avval 20% chegirma, so‘ng qolgan narxga yana 15% chegirma berilib, $102 ga sotildi. Kurtkaning asl narxini toping:",
+    "Two-step reverse interest: The jacket was first discounted by 20%, then the rest of the price was discounted by another 15%, and sold for $102. Find the original price of the jacket:",
     "x \\cdot 0.80 \\cdot 0.85 = 102 \\implies x = ?",
     "\\$150",
     ["\\$140", "\\$160", "\\$157"],
@@ -126,39 +126,39 @@ const proPart1Questions = [
   ),
   mc(
     "pro_q6",
-    "Kasrli teskari foiz: Bir son 37.5% ga kamaytirilganda 75 hosil bo‘ldi. O‘sha asl sonning 2/3 qismini toping:",
+    "Decimal Reverse Percentage: A number reduced by 37.5% yields 75. Find 2/3 of that original number:",
     "x - 37.5\\%\\,x = 75 \\implies \\frac{2}{3}x = ?",
     "80",
     ["120", "75", "90"],
-    "37.5% = 3/8 => qolgan qism 5/8 x = 75 => x = 120. Uning 2/3 qismi: (2/3)·120 = 80."
+    "37.5% = 3/8 => remainder 5/8 x = 75 => x = 120. 2/3 of it: (2/3)·120 = 80."
   ),
   mc(
     "pro_q7",
-    "Nisbiy foiz tuzog‘i: Agar A soni B sonidan 25% ga katta bo‘lsa, B soni A sonidan necha foizga kichik?",
+    "Relative Percentage Trap: If number A is 25% greater than number B, by what percentage is number B less than number A?",
     "A = 1.25B \\implies B = A - ?\\%\\,A",
     "20\\%",
     ["25\\%", "15\\%", "30\\%"],
-    "B = 100, A = 125. Farq 25; A ga nisbatan: (25 / 125) · 100% = 20%."
+    "B = 100, A = 125. The difference is 25; In relation to A: (25 / 125) · 100% = 20%."
   ),
   mc(
     "pro_q8",
-    "Aralashma foizi: 200 g lik 15% li tuz eritmasiga 50 g toza tuz qo‘shildi. Yangi eritmadagi tuz foizini toping:",
+    "Mixing percentage: 50 g of pure salt was added to 200 g of 15% salt solution. Find the percentage of salt in the new solution:",
     "\\frac{200 \\cdot 0.15 + 50}{200 + 50} \\cdot 100\\%",
     "32\\%",
     ["40\\%", "35\\%", "28\\%"],
-    "Avval tuz: 200 · 0.15 = 30 g. Qo‘shilgach: 80 g tuz / 250 g eritma = 32/100 = 32%."
+    "First, salt: 200 · 0.15 = 30 g. After adding: 80 g of salt / 250 g of solution = 32/100 = 32%."
   ),
   mc(
     "pro_q9",
-    "Kasr va foizli matnli masala: O‘quvchi kitobning avval 2/5 qismini, keyin qolganining 25% ini o‘qidi. O‘qilmagan 90 bet qoldi. Kitob jami necha bet?",
+    "Fractions and Percentages Word Problem: The student first read 2/5 of the book, then 25% of the rest. 90 pages left unread. How many pages in the book?",
     "\\frac{3}{5}x \\cdot (1 - 0.25) = 90 \\implies x = ?",
     "200",
     ["180", "225", "240"],
-    "Qolgan 3/5 qismning 75% i (ya’ni 3/4 · 3/5 = 9/20) 90 betga teng => x = 90 · 20 / 9 = 200."
+    "75% of the remaining 3/5 (ie 3/4 · 3/5 = 9/20) equals 90 pages => x = 90 · 20 / 9 = 200."
   ),
   mc(
     "pro_q10",
-    "Soliq va chegirma teskari masalasi: Tovar narxiga 12% soliq qo‘shilib, so‘ngra 25% chegirma berilgandan keyin narx $420 bo‘ldi. Asl narxni toping:",
+    "Inverse Tax and Discount Problem: After adding 12% tax to the price of the item and then giving the 25% discount, the price is $420. Find the original price:",
     "x \\cdot 1.12 \\cdot 0.75 = 420 \\implies x = ?",
     "\\$500",
     ["\\$480", "\\$490", "\\$520"],
@@ -169,90 +169,90 @@ const proPart1Questions = [
 const proPart2Questions = [
   mc(
     "pro_q11",
-    "30°-60°-90° uchburchak: To‘g‘ri burchakli uchburchakda 60° li burchak qarshisidagi katet 12 sm. Gipotenuza uzunligini toping:",
+    "30°-60°-90° triangle: In a right-angled triangle, the leg opposite the 60° angle is 12 cm. Find the length of the hypotenuse:",
     "\\angle A = 60^\\circ,\\; a = 12\\text{ sm} \\implies c = ?",
     "8\\sqrt{3}\\text{ sm}",
     ["24\\text{ sm}", "6\\sqrt{3}\\text{ sm}", "12\\sqrt{3}\\text{ sm}"],
-    "60° qarshisidagi katet = k√3 = 12 => k = 12/√3 = 4√3. Gipotenuza = 2k = 8√3 sm."
+    "Leg opposite 60° = k√3 = 12 => k = 12/√3 = 4√3. Hypotenuse = 2k = 8√3 cm."
   ),
   mc(
     "pro_q12",
-    "Maxsus uchburchak yuzasi: Gipotenuzasi 16 sm va bir burchagi 30° bo‘lgan to‘g‘ri burchakli uchburchakning yuzini toping:",
+    "Surface of a special triangle: Find the surface of a right triangle with a hypotenuse of 16 cm and an angle of 30°:",
     "c = 16,\\; \\angle = 30^\\circ \\implies S = ?",
     "32\\sqrt{3}\\text{ sm}^2",
     ["64\\sqrt{3}\\text{ sm}^2", "16\\sqrt{3}\\text{ sm}^2", "32\\text{ sm}^2"],
-    "30° qarshisi = 8 sm, ikkinchi katet = 8√3 sm. Yuza = (8 · 8√3)/2 = 32√3 sm²."
+    "Opposite 30° = 8 cm, second leg = 8√3 cm. Area = (8 · 8√3)/2 = 32√3 cm²."
   ),
   mc(
     "pro_q13",
-    "45°-45°-90° uchburchak: Teng yonli to‘g‘ri burchakli uchburchakning gipotenuzasi 10 sm. Uning yuzini toping:",
+    "45°-45°-90° triangle: The hypotenuse of an equilateral right triangle is 10 cm. Find his face:",
     "c = 10\\text{ sm},\\; \\angle = 45^\\circ \\implies S = ?",
     "25\\text{ sm}^2",
     ["50\\text{ sm}^2", "25\\sqrt{2}\\text{ sm}^2", "20\\text{ sm}^2"],
-    "Katet = 10/√2 = 5√2. Yuza = (5√2 · 5√2)/2 = 50/2 = 25 sm²."
+    "Quotient = 10/√2 = 5√2. Area = (5√2 · 5√2)/2 = 50/2 = 25 cm²."
   ),
   mc(
     "pro_q14",
-    "Narvon sirpanishi (2 bosqichli Pifagor): 13 m li narvon devorga 12 m balandlikda suyalgan. Yuqori uchi 7 m pastga sirpansa, pastki uchi devordan necha metr qo‘shimcha siljiydi?",
+    "Ladder slide (2-step Pythagorean): A 13 m ladder leans against a wall at a height of 12 m. If the upper end slides down 7 m, how many additional meters does the lower end slide from the wall?",
     "13^2 - 12^2 = x_1^2 \\to 13^2 - 5^2 = x_2^2 \\implies x_2 - x_1 = ?",
     "7\\text{ m}",
     ["5\\text{ m}", "12\\text{ m}", "6\\text{ m}"],
-    "Avval pastki masofa = √(169 - 144) = 5 m. Keyin balandlik 12 - 7 = 5 m => yangi masofa = √(169 - 25) = 12 m. Siljish = 12 - 5 = 7 m!"
+    "First bottom distance = √(169 - 144) = 5 m. Then the height is 12 - 7 = 5 m => new distance = √(169 - 25) = 12 m. Displacement = 12 - 5 = 7 m!"
   ),
   mc(
     "pro_q15",
-    "Algebraik Pifagor: Katetlari x va (x + 7), gipotenuzasi (x + 8) bo‘lgan to‘g‘ri burchakli uchburchakning perimetrini toping:",
+    "Algebraic Pythagoras: Find the perimeter of a right triangle with legs x and (x + 7), hypotenuse (x + 8):",
     "x^2 + (x + 7)^2 = (x + 8)^2 \\implies P = ?",
     "30",
     ["24", "36", "28"],
-    "x^2 + x^2 + 14x + 49 = x^2 + 16x + 64 => x^2 - 2x - 15 = 0 => x = 5. Tomonlar: 5, 12, 13 => Perimetr = 30."
+    "x^2 + x^2 + 14x + 49 = x^2 + 16x + 64 => x^2 - 2x - 15 = 0 => x = 5. Sides: 5, 12, 13 => Perimeter = 30."
   ),
   mc(
     "pro_q16",
-    "Gipotenuzaga tushirilgan balandlik: Katetlari 15 sm va 20 sm bo‘lgan to‘g‘ri burchakli uchburchakning gipotenuzaga tushirilgan balandligini toping:",
+    "Hypotenuse height: Find the hypotenuse height of a right triangle with sides 15 cm and 20 cm:",
     "h = \\frac{a \\cdot b}{c} = ?",
     "12\\text{ sm}",
     ["10\\text{ sm}", "12.5\\text{ sm}", "14\\text{ sm}"],
-    "Gipotenuza c = √(15² + 20²) = 25 sm. Balandlik h = (15 · 20)/25 = 12 sm."
+    "Hypotenuse c = √(15² + 20²) = 25 cm. Height h = (15 · 20)/25 = 12 cm."
   ),
   mc(
     "pro_q17",
-    "Evklid teoremasi: To‘g‘ri burchakdan tushirilgan balandlik gipotenuzani 9 sm va 16 sm kesmalarga bo‘ladi. Kichik katetni toping:",
+    "Euclid's theorem: The height dropped from the right angle divides the hypotenuse into sections of 9 cm and 16 cm. Find the small cat:",
     "a = \\sqrt{p \\cdot c},\\; p = 9,\\; q = 16",
     "15\\text{ sm}",
     ["12\\text{ sm}", "20\\text{ sm}", "13\\text{ sm}"],
-    "Gipotenuza c = 9 + 16 = 25 sm. Kichik katet a = √(9 · 25) = 15 sm."
+    "Hypotenuse c = 9 + 16 = 25 cm. Small side a = √(9 · 25) = 15 cm."
   ),
   mc(
     "pro_q18",
-    "Nisbatli burchaklar: To‘g‘ri burchakli uchburchakning o‘tkir burchaklari 2 : 3 nisbatda. Katta o‘tkir burchak kichigidan necha gradus katta?",
+    "Proportional angles: The acute angles of a right triangle are in the ratio 2 : 3. How many degrees is the larger acute angle greater than the smaller one?",
     "2k + 3k = 90^\\circ \\implies 3k - 2k = ?",
     "18^\\circ",
     ["36^\\circ", "54^\\circ", "20^\\circ"],
-    "5k = 90° => k = 18°. Katta burchak 54°, kichigi 36°, farq 18°."
+    "5k = 90° => k = 18°. The larger angle is 54°, the smaller one is 36°, the difference is 18°."
   ),
   mc(
     "pro_q19",
-    "Zanjirsimon Pifagor: ∠C = 90° li △ABC da AC = 6, BC = 8. So‘ng ∠ABD = 90° bo‘lib BD = 24. AD kesma uzunligini toping:",
+    "Chained Pythagoras: In △ABC with ∠C = 90°, AC = 6, BC = 8. Then ∠ABD = 90° and BD = 24. Find the length of segment AD:",
     "AD = \\sqrt{6^2 + 8^2 + 24^2} = ?",
     "26",
     ["25", "28", "30"],
-    "AB = √(36 + 64) = 10. Keyin AD = √(10² + 24²) = √676 = 26."
+    "AB = √(36 + 64) = 10. Then AD = √(10² + 24²) = √676 = 26."
   ),
   mc(
     "pro_q20",
-    "Yuza orqali gipotenuza: Katetlari nisbati 3 : 4 va yuzasi 54 sm² bo‘lgan to‘g‘ri burchakli uchburchakning gipotenuzasini toping:",
+    "Hypotenuse through the area: Find the hypotenuse of a right triangle with a ratio of 3 : 4 legs and an area of ​​54 cm²:",
     "\\frac{1}{2}(3k)(4k) = 54 \\implies c = ?",
     "15\\text{ sm}",
     ["12\\text{ sm}", "20\\text{ sm}", "18\\text{ sm}"],
-    "6k² = 54 => k² = 9 => k = 3. Katetlar 9 va 12 => gipotenuza 5k = 15 sm."
+    "6k² = 54 => k² = 9 => k = 3. Legs 9 and 12 => hypotenuse 5k = 15 cm."
   )
 ];
 
 const proPart3Questions = [
   mc(
     "pro_q21",
-    "Kitob p. 73 / Algebraik kasrlar: Bo‘lish va qisqartirishni bajaring:",
+    "Book p. 73 / Algebraic fractions: Do division and reduction:",
     "\\frac{x^3 - 8}{x^2 - 4} : \\frac{x^2 + 2x + 4}{x^2 + 4x + 4}",
     "x + 2",
     ["x - 2", "\\frac{x + 2}{x - 2}", "x^2 + 2x + 4"],
@@ -260,7 +260,7 @@ const proPart3Questions = [
   ),
   mc(
     "pro_q22",
-    "Kitob p. 80–81 / Uchta kasrli amal: Ifodani soddalashtiring:",
+    "Book p. 80–81 / Three-decimal operations: Simplify the expression:",
     "\\frac{2}{x - 1} - \\frac{3}{x + 1} + \\frac{x + 5}{x^2 - 1}",
     "\\frac{10}{x^2 - 1}",
     ["\\frac{2x + 10}{x^2 - 1}", "\\frac{4}{x^2 - 1}", "\\frac{10}{x - 1}"],
@@ -268,7 +268,7 @@ const proPart3Questions = [
   ),
   mc(
     "pro_q23",
-    "Kitob p. 74 / Kasrli kub ayniyati: Qiymatini toping:",
+    "Book p. 74 / Decimal cube expression: Find the value of:",
     "x - \\frac{3}{x} = 4 \\implies x^3 - \\frac{27}{x^3} = ?",
     "100",
     ["64", "76", "28"],
@@ -276,7 +276,7 @@ const proPart3Questions = [
   ),
   mc(
     "pro_q24",
-    "Kitob p. 69 / Daraja va kvadratlar ayirmasi: ab ko‘paytmani toping:",
+    "Book p. 69 / Difference of degrees and squares: find the product ab:",
     "\\frac{3^{(a+b)^2}}{3^{(a-b)^2}} = 81^3 \\implies ab = ?",
     "3",
     ["4", "6", "12"],
@@ -284,15 +284,15 @@ const proPart3Questions = [
   ),
   mc(
     "pro_q25",
-    "Kitob p. 79 / Yuqori darajali kasr: Soddalashtiring:",
+    "Book p. 79 / Higher order fraction: Simplify:",
     "\\frac{x^6 - 1}{x^2 - 1} - x^4",
     "x^2 + 1",
     ["x^2 - 1", "1", "x^4 + 1"],
-    "x^6 - 1 = (x^2 - 1)(x^4 + x^2 + 1) => bo‘linma x^4 + x^2 + 1; x^4 ni ayirsak x^2 + 1 qoladi."
+    "x^6 - 1 = (x^2 - 1)(x^4 + x^2 + 1) => division x^4 + x^2 + 1; Subtracting x^4 leaves x^2 + 1."
   ),
   mc(
     "pro_q26",
-    "Kitob p. 62 / 5-darajali tenglama: (2x + 7)² ni toping:",
+    "Book p. 62 / Level 5 Equation: Find (2x + 7)²:",
     "x^5 + 5x^4 + 10x^3 + 10x^2 + 5x + 1 = -32 \\implies (2x + 7)^2 = ?",
     "1",
     ["9", "25", "-1"],
@@ -300,31 +300,31 @@ const proPart3Questions = [
   ),
   mc(
     "pro_q27",
-    "Kitob p. 68 / Kvadratlar ayirmasi kasri: Qiymatini hisoblang:",
+    "Book p. 68 / Fraction of the difference of squares: Calculate the value:",
     "\\frac{65^2 - 35^2}{55^2 - 45^2}",
     "3",
     ["2", "4", "1.5"],
-    "Surat: (65-35)(65+35) = 30 · 100. Maxraj: (55-45)(55+45) = 10 · 100. Nisbat = 30/10 = 3."
+    "Sum: (65-35)(65+35) = 30 · 100. Denominator: (55-45)(55+45) = 10 · 100. Ratio = 30/10 = 3."
   ),
   mc(
     "pro_q28",
-    "Kitob p. 77 / Guruhlash kasri: Kasrni qisqartiring:",
+    "Book p. 77 / Grouping Fractions: Reduce the fraction:",
     "\\frac{p^2 - x^2 + 6x - 9}{p + x - 3}",
     "p - x + 3",
     ["p + x + 3", "p - x - 3", "p + x - 3"],
-    "p^2 - (x - 3)^2 = (p - x + 3)(p + x - 3). Maxraj bilan qisqarganda p - x + 3 qoladi."
+    "p^2 - (x - 3)^2 = (p - x + 3)(p + x - 3). When reduced by the denominator, p - x + 3 remains."
   ),
   mc(
     "pro_q29",
-    "Kitob p. 81 / Ishorali kvadrat kasr: Kasrni qisqartiring:",
+    "Book p. 81 / Signed square fraction: Reduce the fraction:",
     "\\frac{4a^2 - 12ab + 9b^2}{9b^2 - 4a^2}",
     "-\\frac{2a - 3b}{2a + 3b}",
     ["\\frac{2a - 3b}{2a + 3b}", "\\frac{2a + 3b}{2a - 3b}", "-1"],
-    "Surat: (2a - 3b)^2. Maxraj: (3b - 2a)(3b + 2a) = -(2a - 3b)(2a + 3b). Qisqarsa -(2a-3b)/(2a+3b)."
+    "Photo: (2a - 3b)^2. Denominator: (3b - 2a)(3b + 2a) = -(2a - 3b)(2a + 3b). If shortened -(2a-3b)/(2a+3b)."
   ),
   mc(
     "pro_q30",
-    "Kitob p. 67 & 76 / Ikki formulali kasr: Soddalashtiring:",
+    "Book p. 67 & 76 / Fractions with two formulas: Simplify:",
     "\\frac{(a + b)^2 - (a - b)^2}{4ab} + \\frac{a^3 - b^3}{a - b} - (a^2 + b^2)",
     "ab + 1",
     ["ab", "ab - 1", "2ab + 1"],
@@ -342,16 +342,16 @@ const pro30Units = [
   {
     id: 13,
     worldId: 3,
-    title: "Haftalik 5 Soatlik Pro Imtihon (30 Test)",
-    titleUz: "Foizlar, Maxsus Uchburchaklar & Kitob Kasrlari",
-    desc: "Har hafta yakunida atigi 5 soat ochiladi! Sayt/tabdan chiqib ketilsa imtihondan darhol chiqarib yuboriladi (Anti-Cheat).",
+    title: "Weekly 5 Hour Pro Exam (30 Tests)",
+    titleUz: "Percents, Special Triangles & Book Fractions",
+    desc: "Open only 5 hours every weekend! If you leave the site/tab, you will be immediately expelled from the exam (Anti-Cheat).",
     color: "yellow",
     bannerBg: "bg-gradient-to-r from-[#f59e0b] via-[#ea580c] to-[#dc2626]",
     lessons: [
       {
         id: "pro-30",
-        title: "🔥 To‘liq 30 Savollik Pro Imtihon",
-        subtitle: "Katta Marafon • 30/30",
+        title: "🔥 Full 30 Question Pro Exam",
+        subtitle: "The Big Marathon • 30/30",
         kind: "chest",
         alwaysUnlocked: true,
         weeklyGated: true,
@@ -362,8 +362,8 @@ const pro30Units = [
       },
       {
         id: "pro-1",
-        title: "Qiyin Foizlar & Kasrli Masalalar",
-        subtitle: "1-qism • 10 savol",
+        title: "Difficult Percentages & Fractions Problems",
+        subtitle: "Part 1 • 10 questions",
         kind: "sprint",
         alwaysUnlocked: true,
         weeklyGated: true,
@@ -374,8 +374,8 @@ const pro30Units = [
       },
       {
         id: "pro-2",
-        title: "Pifagor & 30-60-90 Uchburchak Pro",
-        subtitle: "2-qism • 10 savol",
+        title: "Pythagoras & 30-60-90 Triangle Pro",
+        subtitle: "Part 2 • 10 questions",
         kind: "sprint",
         alwaysUnlocked: true,
         weeklyGated: true,
@@ -386,8 +386,8 @@ const pro30Units = [
       },
       {
         id: "pro-3",
-        title: "Kitobdagi Eng Qiyin Algebra & Kasrlar",
-        subtitle: "3-qism • 10 savol",
+        title: "Hardest Algebra & Fractions in the Book",
+        subtitle: "Part 3 • 10 questions",
         kind: "lesson",
         alwaysUnlocked: true,
         weeklyGated: true,

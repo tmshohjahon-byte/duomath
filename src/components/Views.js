@@ -36,8 +36,8 @@ export function SubjectTopicBar({ subjects = [], activeSubject, activeTopic, onC
 
   const topic = (subject.topics || []).find(t => t.id === activeTopic) || null;
   // «Tez orada» nomli yagona o'rin egallovchi mavzu ro'yxatda ikki marta chiqmasin
-  const realTopics = (subject.topics || []).filter(t => t.available || t.name !== 'Tez orada');
-  const comingSoonNote = realTopics.length === 0 ? ((subject.topics || [])[0] || {}).subtitle || 'Tez orada' : null;
+  const realTopics = (subject.topics || []).filter(t => t.available || t.name !== "Coming soon");
+  const comingSoonNote = realTopics.length === 0 ? ((subject.topics || [])[0] || {}).subtitle || "Coming soon" : null;
 
   const rowClass = (isOpen) =>
     `w-full flex items-center justify-between gap-2 px-3 py-2 rounded-2xl border-2 bg-white text-left transition ${
@@ -55,7 +55,7 @@ export function SubjectTopicBar({ subjects = [], activeSubject, activeTopic, onC
           className={rowClass(open === 'fan')}
         >
           <span className="min-w-0">
-            <span className="block text-[10px] font-black uppercase tracking-widest text-gray-400">Fan</span>
+            <span className="block text-[10px] font-black uppercase tracking-widest text-gray-400">Subject</span>
             <span className="flex items-center gap-1.5 text-[13px] font-black text-gray-800">
               <span className="text-sm leading-none">{subject.icon}</span>
               <span className="truncate">{subject.name}</span>
@@ -96,9 +96,9 @@ export function SubjectTopicBar({ subjects = [], activeSubject, activeTopic, onC
           className={rowClass(open === 'mavzu')}
         >
           <span className="min-w-0">
-            <span className="block text-[10px] font-black uppercase tracking-widest text-gray-400">Mavzu</span>
+            <span className="block text-[10px] font-black uppercase tracking-widest text-gray-400">Topic</span>
             <span className="block text-[13px] font-black text-gray-800 truncate">
-              {topic ? topic.name : 'Tanlang'}
+              {topic ? topic.name : "Choose"}
             </span>
           </span>
           <span className={`text-[10px] text-gray-400 transition-transform ${open === 'mavzu' ? 'rotate-180' : ''}`}>▼</span>
@@ -131,7 +131,7 @@ export function SubjectTopicBar({ subjects = [], activeSubject, activeTopic, onC
                     {t.name}
                   </span>
                   <span className="block text-[10px] font-bold text-gray-400 truncate">
-                    {t.available ? t.subtitle : 'Tez orada'}
+                    {t.available ? t.subtitle : "Coming soon"}
                   </span>
                 </button>
               );
@@ -230,7 +230,7 @@ export function LearningPathView({
               <span className={`text-xs font-black ${world2Unlocked ? 'text-purple-700' : 'text-amber-700'}`}>
                 {world2Unlocked
                   ? `🔓 ${world2Stats.doneCount} / ${world2Stats.totalCount}`
-                  : '🔒 Yopiq'}
+                  : "🔒 Closed"}
               </span>
             </div>
             <h3 className="font-black text-base text-gray-800 mt-2">
@@ -264,7 +264,7 @@ export function LearningPathView({
               </span>
               <span className={`text-[11px] font-black ${activeWeeklyWindow.isOpen ? 'text-[#1d4ed8]' : 'text-[#1d4ed8]'}`}>
                 {activeWeeklyWindow.isOpen
-                  ? `🟢 OCHIQ • ${activeWeeklyWindow.closesInText}`
+                  ? `🟢 OPEN • ${activeWeeklyWindow.closesInText}`
                   : `⏳ ${activeWeeklyWindow.opensInText}`}
               </span>
             </div>
@@ -279,10 +279,10 @@ export function LearningPathView({
           <div className="sm:col-span-3 px-3.5 py-2 rounded-xl border border-dashed border-gray-300 bg-gray-50/70 flex items-center justify-between gap-2 text-[11px] font-bold text-gray-500">
             <span className="flex items-center gap-1.5">
               <span>🌌</span>
-              <span>Keyingi SAT va maktab fanlari (Registon, Fizika, Kimyo, English...) muntazam qo‘shilib boradi</span>
+              <span>Next SAT and school subjects (Registration, Physics, Chemistry, English...) are added regularly</span>
             </span>
             <span className="shrink-0 text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-gray-200 text-gray-500">
-              Tez kunda
+              Coming soon
             </span>
           </div>
         </div>
@@ -297,13 +297,13 @@ export function LearningPathView({
             </div>
             <div>
               <span className="inline-block text-[10px] font-black uppercase tracking-widest bg-purple-600 text-white px-2.5 py-0.5 rounded-full mb-1">
-                Keyingi Daraja • {WORLD2_INFO.title}
+                Next Level • {WORLD2_INFO.title}
               </span>
               <h2 className="text-2xl sm:text-3xl font-black text-gray-800">
-                «{WORLD2_INFO.title}» Bo‘limini Ochish Uchun Sinovdan O‘ting!
+                «{WORLD2_INFO.title}» Take the Test to Open the Section!
               </h2>
               <p className="text-xs sm:text-sm font-bold text-gray-600 mt-1">
-                Bu bo‘limda sizni chuqurlashtirilgan 5 ta Unit (30 dars, 300 ta test) kutmoqda. Uni ochishning 2 ta yo‘li bor:
+                In this section, 5 in-depth units (30 lessons, 300 tests) await you. There are 2 ways to open it:
               </p>
             </div>
           </div>
@@ -322,17 +322,17 @@ export function LearningPathView({
             <div className="bg-white rounded-2xl border-2 border-[#93c5fd] p-5 flex flex-col justify-between space-y-4">
               <div>
                 <span className="text-[11px] font-black uppercase text-[#1d4ed8] tracking-wider">
-                  1-yo‘l • Bosqichma-bosqich
+                  1st way • Step by step
                 </span>
                 <h3 className="font-black text-lg text-gray-800 mt-1">
-                  45 ta dars + Yakuniy Sinov
+                  45 lessons + Final Exam
                 </h3>
                 <p className="text-xs font-bold text-gray-500 mt-1">
-                  «{WORLD1_INFO.title}» dagi barcha 45 ta darsni tugatib, yakuniy imtihondan kamida 8/10 oling (o‘ta olmasangiz qayta topshirish mumkin).
+                  «{WORLD1_INFO.title}» complete all 45 lessons and get at least 8/10 on the final exam (you can retake if you don't pass).
                 </p>
                 <div className="mt-3">
                   <div className="flex justify-between text-[11px] font-black text-gray-500 mb-1">
-                    <span>{WORLD1_INFO.title} jarayoni</span>
+                    <span>{WORLD1_INFO.title} process</span>
                     <span>{world1Stats.doneCount} / {world1Stats.totalCount}</span>
                   </div>
                   <div className="w-full h-2.5 bg-gray-100 rounded-full overflow-hidden">
@@ -352,7 +352,7 @@ export function LearningPathView({
                   onClick={onStartGateExam}
                   className="w-full py-3 px-4 rounded-2xl bg-[#2563eb] hover:bg-[#3b82f6] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-[0_4px_0_#1d4ed8] active:translate-y-1 active:shadow-none transition"
                 >
-                  🏆 Yakuniy Sinovni Topshirish (8/10)
+                  🏆 Take Final Exam (8/10)
                 </button>
               ) : (
                 <button
@@ -360,7 +360,7 @@ export function LearningPathView({
                   onClick={() => onSelectWorld(1)}
                   className="w-full py-3 px-4 rounded-2xl bg-blue-50 hover:bg-blue-100 text-[#1d4ed8] border-2 border-[#93c5fd] font-black text-xs sm:text-sm transition"
                 >
-                  🗺️ {WORLD1_INFO.title} ga qaytish ({world1Stats.remainingCount} dars qoldi)
+                  🗺️ {WORLD1_INFO.title} return to ({world1Stats.remainingCount} lesson left)
                 </button>
               )}
             </div>
@@ -369,14 +369,14 @@ export function LearningPathView({
             <div className="bg-white rounded-2xl border-2 border-purple-300 p-5 flex flex-col justify-between space-y-4">
               <div>
                 <span className="text-[11px] font-black uppercase text-purple-700 tracking-wider">
-                  2-yo‘l • Tezkor Sakrash
+                  Way 2 • Quick Jump
                 </span>
                 <h3 className="font-black text-lg text-gray-800 mt-1">
-                  ⚡ 10/10 Test Bilan Sakrash
+                  ⚡ 10/10 Jump With Test
                 </h3>
                 <p className="text-xs font-bold text-gray-500 mt-1">
-                  Agar «{WORLD1_INFO.title}» mavzularini allaqachon yaxshi bilsangiz, 7 ta Unitdan aralash 10 ta savol yeching.{' '}
-                  <span className="text-purple-700 font-black">Qat’iy shart: 10/10 (0 ta xato)!</span>
+                  Agar «{WORLD1_INFO.title}If you already know the topics well, solve 10 mixed questions from 7 units.{' '}
+                  <span className="text-purple-700 font-black">Definitely: 10/10 (0 bugs)!</span>
                 </p>
               </div>
 
@@ -386,7 +386,7 @@ export function LearningPathView({
                   onClick={onStartJumpExam}
                   className="w-full py-3 px-4 rounded-2xl bg-[#7c3aed] hover:bg-[#6d28d9] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-[0_4px_0_#5b21b6] active:translate-y-1 active:shadow-none transition"
                 >
-                  ⚡ Hozir 10/10 Sakrash Testi
+                  ⚡ Now 10/10 Jump Test
                 </button>
               )}
             </div>
@@ -400,9 +400,9 @@ export function LearningPathView({
           <div className="w-12 h-12 mx-auto rounded-2xl bg-[#7c3aed] text-white font-black text-2xl flex items-center justify-center animate-bounce">
             🔥
           </div>
-          <p className="font-black text-lg text-gray-800">{WORLD2_INFO.title} (300 ta masala) yuklanmoqda...</p>
+          <p className="font-black text-lg text-gray-800">{WORLD2_INFO.title} (300 issues) Loading...</p>
           <p className="text-xs font-bold text-gray-400">
-            Alohida fayl faqat siz kirganingizda yuklanadi — bu sayt tezligini saqlab qoladi!
+            A separate file is loaded only when you log in — this keeps the site up to speed!
           </p>
         </div>
       )}
@@ -415,7 +415,7 @@ export function LearningPathView({
             onClick={() => onSelectWorld && onSelectWorld(2, true)}
             className="px-5 py-2.5 rounded-2xl bg-[#ff4b4b] text-white font-black text-xs uppercase tracking-wider"
           >
-            🔄 Qayta yuklash
+            🔄 Reload
           </button>
         </div>
       )}
@@ -429,13 +429,13 @@ export function LearningPathView({
             </div>
             <div>
               <span className="inline-block text-[10px] font-black uppercase tracking-widest bg-gradient-to-r from-[#2563eb] to-[#1d4ed8] text-white px-2.5 py-0.5 rounded-full mb-1">
-                1 Haftalik Sikl • 5 Soatlik Katta Imtihon
+                1-Week Cycle • 5-Hour Senior Exam
               </span>
               <h2 className="text-2xl sm:text-3xl font-black text-gray-800">
-                Haftalik 30 Savollik Imtihon Hali Ochilmadi!
+                Weekly 30 Question Exam Not Open Yet!
               </h2>
               <p className="text-xs sm:text-sm font-bold text-gray-600 mt-1">
-                Haftalik reyting sikli yakuniga yetganda imtihon atigi <strong>5 soatga</strong> ochiladi — barcha o‘quvchilar bir vaqtda kuch sinashadi.
+                Exam only when the weekly rating cycle is over <strong>for 5 hours</strong> opens - all students try their best at the same time.
               </p>
             </div>
           </div>
@@ -443,7 +443,7 @@ export function LearningPathView({
           <div className="bg-white rounded-2xl border-2 border-[#bfdbfe] p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div>
               <span className="text-[11px] font-black uppercase tracking-wider text-gray-400 block">
-                Imtihon ochilishiga qoldi:
+                Exam opening:
               </span>
               <span className="text-2xl sm:text-3xl font-black text-[#2563eb]">
                 ⏳ {activeWeeklyWindow.opensInText}
@@ -451,7 +451,7 @@ export function LearningPathView({
             </div>
             <div className="text-left sm:text-right">
               <span className="text-[11px] font-black uppercase tracking-wider text-gray-400 block">
-                Ochilish vaqti (Toshkent UTC+5)
+                Opening time (Tashkent UTC+5)
               </span>
               <span className="text-xs sm:text-sm font-black text-gray-800">
                 🗓️ {activeWeeklyWindow.windowLabel}
@@ -462,10 +462,10 @@ export function LearningPathView({
           <div className="bg-red-50 border-2 border-red-200 rounded-2xl p-4 space-y-1.5">
             <h3 className="text-sm font-black text-[#cc2929] flex items-center gap-2">
               <span>🛡️</span>
-              <span>Qat’iy Anti-Cheating Qoidasi (Esda tuting!)</span>
+              <span>Strict Anti-Cheating Rule (Remember!)</span>
             </h3>
             <p className="text-xs font-bold text-gray-700 leading-relaxed">
-              Imtihon ochilgach testni boshlaganingizdan keyin <strong>sayt ichidan chiqib ketsangiz</strong> (boshqa tab ochish, Google/ChatGPT ga o‘tish, Telegram yoki boshqa ilovani ochish), tizim sizni <strong>darhol testdan chiqarib yuboradi</strong> va bu haftalik imkoniyatingiz bekor qilinadi!
+              After you start the test when the exam opens <strong>if you leave the site</strong> (opening another tab, switching to Google/ChatGPT, opening Telegram or another application), the system <strong>immediately excludes from the test</strong> and your chance for this week is cancelled!
             </p>
           </div>
 
@@ -475,7 +475,7 @@ export function LearningPathView({
               onClick={() => onSelectWorld(1)}
               className="px-6 py-3 rounded-2xl bg-[#2563eb] hover:bg-[#3b82f6] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-[0_4px_0_#1d4ed8] active:translate-y-1 active:shadow-none transition"
             >
-              🌱 Ungacha Algebra Asoslarida Tayyorlanish
+              🌱 Until then, Preparation in the Basics of Algebra
             </button>
           </div>
         </div>
@@ -487,9 +487,9 @@ export function LearningPathView({
           <div className="w-12 h-12 mx-auto rounded-2xl bg-[#2563eb] text-white font-black text-2xl flex items-center justify-center animate-bounce">
             🏆
           </div>
-          <p className="font-black text-lg text-gray-800">{PRO30_INFO.title} yuklanmoqda...</p>
+          <p className="font-black text-lg text-gray-800">{PRO30_INFO.title} loading...</p>
           <p className="text-xs font-bold text-gray-400">
-            30 ta qiyin SAT/Kitob masalasi tayyorlanmoqda!
+            30 Challenging SAT/Book Questions Coming Up!
           </p>
         </div>
       )}
@@ -502,7 +502,7 @@ export function LearningPathView({
             onClick={() => onSelectWorld && onSelectWorld(3)}
             className="px-5 py-2.5 rounded-2xl bg-[#ff4b4b] text-white font-black text-xs uppercase tracking-wider"
           >
-            🔄 Qayta yuklash
+            🔄 Reload
           </button>
         </div>
       )}
@@ -524,13 +524,13 @@ export function LearningPathView({
                   isPro30View ? 'text-[#1d4ed8]' : 'text-gray-500'
                 }`}>
                   {isPro30View
-                    ? `IMTIHON OCHIQ! Yopilishiga: ${activeWeeklyWindow.closesInText} qoldi`
-                    : `${isWorld2View ? WORLD2_INFO.title : courseLabel}: ${doneCount} / ${totalNodes} bosqich tugallandi`}
+                    ? `THE EXAMINATION IS OPEN! To close: ${activeWeeklyWindow.closesInText} left`
+                    : `${isWorld2View ? WORLD2_INFO.title : courseLabel}: ${doneCount} / ${totalNodes} phase is complete`}
                 </p>
                 <p className="text-[11px] font-bold text-gray-500">
                   {isPro30View
-                    ? '🛡️ Anti-Cheat faol: sayt/oynadan chiqsangiz testdan darhol chiqarilasiz!'
-                    : 'Darslar bosqichma-bosqich ochiladi • Har tugmada mavzudan random savollar tushadi'}
+                    ? "🛡️ Anti-Cheat is active: if you leave the site/window, you will be immediately removed from the test!"
+                    : "Lessons are opened step by step • Random questions from the topic will appear on each button"}
                 </p>
               </div>
             </div>
@@ -556,7 +556,7 @@ export function LearningPathView({
                           {unit.title}
                         </span>
                         <span className="bg-white/20 px-2.5 py-0.5 rounded-full text-[11px] font-black">
-                          {unitCompletedCount} / {unit.lessons.length} bosqich
+                          {unitCompletedCount} / {unit.lessons.length} stage
                         </span>
                       </div>
                       <h2 className="text-xl sm:text-2xl font-black mt-1">{unit.titleUz}</h2>
@@ -634,7 +634,7 @@ export function LearningPathView({
                       <div key={lesson.id} className={`flex flex-col items-center relative ${offsetClasses}`}>
                         {isCurrent && (
                           <div className={`absolute -top-9 bg-white border-2 border-gray-200 px-3 py-1 rounded-xl shadow-md text-[11px] font-black uppercase tracking-wider animate-bounce z-10 ${isChest ? "text-[#e6a800]" : theme.badgeText}`}>
-                            BOSHLASH
+                            START
                           </div>
                         )}
 
@@ -646,9 +646,9 @@ export function LearningPathView({
                           <span className="text-2xl leading-none">{icon}</span>
                           <span className="text-[10px] uppercase tracking-wider font-extrabold mt-1">
                             {isKickedThisWeek
-                              ? "Chetlatilgan"
+                              ? "Kicked"
                               : isDoneThisWeek
-                              ? "Topshirildi"
+                              ? "Submitted"
                               : isUnlocked
                               ? `+${lesson.xp} XP`
                               : lesson.id}
@@ -661,7 +661,7 @@ export function LearningPathView({
                         <span className="text-[10px] font-bold text-gray-400 mt-0.5">
                           {lesson.kind === "theory"
                             ? lesson.subtitle
-                            : `${lesson.subtitle} • ${sessionCount} / ${lesson.questions?.length || 0} savol`}
+                            : `${lesson.subtitle} • ${sessionCount} / ${lesson.questions?.length || 0} question`}
                         </span>
                       </div>
                     );
@@ -678,15 +678,15 @@ export function LearningPathView({
               <div>
                 <h3 className="text-xl sm:text-2xl font-black text-gray-800">
                   {world2Unlocked
-                    ? `«${WORLD2_INFO.title}» Bo‘limi Ochiq!`
-                    : `Keyingi Daraja → ${WORLD2_INFO.title}`}
+                    ? `«${WORLD2_INFO.title}» section is open!`
+                    : `Next Level → ${WORLD2_INFO.title}`}
                 </h3>
                 <p className="text-xs sm:text-sm font-bold text-gray-500 max-w-lg mx-auto mt-1">
                   {world2Unlocked
-                    ? `Siz «${WORLD2_INFO.title}» bo‘limini ochgansiz — kublar, kvadratlar ayirmasi va kasrlar bo‘yicha 300 ta testga o‘ting!`
+                    ? `You «${WORLD2_INFO.title}» section - go to 300 tests on cubes, difference of squares and fractions!`
                     : world1Stats.allLessonsDone
-                    ? `Barcha 45 ta dars tugadi! Endi Yakuniy Sinovdan kamida 8/10 olib «${WORLD2_INFO.title}» bo‘limini oching!`
-                    : `Barcha 45 ta darsni tugating (yana ${world1Stats.remainingCount} ta qoldi) yoki mavzularni bilsangiz 10/10 Sakrash Testi bilan keyingi bo‘limga o‘ting!`}
+                    ? `All 45 lessons completed! Now get at least 8/10 on the Final Exam «${WORLD2_INFO.title}Open the section!`
+                    : `Complete all 45 lessons (again ${world1Stats.remainingCount} or if you know the topics, go to the next section with the 10/10 Jump Test!`}
                 </p>
               </div>
               <div className="flex flex-wrap items-center justify-center gap-3">
@@ -696,7 +696,7 @@ export function LearningPathView({
                     onClick={() => onSelectWorld(2)}
                     className="px-6 py-3 rounded-2xl bg-[#7c3aed] hover:bg-[#6d28d9] text-white font-black text-sm uppercase tracking-wider shadow-[0_4px_0_#5b21b6] active:translate-y-1 active:shadow-none transition"
                   >
-                    🔥 «{WORLD2_INFO.title}» ga O‘tish
+                    🔥 «{WORLD2_INFO.title}Go to »
                   </button>
                 ) : (
                   <>
@@ -706,7 +706,7 @@ export function LearningPathView({
                         onClick={onStartGateExam}
                         className="px-5 py-3 rounded-2xl bg-[#2563eb] hover:bg-[#3b82f6] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-[0_4px_0_#1d4ed8] active:translate-y-1 active:shadow-none transition"
                       >
-                        🏆 Yakuniy Sinov (8/10)
+                        🏆 Final Test (8/10)
                       </button>
                     )}
                     {onStartJumpExam && (
@@ -715,7 +715,7 @@ export function LearningPathView({
                         onClick={onStartJumpExam}
                         className="px-5 py-3 rounded-2xl bg-[#7c3aed] hover:bg-[#6d28d9] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-[0_4px_0_#5b21b6] active:translate-y-1 active:shadow-none transition"
                       >
-                        ⚡ 10/10 Test Bilan Sakrash
+                        ⚡ 10/10 Jump With Test
                       </button>
                     )}
                   </>
@@ -730,7 +730,7 @@ export function LearningPathView({
 }
 
 // 2. Math Glossary & Reference View (dynamically gathers all glossary pairs across loaded Worlds)
-export function GlossaryView({ units = [], onStartQuiz, heading = "Matematik Lug‘at" }) {
+export function GlossaryView({ units = [], onStartQuiz, heading = "Math Vocabulary" }) {
   const [search, setSearch] = useState("");
   // Bo‘sh ro‘yxat = barcha mavzular. Bir yoki bir nechta mavzu tanlash mumkin.
   const [selectedUnits, setSelectedUnits] = useState([]);
@@ -776,7 +776,7 @@ export function GlossaryView({ units = [], onStartQuiz, heading = "Matematik Lug
         <div>
           <h2 className="text-3xl font-black text-gray-800">{heading}</h2>
           <p className="text-gray-500 font-semibold">
-            Kitobdagi {units.length} ta bo‘lim bo‘yicha {glossaryItems.length} ta termin
+            In the book {units.length} by department {glossaryItems.length} the term
           </p>
         </div>
         <span className="text-4xl">📖</span>
@@ -785,15 +785,15 @@ export function GlossaryView({ units = [], onStartQuiz, heading = "Matematik Lug
       {onStartQuiz && (
         <div className="p-5 rounded-2xl bg-gradient-to-r from-[#ddf4ff] to-[#eff6ff] border-2 border-[#84d8ff] flex flex-col sm:flex-row sm:items-center gap-4 sm:justify-between">
           <div>
-            <h3 className="font-black text-lg text-gray-800">Lug‘at testi</h3>
+            <h3 className="font-black text-lg text-gray-800">Vocabulary test</h3>
             <p className="text-xs sm:text-sm font-bold text-gray-500 mt-0.5">
               {selectedUnits.length === 0
-                ? `Barcha mavzulardan (${selectedItems.length} ta so‘z)`
-                : `Tanlangan: ${selectedUnits.join(', ')} (${selectedItems.length} ta so‘z)`}
-              {' • '}10 ta savol • har bir to‘g‘ri javob uchun +2 XP
+                ? `From all topics (${selectedItems.length} word)`
+                : `Selected: ${selectedUnits.join(', ')} (${selectedItems.length} word)`}
+              {' • '}10 questions • +2 XP for each correct answer
             </p>
             <p className="text-[11px] font-bold text-gray-400 mt-1">
-              Avval pastdagi mavzuni tanlang, keyin test faqat shu mavzudan tuziladi.
+              First select the topic below, then the test will be made only from this topic.
             </p>
           </div>
           <button
@@ -802,14 +802,14 @@ export function GlossaryView({ units = [], onStartQuiz, heading = "Matematik Lug
             disabled={selectedItems.length < 4}
             className="shrink-0 px-5 py-3 rounded-2xl bg-[#2563eb] hover:bg-[#3b82f6] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-[0_4px_0_#1d4ed8] active:translate-y-1 active:shadow-none transition disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            📝 Testni boshlash
+            📝 Start the test
           </button>
         </div>
       )}
 
       <input
         type="text"
-        placeholder="Atama qidirish (masalan: balance method, monomial)..."
+        placeholder="Search terms (eg: balance method, monomial)..."
         value={search}
         onChange={(e) => setSearch(e.target.value)}
         className="w-full px-5 py-3 rounded-2xl border-2 border-gray-200 font-bold text-sm focus:border-[#1cb0f6] outline-none shadow-sm"
@@ -834,7 +834,7 @@ export function GlossaryView({ units = [], onStartQuiz, heading = "Matematik Lug
                 : "bg-white border-gray-200 text-gray-500 hover:bg-gray-50"
             }`}
           >
-            {tab === "ALL" ? "Barchasi" : tab}
+            {tab === "ALL" ? "All" : tab}
           </button>
         ))}
       </div>
@@ -891,9 +891,9 @@ export function LeaderboardView({
       {/* Header */}
       <div className="text-center space-y-2">
         <span className="text-5xl">🏆</span>
-        <h2 className="text-3xl font-black text-gray-800">Sinfdoshlar va Musobaqa</h2>
+        <h2 className="text-3xl font-black text-gray-800">Classmates and Competition</h2>
         <p className="text-gray-500 font-semibold text-sm">
-          Haqiqiy sinfdoshlar va jonli sun’iy raqiblar bilan poyga — dars ishlab o‘zib keting va kubogingizni ko‘taring!
+          Race with real classmates and live artificial opponents - beat the class and win the trophy!
         </p>
 
         <div className="flex items-center justify-center gap-2 pt-1 flex-wrap">
@@ -904,7 +904,7 @@ export function LeaderboardView({
               disabled={loading}
               className="px-4 py-1.5 rounded-xl bg-white border-2 border-gray-200 hover:bg-gray-50 text-xs font-black text-[#1cb0f6] shadow-sm transition disabled:opacity-50"
             >
-              {loading ? "Yangilanmoqda..." : "🔄 Reytingni yangilash"}
+              {loading ? "Updating..." : "🔄 Rating update"}
             </button>
           )}
           {onOpenTrophies && (
@@ -913,7 +913,7 @@ export function LeaderboardView({
               onClick={onOpenTrophies}
               className="px-4 py-1.5 rounded-xl bg-amber-50 border-2 border-amber-300 hover:bg-amber-100 text-xs font-black text-amber-700 shadow-sm transition"
             >
-              🏅 Kuboklar Yo‘li (25 daraja)
+              🏅 Path of Trophies (25 levels)
             </button>
           )}
           {onChangeRivalSettings && (
@@ -926,7 +926,7 @@ export function LeaderboardView({
                   : 'bg-gray-50 border-gray-200 text-gray-500 hover:bg-gray-100'
               }`}
             >
-              ⚙️ Raqiblar: {rivalsEnabled ? `${activePace.label}` : 'O‘chirilgan'}
+              ⚙️ Opponents: {rivalsEnabled ? `${activePace.label}` : "Off"}
             </button>
           )}
         </div>
@@ -939,10 +939,10 @@ export function LeaderboardView({
             <div>
               <h3 className="font-black text-sm sm:text-base text-gray-800 flex items-center gap-2">
                 <span>🤖</span>
-                <span>Sun’iy Raqiblar Poygasi Sozlamalari</span>
+                <span>Artificial Opponents Race Settings</span>
               </h3>
               <p className="text-xs font-bold text-gray-500 mt-0.5">
-                Raqiblar xuddi siz kabi 5 ta ❤️ yurak limiti bilan kun davomida bosqichma-bosqich ishlaydi (haqiqiy bazaga yozilmaydi).
+                Opponents will be phased throughout the day with a 5 ❤️ heart limit just like you (not posted to real base).
               </p>
             </div>
             <button
@@ -959,14 +959,14 @@ export function LeaderboardView({
                   : 'bg-gray-100 text-gray-600 border-gray-300'
               }`}
             >
-              {rivalsEnabled ? '✓ Yoqilgan' : '✕ O‘chirilgan'}
+              {rivalsEnabled ? "✓ Enabled" : "✕ Off"}
             </button>
           </div>
 
           {rivalsEnabled && (
             <div className="space-y-2 pt-1 border-t border-gray-100">
               <p className="text-[11px] font-black uppercase tracking-wider text-gray-400">
-                Raqiblar tezligi / qiyinlik darajasi:
+                Opponents speed/difficulty level:
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                 {Object.values(PACE_OPTIONS).map(opt => {
@@ -1010,7 +1010,7 @@ export function LeaderboardView({
               : 'text-gray-500 hover:text-gray-800'
           }`}
         >
-          ⚡ Haftalik Liga
+          ⚡ Weekly League
         </button>
         <button
           type="button"
@@ -1021,7 +1021,7 @@ export function LeaderboardView({
               : 'text-gray-500 hover:text-gray-800'
           }`}
         >
-          👑 Oylik Musobaqa
+          👑 Monthly Competition
         </button>
         <button
           type="button"
@@ -1032,7 +1032,7 @@ export function LeaderboardView({
               : 'text-gray-500 hover:text-gray-800'
           }`}
         >
-          🏅 Barcha Vaqt
+          🏅 All Time
         </button>
       </div>
 
@@ -1048,16 +1048,16 @@ export function LeaderboardView({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 className={`font-black text-base sm:text-lg ${leagueTab === 'monthly' ? 'text-amber-800' : 'text-sky-900'}`}>
-                {leagueTab === 'monthly' ? '👑 Oylik Katta Musobaqa Sovrinlari' : '⚡ Haftalik Liga Sovrinlari'}
+                {leagueTab === 'monthly' ? "👑 Monthly Big Contest Prizes" : "⚡ Weekly League Prizes"}
               </h3>
               <p className="text-xs font-bold text-gray-500">
                 {leagueTab === 'monthly'
-                  ? 'Har oyning 1-sanasida Top-5 g‘oliblar avtomatik taqdirlanadi!'
-                  : 'Har dushanba 00:00 da Top-5 g‘oliblarga sovrin tushadi!'}
+                  ? "Top-5 winners will be awarded automatically on the 1st of every month!"
+                  : "Prizes will be awarded to Top-5 winners every Monday at 00:00!"}
               </p>
             </div>
             <span className="px-3 py-1 rounded-xl bg-white border border-gray-200 text-xs font-black text-gray-700 shadow-xs">
-              ⏳ Tugashiga: {leagueTab === 'monthly' ? countdowns.monthlyRemaining : countdowns.weeklyRemaining}
+              ⏳ To end: {leagueTab === 'monthly' ? countdowns.monthlyRemaining : countdowns.weeklyRemaining}
             </span>
           </div>
 
@@ -1069,7 +1069,7 @@ export function LeaderboardView({
               >
                 <span className="text-lg block leading-none mb-1">{p.medal}</span>
                 <span className="block text-[10px] font-black uppercase text-gray-400">
-                  {p.rank}-o‘rin
+                  {p.rank}-place
                 </span>
                 <span className={`block text-xs font-black mt-0.5 ${p.hearts > 0 ? 'text-[#ff4b4b]' : 'text-[#1cb0f6]'}`}>
                   {p.label}
@@ -1100,22 +1100,22 @@ export function LeaderboardView({
               <span className="text-2xl">{raceInsight.myRank === 1 ? '👑' : '🏁'}</span>
               <div>
                 <p className="font-black text-sm sm:text-base text-gray-800">
-                  Siz hozir {raceInsight.myRank}-o‘rindasiz{' '}
+                  You are now {raceInsight.myRank}- you are in place{' '}
                   <span className="text-xs font-extrabold text-gray-400">
-                    ({raceInsight.totalCount} ishtirokchi ichida)
+                    ({raceInsight.totalCount} within participant)
                   </span>
                 </p>
                 {raceInsight.aboveEntry ? (
                   <p className="text-xs sm:text-sm font-bold text-[#0369a1]">
-                    🎯 Keyingi o‘ringa ({raceInsight.aboveRank}-o‘rin —{' '}
-                    <span className="font-black">{raceInsight.aboveEntry.avatar} {raceInsight.aboveEntry.name}</span>) chiqish uchun yana{' '}
-                    <span className="font-black text-[#1cb0f6]">{raceInsight.xpToOvertake} XP</span> kerak (~{Math.max(1, Math.ceil(raceInsight.xpToOvertake / 15))} ta dars)!
+                    🎯 To next place ({raceInsight.aboveRank}- place -{' '}
+                    <span className="font-black">{raceInsight.aboveEntry.avatar} {raceInsight.aboveEntry.name}</span>) again to exit{' '}
+                    <span className="font-black text-[#1cb0f6]">{raceInsight.xpToOvertake} XP</span> need (~{Math.max(1, Math.ceil(raceInsight.xpToOvertake / 15))} lesson)!
                   </p>
                 ) : raceInsight.belowEntry ? (
                   <p className="text-xs sm:text-sm font-bold text-[#1d4ed8]">
-                    🔥 Peshqadamlik sizda! Eng yaqin raqib{' '}
+                    🔥 You have the lead! Closest competitor{' '}
                     <span className="font-black">{raceInsight.belowEntry.avatar} {raceInsight.belowEntry.name}</span> dan{' '}
-                    <span className="font-black">+{raceInsight.xpLeadOverBelow} XP</span> oldindasiz!
+                    <span className="font-black">+{raceInsight.xpLeadOverBelow} XP</span> you are ahead!
                   </p>
                 ) : null}
               </div>
@@ -1127,7 +1127,7 @@ export function LeaderboardView({
                 onClick={() => onChangeRivalSettings({ ...rivalSettings, enabled: true, pace: 'hard' })}
                 className="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 border border-amber-300 text-xs font-black text-amber-800 transition shrink-0"
               >
-                🔥 Qiyin tempga o‘tish
+                🔥 Switch to a difficult tempo
               </button>
             )}
           </div>
@@ -1146,7 +1146,7 @@ export function LeaderboardView({
                 />
               </div>
               <div className="flex justify-between text-[10px] font-black text-gray-400">
-                <span>Siz: {raceInsight.myXp} XP</span>
+                <span>You: {raceInsight.myXp} XP</span>
                 <span>{raceInsight.aboveEntry.name}: {raceInsight.aboveXp} XP</span>
               </div>
             </div>
@@ -1157,11 +1157,11 @@ export function LeaderboardView({
       {/* Rankings Table */}
       {loading && sortedEntries.length === 0 ? (
         <div className="bg-white rounded-3xl border-2 border-gray-100 p-8 text-center text-gray-400 font-bold">
-          Sinfdoshlar ro‘yxati yuklanmoqda...
+          Loading list of classmates...
         </div>
       ) : sortedEntries.length === 0 ? (
         <div className="bg-white rounded-3xl border-2 border-gray-100 p-8 text-center text-gray-400 font-bold">
-          Hozircha reytingda o‘quvchilar yo‘q. Dars ishlab birinchi o‘rinni egallang!
+          There are no students in the rating yet. Take the first place by studying!
         </div>
       ) : (
         <div className="bg-white rounded-3xl border-2 border-gray-100 overflow-hidden divide-y-2 divide-gray-100 shadow-sm">
@@ -1193,7 +1193,7 @@ export function LeaderboardView({
                     <p className="font-black text-gray-800 truncate">{user.name}</p>
                     {isMe && (
                       <span className="text-[10px] font-black uppercase bg-[#1cb0f6] text-white px-2 py-0.5 rounded-full">
-                        Siz
+                        You
                       </span>
                     )}
                     {user.isRival && (
@@ -1203,24 +1203,24 @@ export function LeaderboardView({
                             ? 'bg-blue-100 text-blue-700'
                             : 'bg-gray-100 text-gray-500'
                         }`}
-                        title={user.title || "Sun'iy raqib"}
+                        title={user.title || "Artificial opponent"}
                       >
-                        {user.isActiveNow ? '🟢 Darsda' : '🤖 Raqib'}
+                        {user.isActiveNow ? "🟢 In class" : "🤖 Rival"}
                       </span>
                     )}
                     {user.activeTrophy && <TrophyBadgePill trophyId={user.activeTrophy} gems={user.gems} compact />}
                   </div>
                   <p className="text-xs font-bold text-gray-400 mt-0.5">
-                    {user.streak || 1} kunlik streak 🔥 • {user.completedCount || 0} dars •{' '}
+                    {user.streak || 1} daily streak 🔥 • {user.completedCount || 0} lesson •{' '}
                     {user.isRival ? (
                       <>
                         ❤️ {user.heartsLeft ?? 5}/5
                         {user.todayXp > 0
-                          ? ` • Bugun +${user.todayXp} XP`
+                          ? ` • Today +${user.todayXp} XP`
                           : user.heartsLeft === 0
-                          ? ' • Bugun yuragi tugadi'
+                          ? " • Today his heart is gone"
                           : user.restedToday
-                          ? ' • Bugun dam oldi'
+                          ? " • He rested today"
                           : ''}
                       </>
                     ) : (
@@ -1255,7 +1255,7 @@ export function LeaderboardView({
       {winnersHistory.length > 0 && (
         <div className="bg-white rounded-3xl border-2 border-gray-200 p-5 space-y-3 shadow-sm">
           <h3 className="text-sm font-black uppercase tracking-wider text-gray-500">
-            🏅 O‘tgan Musobaqalar G‘oliblari
+            🏅 Winners of past competitions
           </h3>
           <div className="space-y-2">
             {winnersHistory.slice(0, 10).map((w, i) => (
@@ -1269,7 +1269,7 @@ export function LeaderboardView({
                   <div className="min-w-0">
                     <p className="font-black text-gray-800 truncate">{w.winner_name}</p>
                     <p className="text-[11px] font-bold text-gray-400">
-                      {w.period_type === 'monthly' ? '👑 Oylik' : '⚡ Haftalik'} ({w.period_key}) • {w.score_xp} XP
+                      {w.period_type === 'monthly' ? "👑 Monthly" : "⚡ Weekly"} ({w.period_key}) • {w.score_xp} XP
                     </p>
                   </div>
                 </div>
@@ -1307,15 +1307,15 @@ export function ReviewView({
               <span className="text-4xl leading-none">🚨</span>
               <div>
                 <span className="inline-block text-[11px] font-black uppercase tracking-widest bg-[#ff4b4b] text-white px-2.5 py-0.5 rounded-full mb-1">
-                  Qizil Signal • Yechilmagan Xatolar
+                  Red Alert • Unresolved Errors
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-black text-[#cc2929]">
-                  Review: {count} ta xato kutmoqda!
+                  Review: {count} error waiting!
                 </h2>
                 <p className="text-sm font-bold text-[#991b1b] mt-1">
                   {count >= 10
-                    ? "⛔ 10+ xato yig‘ilib qoldi! Yangi darslarga o‘tishdan oldin Review testini yechib xatolarni kamaytiring."
-                    : "Lug‘at yoki misollardan qilingan har bir xato shu yerda turadi. Barcha xatolar (0 tagacha) to‘g‘ri yechilmaguncha qizil signal o‘chmaydi!"}
+                    ? "⛔ 10+ bugs have accumulated! Reduce mistakes by solving the Review test before moving on to new lessons."
+                    : "Any mistakes made from vocabulary or examples are listed here. The red signal will not go off until all errors (up to 0) are solved correctly!"}
                 </p>
               </div>
             </div>
@@ -1323,14 +1323,14 @@ export function ReviewView({
 
           <div className="bg-white/90 rounded-2xl p-3 border-2 border-[#ffb8b8] flex flex-wrap items-center justify-between gap-3">
             <div className="text-xs font-black text-[#b91c1c]">
-              🎯 Navbatdagi Review mashqi: {reviewGoalTarget} ta savol (xato qilsangiz yana qayta tushadi)
+              🎯 Next Review exercise: {reviewGoalTarget} question (if you make a mistake, it will come back again)
             </div>
             <button
               type="button"
               onClick={onStartReview}
               className="px-5 py-3 rounded-2xl bg-[#ff4b4b] hover:bg-[#ff6161] text-white font-black text-sm uppercase tracking-wider shadow-[0_4px_0_#cc2929] active:translate-y-1 active:shadow-none transition"
             >
-              🚨 Review Testni Boshlash ({reviewGoalTarget})
+              🚨 Start Review Test ({reviewGoalTarget})
             </button>
           </div>
         </div>
@@ -1340,10 +1340,10 @@ export function ReviewView({
             ✓
           </div>
           <h2 className="text-2xl sm:text-3xl font-black text-[#1d4ed8]">
-            Review Toza! (0 ta xato)
+            Review Clean! (0 errors)
           </h2>
           <p className="text-sm font-bold text-gray-600 max-w-md mx-auto">
-            Sizda hozircha yechilmagan xato savollar yo‘q. Darslarda yoki lug‘at mashqlarida xato qilsangiz, ular avtomatik shu yerga tushadi.
+            You have no unsolved wrong questions yet. If you make mistakes in lessons or vocabulary exercises, they will automatically go here.
           </p>
           {onGoToLearn && (
             <button
@@ -1351,7 +1351,7 @@ export function ReviewView({
               onClick={onGoToLearn}
               className="px-6 py-3 rounded-2xl bg-[#2563eb] hover:bg-[#3b82f6] text-white font-black text-sm uppercase tracking-wider shadow-[0_4px_0_#1d4ed8] active:translate-y-1 active:shadow-none transition"
             >
-              🗺️ O‘quv Xaritasiga Qaytish
+              🗺️ Return to Study Map
             </button>
           )}
         </div>
@@ -1361,7 +1361,7 @@ export function ReviewView({
       {hasMistakes && (
         <div className="space-y-3">
           <h3 className="text-sm font-black uppercase tracking-wider text-gray-500 px-1">
-            Xato qilingan mavzular va savollar ({count})
+            Wrong topics and questions ({count})
           </h3>
 
           {mistakesBank.map((item) => {
@@ -1385,19 +1385,19 @@ export function ReviewView({
                           ? "bg-purple-50 text-[#a559d9] border border-purple-200"
                           : "bg-red-50 text-[#cc2929] border border-red-200"
                       }`}>
-                        {isGlossary ? "📖 Lug‘at" : "📐 Misol"}
+                        {isGlossary ? "📖 Dictionary" : "📐 Example"}
                       </span>
                       {item.lessonId && (
                         <span className="text-[11px] font-extrabold text-gray-400">
-                          Dars: {item.lessonId}
+                          Lesson: {item.lessonId}
                         </span>
                       )}
                       <span className="text-[11px] font-black text-[#ff4b4b]">
-                        • {item.count || 1} marta xato
+                        • {item.count || 1} times wrong
                       </span>
                     </div>
                     <p className="font-extrabold text-gray-800 text-sm sm:text-base">
-                      {item.question || qObj?.question || "Takrorlash savoli"}
+                      {item.question || qObj?.question || "Review question"}
                     </p>
                   </div>
 
@@ -1406,7 +1406,7 @@ export function ReviewView({
                     onClick={() => setExpandedId(isOpen ? null : item.questionId)}
                     className="shrink-0 px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-xs font-black text-[#b37400] transition"
                   >
-                    {isOpen ? "Yopish" : "💡 Tushuntirish"}
+                    {isOpen ? "Yopish" : "💡 Explanation"}
                   </button>
                 </div>
 
@@ -1414,7 +1414,7 @@ export function ReviewView({
                   <div className="p-3.5 rounded-xl bg-[#fff8e6] border border-[#ffd43b] text-xs sm:text-sm space-y-1.5">
                     {item.missedPair ? (
                       <p className="font-bold text-gray-800">
-                        To‘g‘ri tarjima: <span className="font-black">{item.missedPair.en}</span> —{" "}
+                        Correct answer: <span className="font-black">{item.missedPair.en}</span> —{" "}
                         <span className="font-black text-[#1d4ed8]">{item.missedPair.uz}</span>
                       </p>
                     ) : qObj ? (
@@ -1426,13 +1426,13 @@ export function ReviewView({
                         )}
                         {qObj.options && (
                           <p className="font-bold text-[#1d4ed8]">
-                            To‘g‘ri javob:{" "}
+                            Correct answer:{" "}
                             <SafeMath tex={(qObj.options.find(o => o.correct) || {}).text || ""} />
                           </p>
                         )}
                         {qObj.formulaSlotCorrect && (
                           <p className="font-bold text-[#1d4ed8]">
-                            To‘g‘ri formula:{" "}
+                            Correct formula:{" "}
                             <SafeMath
                               tex={`${qObj.formulaPrefix || ""}${qObj.formulaSlotCorrect}${qObj.formulaSuffix || ""}`}
                             />
@@ -1444,7 +1444,7 @@ export function ReviewView({
                       </>
                     ) : (
                       <p className="font-bold text-gray-600">
-                        Review testni boshlab ushbu savolni qayta ishlang.
+                        Work through this question by starting the Review test.
                       </p>
                     )}
                   </div>
@@ -1479,7 +1479,7 @@ function TestStartButton({ onClick, disabled = false, tone = 'green', children }
   );
 }
 
-function TestStartCard({ title, subtitle, note, badge, badgeTone = 'sky', onStart, disabled = false, startLabel = 'Boshlash', tone = 'green' }) {
+function TestStartCard({ title, subtitle, note, badge, badgeTone = 'sky', onStart, disabled = false, startLabel = "Start", tone = 'green' }) {
   const badgeColor = badgeTone === 'amber'
     ? 'bg-amber-100 text-amber-700 border border-amber-300'
     : badgeTone === 'green'
@@ -1514,11 +1514,11 @@ function TestSetGrid({ sets = [], tone = 'green', disabled = false }) {
           <div>
             <h3 className="font-black text-sm text-gray-800">{set.title}</h3>
             <p className="text-[11px] font-bold text-gray-500 mt-0.5">
-              {set.subtitle || `${set.count} savol`}
+              {set.subtitle || `${set.count} question`}
             </p>
           </div>
           <TestStartButton onClick={set.onStart} disabled={disabled} tone={tone}>
-            ▶️ Boshlash
+            ▶️ Start
           </TestStartButton>
         </div>
       ))}
@@ -1537,11 +1537,11 @@ function PracticeList({ items = [] }) {
           <div className="min-w-0">
             <p className="font-black text-sm text-gray-800">{item.label}</p>
             <p className="text-[11px] font-bold text-gray-500">
-              {item.count} marta xato • {item.section === 'geometry' ? 'Geometriya' : 'Algebra'} • 25 ta yangi misol
+              {item.count} times error • {item.section === 'geometry' ? "Geometry" : 'Algebra'} • 25 new examples
             </p>
           </div>
           <TestStartButton tone="blue" onClick={item.onStart}>
-            🔁 25 ta mashq
+            🔁 25 exercises
           </TestStartButton>
         </div>
       ))}
@@ -1557,22 +1557,22 @@ export function QuarterTestView({ poolCount = 0, result = null, onStart }) {
     ? new Date(result.completedAt).toLocaleDateString('uz-UZ')
     : '';
   const advice = !result
-    ? 'Hali topshirmadingiz. Birinchi urinishni qiling.'
+    ? "You have not submitted yet. Make the first attempt."
     : result.accuracy >= 90
-    ? 'Ajoyib! Imtihonga tayyorsiz.'
+    ? "Great! You are ready for the exam."
     : result.accuracy >= 70
-    ? 'Yaxshi. Yana bir marta urinib, 90% dan oshiring.'
-    : 'Xatolarni Review bo‘limida qayta ishlang va yana sinab ko‘ring.';
+    ? "Good. Try again and increase above 90%."
+    : "Please process the errors in Review and try again.";
 
   return (
     <div className="space-y-5 pb-16">
       <header className="space-y-1.5">
         <span className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest bg-[#dbeafe] text-[#1d4ed8] border-2 border-[#93c5fd] px-2.5 py-1 rounded-full">
-          🏆 Chorak imtihoni
+          🏆 Quarterly exam
         </span>
-        <h1 className="text-2xl sm:text-3xl font-black text-gray-900">📅 Chorak test</h1>
+        <h1 className="text-2xl sm:text-3xl font-black text-gray-900">📅 Quarter test</h1>
         <p className="text-xs sm:text-sm font-bold text-gray-500">
-          Chorak imtihoniga qattiq tayyorgarlik. Savollar Unit 1–6 kitob misollaridan olinadi.
+          Hard preparation for the quarter exam. Questions are taken from Unit 1–6 book examples.
         </p>
       </header>
 
@@ -1581,7 +1581,7 @@ export function QuarterTestView({ poolCount = 0, result = null, onStart }) {
         <div className="pointer-events-none absolute -left-10 -bottom-20 w-48 h-48 rounded-full bg-[#1cb0f6]/20" />
         <div className="relative space-y-4">
           <div className="flex flex-wrap gap-2">
-            {[`${TOTAL} savol`, 'Unit 1–6', 'Aralash', 'Xatolar tahlili'].map((chip) => (
+            {[`${TOTAL} question`, 'Unit 1–6', "Mixed", "Error analysis"].map((chip) => (
               <span
                 key={chip}
                 className="text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/15 border border-white/25 text-white"
@@ -1591,9 +1591,9 @@ export function QuarterTestView({ poolCount = 0, result = null, onStart }) {
             ))}
           </div>
           <div className="space-y-1.5">
-            <h2 className="text-xl sm:text-3xl font-black leading-tight">Testga tayyormisiz?</h2>
+            <h2 className="text-xl sm:text-3xl font-black leading-tight">Are you ready for the test?</h2>
             <p className="text-sm sm:text-base font-bold text-blue-100 max-w-xl">
-              50 ta misol ketma-ket keladi. Xato javob ham tushuntiriladi, test to‘xtamaydi.
+              50 examples follow in a row. The wrong answer is also explained, the test does not stop.
             </p>
           </div>
           <button
@@ -1602,16 +1602,16 @@ export function QuarterTestView({ poolCount = 0, result = null, onStart }) {
             disabled={!ready}
             className="w-full sm:w-auto px-7 py-4 rounded-2xl bg-white hover:bg-[#eff6ff] text-[#1d4ed8] font-black text-base sm:text-lg uppercase tracking-wider shadow-[0_6px_0_#93c5fd] active:translate-y-1 active:shadow-none transition disabled:bg-white/40 disabled:text-white/70 disabled:shadow-none disabled:cursor-not-allowed"
           >
-            🚀 Testni boshlaymizmi?
+            🚀 Shall we start the test?
           </button>
           <p className="text-[11px] font-bold text-blue-200">
-            Hozir bazada {poolCount} ta misol bor. Har urinishda 50 tasi tasodifiy tanlanadi.
+            Now at the base {poolCount} there is an example. 50 are randomly selected in each trial.
           </p>
         </div>
       </section>
 
       <section className="bg-white border-2 border-[#dbeafe] rounded-3xl p-5 space-y-2 shadow-sm">
-        <h2 className="text-xs font-black uppercase tracking-wider text-gray-500">📊 Oxirgi natijangiz</h2>
+        <h2 className="text-xs font-black uppercase tracking-wider text-gray-500">📊 Your last result</h2>
         {result ? (
           <>
             <div className="flex items-end gap-3">
@@ -1629,12 +1629,12 @@ export function QuarterTestView({ poolCount = 0, result = null, onStart }) {
       </section>
 
       <section className="bg-gradient-to-br from-[#f8fbff] to-white border-2 border-[#dbeafe] rounded-3xl p-5 space-y-3 shadow-sm">
-        <h2 className="text-xs font-black uppercase tracking-wider text-gray-500">📚 Qanday tayyorlanamiz</h2>
+        <h2 className="text-xs font-black uppercase tracking-wider text-gray-500">📚 How do we prepare?</h2>
         <ol className="space-y-2 text-xs sm:text-sm font-bold text-gray-600 list-decimal pl-5">
-          <li>O‘quv xaritasida Unit 1–6 mavzularini birma-bir takrorlang.</li>
-          <li>Chorak testni yeching: 50 ta aralash misol.</li>
-          <li>Xato qilgan savollaringizni Review bo‘limida qayta ishlang.</li>
-          <li>Natija 90% dan oshguncha yana urinib ko‘ring.</li>
+          <li>Review Unit 1–6 topics one by one on the study map.</li>
+          <li>Solve the quarter test: 50 mixed examples.</li>
+          <li>Rework your mistakes in the Review section.</li>
+          <li>Try again until the result is above 90%.</li>
         </ol>
       </section>
     </div>
@@ -1648,7 +1648,7 @@ export function TestCenterView({ tests, mode = 'page' }) {
   const isPage = mode === 'page';
   // Har mavzu sahifasida faqat shu mavzuning testi. Test hali bo‘lmasa — «Tez orada».
   const topicSection = tests.section || null;
-  const topicName = tests.topicName || 'Bu mavzu';
+  const topicName = tests.topicName || "This is the topic";
   const {
     weekly,
     weeklies,
@@ -1665,7 +1665,7 @@ export function TestCenterView({ tests, mode = 'page' }) {
   // Test oynasining tili: UZB yoki ENG.
   const testLangSwitch = onSetTestLang ? (
     <div className="flex items-center gap-1">
-      <span className="text-[10px] font-black uppercase tracking-wider text-gray-400 mr-1">Test tili</span>
+      <span className="text-[10px] font-black uppercase tracking-wider text-gray-400 mr-1">Test language</span>
       {['uz', 'en'].map((code) => (
         <button
           key={code}
@@ -1677,7 +1677,7 @@ export function TestCenterView({ tests, mode = 'page' }) {
               : 'bg-white text-gray-500 border-gray-200 hover:border-gray-300'
           }`}
         >
-          {code === 'uz' ? '🇺🇿 UZB' : '🇬🇧 ENG'}
+          {code === 'uz' ? "🇺🇿" : '🇬🇧 ENG'}
         </button>
       ))}
     </div>
@@ -1694,10 +1694,10 @@ export function TestCenterView({ tests, mode = 'page' }) {
           title={`🗓️ ${item.title}`}
           subtitle={item.subtitle}
           note={item.note}
-          badge={item.result ? `${item.result.correct}/${item.result.total}` : 'YANGI VARIANT'}
+          badge={item.result ? `${item.result.correct}/${item.result.total}` : "NEW OPTION"}
           badgeTone="green"
           onStart={item.onStart}
-          startLabel="🚀 Boshlash (50 savol)"
+          startLabel="🚀 Start (50 questions)"
         />
       ));
   const algebraSets = optionalSets.filter((set) => set.section !== 'geometry');
@@ -1710,11 +1710,11 @@ export function TestCenterView({ tests, mode = 'page' }) {
       title={`📅 ${quarter.title}`}
       subtitle={quarter.subtitle}
       note={quarter.note}
-      badge="YANGI"
+      badge="NEW"
       badgeTone="green"
       onStart={quarter.onOpen}
       disabled={!quarter.onOpen}
-      startLabel="▶️ Ochish"
+      startLabel="▶️ Opening"
     />
   );
 
@@ -1723,10 +1723,10 @@ export function TestCenterView({ tests, mode = 'page' }) {
       title={`🎓 ${completed.title}`}
       subtitle={completed.subtitle}
       note={completed.note}
-      badge={completed.count > 0 ? `${completed.count} savol` : 'BO‘SH'}
+      badge={completed.count > 0 ? `${completed.count} question` : "EMPTY"}
       onStart={completed.onStart}
       disabled={!completed.count || !completed.onStart}
-      startLabel={completed.count ? `▶️ Boshlash (${Math.min(50, completed.count)} savol)` : '🔒 Avval dars tugating'}
+      startLabel={completed.count ? `▶️ Start (${Math.min(50, completed.count)} question)` : "🔒 Finish the lesson first"}
       tone="blue"
     />
   );
@@ -1737,11 +1737,11 @@ export function TestCenterView({ tests, mode = 'page' }) {
       <div className="rounded-3xl border-2 border-[#84d8ff] bg-gradient-to-br from-[#eef9ff] via-white to-[#eff6ff] p-5 sm:p-6 space-y-4 shadow-sm">
         <div>
           <span className="inline-block text-[10px] font-black uppercase tracking-widest bg-[#1cb0f6] text-white px-2.5 py-0.5 rounded-full mb-2">
-            🇬🇧 Ingliz tili
+            🇬🇧 English
           </span>
-          <h2 className="text-lg sm:text-2xl font-black text-gray-800">Ingliz tili testlari</h2>
+          <h2 className="text-lg sm:text-2xl font-black text-gray-800">English tests</h2>
           <p className="text-[11px] sm:text-sm font-bold text-gray-500 mt-1">
-            Har bo‘lim uchun alohida test. Test oynasi va savollar ingliz tilida.
+            A separate test for each section. The test window and questions are in English.
           </p>
           {testLangSwitch}
         </div>
@@ -1749,7 +1749,7 @@ export function TestCenterView({ tests, mode = 'page' }) {
         {(tests.unitTests || []).length > 0 && (
           <div className="space-y-2">
             <h3 className="text-xs font-black uppercase tracking-wider text-gray-500 px-1">
-              Bo‘lim testlari — har biri 10 savol
+              Section tests - 10 questions each
             </h3>
             <TestSetGrid sets={tests.unitTests} />
           </div>
@@ -1766,28 +1766,28 @@ export function TestCenterView({ tests, mode = 'page' }) {
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <span className="inline-block text-[10px] font-black uppercase tracking-widest bg-[#1cb0f6] text-white px-2.5 py-0.5 rounded-full mb-2">
-              📝 Testlar
+              📝 Tests
             </span>
-            <h2 className="text-lg sm:text-2xl font-black text-gray-800">Haftalik test va qo‘shimcha mashqlar</h2>
+            <h2 className="text-lg sm:text-2xl font-black text-gray-800">Weekly test and additional exercises</h2>
             <p className="text-[11px] sm:text-sm font-bold text-gray-500 mt-1">
-              Majburiy emas. Har kirda yangi savollar. Xato qilsangiz — o‘sha mavzu bo‘yicha mashq.
+              Not mandatory. New questions every time. If you make a mistake, practice on that topic.
             </p>
             {testLangSwitch}
           </div>
           {onOpenPrep && (
             <TestStartButton tone="blue" onClick={onOpenPrep}>
-              📝 Testga tayyorgarlik (500)
+              📝 Test preparation (500)
             </TestStartButton>
           )}
         </div>
 
         <div className="space-y-3">
           <h3 className="text-xs font-black uppercase tracking-wider text-gray-500 px-1">
-            📐 Algebra testlari
+            📐 Algebra tests
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">{weeklyCards('algebra')}</div>
           <h3 className="text-xs font-black uppercase tracking-wider text-gray-500 px-1">
-            📏 Geometriya testlari
+            📏 Geometry tests
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">{weeklyCards('geometry')}</div>
           {completedCard}
@@ -1796,7 +1796,7 @@ export function TestCenterView({ tests, mode = 'page' }) {
         {practice.length > 0 && (
           <div className="space-y-2">
             <h3 className="text-xs font-black uppercase tracking-wider text-gray-500 px-1">
-              ⚠️ Xato qilgan mavzularingiz — 25 tadan mashq
+              ⚠️ Topics you made a mistake - 25 exercises
             </h3>
             <PracticeList items={practice} />
           </div>
@@ -1805,10 +1805,10 @@ export function TestCenterView({ tests, mode = 'page' }) {
         <div className="space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2 px-1">
             <h3 className="text-xs font-black uppercase tracking-wider text-gray-500">
-              📐 Qo‘shimcha algebra to‘plamlari (3 × 50)
+              📐 Additional algebra sets (3 × 50)
             </h3>
             <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-gray-100 text-gray-500">
-              MAJBURIY EMAS
+              NOT MANDATORY
             </span>
           </div>
           <TestSetGrid sets={algebraSets} />
@@ -1817,10 +1817,10 @@ export function TestCenterView({ tests, mode = 'page' }) {
         <div className="space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2 px-1">
             <h3 className="text-xs font-black uppercase tracking-wider text-gray-500">
-              📏 Qo‘shimcha geometriya to‘plamlari (3 × 50)
+              📏 Additional geometry sets (3 × 50)
             </h3>
             <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-gray-100 text-gray-500">
-              MAJBURIY EMAS
+              NOT MANDATORY
             </span>
           </div>
           <TestSetGrid sets={geometrySets} />
@@ -1834,16 +1834,16 @@ export function TestCenterView({ tests, mode = 'page' }) {
     return (
       <div className="space-y-5 pb-16">
         <header className="flex flex-wrap items-center justify-between gap-2">
-          <h1 className="text-2xl sm:text-3xl font-black text-gray-800">📝 Testlar</h1>
+          <h1 className="text-2xl sm:text-3xl font-black text-gray-800">📝 Tests</h1>
           {testLangSwitch}
         </header>
         <div className="bg-white border-2 border-gray-200 rounded-2xl p-5 space-y-2">
           <span className="inline-block text-[10px] font-black uppercase tracking-widest bg-amber-100 text-amber-700 border border-amber-300 px-2.5 py-0.5 rounded-full">
-            ⏳ Tez orada
+            ⏳ Coming soon
           </span>
-          <h2 className="text-lg sm:text-xl font-black text-gray-800">{topicName} testi</h2>
+          <h2 className="text-lg sm:text-xl font-black text-gray-800">{topicName} test</h2>
           <p className="text-[11px] sm:text-sm font-bold text-gray-500">
-            Bu mavzu uchun test hali qo‘shilmagan. Kitob qo‘shilganda test ham shu sahifada chiqadi.
+            No test has been added for this topic yet. When the book is added, the test will appear on this page.
           </p>
         </div>
       </div>
@@ -1854,17 +1854,17 @@ export function TestCenterView({ tests, mode = 'page' }) {
     <div className="space-y-7 pb-16">
       <header className="space-y-1">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h1 className="text-2xl sm:text-3xl font-black text-gray-800">📝 Testlar</h1>
+          <h1 className="text-2xl sm:text-3xl font-black text-gray-800">📝 Tests</h1>
           {testLangSwitch}
         </div>
         <p className="text-xs sm:text-sm font-bold text-gray-500">
-          {topicName} — faqat shu mavzuning testi.
+          {topicName} — only a test of this topic.
         </p>
       </header>
 
       <section className="space-y-3">
         <h2 className="text-xs font-black uppercase tracking-wider text-gray-500 px-1">
-          {topicSection === 'geometry' ? '📏 Geometriya testi — 50 savol' : '📐 Algebra testi — 50 savol'}
+          {topicSection === 'geometry' ? "📏 Geometry test - 50 questions" : "📐 Algebra test — 50 questions"}
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">{weeklyCards(topicSection)}</div>
         <TestSetGrid sets={topicSection === 'geometry' ? geometryPrep : algebraPrep} />
@@ -1872,7 +1872,7 @@ export function TestCenterView({ tests, mode = 'page' }) {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-xs font-black uppercase tracking-wider text-gray-500 px-1">Boshqa testlar</h2>
+        <h2 className="text-xs font-black uppercase tracking-wider text-gray-500 px-1">Other tests</h2>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           {completedCard}
           {quarterCard}
@@ -1882,7 +1882,7 @@ export function TestCenterView({ tests, mode = 'page' }) {
       {practice.length > 0 && (
         <section className="space-y-2">
           <h2 className="text-xs font-black uppercase tracking-wider text-gray-500 px-1">
-            ⚠️ Xato qilgan mavzularingiz — 25 tadan mashq
+            ⚠️ Topics you made a mistake - 25 exercises
           </h2>
           <PracticeList items={practice} />
         </section>

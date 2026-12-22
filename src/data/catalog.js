@@ -4,7 +4,7 @@
 export const SUBJECTS = [
   {
     id: 'math',
-    name: 'Matematika',
+    name: 'Mathematics',
     short: 'Math',
     icon: '📐',
     color: 'green',
@@ -15,37 +15,37 @@ export const SUBJECTS = [
       {
         id: 'math-algebra',
         name: 'Algebra (Registon)',
-        subtitle: 'Maktab algebra kitobi • 1-qism',
+        subtitle: "School algebra book • Part 1",
         available: true
       },
       {
         id: 'math-sat-math',
         name: 'Sattashkent — Algebra',
-        subtitle: 'SAT Math • mavzu bo‘yicha testlar',
+        subtitle: "SAT Math • subject tests",
         available: true
       },
       {
         id: 'en-sat-vocab',
         name: 'Sattashkent — Vocab',
-        subtitle: 'SAT so‘zlar • boblar, nazariya + test',
+        subtitle: "SAT words • chapters, theory + test",
         available: true
       },
       {
         id: 'math-sat-verb',
         name: 'Sattashkent — Verb',
-        subtitle: 'SAT fe’l savollari',
+        subtitle: "SAT verb questions",
         available: false
       },
       {
         id: 'math-sat-reading',
         name: 'Sattashkent — Reading',
-        subtitle: 'SAT o‘qib tushunish',
+        subtitle: "SAT Reading Comprehension",
         available: false
       },
       {
         id: 'math-geometry',
         name: 'Registon — Geometry',
-        subtitle: 'Geometriya kitobi',
+        subtitle: "Geometry book",
         available: true
       }
     ]
@@ -62,20 +62,20 @@ export const SUBJECTS = [
     topics: [
       {
         id: 'en-a2-registon',
-        name: 'A2 — Registon kitobi',
-        subtitle: '10 unit + starter • lug‘at, grammatika, testlar',
+        name: "A2 — Registon book",
+        subtitle: "10 units + starter • vocabulary, grammar, tests",
         available: true
       },
       {
         id: 'en-a1',
         name: 'A1',
-        subtitle: 'Boshlang‘ich daraja',
+        subtitle: "Elementary level",
         available: false
       },
       {
         id: 'en-b1',
         name: 'B1',
-        subtitle: 'O‘rta daraja',
+        subtitle: "Middle level",
         available: false
       }
     ]
@@ -92,11 +92,11 @@ export const SUBJECTS = [
     topics: [
       {
         id: 'bio-9-sinf',
-        name: '9-sinf Biologiya (2014)',
-        subtitle: 'Sitologiya va genetika • 6 bo‘lim, nazariya + testlar',
+        name: "9th grade Biology (2014)",
+        subtitle: "Cytology and genetics • 6 sections, theory + tests",
         available: true
       },
-      { id: 'bio-soon', name: 'Tez orada', subtitle: 'Keyingi kitoblar qo‘shiladi', available: false }
+      { id: 'bio-soon', name: "Coming soon", subtitle: "More books will be added", available: false }
     ]
   },
   {
@@ -108,7 +108,7 @@ export const SUBJECTS = [
     accent: 'text-[#a559d9]',
     chipBg: 'bg-[#f3e4ff]',
     chipBorder: 'border-[#ce82ff]',
-    topics: [{ id: 'chem-soon', name: 'Tez orada', subtitle: 'Kitob qo‘shilishi bilan ochiladi', available: false }]
+    topics: [{ id: 'chem-soon', name: "Coming soon", subtitle: "It opens when the book is added", available: false }]
   }
 ];
 

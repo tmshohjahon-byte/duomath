@@ -7,24 +7,24 @@ const SETTINGS_STORAGE_KEY = 'duomath_rivals_settings_v1';
 export const PACE_OPTIONS = {
   easy: {
     key: 'easy',
-    label: '🐢 Oson',
-    shortLabel: 'Oson',
+    label: "🐢 Easy",
+    shortLabel: "Easy",
     factor: 0.72,
-    description: 'Kuniga 1–2 dars (15–35 XP/kun)'
+    description: "1–2 lessons per day (15–35 XP/day)"
   },
   medium: {
     key: 'medium',
-    label: '⚡ O‘rtacha',
-    shortLabel: 'O‘rtacha',
+    label: "⚡ Average",
+    shortLabel: "Average",
     factor: 1.0,
-    description: '5 ta yurak tempi (20–55 XP/kun)'
+    description: "5 heart rates (20-55 XP/day)"
   },
   hard: {
     key: 'hard',
-    label: '🔥 Qiyin',
-    shortLabel: 'Qiyin',
+    label: "🔥 It's hard",
+    shortLabel: "It's difficult",
     factor: 1.45,
-    description: 'Chempionlar tempi (40–85 XP/kun)'
+    description: "Tempo of Champions (40–85 XP/day)"
   }
 };
 
@@ -33,7 +33,7 @@ export const AI_RIVAL_PROFILES = [
     id: 'rival_jasur',
     name: 'Jasur Raximov',
     avatar: '🦅',
-    title: 'Tezkor yetakchi',
+    title: "Quick lead",
     dailyWindows: [[8, 10], [14, 25], [20, 15]],
     extraHardWindow: [17, 30],
     baseSkill: 0.90,
@@ -47,7 +47,7 @@ export const AI_RIVAL_PROFILES = [
     id: 'rival_malika',
     name: 'Malika Karimova',
     avatar: '🦉',
-    title: 'Barqaror a’lochi',
+    title: "Stable excellent",
     dailyWindows: [[7, 45], [19, 15]],
     extraHardWindow: [13, 20],
     baseSkill: 0.87,
@@ -61,7 +61,7 @@ export const AI_RIVAL_PROFILES = [
     id: 'rival_sardor',
     name: 'Sardorbek Tursunov',
     avatar: '🦁',
-    title: 'Kechki poygachi',
+    title: "Evening racer",
     dailyWindows: [[18, 10], [21, 30]],
     extraHardWindow: [12, 40],
     baseSkill: 0.79,
@@ -75,7 +75,7 @@ export const AI_RIVAL_PROFILES = [
     id: 'rival_bekzod',
     name: 'Bekzod Alimov',
     avatar: '🚀',
-    title: 'Dam olish chempioni',
+    title: "Recreation champion",
     dailyWindows: [[10, 20], [17, 10]],
     weekendBonusWindow: [13, 35],
     extraHardWindow: [20, 45],
@@ -90,7 +90,7 @@ export const AI_RIVAL_PROFILES = [
     id: 'rival_zilola',
     name: 'Zilola Azimova',
     avatar: '🐼',
-    title: 'Quvib kelayotgan',
+    title: "Chasing",
     dailyWindows: [[11, 35], [16, 15]],
     extraHardWindow: [20, 5],
     baseSkill: 0.73,
@@ -104,7 +104,7 @@ export const AI_RIVAL_PROFILES = [
     id: 'rival_laylo',
     name: 'Laylo Nurmatova',
     avatar: '🐯',
-    title: 'Tungi matematik',
+    title: "Night mathematician",
     dailyWindows: [[13, 15], [21, 45]],
     extraHardWindow: [18, 30],
     baseSkill: 0.69,
@@ -369,7 +369,7 @@ export const RivalService = {
       const myTrophy = getCurrentTrophyForGems(myGems);
       const myLiveEntry = {
         id: currentProfile.id,
-        name: currentProfile.name || "O'quvchi",
+        name: currentProfile.name || "A student",
         avatar: currentProfile.avatar || '🦊',
         xp: Number(currentProfile.xp ?? 0),
         weeklyXp: Number(currentProfile.weeklyXp ?? currentProfile.xp ?? 0),

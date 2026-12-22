@@ -54,15 +54,15 @@ export function VideoTutorialView({
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="space-y-1.5">
             <span className="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-black uppercase tracking-wider">
-              {isDesmos ? '📈 Digital SAT Desmos Bo‘limi' : '🎬 Matematika Video Darsliklar'}
+              {isDesmos ? "📈 Digital SAT Desmos Department" : "🎬 Mathematics Video Tutorials"}
             </span>
             <h2 className="text-2xl sm:text-3xl font-black">
-              {isDesmos ? 'Desmos Grafik Kalkulyatori' : 'SAT Math Video Darsliklar'}
+              {isDesmos ? "Desmos Graphing Calculator" : "SAT Math Video Tutorials"}
             </h2>
             <p className="text-xs sm:text-sm font-bold text-white/90 max-w-2xl">
               {isDesmos
-                ? 'Digital SAT Math imtihonida Desmos yordamida tenglamalarni grafik kesishish nuqtalari orqali soniyalarda yechishni o‘rganing va test bilan mustahkamlang.'
-                : 'Har bir mavzuning video darsligini tomosha qiling, asosiy qoidalarni ko‘rib chiqing va darhol mavzuga oid SAT testini yechib XP & olmos yig‘ing.'}
+                ? "Learn how to solve equations by graphing intersection points in seconds with Desmos and reinforce with a test on the Digital SAT Math exam."
+                : "Watch a video tutorial for each topic, review the basic rules, and earn XP & Diamonds by solving the subject-specific SAT right away."}
             </p>
           </div>
           <div className="text-4xl sm:text-5xl opacity-90 shrink-0">
@@ -96,7 +96,7 @@ export function VideoTutorialView({
                   </span>
                   {isDone && (
                     <span className="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 text-[11px] font-black">
-                      ✅ Test topshirilgan
+                      ✅ Test passed
                     </span>
                   )}
                 </div>
@@ -119,7 +119,7 @@ export function VideoTutorialView({
                   src={item.embedUrl}
                   title={item.title}
                   className="absolute inset-0 w-full h-full border-0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web share"
                   allowFullScreen
                   loading="lazy"
                 />
@@ -135,7 +135,7 @@ export function VideoTutorialView({
                 className="text-xs font-black text-[#1cb0f6] hover:underline flex items-center gap-1.5"
               >
                 <span>▶️</span>
-                <span>YouTube’da to‘liq ekranda ochish</span>
+                <span>Open in full screen on YouTube</span>
               </a>
 
               {item.desmosCalculatorUrl && (
@@ -146,7 +146,7 @@ export function VideoTutorialView({
                   className="px-3 py-1.5 rounded-xl bg-[#ddf4ff] text-[#1899d6] border border-[#84d8ff] text-xs font-black hover:bg-[#cbeeff] transition flex items-center gap-1.5"
                 >
                   <span>🧮</span>
-                  <span>Rasmiy Digital SAT Desmos Kalkulyatorini Ochish</span>
+                  <span>Open the Official Digital SAT Desmos Calculator</span>
                 </a>
               )}
             </div>
@@ -155,7 +155,7 @@ export function VideoTutorialView({
             {Array.isArray(item.keyNotes) && item.keyNotes.length > 0 && (
               <div className="p-5 sm:p-6 space-y-3 border-b border-gray-100">
                 <h4 className="text-xs font-black uppercase tracking-wider text-gray-400">
-                  📌 Videodagi Asosiy Qoidalar
+                  📌 Basic Rules in the video
                 </h4>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   {item.keyNotes.map((k, idx) => (
@@ -181,11 +181,11 @@ export function VideoTutorialView({
               <div className="space-y-1">
                 <p className="text-sm font-black text-gray-800">
                   {isWatched
-                    ? '🎯 Endi video bo‘yicha testni yeching!'
-                    : '1-qadam: Videoni ko‘rib bo‘lgach, pastdagi tugmani belgilang'}
+                    ? "🎯 Solve the video test now!"
+                    : "Step 1: After watching the video, tick the button below"}
                 </p>
                 <p className="text-xs font-bold text-gray-500">
-                  {item.lesson.sessionSize} ta amaliy SAT savol • +{item.lesson.xp} XP • +{item.lesson.gemsEarned} 💎
+                  {item.lesson.sessionSize} ta practice SAT question • +{item.lesson.xp} XP • +{item.lesson.gemsEarned} 💎
                 </p>
               </div>
 
@@ -201,7 +201,7 @@ export function VideoTutorialView({
                     }`}
                   >
                     <span>{isWatched ? '✅' : '⬜'}</span>
-                    <span>{isWatched ? 'Video ko‘rildi' : 'Videoni ko‘rib bo‘ldim'}</span>
+                    <span>{isWatched ? "The video has been viewed" : "I finished watching the video"}</span>
                   </button>
                 )}
 
@@ -212,10 +212,10 @@ export function VideoTutorialView({
                   onClick={() => onStartQuiz(item.lesson)}
                 >
                   {isDone
-                    ? '🔁 Testni qayta yechish'
+                    ? "🔁 Resolve the test"
                     : isWatched
-                    ? '📝 Testni boshlash'
-                    : '🔒 Avval videoni ko‘ring'}
+                    ? "📝 Start the test"
+                    : "🔒 Watch the video first"}
                 </Button3D>
               </div>
             </div>

@@ -14,49 +14,49 @@ const ALGEBRA_TOPICS = bankTopicIds('algebra');
 const GEOMETRY_TOPICS = bankTopicIds('geometry');
 
 export const WEEKLY_TEST_INFO = {
-  note: 'Tayyor 50 savol. Har savolda bitta to‘g‘ri javob (A–D).'
+  note: "Ready 50 questions. Each question has one correct answer (A–D)."
 };
 
 // Algebra va geometriya — alohida sahifa va alohida test.
 export const WEEKLY_TEST_SECTIONS = [
   {
     section: 'algebra',
-    title: 'Algebra testi',
-    subtitle: '50 savol • faqat algebra'
+    title: "Algebra test",
+    subtitle: "50 questions • algebra only"
   },
   {
     section: 'geometry',
-    title: 'Geometriya testi',
-    subtitle: '50 savol • faqat geometriya'
+    title: "Geometry test",
+    subtitle: "50 questions • geometry only"
   }
 ];
 
 export const QUARTER_TEST_INFO = {
-  title: 'Chorak test',
-  subtitle: 'Unit 1–6 • 50 ta aralash savol',
-  note: 'Chorak imtihoniga tayyorgarlik. Har urinishda savollar yangilanadi.'
+  title: "Quarter test",
+  subtitle: "Unit 1–6 • 50 mixed questions",
+  note: "Preparation for the quarterly exam. Questions are updated on each attempt."
 };
 
 export const OPTIONAL_TEST_SETS = [
-  { id: 'alg-1', title: 'Qo‘shimcha to‘plam A1', section: 'algebra', count: 50 },
-  { id: 'alg-2', title: 'Qo‘shimcha to‘plam A2', section: 'algebra', count: 50 },
-  { id: 'alg-3', title: 'Qo‘shimcha to‘plam A3', section: 'algebra', count: 50 },
-  { id: 'geo-1', title: 'Qo‘shimcha to‘plam G1', section: 'geometry', count: 50 },
-  { id: 'geo-2', title: 'Qo‘shimcha to‘plam G2', section: 'geometry', count: 50 },
-  { id: 'geo-3', title: 'Qo‘shimcha to‘plam G3', section: 'geometry', count: 50 }
+  { id: 'alg-1', title: "Additional set A1", section: 'algebra', count: 50 },
+  { id: 'alg-2', title: "Additional set A2", section: 'algebra', count: 50 },
+  { id: 'alg-3', title: "Additional set A3", section: 'algebra', count: 50 },
+  { id: 'geo-1', title: "Additional set G1", section: 'geometry', count: 50 },
+  { id: 'geo-2', title: "Additional set G2", section: 'geometry', count: 50 },
+  { id: 'geo-3', title: "Add-on kit G3", section: 'geometry', count: 50 }
 ];
 
 export const PREP_TEST_SETS = [
-  { id: 'alg-1', title: 'Algebra tayyorgarlik 1', section: 'algebra', count: 50 },
-  { id: 'alg-2', title: 'Algebra tayyorgarlik 2', section: 'algebra', count: 50 },
-  { id: 'alg-3', title: 'Algebra tayyorgarlik 3', section: 'algebra', count: 50 },
-  { id: 'alg-4', title: 'Algebra tayyorgarlik 4', section: 'algebra', count: 50 },
-  { id: 'alg-5', title: 'Algebra tayyorgarlik 5', section: 'algebra', count: 50 },
-  { id: 'geo-1', title: 'Geometriya tayyorgarlik 1', section: 'geometry', count: 50 },
-  { id: 'geo-2', title: 'Geometriya tayyorgarlik 2', section: 'geometry', count: 50 },
-  { id: 'geo-3', title: 'Geometriya tayyorgarlik 3', section: 'geometry', count: 50 },
-  { id: 'geo-4', title: 'Geometriya tayyorgarlik 4', section: 'geometry', count: 50 },
-  { id: 'geo-5', title: 'Geometriya tayyorgarlik 5', section: 'geometry', count: 50 }
+  { id: 'alg-1', title: "Algebra preparation 1", section: 'algebra', count: 50 },
+  { id: 'alg-2', title: "Algebra preparation 2", section: 'algebra', count: 50 },
+  { id: 'alg-3', title: "Algebra preparation 3", section: 'algebra', count: 50 },
+  { id: 'alg-4', title: "Algebra preparation 4", section: 'algebra', count: 50 },
+  { id: 'alg-5', title: "Algebra preparation 5", section: 'algebra', count: 50 },
+  { id: 'geo-1', title: "Preparation of geometry 1", section: 'geometry', count: 50 },
+  { id: 'geo-2', title: "Preparation of geometry 2", section: 'geometry', count: 50 },
+  { id: 'geo-3', title: "Preparation of geometry 3", section: 'geometry', count: 50 },
+  { id: 'geo-4', title: "Preparation of geometry 4", section: 'geometry', count: 50 },
+  { id: 'geo-5', title: "Preparation of geometry 5", section: 'geometry', count: 50 }
 ];
 
 // Algebra va geometriya testlari — tayyor 50 savollik varaqdan (grade9Tests.js).
@@ -70,7 +70,7 @@ export function buildOptionalTestLesson(setId, seed = Date.now()) {
   return buildBankLesson({
     id: `extra_${set.id}`,
     title: set.title,
-    subtitle: `${set.count} savol • majburiy emas`,
+    subtitle: `${set.count} question • optional`,
     sections: [{ topics: set.section === 'algebra' ? ALGEBRA_TOPICS : GEOMETRY_TOPICS, count: set.count }],
     seed,
     xp: 50,
@@ -84,7 +84,7 @@ export function buildPrepTestLesson(setId, seed = Date.now()) {
   return buildBankLesson({
     id: `prep_${set.id}`,
     title: set.title,
-    subtitle: `${set.count} savol • tayyorgarlik`,
+    subtitle: `${set.count} question • preparation`,
     sections: [{ topics: set.section === 'algebra' ? ALGEBRA_TOPICS : GEOMETRY_TOPICS, count: set.count }],
     seed,
     xp: 40,
@@ -99,7 +99,7 @@ export function buildPracticeLesson(topicId, seed = Date.now(), count = 25) {
   return buildBankLesson({
     id: `practice_${topic.id}`,
     title: `Practice: ${topic.label}`,
-    subtitle: `${count} savol • xato mavzusi bo‘yicha`,
+    subtitle: `${count} question • on the topic of error`,
     sections: [{ topics: [topic.id], count }],
     seed,
     xp: 40,
@@ -137,8 +137,8 @@ export function buildCompletedLessonsTest(units = [], completedLessons = [], see
 
   return {
     id: 'g9-completed',
-    title: 'Tugatgan darslarimdan test',
-    subtitle: `${picked.length} savol • siz yechgan darslardan`,
+    title: "A test from my finished lessons",
+    subtitle: `${picked.length} question • from the lessons you have solved`,
     kind: 'chest',
     isTest: true,
     forgiving: true,
@@ -174,8 +174,8 @@ export function buildUnitTestLesson(unit, seed = Date.now(), count = 10) {
 
   return {
     id: `unit_test_${unit.id}`,
-    title: `${unit.unitLabel || unit.title} testi`,
-    subtitle: `${picked.length} savol • test`,
+    title: `${unit.unitLabel || unit.title} test`,
+    subtitle: `${picked.length} question • test`,
     kind: 'chest',
     isTest: true,
     forgiving: true,
@@ -224,8 +224,8 @@ export function buildQuarterTestLesson(units = [], seed = Date.now(), count = 50
 
   return {
     id: 'quarter_test',
-    title: 'Chorak test',
-    subtitle: `${picked.length} savol • Unit 1–6 aralash`,
+    title: "Quarter test",
+    subtitle: `${picked.length} question • Unit 1–6 mixed`,
     kind: 'chest',
     isTest: true,
     forgiving: true,

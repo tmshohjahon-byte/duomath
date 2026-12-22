@@ -5,9 +5,9 @@ import { BackendService } from '../services/backendService.js';
 const AVATARS = ['🦊', '🦁', '🦉', '🐼', '🐨', '🐯', '🚀', '⭐'];
 
 const FEATURES = [
-  { icon: '🗺️', title: '45 dars va xarita', text: 'Har dars 7 savol, tushuntirish va nazariya bilan.' },
-  { icon: '🏫', title: 'Maktab rejimi', text: 'Kunlik baho, GPA va fan reytingi bir joyda.' },
-  { icon: '📅', title: 'Chorak test', text: 'Unit 1–6 misollaridan 50 savollik aralash sinov.' }
+  { icon: '🗺️', title: "45 lessons and maps", text: "Each lesson with 7 questions, explanation and theory." },
+  { icon: '🏫', title: "School mode", text: "Daily grade, GPA and subject ranking in one place." },
+  { icon: '📅', title: "Quarter test", text: "A 50-question mixed test from Unit 1–6." }
 ];
 
 export function AuthScreen({ onAuthenticated }) {
@@ -48,25 +48,25 @@ export function AuthScreen({ onAuthenticated }) {
 
     const cleanEmail = email.trim();
     if (!cleanEmail || !cleanEmail.includes('@') || !cleanEmail.includes('.')) {
-      setErrorMsg("To‘g‘ri Gmail/email manzilini kiriting.");
+      setErrorMsg("Please enter a valid Gmail/email address.");
       return;
     }
 
     if (mode === 'register') {
       if (name.trim().length < 2) {
-        setErrorMsg("Ism kamida 2 ta harfdan iborat bo‘lishi kerak.");
+        setErrorMsg("The name must contain at least 2 letters.");
         return;
       }
       if (password.length < 6) {
-        setErrorMsg("Parol kamida 6 ta belgidan iborat bo‘lishi kerak.");
+        setErrorMsg("Password must be at least 6 characters long.");
         return;
       }
       if (password !== confirmPassword) {
-        setErrorMsg("Parollar mos kelmadi! Ikkala maydonga bir xil parol kiriting.");
+        setErrorMsg("Passwords do not match! Enter the same password in both fields.");
         return;
       }
     } else if (!password) {
-      setErrorMsg("Parolni kiriting.");
+      setErrorMsg("Enter the password.");
       return;
     }
 
@@ -82,7 +82,7 @@ export function AuthScreen({ onAuthenticated }) {
         });
         if (res.needsEmailConfirmation) {
           setInfoMsg(
-            `Ro‘yxatdan o‘tish muvaffaqiyatli! ${res.email} pochtangizdagi tasdiqlash havolasini bosing yoki quyida «Mehmon sifatida kirish»ni tanlang.`
+            `Registration is successful! ${res.email} click the confirmation link in your email or select "Log in as a guest" below.`
           );
           setMode('login');
           setPassword('');
@@ -95,7 +95,7 @@ export function AuthScreen({ onAuthenticated }) {
         onAuthenticated(profile);
       }
     } catch (err) {
-      setErrorMsg(err?.message || "Tizimga kirishda xatolik yuz berdi.");
+      setErrorMsg(err?.message || "Login failed.");
     } finally {
       inFlightRef.current = false;
       setSubmitting(false);
@@ -117,16 +117,16 @@ export function AuthScreen({ onAuthenticated }) {
             <div>
               <h1 className="text-3xl font-black tracking-tight text-gray-900 leading-none">DuoMath</h1>
               <p className="text-[11px] font-black uppercase tracking-[0.18em] text-[#2563eb] mt-1">
-                O‘yin kabi o‘qish
+                Study like a game
               </p>
             </div>
           </div>
 
           <h2 className="text-4xl font-black leading-tight text-gray-900">
-            Matematikani <span className="text-[#1cb0f6]">kundalik</span> odatga aylantiring.
+            Math <span className="text-[#1cb0f6]">diary</span> make it a habit.
           </h2>
           <p className="mt-3 text-sm font-bold text-gray-500 max-w-md">
-            Darslar, testlar, chorak imtihon va maktab baholari — bitta ilovada. Har to‘g‘ri javob uchun XP va olmos oling.
+            Lessons, tests, quarterly exams and school grades - all in one app. Get XP and Diamonds for every correct answer.
           </p>
 
           <div className="mt-7 space-y-3">
@@ -152,12 +152,12 @@ export function AuthScreen({ onAuthenticated }) {
               ∑
             </div>
             <h1 className="text-2xl font-black tracking-tight text-gray-900">DuoMath</h1>
-            <p className="text-xs font-bold text-gray-400 mt-1">Matematika • Testlar • Maktab baholari</p>
+            <p className="text-xs font-bold text-gray-400 mt-1">Math • Tests • School grades</p>
           </div>
 
           <div className="hidden lg:block mb-5">
-            <h3 className="text-xl font-black text-gray-900">Xush kelibsiz!</h3>
-            <p className="text-xs font-bold text-gray-400 mt-1">Davom etish uchun kiring yoki akkaunt yarating.</p>
+            <h3 className="text-xl font-black text-gray-900">Welcome!</h3>
+            <p className="text-xs font-bold text-gray-400 mt-1">Sign in or create an account to continue.</p>
           </div>
 
           <span
@@ -168,7 +168,7 @@ export function AuthScreen({ onAuthenticated }) {
             }`}
           >
             <span>{isCloud ? '☁️' : '📴'}</span>
-            <span>{isCloud ? 'Bulutli baza ulangan' : 'Bulut yo‘q — mehmon rejimi ishlaydi'}</span>
+            <span>{isCloud ? "Cloud base is connected" : "No cloud - guest mode works"}</span>
           </span>
 
           {/* Rejim tugmalari */}
@@ -181,7 +181,7 @@ export function AuthScreen({ onAuthenticated }) {
                 mode === 'login' ? 'bg-white text-[#1cb0f6] shadow-sm' : 'text-gray-500 hover:text-gray-700'
               }`}
             >
-              Kirish
+              Log in
             </button>
             <button
               type="button"
@@ -191,7 +191,7 @@ export function AuthScreen({ onAuthenticated }) {
                 mode === 'register' ? 'bg-white text-[#2563eb] shadow-sm' : 'text-gray-500 hover:text-gray-700'
               }`}
             >
-              Ro‘yxatdan o‘tish
+              Sign up
             </button>
           </div>
 
@@ -214,21 +214,21 @@ export function AuthScreen({ onAuthenticated }) {
               <>
                 <div>
                   <label className="block text-[11px] font-black uppercase text-gray-500 mb-1.5 tracking-wider">
-                    Ismingiz
+                    Your name
                   </label>
                   <input
                     type="text"
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    placeholder="Masalan: Shohjahon"
+                    placeholder="For example: Shahjahan"
                     className={inputClass}
                   />
                 </div>
 
                 <div>
                   <label className="block text-[11px] font-black uppercase text-gray-500 mb-1.5 tracking-wider">
-                    Avatar tanlang
+                    Choose an avatar
                   </label>
                   <div className="grid grid-cols-8 gap-1.5">
                     {AVATARS.map((av) => (
@@ -252,7 +252,7 @@ export function AuthScreen({ onAuthenticated }) {
 
             <div>
               <label className="block text-[11px] font-black uppercase text-gray-500 mb-1.5 tracking-wider">
-                Gmail manzil
+                Gmail address
               </label>
               <input
                 type="email"
@@ -267,13 +267,13 @@ export function AuthScreen({ onAuthenticated }) {
 
             <div>
               <div className="flex justify-between items-center mb-1.5">
-                <label className="text-[11px] font-black uppercase text-gray-500 tracking-wider">Parol</label>
+                <label className="text-[11px] font-black uppercase text-gray-500 tracking-wider">Password</label>
                 <button
                   type="button"
                   onClick={() => setShowPassword((s) => !s)}
                   className="text-[11px] font-black text-[#1cb0f6] hover:underline"
                 >
-                  {showPassword ? "Yashirish" : "Ko‘rsatish"}
+                  {showPassword ? "Hide" : "Show"}
                 </button>
               </div>
               <input
@@ -282,7 +282,7 @@ export function AuthScreen({ onAuthenticated }) {
                 autoComplete={mode === 'register' ? 'new-password' : 'current-password'}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="Kamida 6 ta belgi"
+                placeholder="At least 6 characters"
                 className={inputClass}
               />
             </div>
@@ -290,7 +290,7 @@ export function AuthScreen({ onAuthenticated }) {
             {mode === 'register' && (
               <div>
                 <label className="block text-[11px] font-black uppercase text-gray-500 mb-1.5 tracking-wider">
-                  Parolni qayta kiriting
+                  Re-enter the password
                 </label>
                 <input
                   type={showPassword ? 'text' : 'password'}
@@ -298,7 +298,7 @@ export function AuthScreen({ onAuthenticated }) {
                   autoComplete="new-password"
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
-                  placeholder="Parolni takrorlang"
+                  placeholder="Repeat the password"
                   className={`${inputClass} ${
                     confirmPassword && confirmPassword !== password
                       ? 'border-[#ff4b4b] bg-red-50/40'
@@ -317,10 +317,10 @@ export function AuthScreen({ onAuthenticated }) {
                 disabled={submitting}
               >
                 {submitting
-                  ? 'Yuklanmoqda...'
+                  ? "Loading..."
                   : mode === 'register'
-                  ? 'Akkaunt yaratish'
-                  : 'Tizimga kirish'}
+                  ? "Create an account"
+                  : "Log in"}
               </Button3D>
             </div>
           </form>
@@ -328,10 +328,10 @@ export function AuthScreen({ onAuthenticated }) {
           {/* Mehmon rejimi: akkaunt shart emas */}
           <div className="mt-5 pt-5 border-t-2 border-dashed border-gray-200">
             <Button3D variant="white" size="lg" onClick={handleGuest} className="w-full" disabled={submitting}>
-              🚀 Mehmon sifatida kirish
+              🚀 Login as a guest
             </Button3D>
             <p className="text-[11px] font-bold text-gray-400 text-center mt-2.5 leading-relaxed">
-              Parol kerak emas. Natijalar shu brauzerda saqlanadi.
+              No password required. The results are saved in this browser.
             </p>
           </div>
         </div>

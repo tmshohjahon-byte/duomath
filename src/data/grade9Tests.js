@@ -16,7 +16,7 @@ export const GRADE9_ALGEBRA = [
   { q: 'Solve the equation: x/3 + x/6 = 9.', o: ['x = 12', 'x = 18', 'x = 27', 'x = 9'], a: 1 },
   { q: 'How many solutions does the equation 3(x - 2) = 3x - 6 have?', o: ['Infinitely many solutions', 'One solution', 'No solution', 'Two solutions'], a: 0 },
   { q: 'Factorise x² - 49.', o: ['(x - 7)²', '(x - 7)(x + 7)', '(x + 49)(x - 1)', '(x + 7)²'], a: 1 },
-  { q: 'Factorise completely: 6x² + 9x.', o: ['3x(2x + 3)', '3(2x² + 9x)', '6x(x + 9)', 'x(6x + 9x)'], a: 0 },
+  { q: "Factorize completely: 6x² + 9x.", o: ['3x(2x + 3)', '3(2x² + 9x)', '6x(x + 9)', 'x(6x + 9x)'], a: 0 },
   { q: 'Factorise x² + 7x + 12.', o: ['(x + 3)(x + 4)', '(x + 2)(x + 6)', '(x + 1)(x + 12)', '(x - 3)(x - 4)'], a: 0 },
   { q: 'Factorise x² - 10x + 25.', o: ['(x - 25)(x + 1)', '(x - 5)(x + 5)', '(x - 5)²', '(x + 5)²'], a: 2 },
   { q: 'Factorise 2ab + 2ac + 5b + 5c by grouping.', o: ['(2a + b)(2c + 5)', '(a + 5)(2b + 2c)', '(2a + 5b)(c + 1)', '(2a + 5)(b + c)'], a: 3 },
@@ -42,7 +42,7 @@ export const GRADE9_ALGEBRA = [
   { q: 'Use a special product formula to calculate 102².', o: ['10404', '10304', '10402', '10204'], a: 0 },
   { q: 'Simplify (x + 3)(x - 3) + 9.', o: ['x² + 18', 'x² - 9', 'x²', 'x² + 9'], a: 2 },
   { q: 'Factorise x² + 6x + 9.', o: ['(x + 3)(x - 3)', '(x + 3)²', '(x - 3)²', '(x + 9)²'], a: 1 },
-  { q: 'Factorise 3x + 3y + ax + ay by grouping.', o: ['(a + x)(3 + y)', '(a + 3)(x + y)', '(a + 3)(x - y)', '(a - 3)(x + y)'], a: 1 },
+  { q: "Factorize 3x + 3y + ax + ay by grouping.", o: ['(a + x)(3 + y)', '(a + 3)(x + y)', '(a + 3)(x - y)', '(a - 3)(x + y)'], a: 1 },
   { q: 'Factorise completely: 8a² - 18.', o: ['2(2a - 3)²', '2(4a - 9)', '2(2a - 3)(2a + 3)', '(4a - 9)(2a + 2)'], a: 2 },
   { q: 'Expand (2x + 5)(x - 1).', o: ['2x² + 7x - 5', '2x² + 3x - 5', '2x² + 5x - 1', '2x² - 3x + 5'], a: 1 },
   { q: 'Solve the equation: 4(x - 3) + 2 = 2x + 8.', o: ['x = 10', 'x = 9', 'x = 8', 'x = 7'], a: 1 },
@@ -140,8 +140,8 @@ export function buildGrade9TestLesson(section = 'algebra') {
   );
   return {
     id: isGeometry ? 'g9-weekly-geometry' : 'g9-weekly-algebra',
-    title: isGeometry ? '9-sinf. Geometriya testi' : '9-sinf. Algebra testi',
-    subtitle: '50 savol • faqat ' + (isGeometry ? 'geometriya' : 'algebra'),
+    title: isGeometry ? "9th grade. Geometry test" : "9th grade. Algebra test",
+    subtitle: "50 questions • only " + (isGeometry ? "geometry" : 'algebra'),
     kind: 'chest',
     isTest: true,
     forgiving: true,

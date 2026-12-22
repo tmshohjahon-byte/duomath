@@ -19,14 +19,14 @@ export function TrophiesView({ profile, onChangeAvatar }) {
     : 100;
 
   const tierTabs = [
-    { key: 'ALL', label: `Barchasi (${TROPHIES_CATALOG.length})` },
+    { key: 'ALL', label: `All (${TROPHIES_CATALOG.length})` },
     { key: 'mis', label: 'Mis' },
-    { key: 'bronza', label: 'Bronza' },
-    { key: 'kumush', label: 'Kumush' },
-    { key: 'oltin', label: 'Oltin' },
-    { key: 'yoqut', label: 'Yoqut' },
-    { key: 'zumrad', label: 'Zumrad' },
-    { key: 'olmos_afsona', label: 'Olmos & Afsona' }
+    { key: 'bronza', label: "Bronze" },
+    { key: 'kumush', label: "Silver" },
+    { key: 'oltin', label: "Gold" },
+    { key: 'yoqut', label: "Ruby" },
+    { key: 'zumrad', label: "Emerald" },
+    { key: 'olmos_afsona', label: "Diamond & Legend" }
   ];
 
   const filteredTrophies = TROPHIES_CATALOG.filter(t => {
@@ -44,9 +44,9 @@ export function TrophiesView({ profile, onChangeAvatar }) {
     try {
       await onChangeAvatar(av);
       sound.playPop();
-      setAvatarMsg(`✨ Avatar ${av} ga o‘zgartirildi!`);
+      setAvatarMsg(`✨ Avatar ${av} changed to !`);
     } catch (err) {
-      setAvatarMsg(err?.message || 'Avatarni o‘zgartirib bo‘lmadi.');
+      setAvatarMsg(err?.message || "Avatar could not be changed.");
     } finally {
       setSavingAvatar(null);
     }
@@ -67,16 +67,16 @@ export function TrophiesView({ profile, onChangeAvatar }) {
             </div>
             <div>
               <div className="flex items-center gap-2 flex-wrap">
-                <h2 className="text-2xl sm:text-3xl font-black text-gray-800">Kuboklar Yo‘li</h2>
+                <h2 className="text-2xl sm:text-3xl font-black text-gray-800">Path of Cups</h2>
                 {currentTrophy && <TrophyBadgePill gems={gems} />}
               </div>
               <p className="text-xs sm:text-sm font-bold text-gray-600 mt-1">
                 {currentTrophy
-                  ? `Sizning joriy unvoningiz: ${currentTrophy.name} (${unlockedCount} / ${TROPHIES_CATALOG.length} pog‘ona)`
-                  : `Hozircha 0 / ${TROPHIES_CATALOG.length} pog‘ona — 60 💎 ga yetishingiz bilan Oddiy Mis kubogi avtomatik beriladi!`}
+                  ? `Your current title: ${currentTrophy.name} (${unlockedCount} / ${TROPHIES_CATALOG.length} step)`
+                  : `0 for now / ${TROPHIES_CATALOG.length} rank — when you reach 60 💎, the Normal Copper Cup will be automatically awarded!`}
               </p>
               <p className="text-[11px] font-bold text-gray-400 mt-0.5">
-                Olmoslaringiz sarflanmaydi: har bir belgilangan miqdorga yetganingizda kubogingiz avtomatik 1 pog‘ona ko‘tariladi!
+                Your diamonds are not expendable: every time you reach a certain amount, your trophy will automatically increase by 1 level!
               </p>
             </div>
           </div>
@@ -84,7 +84,7 @@ export function TrophiesView({ profile, onChangeAvatar }) {
           <div className="bg-white border-2 border-[#7dd3fc] rounded-2xl px-4 py-2.5 flex items-center gap-2.5 shadow-sm">
             <span className="text-2xl">💎</span>
             <div>
-              <span className="block text-[10px] font-black uppercase text-gray-400 tracking-wider">Yig‘ilgan Olmos</span>
+              <span className="block text-[10px] font-black uppercase text-gray-400 tracking-wider">Collected Diamonds</span>
               <span className="text-xl font-black text-[#1cb0f6]">{gems.toLocaleString()}</span>
             </div>
           </div>
@@ -97,10 +97,10 @@ export function TrophiesView({ profile, onChangeAvatar }) {
               <TrophyArt tierKey={nextTrophy.tierKey} shape={nextTrophy.shape} size="sm" locked />
               <div className="min-w-0">
                 <p className="text-xs font-black text-gray-800 truncate">
-                  Keyingi pog‘ona ({nextTrophy.rankIndex}/25): {nextTrophy.name} — {nextTrophy.requiredGems.toLocaleString()} 💎
+                  Next level ({nextTrophy.rankIndex}/25): {nextTrophy.name} — {nextTrophy.requiredGems.toLocaleString()} 💎
                 </p>
                 <p className="text-[11px] font-bold text-amber-700">
-                  Yana {(nextTrophy.requiredGems - gems).toLocaleString()} 💎 yig‘sangiz avtomatik ko‘tarilasiz!
+                  More {(nextTrophy.requiredGems - gems).toLocaleString()} Collect 💎 and you will automatically level up!
                 </p>
               </div>
             </div>
@@ -113,7 +113,7 @@ export function TrophiesView({ profile, onChangeAvatar }) {
           </div>
         ) : (
           <div className="bg-amber-50 rounded-2xl p-3 border border-amber-300 text-xs font-black text-amber-800 text-center">
-            👑 Qoyil! Siz barcha {TROPHIES_CATALOG.length} ta oliy kubok pog‘onasining eng cho‘qqisiga chiqdingiz!
+            👑 Love it! All of you {TROPHIES_CATALOG.length} You have reached the top of the highest trophy!
           </div>
         )}
       </div>
@@ -122,7 +122,7 @@ export function TrophiesView({ profile, onChangeAvatar }) {
       <div className="bg-white rounded-3xl border-2 border-gray-200 p-4 sm:p-5 space-y-3 shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h3 className="text-xs font-black uppercase tracking-wider text-gray-500">
-            🎭 Profil Avataringiz (Bepul almashtiring)
+            🎭 Your Profile Avatar (Change for Free)
           </h3>
           {avatarMsg && <span className="text-xs font-black text-[#2563eb]">{avatarMsg}</span>}
         </div>
@@ -188,19 +188,19 @@ export function TrophiesView({ profile, onChangeAvatar }) {
               <div>
                 <div className="flex items-start justify-between gap-2 mb-3">
                   <span className={`text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full border ${tier.badgeBg}`}>
-                    {trophy.rankIndex}-pog‘ona • {tier.label}
+                    {trophy.rankIndex}-step • {tier.label}
                   </span>
                   {isCurrent ? (
                     <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-[#2563eb] text-white">
-                      👑 Joriy daraja
+                      👑 Current rank
                     </span>
                   ) : isUnlocked ? (
                     <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-blue-600 text-white">
-                      ✓ Ochilgan
+                      ✓ Opened
                     </span>
                   ) : (
                     <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-gray-100 text-gray-500">
-                      🔒 Qulfda
+                      🔒 Locked
                     </span>
                   )}
                 </div>
@@ -228,7 +228,7 @@ export function TrophiesView({ profile, onChangeAvatar }) {
               <div className="space-y-1.5 pt-1">
                 <div className="flex items-center justify-between text-xs font-black">
                   <span className={isUnlocked ? 'text-[#1d4ed8]' : 'text-[#1cb0f6]'}>
-                    💎 {trophy.requiredGems.toLocaleString()} olmosda ochiladi
+                    💎 {trophy.requiredGems.toLocaleString()} opens in diamond
                   </span>
                   <span className="text-gray-400">{pct}%</span>
                 </div>

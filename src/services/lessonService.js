@@ -136,10 +136,10 @@ export const LessonService = {
           mistakeCount: item.count || 1,
           isReview: true,
           type: EXERCISE_TYPES.SAT_MC,
-          question: `Lug‘at Review: «${item.missedPair.en}» atamasi o‘zbekchada nimani anglatadi?`,
+          question: `Vocabulary Review: «${item.missedPair.en}» — what does this term mean?`,
           math: null,
           options: shuffledOpts,
-          explanation: `«${item.missedPair.en}» — o‘zbekchada «${item.missedPair.uz}» degan ma’noni bildiradi.`
+          explanation: `«${item.missedPair.en}» means «${item.missedPair.uz}" means`
         });
         return;
       }

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="uz">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DuoMath — Matematika & SAT Algebra</title>
-  <meta name="description" content="Matematika darslari, testlar, grafik va maktab baholari — o‘yin kabi.">
+  <title>DuoMath — Math & SAT Algebra</title>
+  <meta name="description" content="Math lessons, tests and school grades — like a game.">
   <meta name="theme-color" content="#2563eb">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2358cc02'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='38' font-weight='bold' fill='white' text-anchor='middle'%3E%E2%88%91%3C/text%3E%3C/svg%3E">
 
@@ -28,7 +28,7 @@
     }
   </script>
 
-  <!-- Ko‘rinish rejimi: sahifa yuklanishida darhol qo‘llaniladi (oq “miltillash” bo‘lmasin) -->
+  <!-- Ko‘rinish rejimi: applied at page load (oq “miltillash” bo‘lmasin) -->
   <script>
     try {
       if (localStorage.getItem('duomath:theme') === 'dark') {
@@ -213,11 +213,11 @@
 <body class="bg-[#ffffff] text-[#4b4b4b] overflow-x-hidden">
   <div id="root"></div>
 
-  <!-- DuoMath Standalone Application (oldindan kompilyatsiya qilingan: tez ochiladi) -->
+  <!-- DuoMath Standalone Application (pre-compiled for fast load) -->
   <script src="dist/env.js"></script>
   <script src="dist/bundle.js"></script>
 
-  <!-- Zaxira yo‘l: bundle.js topilmasa yoki ishlamasa, JSX nusxasi Babel bilan yuklanadi -->
+  <!-- Fallback path -->
   <script>
     (function () {
       var fallbackStarted = false;
@@ -239,16 +239,16 @@
         if (root && root.childElementCount === 0) loadFallback();
       }
       if (typeof React === 'undefined' || typeof ReactDOM === 'undefined') {
-        // React CDN ochilmadi: kutish o‘rniga aniq xabar ko‘rsatamiz.
+        // React CDN failed to load: show a clear message.
         window.addEventListener('load', function () {
           setTimeout(function () {
             var root = document.getElementById('root');
             if (root && root.childElementCount === 0) {
               root.innerHTML =
                 '<div style="font-family:Nunito,sans-serif;padding:32px;text-align:center">' +
-                '<p style="font-size:18px;font-weight:800;color:#334155">Ilova yuklanmadi.</p>' +
-                '<p style="font-size:14px;color:#64748b;margin-top:8px">Internet aloqasini tekshirib, sahifani qayta yuklang.</p>' +
-                '<button onclick="location.reload()" style="margin-top:16px;padding:12px 20px;border:0;border-radius:14px;background:#2563eb;color:#fff;font-weight:800;font-size:15px;cursor:pointer">Qayta yuklash</button>' +
+                '<p style="font-size:18px;font-weight:800;color:#334155">The app did not load.</p>' +
+                '<p style="font-size:14px;color:#64748b;margin-top:8px">Check your internet connection and reload the page.</p>' +
+                '<button onclick="location.reload()" style="margin-top:16px;padding:12px 20px;border:0;border-radius:14px;background:#2563eb;color:#fff;font-weight:800;font-size:15px;cursor:pointer">Reload</button>' +
                 '</div>';
             }
           }, 7000);

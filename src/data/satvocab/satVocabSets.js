@@ -5,7 +5,7 @@ export const SAT_VOCAB_SETS = [
     id: 'sv1',
     book: 'College Panda 400 Words',
     pages: '8–13',
-    title: 'Set 1: Asosiy SAT so‘zlari',
+    title: "Set 1: Key SAT words",
     words: [
       { word: 'erratic', definition: 'unpredictable, inconsistent, irregular', antonym: 'predictable' },
       { word: 'secluded', definition: 'hard to reach, hidden away', antonym: 'accessible' },
@@ -38,7 +38,7 @@ export const SAT_VOCAB_SETS = [
     id: 'sv2',
     book: 'College Panda 400 Words',
     pages: '14–20',
-    title: 'Set 2: Fikr va jamiyat so‘zlari',
+    title: "Set 2: Words of thought and society",
     words: [
       { word: 'eloquent', definition: 'fluent or persuasive in speaking or writing', antonym: 'inarticulate' },
       { word: 'austere', definition: 'plain, without decoration or comforts', antonym: 'ornate' },
@@ -71,7 +71,7 @@ export const SAT_VOCAB_SETS = [
     id: 'sv3',
     book: 'College Panda 400 Words',
     pages: '20–24',
-    title: 'Set 3: Fikr va til so‘zlari',
+    title: "Set 3: Thought and language words",
     words: [
       { word: 'paucity', definition: 'poverty, scarcity', antonym: 'abundance' },
       { word: 'ephemeral', definition: 'temporary, short-lived', antonym: 'permanent' },
@@ -104,7 +104,7 @@ export const SAT_VOCAB_SETS = [
     id: 'sv4',
     book: 'College Panda 400 Words',
     pages: '25–32',
-    title: 'Set 4: Harakat va fe’l so‘zlari',
+    title: "Set 4: Action and verb words",
     words: [
       { word: 'imprudent', definition: 'foolish, reckless', antonym: 'wise' },
       { word: 'tenacity', definition: 'persistence, determination', antonym: 'weakness' },

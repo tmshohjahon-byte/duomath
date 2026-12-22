@@ -64,7 +64,7 @@ export function HeartCounter({ hearts = 5, onRefill }) {
       className={`flex items-center gap-1.5 font-black text-red-500 cursor-pointer px-2 py-1 rounded-xl transition ${
         hearts < 5 ? 'bg-red-50 hover:bg-red-100' : ''
       }`}
-      title={hearts < 5 ? "Jon to'ldirish uchun bosing!" : "Jonlar to'liq"}
+      title={hearts < 5 ? "Click to recharge!" : "Hearts full"}
     >
       <span className="text-2xl">❤️</span>
       <span className="text-base font-extrabold">{hearts}</span>
@@ -79,7 +79,7 @@ export function HeartCounter({ hearts = 5, onRefill }) {
 
 export function StreakFlame({ streak = 1 }) {
   return (
-    <div className="flex items-center gap-1.5 font-black text-orange-500" title="Kunlik streak">
+    <div className="flex items-center gap-1.5 font-black text-orange-500" title="Daily streak">
       <span className="text-2xl animate-bounce">🔥</span>
       <span className="text-base font-extrabold">{streak}</span>
     </div>

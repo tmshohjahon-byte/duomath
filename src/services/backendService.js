@@ -21,7 +21,7 @@ function writeStoredJson(key, value) {
   try {
     if (typeof localStorage !== 'undefined') localStorage.setItem(key, JSON.stringify(value));
   } catch (err) {
-    console.error('Saqlash muvaffaqiyatsiz:', err);
+    console.error("Save failed:", err);
   }
 }
 
@@ -65,7 +65,7 @@ function normalizeProfile(raw, emailFallback = '') {
 
   return {
     id: raw.id,
-    name: raw.name || "O'quvchi",
+    name: raw.name || "A student",
     email: emailFallback || raw.email || '',
     avatar: raw.avatar || '🦊',
     xp: baseXp,
@@ -118,7 +118,7 @@ function toDbFields(patch) {
 
 const AUTH_TIMEOUT_MS = 15000;
 
-function withTimeout(promise, ms = AUTH_TIMEOUT_MS, message = "Server javob bermadi (vaqt tugadi). Internetni tekshirib qayta urining.") {
+function withTimeout(promise, ms = AUTH_TIMEOUT_MS, message = "The server did not respond (timed out). Check the internet and try again.") {
   let timerId = null;
   const timeoutPromise = new Promise((_, reject) => {
     timerId = setTimeout(() => reject(new Error(message)), ms);
@@ -159,13 +159,13 @@ function translateAuthError(err) {
     lower.includes('only request this after')
   ) {
     if (code.includes('email') || lower.includes('email rate limit')) {
-      return "Email yuborish limiti vaqtincha to‘ldi (soatiga 2 ta xat cheklovi). Admin Supabase’da 'Confirm email' ni o‘chirib qo‘ysa, hamma cheklovsiz kiradi!";
+      return "The email limit is temporarily full (limit of 2 emails per hour). If the admin disables 'Confirm email' in Supabase, everyone can login without restrictions!";
     }
     const secMatch = lower.match(/after\s+(\d+)\s+second/);
     if (secMatch) {
-      return `Juda ko‘p urinish (429). Iltimos, ${secMatch[1]} soniya kutib qayta urining.`;
+      return `Too many attempts (429). please ${secMatch[1]}  seconds and try again.`;
     }
-    return "Juda ko‘p urinish (429). Iltimos, 1 daqiqacha kutib qayta urining.";
+    return "Too many attempts (429). Please wait 1 minute and try again.";
   }
 
   if (
@@ -173,19 +173,19 @@ function translateAuthError(err) {
     lower.includes('networkerror') ||
     lower.includes('network request failed') ||
     lower.includes('load failed') ||
-    lower.includes('vaqt tugadi') ||
+    lower.includes("time is up") ||
     lower.includes('timeout') ||
     lower.includes('timed out') ||
     err?.name === 'AbortError'
   ) {
-    return "Internet aloqasi uzildi yoki serverga ulanib bo‘lmadi. Aloqani tekshirib qayta urining.";
+    return "The Internet connection is lost or the server could not be connected. Check the connection and try again.";
   }
 
   if (lower.includes('invalid login credentials') || code === 'invalid_credentials') {
-    return "Gmail yoki parol noto‘g‘ri.";
+    return "Invalid Gmail or password.";
   }
   if (lower.includes('email not confirmed') || code === 'email_not_confirmed') {
-    return "Gmail manzilingiz hali tasdiqlanmagan. Pochtani tekshiring yoki admin tasdiqlashni yoqib/o‘chirib qo‘ysin.";
+    return "Your Gmail address has not been verified yet. Check your mail or let admin enable/disable verification.";
   }
   if (
     lower.includes('already registered') ||
@@ -193,10 +193,10 @@ function translateAuthError(err) {
     code === 'user_already_exists' ||
     code === 'email_exists'
   ) {
-    return "Bu Gmail manzili allaqachon ro‘yxatdan o‘tgan. 'Kirish' bo‘limidan kiring.";
+    return "This Gmail address is already registered. Sign in from the 'Login' section.";
   }
   if (lower.includes('password should be at least') || code === 'weak_password') {
-    return "Parol kamida 6 ta belgidan iborat bo‘lishi kerak.";
+    return "Password must be at least 6 characters long.";
   }
   if (
     code === 'email_address_invalid' ||
@@ -205,15 +205,15 @@ function translateAuthError(err) {
     lower.includes('invalid email') ||
     /email\s+address.*invalid/i.test(msg)
   ) {
-    return "Bu Gmail manzili tizim tomonidan qabul qilinmadi (test/soxta yoki xato manzil). O‘zingizning haqiqiy ishlaydigan Gmail manzilingizni kiriting!";
+    return "This Gmail address was not accepted by the system (test/fake or error address). Enter your real working Gmail address!";
   }
   if (lower.includes('signup is disabled') || code === 'signup_disabled') {
-    return "Hozirda yangi ro‘yxatdan o‘tish vaqtincha o‘chirilgan.";
+    return "New registrations are currently temporarily disabled.";
   }
   if (code === 'validation_failed') {
-    return "Kiritilgan ma’lumotlar formati noto‘g‘ri. Gmail va parolni tekshiring.";
+    return "The input data format is incorrect. Check your Gmail and password.";
   }
-  return "Tizim xatoligi yuz berdi. Birozdan so‘ng qayta urining.";
+  return "A system error has occurred. Please try again later.";
 }
 
 function getSupabaseClient() {
@@ -230,7 +230,7 @@ function getSupabaseClient() {
 function requireCloudClient() {
   const client = getSupabaseClient();
   if (!client) {
-    throw new Error("Bulutli baza (Supabase) sozlanmagan. Administrator SUPABASE_URL va SUPABASE_ANON_KEY ni ulashi kerak.");
+    throw new Error("Cloud base (Supabase) is not configured. Admin must connect SUPABASE_URL and SUPABASE_ANON_KEY.");
   }
   return client;
 }
@@ -249,7 +249,7 @@ async function ensureSupabaseProfileRow(client, user, fallbackMeta = {}) {
   const name =
     fallbackMeta.name ||
     user.user_metadata?.name ||
-    (user.email ? user.email.split('@')[0] : "O'quvchi");
+    (user.email ? user.email.split('@')[0] : "A student");
   const avatar = fallbackMeta.avatar || user.user_metadata?.avatar || '🦊';
 
   const { data: inserted, error: insErr } = await client
@@ -307,7 +307,7 @@ function buildGuestProfile({ name = '', avatar = '🦊' } = {}) {
   const cleanName = String(name || '').trim();
   return {
     id,
-    name: cleanName || 'Mehmon o‘quvchi',
+    name: cleanName || "Guest reader",
     email: '',
     avatar: avatar || '🦊',
     xp: 0,
@@ -391,13 +391,13 @@ export const BackendService = {
     const cleanEmail = String(email || '').trim().toLowerCase();
 
     if (cleanName.length < 2) {
-      throw new Error("Ism kamida 2 ta harfdan iborat bo‘lishi kerak.");
+      throw new Error("The name must contain at least 2 letters.");
     }
     if (!cleanEmail || !cleanEmail.includes('@') || !cleanEmail.includes('.')) {
-      throw new Error("To‘g‘ri Gmail/email manzilini kiriting.");
+      throw new Error("Please enter a valid Gmail/email address.");
     }
     if (!password || password.length < 6) {
-      throw new Error("Parol kamida 6 ta belgidan iborat bo‘lishi kerak.");
+      throw new Error("Password must be at least 6 characters long.");
     }
 
     const client = requireCloudClient();
@@ -420,7 +420,7 @@ export const BackendService = {
     const { data, error } = signUpRes || {};
     if (error) throw new Error(translateAuthError(error));
     if (data?.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
-      throw new Error("Bu Gmail manzili allaqachon ro‘yxatdan o‘tgan.");
+      throw new Error("This Gmail address is already registered.");
     }
     if (!data?.session || !data?.user) {
       return { needsEmailConfirmation: true, email: cleanEmail, profile: null };
@@ -438,10 +438,10 @@ export const BackendService = {
   async login({ email, password }) {
     const cleanEmail = String(email || '').trim().toLowerCase();
     if (!cleanEmail || !cleanEmail.includes('@')) {
-      throw new Error("Gmail manzilini kiriting.");
+      throw new Error("Enter your Gmail address.");
     }
     if (!password) {
-      throw new Error("Parolni kiriting.");
+      throw new Error("Enter the password.");
     }
 
     const client = requireCloudClient();
@@ -456,7 +456,7 @@ export const BackendService = {
 
     const { data, error } = signInRes || {};
     if (error) throw new Error(translateAuthError(error));
-    if (!data?.user) throw new Error("Kirishda xatolik yuz berdi.");
+    if (!data?.user) throw new Error("There was an error logging in.");
 
     try {
       return await withTimeout(syncSupabaseDailyStreak(client, data.user));
@@ -469,7 +469,7 @@ export const BackendService = {
     try {
       if (typeof localStorage !== 'undefined') localStorage.removeItem(GUEST_SESSION_KEY);
     } catch (err) {
-      console.error('Mehmon sessiyasi tozalanmadi:', err);
+      console.error("Guest session failed to clear:", err);
     }
     const client = getSupabaseClient();
     if (!client) return;
@@ -606,7 +606,7 @@ export const BackendService = {
           questionId: mistakeKey,
           lessonId,
           type: 'glossary_term',
-          question: `Lug‘at: «${missedPair.en}» — ${missedPair.uz}`,
+          question: `Vocabulary: «${missedPair.en}» — ${missedPair.uz}`,
           missedPair: { en: missedPair.en, uz: missedPair.uz },
           sourceQuestionId: question.id,
           count: (existing?.count || 0) + 1,
@@ -690,7 +690,7 @@ export const BackendService = {
       const trophy = getCurrentTrophyForGems(gems);
       return {
         id: row.id,
-        name: row.name || "O'quvchi",
+        name: row.name || "A student",
         avatar: row.avatar || '🦊',
         xp: Number(row.xp ?? 0),
         weeklyXp: Number(row.weekly_xp ?? row.xp ?? 0),

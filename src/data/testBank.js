@@ -851,7 +851,7 @@ export function buildBankLesson({
   return {
     id,
     title,
-    subtitle: subtitle || `${questions.length} savol`,
+    subtitle: subtitle || `${questions.length} question`,
     kind: 'chest',
     isTest: true,
     forgiving: true,

@@ -187,7 +187,7 @@ export function App() {
       setWorld2Units(units);
       return units;
     } catch (err) {
-      setWorld2Error(err?.message || "Yangi bo‘lim yuklanmadi.");
+      setWorld2Error(err?.message || "A new section could not be loaded.");
       return [];
     } finally {
       setWorld2Loading(false);
@@ -208,7 +208,7 @@ export function App() {
       setPro30Units(units);
       return units;
     } catch (err) {
-      setPro30Error(err?.message || "Pro testlar yuklanmadi.");
+      setPro30Error(err?.message || "Pro tests were not loaded.");
       return [];
     } finally {
       setPro30Loading(false);
@@ -255,7 +255,7 @@ export function App() {
     try {
       localStorage.setItem(themeKey, theme);
     } catch (err) {
-      console.error('Ko‘rinish saqlanmadi:', err);
+      console.error("View not saved:", err);
     }
   }, [theme]);
 
@@ -302,7 +302,7 @@ export function App() {
       setWinnersHistory(winners);
       setRivalTick(t => t + 1);
     } catch (err) {
-      setLeaderboardError(err?.message || "Reytingni yuklab bo‘lmadi.");
+      setLeaderboardError(err?.message || "Failed to load rating.");
     } finally {
       setLeaderboardLoading(false);
     }
@@ -664,7 +664,7 @@ export function App() {
     if (lesson?.isGrade9Test) {
       const status = getGrade9TestStatus();
       if (!status.isOpen) {
-        alert(`⏳ ${status.message}\n\nSinov muddati: ${status.windowLabel}`);
+        alert(`⏳ ${status.message}\\n\\nTrial period: ${status.windowLabel}`);
         return;
       }
     }
@@ -672,16 +672,16 @@ export function App() {
     if (lesson?.weeklyGated) {
       const win = WorldService.getWeeklyExamWindowStatus();
       if (!win.isOpen) {
-        alert(`⏳ Ushbu haftalik imtihon hozir yopiq! Ochilishiga: ${win.opensInText} (${win.windowLabel}).`);
+        alert(`⏳ This week's exam is now closed! To open: ${win.opensInText} (${win.windowLabel}).`);
         return;
       }
       const lock = WorldService.getWeeklyExamLessonLock(latest, win.weekKey, lesson.id);
       if (lock?.status === 'kicked') {
-        alert("🚨 Anti-Cheat: Sayt/oynadan chiqilgani uchun bu haftalik urinishingiz yopilgan!");
+        alert("🚨 Anti-Cheat: Your attempt for this week has been closed due to site/window exit!");
         return;
       }
       if (lock?.status === 'completed') {
-        alert("✅ Siz bu haftalik imtihonni allaqachon topshirgansiz! Keyingi hafta yana ochiladi.");
+        alert("✅ You have already passed this week's exam! It will reopen next week.");
         return;
       }
     }
@@ -691,7 +691,7 @@ export function App() {
     const pendingMistakes = (latest.mistakesBank || []).length;
     if (!isTestLesson && pendingMistakes >= 10) {
       sound.playWarningAlarm();
-      alert(`🚨 Review bo‘limida ${pendingMistakes} ta xato yig‘ilib qoldi! Yangi darsga kirishdan oldin Review testini yeching.`);
+      alert(`🚨 in the Review section ${pendingMistakes} error has accumulated! Take the Review test before starting a new lesson.`);
       setActiveTab("review");
       return;
     }
@@ -700,7 +700,7 @@ export function App() {
     }
 
     if (!isTestLesson && (latest.hearts ?? 5) <= 0) {
-      if (confirm("Jonlaringiz tugagan! Jonlarni 5 ❤️ ga bepul tiklab darsni boshlaymizmi?")) {
+      if (confirm("Your lives are gone! Shall we start the lesson by restoring souls to 5 ❤️ for free?")) {
         await handleRefillHearts();
       } else {
         return;
@@ -785,8 +785,8 @@ export function App() {
 
     const quizLesson = {
       id: 'glossary-quiz',
-      title: 'Lug‘at Testi',
-      subtitle: `${quiz.questions.length} ta so‘z • +${quiz.xp} XP`,
+      title: "Vocabulary Test",
+      subtitle: `${quiz.questions.length} ta word • +${quiz.xp} XP`,
       kind: 'glossary',
       forgiving: true,
       xp: quiz.xp,
@@ -808,7 +808,7 @@ export function App() {
     const latest = profileRef.current;
     if (!latest) return;
     if (mode === 'gate' && !WorldService.getWorld1Stats(allUnitsRegistry, latest).allLessonsDone) {
-      alert("Yakuniy sinovni topshirish uchun avval Algebra Asoslari bo‘limidagi barcha 45 ta darsni tugating (yoki 10/10 Sakrash Testini tanlang).");
+      alert("To take the final test, first complete all 45 lessons in Fundamentals of Algebra (or choose the 10/10 Jump Test).");
       return;
     }
 
@@ -834,7 +834,7 @@ export function App() {
 
     const reviewLesson = {
       id: "review",
-      title: "Xatolar Ustida Ishlash (Review)",
+      title: "Mistake Review",
       xp: Math.max(10, reviewQuestions.length * 3),
       questions: reviewQuestions
     };
@@ -887,7 +887,7 @@ export function App() {
           : allUnitsRegistry;
       const lesson = units.flatMap((u) => u.lessons || []).find((l) => l && l.questions && l.questions.length > 0);
       if (!lesson) {
-        alert('Bu fan uchun darslik tez orada qo‘shiladi.');
+        alert("A textbook for this subject will be added soon.");
         return;
       }
       setActiveSubject(subjectForTopic(topicId));
@@ -906,7 +906,7 @@ export function App() {
       const updated = await BackendService.updateProfile(latest.id, patch);
       if (updated) setProfile(updated);
     } catch (err) {
-      console.error('Profil saqlanmadi:', err);
+      console.error("Profile not saved:", err);
     }
   }, []);
 
@@ -916,7 +916,7 @@ export function App() {
         <div className="w-14 h-14 rounded-2xl bg-[#2563eb] text-white font-black text-3xl flex items-center justify-center shadow-[0_4px_0_#1d4ed8] animate-bounce mb-4">
           ∑
         </div>
-        <p className="font-black text-lg text-gray-700">DuoMath yuklanmoqda...</p>
+        <p className="font-black text-lg text-gray-700">Loading DuoMath...</p>
       </div>
     );
   }
@@ -959,7 +959,7 @@ export function App() {
       : null;
   const testHub = {
     section: topicTestSection,
-    topicName: activeTopicInfo.name || 'Bu mavzu',
+    topicName: activeTopicInfo.name || "This is the topic",
     weeklies: WEEKLY_TEST_SECTIONS.map((info) => {
       const saved = weeklyResults[info.section];
       return {
@@ -976,12 +976,12 @@ export function App() {
       onOpen: () => setActiveTab('quarter')
     },
     completed: {
-      title: 'Tugatgan darslarimdan test',
-      subtitle: 'Siz yechgan darslar savollaridan 50 tasi',
+      title: "A test from my finished lessons",
+      subtitle: "50 of the lesson questions you have solved",
       note:
         completedTestPool > 0
-          ? `Hovuzda ${completedTestPool} ta savol bor`
-          : 'Avval kamida bitta darsni tugating',
+          ? `In the pool ${completedTestPool} I have a question`
+          : "Complete at least one lesson first",
       count: completedTestPool,
       onStart:
         completedTestPool > 0
@@ -1007,12 +1007,12 @@ export function App() {
       .filter(Boolean),
     optionalSets: OPTIONAL_TEST_SETS.map((set) => ({
       ...set,
-      subtitle: `${set.count} savol • ${set.section === 'geometry' ? 'Geometriya' : 'Algebra'} • majburiy emas`,
+      subtitle: `${set.count} question • ${set.section === 'geometry' ? "Geometry" : 'Algebra'} • not mandatory`,
       onStart: () => startTest(() => buildOptionalTestLesson(set.id, Date.now()))
     })),
     prepSets: PREP_TEST_SETS.map((set) => ({
       ...set,
-      subtitle: `${set.count} savol • ${set.section === 'geometry' ? 'Geometriya' : 'Algebra'}`,
+      subtitle: `${set.count} question • ${set.section === 'geometry' ? "Geometry" : 'Algebra'}`,
       onStart: () => startTest(() => buildPrepTestLesson(set.id, Date.now()))
     })),
     onOpenPrep: () => setActiveTab('tests'),
@@ -1030,20 +1030,20 @@ export function App() {
               if (!count) return null;
               return {
                 id: `en_test_${unit.id}`,
-                title: `${unit.unitLabel || unit.title} testi`,
-                subtitle: `${Math.min(count, 10)} savol • ingliz tilida`,
+                title: `${unit.unitLabel || unit.title} test`,
+                subtitle: `${Math.min(count, 10)} question • in English`,
                 count,
                 onStart: () => startTest(() => buildUnitTestLesson(unit, Date.now()))
               };
             })
             .filter(Boolean),
           completed: {
-            title: 'Tugatgan darslarimdan test',
-            subtitle: 'O‘zingiz yechgan ingliz tili darslaridan 50 tasi',
+            title: "A test from my finished lessons",
+            subtitle: "50 English lessons that you have solved yourself",
             note:
               englishCompletedPool > 0
-                ? `Hovuzda ${englishCompletedPool} ta savol bor`
-                : 'Avval kamida bitta ingliz tili darsini tugating',
+                ? `In the pool ${englishCompletedPool} I have a question`
+                : "Complete at least one English class first",
             count: englishCompletedPool,
             onStart:
               englishCompletedPool > 0
@@ -1072,11 +1072,11 @@ export function App() {
           <div className="w-full max-w-sm bg-white rounded-3xl border-4 border-[#2563eb] p-6 text-center shadow-2xl space-y-4">
             <div className="text-5xl">{promotedTrophy.emoji}</div>
             <span className="inline-block px-3 py-1 rounded-full bg-blue-100 text-[#1d4ed8] text-xs font-black uppercase tracking-wider">
-              🎉 Yangi Kubok Darajasi ({promotedTrophy.rankIndex}/25)
+              🎉 New Trophy Level ({promotedTrophy.rankIndex}/25)
             </span>
             <h3 className="text-2xl font-black text-gray-800">{promotedTrophy.name}</h3>
             <p className="text-xs sm:text-sm font-bold text-gray-500">
-              Olmoslaringiz {promotedTrophy.requiredGems.toLocaleString()} 💎 ga yetdi va kubogingiz avtomatik ravishda ko‘tarildi!
+              Your diamonds {promotedTrophy.requiredGems.toLocaleString()} 💎 and your trophy is automatically raised!
             </p>
             <Button3D
               variant="green"
@@ -1086,14 +1086,14 @@ export function App() {
                 setActiveTab("trophies");
               }}
             >
-              🏅 Kuboklar Yo‘lini Ko‘rish
+              🏅 View Path of Trophies
             </Button3D>
             <button
               type="button"
               onClick={() => setPromotedTrophy(null)}
               className="text-xs font-black text-gray-400 hover:text-gray-600"
             >
-              Yopish
+              Close
             </button>
           </div>
         </div>
@@ -1169,10 +1169,10 @@ export function App() {
                 {isSatVocab
                   ? 'SAT Vocab • Sattashkent'
                   : activeSubject === 'english'
-                  ? 'Ingliz tili • A2'
+                  ? "English • A2"
                   : activeSubject === 'biology'
-                  ? 'Biologiya • 9-sinf'
-                  : 'SAT Matematika'}
+                  ? "Biology • Grade 9"
+                  : "SAT Math"}
               </span>
             </div>
           </div>
@@ -1188,7 +1188,7 @@ export function App() {
               }`}
             >
               <span className="text-xl">🗺️</span>
-              <span>O‘quv Xaritasi</span>
+              <span>Study Map</span>
             </button>
 
             <button
@@ -1200,7 +1200,7 @@ export function App() {
               }`}
             >
               <span className="text-xl">📝</span>
-              <span>Testlar</span>
+              <span>Tests</span>
             </button>
 
             <button
@@ -1212,7 +1212,7 @@ export function App() {
               }`}
             >
               <span className="text-xl">📅</span>
-              <span>Chorak test</span>
+              <span>Quarter test</span>
             </button>
 
             <button
@@ -1224,7 +1224,7 @@ export function App() {
               }`}
             >
               <span className="text-xl">📖</span>
-              <span>Lug‘at & Qoidalar</span>
+              <span>Vocabulary & Rules</span>
             </button>
 
             <button
@@ -1236,7 +1236,7 @@ export function App() {
               }`}
             >
               <span className="text-xl">🏆</span>
-              <span>Sinfdoshlar</span>
+              <span>Classmates</span>
             </button>
 
             <button
@@ -1249,7 +1249,7 @@ export function App() {
             >
               <span className="flex items-center gap-3">
                 <span className="text-xl">🏅</span>
-                <span>Kuboklar</span>
+                <span>Trophies</span>
               </span>
               <span className="text-[11px] font-black px-2 py-0.5 rounded-full bg-amber-100 text-amber-700">
                 {unlockedTrophiesCount}/{TROPHIES_CATALOG.length}
@@ -1265,7 +1265,7 @@ export function App() {
               }`}
             >
               <span className="text-xl">🏫</span>
-              <span>Maktab</span>
+              <span>School</span>
             </button>
 
             <button
@@ -1277,7 +1277,7 @@ export function App() {
               }`}
             >
               <span className="text-xl">⚙️</span>
-              <span>Sozlamalar</span>
+              <span>Settings</span>
             </button>
 
             <button
@@ -1325,7 +1325,7 @@ export function App() {
             <div className="min-w-0">
               <p className="font-extrabold text-sm text-gray-800 truncate">{profile.name}</p>
               <p className="text-[11px] font-bold text-gray-400 truncate">
-                {profile.xp} XP • {unlockedTrophiesCount} kubok
+                {profile.xp} XP • {unlockedTrophiesCount} trophy
               </p>
             </div>
           </div>
@@ -1341,7 +1341,7 @@ export function App() {
               onClick={() => setActiveTab("school")}
               className="flex-1"
             >
-              🏫 Maktab
+              🏫 School
             </Button3D>
             <Button3D
               variant="outline"
@@ -1349,7 +1349,7 @@ export function App() {
               onClick={() => setActiveTab("settings")}
               className="flex-1"
             >
-              ⚙️ Sozlama
+              ⚙️ Settings
             </Button3D>
           </div>
           <Button3D
@@ -1358,7 +1358,7 @@ export function App() {
             onClick={handleLogout}
             className="w-full text-red-500 border-red-200 hover:bg-red-50"
           >
-            🚪 Akkauntdan chiqish
+            🚪 Sign out of the account
           </Button3D>
         </div>
         </div>
@@ -1390,7 +1390,7 @@ export function App() {
               type="button"
               onClick={() => setActiveTab("trophies")}
               className="flex items-center gap-0.5 sm:gap-1 font-black text-[#1cb0f6] hover:bg-sky-50 px-1 sm:px-2 py-1 rounded-xl transition"
-              title="Olmoslar — Kuboklar Yo‘lini ochish"
+              title="Diamonds - Unlocking the Path of Trophies"
             >
               <span className="text-lg sm:text-2xl">💎</span>
               <span className="text-xs sm:text-base font-extrabold">{gems}</span>
@@ -1404,7 +1404,7 @@ export function App() {
             <button
               onClick={() => setSoundOn(!soundOn)}
               className="hidden sm:block p-1 sm:p-2 rounded-xl text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition text-sm sm:text-base"
-              title={soundOn ? "Ovozni o‘chirish" : "Ovozni yoqish"}
+              title={soundOn ? "Mute" : "Turn on the sound"}
             >
               {soundOn ? "🔊" : "🔇"}
             </button>
@@ -1419,7 +1419,7 @@ export function App() {
             <div className="flex items-center gap-2.5 text-xs sm:text-sm font-black">
               <span className="text-lg animate-bounce">🚨</span>
               <span>
-                DIQQAT! Review da {mistakesCount} ta xato yechilmagan! {mistakesCount < 10 ? "0 ga tushmaguncha qizil signal o‘chmaydi." : "10+ xato yig‘ildi — darhol yeching!"}
+                ATTENTION! In Review {mistakesCount} error not resolved! {mistakesCount < 10 ? "The red signal will not go off until it drops to 0." : "10+ Bugs Collected - Solve Now!"}
               </span>
             </div>
             <button
@@ -1430,7 +1430,7 @@ export function App() {
               }}
               className="px-3.5 py-1.5 rounded-xl bg-white text-[#cc2929] font-black text-xs uppercase tracking-wider shadow-sm hover:bg-red-50 transition alert-pulse"
             >
-              ⚡ Review ni yechish ({mistakesCount})
+              ⚡ Unlock Review ({mistakesCount})
             </button>
           </div>
         )}
@@ -1455,9 +1455,9 @@ export function App() {
                 isSatVocab
                   ? 'Sattashkent Vocab'
                   : activeSubject === 'english'
-                  ? 'Ingliz tili A2'
+                  ? "English language A2"
                   : activeSubject === 'biology'
-                  ? 'Biologiya 9-sinf'
+                  ? "Biology • Grade 9"
                   : undefined
               }
               unlockedLessons={profile.unlockedLessons || ["1-1"]}
@@ -1490,12 +1490,12 @@ export function App() {
               onStartQuiz={startGlossaryQuizSession}
               heading={
                 isSatVocab
-                  ? 'SAT Vocab Lug‘ati'
+                  ? "SAT Vocab"
                   : activeSubject === 'biology'
-                  ? 'Biologiya Lug‘ati'
+                  ? "Biology Vocabulary"
                   : activeSubject === 'english'
-                  ? 'Ingliz tili Lug‘ati'
-                  : 'Matematik Lug‘at'
+                  ? "English Vocabulary"
+                  : "Math Vocabulary"
               }
             />
           )}
@@ -1572,21 +1572,21 @@ export function App() {
           className={`shrink-0 flex-1 flex flex-col items-center py-1 px-1.5 font-black text-[10px] ${activeTab === "learn" ? "text-[#1cb0f6]" : "text-gray-400"}`}
         >
           <span className="text-lg">🗺️</span>
-          <span>Xarita</span>
+          <span>Map</span>
         </button>
         <button
           onClick={() => setActiveTab("tests")}
           className={`shrink-0 flex-1 flex flex-col items-center py-1 px-1.5 font-black text-[10px] ${activeTab === "tests" ? "text-[#1cb0f6]" : "text-gray-400"}`}
         >
           <span className="text-lg">📝</span>
-          <span>Testlar</span>
+          <span>Tests</span>
         </button>
         <button
           onClick={() => setActiveTab("school")}
           className={`shrink-0 flex-1 flex flex-col items-center py-1 px-1.5 font-black text-[10px] ${activeTab === "school" ? "text-[#2563eb]" : "text-gray-400"}`}
         >
           <span className="text-lg">🏫</span>
-          <span>Maktab</span>
+          <span>School</span>
         </button>
         <button
           onClick={() => setMobileMoreOpen((v) => !v)}
@@ -1595,7 +1595,7 @@ export function App() {
           }`}
         >
           <span className="text-lg leading-none">☰</span>
-          <span className="mt-0.5">Yana</span>
+          <span className="mt-0.5">More</span>
           {mistakesCount > 0 && (
             <span className="absolute top-0.5 right-2 w-2 h-2 rounded-full bg-[#ff4b4b]" />
           )}
@@ -1611,7 +1611,7 @@ export function App() {
           />
           <div className="mobile-more-sheet md:hidden fixed bottom-[60px] left-0 right-0 z-30 bg-white rounded-t-3xl border-t-2 border-gray-200 shadow-[0_-12px_30px_-12px_rgba(15,23,42,0.3)] p-4">
             <div className="flex items-center justify-between mb-3">
-              <p className="text-sm font-black text-gray-800">Bo‘limlar</p>
+              <p className="text-sm font-black text-gray-800">Sections</p>
               <button
                 onClick={() => setMobileMoreOpen(false)}
                 className="w-8 h-8 rounded-full bg-gray-100 text-gray-500 font-black"
@@ -1621,12 +1621,12 @@ export function App() {
             </div>
             <div className="grid grid-cols-2 gap-2">
               {[
-                { id: 'quarter', icon: '📅', label: 'Chorak test' },
-                { id: 'glossary', icon: '📖', label: 'Lug‘at' },
-                { id: 'ranking', icon: '🏆', label: 'Reyting' },
-                { id: 'trophies', icon: '🏅', label: 'Kuboklar' },
+                { id: 'quarter', icon: '📅', label: "Quarter test" },
+                { id: 'glossary', icon: '📖', label: "Vocabulary" },
+                { id: 'ranking', icon: '🏆', label: "Leaderboard" },
+                { id: 'trophies', icon: '🏅', label: "Trophies" },
                 { id: 'review', icon: '🔁', label: 'Review' },
-                { id: 'settings', icon: '⚙️', label: 'Sozlama' }
+                { id: 'settings', icon: '⚙️', label: "Settings" }
               ].map((item) => (
                 <button
                   key={item.id}

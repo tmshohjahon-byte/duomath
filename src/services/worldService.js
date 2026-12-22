@@ -14,40 +14,40 @@ function formatExamCountdownMs(ms) {
   const days = Math.floor(totalMinutes / (60 * 24));
   const hours = Math.floor((totalMinutes % (60 * 24)) / 60);
   const mins = totalMinutes % 60;
-  if (days > 0) return `${days} kun ${hours} soat ${mins} daqiqa`;
-  if (hours > 0) return `${hours} soat ${mins} daqiqa`;
-  return `${Math.max(1, mins)} daqiqa`;
+  if (days > 0) return `${days} day ${hours} hour ${mins} minute`;
+  if (hours > 0) return `${hours} hour ${mins} minute`;
+  return `${Math.max(1, mins)} minute`;
 }
 
 export const WORLD1_INFO = {
   id: 1,
-  badge: 'ASOSIY BO‘LIM',
-  title: 'Algebra Asoslari',
-  subtitle: 'Qavslar, tenglamalar, darajalar va ko‘phadlar',
+  badge: "MAIN SECTION",
+  title: "Fundamentals of Algebra",
+  subtitle: "Brackets, equations, powers and polynomials",
   totalLessons: 45
 };
 
 export const WORLD2_INFO = {
   id: 2,
-  badge: 'ILG‘OR BO‘LIM',
-  title: 'Chuqur Algebra & SAT Pro',
-  subtitle: 'Kublar, kvadratlar ayirmasi, guruhlash va kasrlar',
+  badge: "ADVANCED SECTION",
+  title: "Deep Algebra & SAT Pro",
+  subtitle: "Cubes, difference of squares, grouping and fractions",
   totalLessons: 30,
   firstLessonId: '8-1',
   unitsPreview: [
-    'Unit 8: Ikkihadning Kubi (a ± b)³',
-    'Unit 9: Kvadratlar Ayirmasi a² - b²',
-    'Unit 10: Kublar Yig‘indisi & Ayirmasi a³ ± b³',
-    'Unit 11: Murakkab Soddalashtirish & Guruhlash',
-    'Unit 12: Algebraik Kasrlar Bilan Amallar'
+    "Unit 8: Cube of Binomial (a ± b)³",
+    "Unit 9: Difference of Squares a² - b²",
+    "Unit 10: Sum & Difference of Cubes a³ ± b³",
+    "Unit 11: Advanced Simplification & Grouping",
+    "Unit 12: Operations with Algebraic Fractions"
   ]
 };
 
 export const PRO30_INFO = {
   id: 3,
-  badge: 'HAFTALIK • 5 SOAT',
-  title: '9 AB Pro Haftalik Imtihon',
-  subtitle: 'Har yakshanba 19:00–00:00 (5 soat) • Anti-Cheat faol',
+  badge: "WEEKLY • 5 HOURS",
+  title: "9 AB Pro Weekly Exam",
+  subtitle: "Every Sunday 19:00–00:00 (5 hours) • Anti-Cheat is active",
   totalLessons: 4
 };
 
@@ -101,7 +101,7 @@ export const WorldService = {
     return {
       isOpen,
       weekKey,
-      windowLabel: 'Har yakshanba 19:00 – 00:00 (Toshkent vaqti • 5 soat)',
+      windowLabel: "Every Sunday 19:00 – 00:00 (Tashkent time • 5 hours)",
       opensInMs,
       opensInText: formatExamCountdownMs(opensInMs),
       closesInMs,
@@ -126,10 +126,10 @@ export const WorldService = {
   getWeeklyExamLessonLock(profile, weekKey, lessonId) {
     const completed = Array.isArray(profile?.completedLessons) ? profile.completedLessons : [];
     if (completed.includes(this.getWeeklyExamMarkerId(weekKey, lessonId, 'kicked'))) {
-      return { status: 'kicked', reason: 'Sayt/tabdan chiqqani uchun chetlatilgan' };
+      return { status: 'kicked', reason: "Banned for leaving the site/tab" };
     }
     if (completed.includes(this.getWeeklyExamMarkerId(weekKey, lessonId, 'done'))) {
-      return { status: 'completed', reason: 'Ushbu haftada topshirilgan' };
+      return { status: 'completed', reason: "Submitted this week" };
     }
     const attempts = this.loadWeeklyExamAttempts();
     const userKey = `${profile?.id || 'local'}:${weekKey}:${lessonId}`;
@@ -182,7 +182,7 @@ export const WorldService = {
 
         const timer = setTimeout(() => {
           pro30LoadPromise = null;
-          reject(new Error("Pro test faylini yuklash vaqti tugadi. Qayta urining."));
+          reject(new Error("Pro test file timed out. Hit again."));
         }, 15000);
 
         script.onload = () => {
@@ -191,7 +191,7 @@ export const WorldService = {
             resolve(window.__DUOMATH_PRO30_UNITS__);
           } else {
             pro30LoadPromise = null;
-            reject(new Error("Pro test ma’lumotlari topilmadi."));
+            reject(new Error("Pro test data not found."));
           }
         };
 
@@ -199,7 +199,7 @@ export const WorldService = {
           clearTimeout(timer);
           pro30LoadPromise = null;
           script.remove();
-          reject(new Error("Pro test fayli (dist/pro30.js) yuklanmadi."));
+          reject(new Error("Pro test file (dist/pro30.js) failed to load."));
         };
 
         document.body.appendChild(script);
@@ -261,7 +261,7 @@ export const WorldService = {
 
         const timer = setTimeout(() => {
           world2LoadPromise = null;
-          reject(new Error("Bo‘lim faylini yuklash vaqti tugadi. Internetni tekshirib qayta urining."));
+          reject(new Error("Timed out to load partition file. Check the internet and try again."));
         }, 15000);
 
         script.onload = () => {
@@ -270,7 +270,7 @@ export const WorldService = {
             resolve(window.__DUOMATH_WORLD2_UNITS__);
           } else {
             world2LoadPromise = null;
-            reject(new Error("Bo‘lim ma’lumotlari topilmadi."));
+            reject(new Error("Section information not found."));
           }
         };
 
@@ -278,7 +278,7 @@ export const WorldService = {
           clearTimeout(timer);
           world2LoadPromise = null;
           script.remove();
-          reject(new Error("Bo‘lim fayli (dist/world2.js) yuklanmadi. Qayta urinib ko‘ring."));
+          reject(new Error("The partition file (dist/world2.js) could not be loaded. Try again."));
         };
 
         document.body.appendChild(script);
@@ -346,8 +346,8 @@ export const WorldService = {
     const lesson = {
       id: isJump ? 'w1-jump' : 'w1-gate',
       title: isJump
-        ? 'Tezkor Sakrash Testi (10/10)'
-        : 'Algebra Asoslari Yakuniy Sinovi',
+        ? "Quick Jump Test (10/10)"
+        : "Fundamentals of Algebra Final Exam",
       kind: 'chest',
       xp: isJump ? 80 : 100,
       gemsReward: isJump ? 50 : 60,

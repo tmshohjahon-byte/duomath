@@ -44,7 +44,7 @@ const DEFAULT_AVATARS = ['🦊', '🦁', '🦉', '🐼', '🐨', '🐯', '🚀',
 const TROPHY_TIERS = {
   mis: {
     key: 'mis',
-    label: 'Mis Kuboklari',
+    label: "Copper Cups",
     badgeBg: 'bg-orange-50 border-orange-300 text-orange-800',
     cardAccent: 'border-orange-200 hover:border-orange-400',
     glow: 'from-orange-100 to-amber-50',
@@ -54,7 +54,7 @@ const TROPHY_TIERS = {
   },
   bronza: {
     key: 'bronza',
-    label: 'Bronza Kuboklari',
+    label: "Bronze Cups",
     badgeBg: 'bg-amber-100 border-amber-400 text-amber-900',
     cardAccent: 'border-amber-200 hover:border-amber-400',
     glow: 'from-amber-100 to-orange-50',
@@ -64,7 +64,7 @@ const TROPHY_TIERS = {
   },
   kumush: {
     key: 'kumush',
-    label: 'Kumush Kuboklari',
+    label: "Silver Cups",
     badgeBg: 'bg-slate-100 border-slate-400 text-slate-800',
     cardAccent: 'border-slate-300 hover:border-slate-500',
     glow: 'from-slate-100 to-gray-50',
@@ -74,7 +74,7 @@ const TROPHY_TIERS = {
   },
   oltin: {
     key: 'oltin',
-    label: 'Oltin Kuboklari',
+    label: "Gold Cups",
     badgeBg: 'bg-yellow-100 border-yellow-400 text-yellow-900',
     cardAccent: 'border-yellow-300 hover:border-yellow-500',
     glow: 'from-yellow-100 to-amber-50',
@@ -84,7 +84,7 @@ const TROPHY_TIERS = {
   },
   yoqut: {
     key: 'yoqut',
-    label: 'Yoqut Kuboklari',
+    label: "Ruby Cups",
     badgeBg: 'bg-rose-100 border-rose-400 text-rose-900',
     cardAccent: 'border-rose-200 hover:border-rose-400',
     glow: 'from-rose-100 to-red-50',
@@ -94,7 +94,7 @@ const TROPHY_TIERS = {
   },
   zumrad: {
     key: 'zumrad',
-    label: 'Zumrad Kuboklari',
+    label: "Emerald Cups",
     badgeBg: 'bg-blue-100 border-blue-400 text-blue-900',
     cardAccent: 'border-blue-200 hover:border-blue-400',
     glow: 'from-blue-100 to-blue-50',
@@ -104,7 +104,7 @@ const TROPHY_TIERS = {
   },
   feruza: {
     key: 'feruza',
-    label: 'Feruza Kubogi',
+    label: "Feruza Cup",
     badgeBg: 'bg-cyan-100 border-cyan-400 text-cyan-900',
     cardAccent: 'border-cyan-200 hover:border-cyan-400',
     glow: 'from-cyan-100 to-sky-50',
@@ -114,7 +114,7 @@ const TROPHY_TIERS = {
   },
   olmos: {
     key: 'olmos',
-    label: 'Olmos Kuboklari',
+    label: "Diamond Cups",
     badgeBg: 'bg-sky-100 border-sky-400 text-sky-900',
     cardAccent: 'border-sky-300 hover:border-sky-500',
     glow: 'from-sky-100 to-indigo-50',
@@ -124,7 +124,7 @@ const TROPHY_TIERS = {
   },
   afsona: {
     key: 'afsona',
-    label: 'Afsonaviy Kuboklar',
+    label: "Legendary Trophies",
     badgeBg: 'bg-purple-100 border-purple-400 text-purple-900',
     cardAccent: 'border-purple-300 hover:border-purple-500',
     glow: 'from-purple-100 via-fuchsia-50 to-amber-50',
@@ -143,7 +143,7 @@ const TROPHIES_CATALOG = [
   shape: 'cup',
   emoji: '🥉',
   requiredGems: 60,
-  desc: '60 💎 olmos yig‘ilganda avtomatik beriladigan ilk mis kubogi'
+  desc: "60 💎 The first copper trophy that is automatically awarded when collecting diamonds"
 }, {
   id: 'mis_sayqal',
   rankIndex: 2,
@@ -152,7 +152,7 @@ const TROPHIES_CATALOG = [
   shape: 'star',
   emoji: '🪙',
   requiredGems: 140,
-  desc: 'Yaltiroq ishlangan tirishqoqlik nishoni'
+  desc: "A shiny badge of diligence"
 }, {
   id: 'mis_qalqon',
   rankIndex: 3,
@@ -161,36 +161,36 @@ const TROPHIES_CATALOG = [
   shape: 'shield',
   emoji: '🛡️',
   requiredGems: 240,
-  desc: 'Qiyin misollardan qo‘rqmaydigan o‘quvchi qalqoni'
+  desc: "A shield for the student who is not afraid of difficult examples"
 }, {
   id: 'mis_usta',
   rankIndex: 4,
-  name: 'Katta Mis kubogi',
+  name: "Large Copper Cup",
   tierKey: 'mis',
   shape: 'chalice',
   emoji: '🏺',
   requiredGems: 360,
-  desc: 'Matematika yo‘lidagi qat’iyat va sabr ramzi'
+  desc: "A symbol of perseverance and patience in mathematics"
 },
 // 2. Bronza Darajasi (4 ta)
 {
   id: 'bronza_kichik',
   rankIndex: 5,
-  name: 'Kichik Bronza kubogi',
+  name: "Small Bronze Cup",
   tierKey: 'bronza',
   shape: 'cup',
   emoji: '🥉',
   requiredGems: 500,
-  desc: 'Mustahkam algebra poydevori egasining ilk bronza yutug‘i'
+  desc: "The first bronze achievement of the owner of solid algebra foundation"
 }, {
   id: 'bronza_jangchi',
   rankIndex: 6,
-  name: 'G‘ayratli Bronza',
+  name: "Enthusiastic Bronze",
   tierKey: 'bronza',
   shape: 'shield',
   emoji: '⚔️',
   requiredGems: 700,
-  desc: 'Har kuni muntazam mashq qiladigan faol o‘quvchi nishoni'
+  desc: "Badge of an active student who exercises regularly every day"
 }, {
   id: 'bronza_yulduz',
   rankIndex: 7,
@@ -199,7 +199,7 @@ const TROPHIES_CATALOG = [
   shape: 'star',
   emoji: '🌟',
   requiredGems: 950,
-  desc: 'Sinfdoshlar orasida ajralib turuvchi porloq nishon'
+  desc: "A bright badge that stands out among classmates"
 }, {
   id: 'bronza_oliy',
   rankIndex: 8,
@@ -208,7 +208,7 @@ const TROPHIES_CATALOG = [
   shape: 'crown',
   emoji: '🏅',
   requiredGems: 1250,
-  desc: 'Asosiy mavzularni zabt etgan ustozona bronza kubok'
+  desc: "A bronze trophy for the master who conquered the main subjects"
 },
 // 3. Kumush Darajasi (4 ta — asosiy Kumush kubok = 2,000 💎)
 {
@@ -219,16 +219,16 @@ const TROPHIES_CATALOG = [
   shape: 'star',
   emoji: '🥈',
   requiredGems: 1600,
-  desc: 'Kumush bosqichga ko‘tarilgan bilimdon belgisi'
+  desc: "A scholar mark that has risen to the silver level"
 }, {
   id: 'kumush_asosiy',
   rankIndex: 10,
-  name: 'Yaltiroq Kumush kubok',
+  name: "Shiny Silver Cup",
   tierKey: 'kumush',
   shape: 'cup',
   emoji: '🥈',
   requiredGems: 2000,
-  desc: '2,000 💎 olmosga erishiladigan mashhur Kumush kubok!'
+  desc: "2,000 💎 Diamonds, the famous Silver Cup!"
 }, {
   id: 'kumush_qadah',
   rankIndex: 11,
@@ -237,7 +237,7 @@ const TROPHIES_CATALOG = [
   shape: 'chalice',
   emoji: '🍸',
   requiredGems: 2500,
-  desc: 'Yuqori aniqlik va tezkor fikrlash mahorati ramzi'
+  desc: "A symbol of high accuracy and quick thinking skills"
 }, {
   id: 'kumush_oliy',
   rankIndex: 12,
@@ -246,18 +246,18 @@ const TROPHIES_CATALOG = [
   shape: 'crown',
   emoji: '🩶',
   requiredGems: 3100,
-  desc: 'Sinf yetakchilari safiga qo‘shilgan o‘quvchi nishoni'
+  desc: "Badge of a student who joined the ranks of class leaders"
 },
 // 4. Oltin Darajasi (4 ta)
 {
   id: 'oltin_kichik',
   rankIndex: 13,
-  name: 'Kichik Oltin kubok',
+  name: "Small Gold Cup",
   tierKey: 'oltin',
   shape: 'cup',
   emoji: '🥇',
   requiredGems: 3800,
-  desc: 'Oltin darajaga qo‘yilgan ilk shohona qadam'
+  desc: "The first royal step to the gold level"
 }, {
   id: 'oltin_toj',
   rankIndex: 14,
@@ -266,7 +266,7 @@ const TROPHIES_CATALOG = [
   shape: 'crown',
   emoji: '👑',
   requiredGems: 4800,
-  desc: 'Matematika maydonining sof oltin toji'
+  desc: "The pure gold crown of the field of mathematics"
 }, {
   id: 'oltin_zafar',
   rankIndex: 15,
@@ -275,7 +275,7 @@ const TROPHIES_CATALOG = [
   shape: 'shield',
   emoji: '🏆',
   requiredGems: 6000,
-  desc: 'Barcha boblar bo‘yicha yuqori natija ko‘rsatgan g‘olib ramzi'
+  desc: "The symbol of the winner who showed a high result in all chapters"
 }, {
   id: 'oltin_buyuk',
   rankIndex: 16,
@@ -284,7 +284,7 @@ const TROPHIES_CATALOG = [
   shape: 'chalice',
   emoji: '✨',
   requiredGems: 7500,
-  desc: 'Eng kuchli o‘quvchilar safida porlaydigan oliy kubok'
+  desc: "The highest trophy that shines among the strongest students"
 },
 // 5. Yoqut va Zumrad Darajasi (4 ta)
 {
@@ -295,7 +295,7 @@ const TROPHIES_CATALOG = [
   shape: 'diamond',
   emoji: '♦️',
   requiredGems: 9200,
-  desc: 'Olovli intilish va tuganmas matonat ramzi'
+  desc: "A symbol of fiery desire and inexhaustible perseverance"
 }, {
   id: 'yoqut_shohona',
   rankIndex: 18,
@@ -304,7 +304,7 @@ const TROPHIES_CATALOG = [
   shape: 'chalice',
   emoji: '❤️‍🔥',
   requiredGems: 11500,
-  desc: 'Haftalik va oylik musobaqalar chempioniga xos noyob kubok'
+  desc: "A unique trophy for the champion of weekly and monthly competitions"
 }, {
   id: 'zumrad_yulduz',
   rankIndex: 19,
@@ -313,7 +313,7 @@ const TROPHIES_CATALOG = [
   shape: 'star',
   emoji: '❇️',
   requiredGems: 14000,
-  desc: 'Haqiqiy ilm gavhari va donolik nishoni'
+  desc: "A true gem of knowledge and a badge of wisdom"
 }, {
   id: 'zumrad_ziyo',
   rankIndex: 20,
@@ -322,7 +322,7 @@ const TROPHIES_CATALOG = [
   shape: 'cup',
   emoji: '💚',
   requiredGems: 17000,
-  desc: 'Algebra va SAT masalalari bilimdoni faxriy unvoni'
+  desc: "Algebra and SAT problems expert title"
 },
 // 6. Feruza, Olmos va Afsonaviy Daraja (5 ta)
 {
@@ -333,7 +333,7 @@ const TROPHIES_CATALOG = [
   shape: 'shield',
   emoji: '💠',
   requiredGems: 20500,
-  desc: 'Teran fikr va tiniq mantiq egalari uchun maxsus kubok'
+  desc: "A special cup for the owners of deep thought and clear logic"
 }, {
   id: 'olmos_tiniq',
   rankIndex: 22,
@@ -342,7 +342,7 @@ const TROPHIES_CATALOG = [
   shape: 'diamond',
   emoji: '💎',
   requiredGems: 25000,
-  desc: 'Mukammal aniqlik va porloq aql ramzi'
+  desc: "A symbol of perfect clarity and brilliant intelligence"
 }, {
   id: 'olmos_xorazmiy',
   rankIndex: 23,
@@ -351,7 +351,7 @@ const TROPHIES_CATALOG = [
   shape: 'crown',
   emoji: '📜',
   requiredGems: 32000,
-  desc: 'Algebra asoschisi sharafiga atalgan oliy mukofot'
+  desc: "The highest award named after the founder of algebra"
 }, {
   id: 'afsona_toj',
   rankIndex: 24,
@@ -360,7 +360,7 @@ const TROPHIES_CATALOG = [
   shape: 'crown',
   emoji: '🔱',
   requiredGems: 42000,
-  desc: 'DuoMath tarixidagi eng yorqin rekordlar belgisi'
+  desc: "The brightest record mark in the history of DuoMath"
 }, {
   id: 'afsona_mutlaq',
   rankIndex: 25,
@@ -369,7 +369,7 @@ const TROPHIES_CATALOG = [
   shape: 'chalice',
   emoji: '🌠',
   requiredGems: 55000,
-  desc: 'Eng oliy, noyob va mutlaq chempionlar kubogi!'
+  desc: "The ultimate, unique and absolute champions trophy!"
 }];
 const COMPETITION_PRIZES = {
   weekly: [{
@@ -497,9 +497,9 @@ function formatCountdownMs(ms) {
   const days = Math.floor(totalMinutes / (60 * 24));
   const hours = Math.floor(totalMinutes % (60 * 24) / 60);
   const mins = totalMinutes % 60;
-  if (days > 0) return `${days} kun ${hours} soat`;
-  if (hours > 0) return `${hours} soat ${mins} daqiqa`;
-  return `${Math.max(1, mins)} daqiqa`;
+  if (days > 0) return `${days} day ${hours} hour`;
+  if (hours > 0) return `${hours} hour ${mins} minute`;
+  return `${Math.max(1, mins)} minute`;
 }
 function getCompetitionCountdowns(nowMs = Date.now()) {
   const {
@@ -702,7 +702,7 @@ function writeStoredJson(key, value) {
   try {
     if (typeof localStorage !== 'undefined') localStorage.setItem(key, JSON.stringify(value));
   } catch (err) {
-    console.error('Saqlash muvaffaqiyatsiz:', err);
+    console.error("Save failed:", err);
   }
 }
 function isGuestProfileId(id) {
@@ -740,7 +740,7 @@ function normalizeProfile(raw, emailFallback = '') {
   const autoTrophy = getCurrentTrophyForGems(gems);
   return {
     id: raw.id,
-    name: raw.name || "O'quvchi",
+    name: raw.name || "A student",
     email: emailFallback || raw.email || '',
     avatar: raw.avatar || '🦊',
     xp: baseXp,
@@ -774,7 +774,7 @@ function toDbFields(patch) {
   return db;
 }
 const AUTH_TIMEOUT_MS = 15000;
-function withTimeout(promise, ms = AUTH_TIMEOUT_MS, message = "Server javob bermadi (vaqt tugadi). Internetni tekshirib qayta urining.") {
+function withTimeout(promise, ms = AUTH_TIMEOUT_MS, message = "The server did not respond (timed out). Check the internet and try again.") {
   let timerId = null;
   const timeoutPromise = new Promise((_, reject) => {
     timerId = setTimeout(() => reject(new Error(message)), ms);
@@ -795,39 +795,39 @@ function translateAuthError(err) {
   const lower = msg.toLowerCase();
   if (status === 429 || code.includes('rate_limit') || lower.includes('rate limit') || lower.includes('too many requests') || lower.includes('for security purposes') || lower.includes('only request this after')) {
     if (code.includes('email') || lower.includes('email rate limit')) {
-      return "Email yuborish limiti vaqtincha to‘ldi (soatiga 2 ta xat cheklovi). Admin Supabase’da 'Confirm email' ni o‘chirib qo‘ysa, hamma cheklovsiz kiradi!";
+      return "The email limit is temporarily full (limit of 2 emails per hour). If the admin disables 'Confirm email' in Supabase, everyone can login without restrictions!";
     }
     const secMatch = lower.match(/after\s+(\d+)\s+second/);
     if (secMatch) {
-      return `Juda ko‘p urinish (429). Iltimos, ${secMatch[1]} soniya kutib qayta urining.`;
+      return `Too many attempts (429). please ${secMatch[1]}  seconds and try again.`;
     }
-    return "Juda ko‘p urinish (429). Iltimos, 1 daqiqacha kutib qayta urining.";
+    return "Too many attempts (429). Please wait 1 minute and try again.";
   }
-  if (lower.includes('failed to fetch') || lower.includes('networkerror') || lower.includes('network request failed') || lower.includes('load failed') || lower.includes('vaqt tugadi') || lower.includes('timeout') || lower.includes('timed out') || err?.name === 'AbortError') {
-    return "Internet aloqasi uzildi yoki serverga ulanib bo‘lmadi. Aloqani tekshirib qayta urining.";
+  if (lower.includes('failed to fetch') || lower.includes('networkerror') || lower.includes('network request failed') || lower.includes('load failed') || lower.includes("time is up") || lower.includes('timeout') || lower.includes('timed out') || err?.name === 'AbortError') {
+    return "The Internet connection is lost or the server could not be connected. Check the connection and try again.";
   }
   if (lower.includes('invalid login credentials') || code === 'invalid_credentials') {
-    return "Gmail yoki parol noto‘g‘ri.";
+    return "Invalid Gmail or password.";
   }
   if (lower.includes('email not confirmed') || code === 'email_not_confirmed') {
-    return "Gmail manzilingiz hali tasdiqlanmagan. Pochtani tekshiring yoki admin tasdiqlashni yoqib/o‘chirib qo‘ysin.";
+    return "Your Gmail address has not been verified yet. Check your mail or let admin enable/disable verification.";
   }
   if (lower.includes('already registered') || lower.includes('user already exists') || code === 'user_already_exists' || code === 'email_exists') {
-    return "Bu Gmail manzili allaqachon ro‘yxatdan o‘tgan. 'Kirish' bo‘limidan kiring.";
+    return "This Gmail address is already registered. Sign in from the 'Login' section.";
   }
   if (lower.includes('password should be at least') || code === 'weak_password') {
-    return "Parol kamida 6 ta belgidan iborat bo‘lishi kerak.";
+    return "Password must be at least 6 characters long.";
   }
   if (code === 'email_address_invalid' || code === 'email_address_not_authorized' || lower.includes('unable to validate email') || lower.includes('invalid email') || /email\s+address.*invalid/i.test(msg)) {
-    return "Bu Gmail manzili tizim tomonidan qabul qilinmadi (test/soxta yoki xato manzil). O‘zingizning haqiqiy ishlaydigan Gmail manzilingizni kiriting!";
+    return "This Gmail address was not accepted by the system (test/fake or error address). Enter your real working Gmail address!";
   }
   if (lower.includes('signup is disabled') || code === 'signup_disabled') {
-    return "Hozirda yangi ro‘yxatdan o‘tish vaqtincha o‘chirilgan.";
+    return "New registrations are currently temporarily disabled.";
   }
   if (code === 'validation_failed') {
-    return "Kiritilgan ma’lumotlar formati noto‘g‘ri. Gmail va parolni tekshiring.";
+    return "The input data format is incorrect. Check your Gmail and password.";
   }
-  return "Tizim xatoligi yuz berdi. Birozdan so‘ng qayta urining.";
+  return "A system error has occurred. Please try again later.";
 }
 function getSupabaseClient() {
   const {
@@ -846,7 +846,7 @@ function getSupabaseClient() {
 function requireCloudClient() {
   const client = getSupabaseClient();
   if (!client) {
-    throw new Error("Bulutli baza (Supabase) sozlanmagan. Administrator SUPABASE_URL va SUPABASE_ANON_KEY ni ulashi kerak.");
+    throw new Error("Cloud base (Supabase) is not configured. Admin must connect SUPABASE_URL and SUPABASE_ANON_KEY.");
   }
   return client;
 }
@@ -858,7 +858,7 @@ async function ensureSupabaseProfileRow(client, user, fallbackMeta = {}) {
   if (existing && !selErr) {
     return existing;
   }
-  const name = fallbackMeta.name || user.user_metadata?.name || (user.email ? user.email.split('@')[0] : "O'quvchi");
+  const name = fallbackMeta.name || user.user_metadata?.name || (user.email ? user.email.split('@')[0] : "A student");
   const avatar = fallbackMeta.avatar || user.user_metadata?.avatar || '🦊';
   const {
     data: inserted,
@@ -915,7 +915,7 @@ function buildGuestProfile({
   const cleanName = String(name || '').trim();
   return {
     id,
-    name: cleanName || 'Mehmon o‘quvchi',
+    name: cleanName || "Guest reader",
     email: '',
     avatar: avatar || '🦊',
     xp: 0,
@@ -1003,13 +1003,13 @@ const BackendService = {
     const cleanName = String(name || '').trim();
     const cleanEmail = String(email || '').trim().toLowerCase();
     if (cleanName.length < 2) {
-      throw new Error("Ism kamida 2 ta harfdan iborat bo‘lishi kerak.");
+      throw new Error("The name must contain at least 2 letters.");
     }
     if (!cleanEmail || !cleanEmail.includes('@') || !cleanEmail.includes('.')) {
-      throw new Error("To‘g‘ri Gmail/email manzilini kiriting.");
+      throw new Error("Please enter a valid Gmail/email address.");
     }
     if (!password || password.length < 6) {
-      throw new Error("Parol kamida 6 ta belgidan iborat bo‘lishi kerak.");
+      throw new Error("Password must be at least 6 characters long.");
     }
     const client = requireCloudClient();
     let signUpRes;
@@ -1034,7 +1034,7 @@ const BackendService = {
     } = signUpRes || {};
     if (error) throw new Error(translateAuthError(error));
     if (data?.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
-      throw new Error("Bu Gmail manzili allaqachon ro‘yxatdan o‘tgan.");
+      throw new Error("This Gmail address is already registered.");
     }
     if (!data?.session || !data?.user) {
       return {
@@ -1063,10 +1063,10 @@ const BackendService = {
   }) {
     const cleanEmail = String(email || '').trim().toLowerCase();
     if (!cleanEmail || !cleanEmail.includes('@')) {
-      throw new Error("Gmail manzilini kiriting.");
+      throw new Error("Enter your Gmail address.");
     }
     if (!password) {
-      throw new Error("Parolni kiriting.");
+      throw new Error("Enter the password.");
     }
     const client = requireCloudClient();
     let signInRes;
@@ -1083,7 +1083,7 @@ const BackendService = {
       error
     } = signInRes || {};
     if (error) throw new Error(translateAuthError(error));
-    if (!data?.user) throw new Error("Kirishda xatolik yuz berdi.");
+    if (!data?.user) throw new Error("There was an error logging in.");
     try {
       return await withTimeout(syncSupabaseDailyStreak(client, data.user));
     } catch (profileErr) {
@@ -1094,7 +1094,7 @@ const BackendService = {
     try {
       if (typeof localStorage !== 'undefined') localStorage.removeItem(GUEST_SESSION_KEY);
     } catch (err) {
-      console.error('Mehmon sessiyasi tozalanmadi:', err);
+      console.error("Guest session failed to clear:", err);
     }
     const client = getSupabaseClient();
     if (!client) return;
@@ -1246,7 +1246,7 @@ const BackendService = {
       questionId: mistakeKey,
       lessonId,
       type: 'glossary_term',
-      question: `Lug‘at: «${missedPair.en}» — ${missedPair.uz}`,
+      question: `Vocabulary: «${missedPair.en}» — ${missedPair.uz}`,
       missedPair: {
         en: missedPair.en,
         uz: missedPair.uz
@@ -1322,7 +1322,7 @@ const BackendService = {
       const trophy = getCurrentTrophyForGems(gems);
       return {
         id: row.id,
-        name: row.name || "O'quvchi",
+        name: row.name || "A student",
         avatar: row.avatar || '🦊',
         xp: Number(row.xp ?? 0),
         weeklyXp: Number(row.weekly_xp ?? row.xp ?? 0),
@@ -1504,10 +1504,10 @@ const LessonService = {
           mistakeCount: item.count || 1,
           isReview: true,
           type: EXERCISE_TYPES.SAT_MC,
-          question: `Lug‘at Review: «${item.missedPair.en}» atamasi o‘zbekchada nimani anglatadi?`,
+          question: `Vocabulary Review: «${item.missedPair.en}» — what does this term mean?`,
           math: null,
           options: shuffledOpts,
-          explanation: `«${item.missedPair.en}» — o‘zbekchada «${item.missedPair.uz}» degan ma’noni bildiradi.`
+          explanation: `«${item.missedPair.en}» means «${item.missedPair.uz}" means`
         });
         return;
       }
@@ -1677,31 +1677,31 @@ const SETTINGS_STORAGE_KEY = 'duomath_rivals_settings_v1';
 const PACE_OPTIONS = {
   easy: {
     key: 'easy',
-    label: '🐢 Oson',
-    shortLabel: 'Oson',
+    label: "🐢 Easy",
+    shortLabel: "Easy",
     factor: 0.72,
-    description: 'Kuniga 1–2 dars (15–35 XP/kun)'
+    description: "1–2 lessons per day (15–35 XP/day)"
   },
   medium: {
     key: 'medium',
-    label: '⚡ O‘rtacha',
-    shortLabel: 'O‘rtacha',
+    label: "⚡ Average",
+    shortLabel: "Average",
     factor: 1.0,
-    description: '5 ta yurak tempi (20–55 XP/kun)'
+    description: "5 heart rates (20-55 XP/day)"
   },
   hard: {
     key: 'hard',
-    label: '🔥 Qiyin',
-    shortLabel: 'Qiyin',
+    label: "🔥 It's hard",
+    shortLabel: "It's difficult",
     factor: 1.45,
-    description: 'Chempionlar tempi (40–85 XP/kun)'
+    description: "Tempo of Champions (40–85 XP/day)"
   }
 };
 const AI_RIVAL_PROFILES = [{
   id: 'rival_jasur',
   name: 'Jasur Raximov',
   avatar: '🦅',
-  title: 'Tezkor yetakchi',
+  title: "Quick lead",
   dailyWindows: [[8, 10], [14, 25], [20, 15]],
   extraHardWindow: [17, 30],
   baseSkill: 0.90,
@@ -1714,7 +1714,7 @@ const AI_RIVAL_PROFILES = [{
   id: 'rival_malika',
   name: 'Malika Karimova',
   avatar: '🦉',
-  title: 'Barqaror a’lochi',
+  title: "Stable excellent",
   dailyWindows: [[7, 45], [19, 15]],
   extraHardWindow: [13, 20],
   baseSkill: 0.87,
@@ -1727,7 +1727,7 @@ const AI_RIVAL_PROFILES = [{
   id: 'rival_sardor',
   name: 'Sardorbek Tursunov',
   avatar: '🦁',
-  title: 'Kechki poygachi',
+  title: "Evening racer",
   dailyWindows: [[18, 10], [21, 30]],
   extraHardWindow: [12, 40],
   baseSkill: 0.79,
@@ -1740,7 +1740,7 @@ const AI_RIVAL_PROFILES = [{
   id: 'rival_bekzod',
   name: 'Bekzod Alimov',
   avatar: '🚀',
-  title: 'Dam olish chempioni',
+  title: "Recreation champion",
   dailyWindows: [[10, 20], [17, 10]],
   weekendBonusWindow: [13, 35],
   extraHardWindow: [20, 45],
@@ -1754,7 +1754,7 @@ const AI_RIVAL_PROFILES = [{
   id: 'rival_zilola',
   name: 'Zilola Azimova',
   avatar: '🐼',
-  title: 'Quvib kelayotgan',
+  title: "Chasing",
   dailyWindows: [[11, 35], [16, 15]],
   extraHardWindow: [20, 5],
   baseSkill: 0.73,
@@ -1767,7 +1767,7 @@ const AI_RIVAL_PROFILES = [{
   id: 'rival_laylo',
   name: 'Laylo Nurmatova',
   avatar: '🐯',
-  title: 'Tungi matematik',
+  title: "Night mathematician",
   dailyWindows: [[13, 15], [21, 45]],
   extraHardWindow: [18, 30],
   baseSkill: 0.69,
@@ -2004,7 +2004,7 @@ const RivalService = {
       const myTrophy = getCurrentTrophyForGems(myGems);
       const myLiveEntry = {
         id: currentProfile.id,
-        name: currentProfile.name || "O'quvchi",
+        name: currentProfile.name || "A student",
         avatar: currentProfile.avatar || '🦊',
         xp: Number(currentProfile.xp ?? 0),
         weeklyXp: Number(currentProfile.weeklyXp ?? currentProfile.xp ?? 0),
@@ -2133,31 +2133,31 @@ function formatExamCountdownMs(ms) {
   const days = Math.floor(totalMinutes / (60 * 24));
   const hours = Math.floor(totalMinutes % (60 * 24) / 60);
   const mins = totalMinutes % 60;
-  if (days > 0) return `${days} kun ${hours} soat ${mins} daqiqa`;
-  if (hours > 0) return `${hours} soat ${mins} daqiqa`;
-  return `${Math.max(1, mins)} daqiqa`;
+  if (days > 0) return `${days} day ${hours} hour ${mins} minute`;
+  if (hours > 0) return `${hours} hour ${mins} minute`;
+  return `${Math.max(1, mins)} minute`;
 }
 const WORLD1_INFO = {
   id: 1,
-  badge: 'ASOSIY BO‘LIM',
-  title: 'Algebra Asoslari',
-  subtitle: 'Qavslar, tenglamalar, darajalar va ko‘phadlar',
+  badge: "MAIN SECTION",
+  title: "Fundamentals of Algebra",
+  subtitle: "Brackets, equations, powers and polynomials",
   totalLessons: 45
 };
 const WORLD2_INFO = {
   id: 2,
-  badge: 'ILG‘OR BO‘LIM',
-  title: 'Chuqur Algebra & SAT Pro',
-  subtitle: 'Kublar, kvadratlar ayirmasi, guruhlash va kasrlar',
+  badge: "ADVANCED SECTION",
+  title: "Deep Algebra & SAT Pro",
+  subtitle: "Cubes, difference of squares, grouping and fractions",
   totalLessons: 30,
   firstLessonId: '8-1',
-  unitsPreview: ['Unit 8: Ikkihadning Kubi (a ± b)³', 'Unit 9: Kvadratlar Ayirmasi a² - b²', 'Unit 10: Kublar Yig‘indisi & Ayirmasi a³ ± b³', 'Unit 11: Murakkab Soddalashtirish & Guruhlash', 'Unit 12: Algebraik Kasrlar Bilan Amallar']
+  unitsPreview: ["Unit 8: Cube of Binomial (a ± b)³", "Unit 9: Difference of Squares a² - b²", "Unit 10: Sum & Difference of Cubes a³ ± b³", "Unit 11: Advanced Simplification & Grouping", "Unit 12: Operations with Algebraic Fractions"]
 };
 const PRO30_INFO = {
   id: 3,
-  badge: 'HAFTALIK • 5 SOAT',
-  title: '9 AB Pro Haftalik Imtihon',
-  subtitle: 'Har yakshanba 19:00–00:00 (5 soat) • Anti-Cheat faol',
+  badge: "WEEKLY • 5 HOURS",
+  title: "9 AB Pro Weekly Exam",
+  subtitle: "Every Sunday 19:00–00:00 (5 hours) • Anti-Cheat is active",
   totalLessons: 4
 };
 const EXAM_OPTION_LABELS = ['A', 'B', 'C', 'D'];
@@ -2206,7 +2206,7 @@ const WorldService = {
     return {
       isOpen,
       weekKey,
-      windowLabel: 'Har yakshanba 19:00 – 00:00 (Toshkent vaqti • 5 soat)',
+      windowLabel: "Every Sunday 19:00 – 00:00 (Tashkent time • 5 hours)",
       opensInMs,
       opensInText: formatExamCountdownMs(opensInMs),
       closesInMs,
@@ -2230,13 +2230,13 @@ const WorldService = {
     if (completed.includes(this.getWeeklyExamMarkerId(weekKey, lessonId, 'kicked'))) {
       return {
         status: 'kicked',
-        reason: 'Sayt/tabdan chiqqani uchun chetlatilgan'
+        reason: "Banned for leaving the site/tab"
       };
     }
     if (completed.includes(this.getWeeklyExamMarkerId(weekKey, lessonId, 'done'))) {
       return {
         status: 'completed',
-        reason: 'Ushbu haftada topshirilgan'
+        reason: "Submitted this week"
       };
     }
     const attempts = this.loadWeeklyExamAttempts();
@@ -2284,7 +2284,7 @@ const WorldService = {
         script.dataset.duomathWorld = 'pro30';
         const timer = setTimeout(() => {
           pro30LoadPromise = null;
-          reject(new Error("Pro test faylini yuklash vaqti tugadi. Qayta urining."));
+          reject(new Error("Pro test file timed out. Hit again."));
         }, 15000);
         script.onload = () => {
           clearTimeout(timer);
@@ -2292,14 +2292,14 @@ const WorldService = {
             resolve(window.__DUOMATH_PRO30_UNITS__);
           } else {
             pro30LoadPromise = null;
-            reject(new Error("Pro test ma’lumotlari topilmadi."));
+            reject(new Error("Pro test data not found."));
           }
         };
         script.onerror = () => {
           clearTimeout(timer);
           pro30LoadPromise = null;
           script.remove();
-          reject(new Error("Pro test fayli (dist/pro30.js) yuklanmadi."));
+          reject(new Error("Pro test file (dist/pro30.js) failed to load."));
         };
         document.body.appendChild(script);
       });
@@ -2352,7 +2352,7 @@ const WorldService = {
         script.dataset.duomathWorld = '2';
         const timer = setTimeout(() => {
           world2LoadPromise = null;
-          reject(new Error("Bo‘lim faylini yuklash vaqti tugadi. Internetni tekshirib qayta urining."));
+          reject(new Error("Timed out to load partition file. Check the internet and try again."));
         }, 15000);
         script.onload = () => {
           clearTimeout(timer);
@@ -2360,14 +2360,14 @@ const WorldService = {
             resolve(window.__DUOMATH_WORLD2_UNITS__);
           } else {
             world2LoadPromise = null;
-            reject(new Error("Bo‘lim ma’lumotlari topilmadi."));
+            reject(new Error("Section information not found."));
           }
         };
         script.onerror = () => {
           clearTimeout(timer);
           world2LoadPromise = null;
           script.remove();
-          reject(new Error("Bo‘lim fayli (dist/world2.js) yuklanmadi. Qayta urinib ko‘ring."));
+          reject(new Error("The partition file (dist/world2.js) could not be loaded. Try again."));
         };
         document.body.appendChild(script);
       });
@@ -2425,7 +2425,7 @@ const WorldService = {
     const isJump = mode === 'jump';
     const lesson = {
       id: isJump ? 'w1-jump' : 'w1-gate',
-      title: isJump ? 'Tezkor Sakrash Testi (10/10)' : 'Algebra Asoslari Yakuniy Sinovi',
+      title: isJump ? "Quick Jump Test (10/10)" : "Fundamentals of Algebra Final Exam",
       kind: 'chest',
       xp: isJump ? 80 : 100,
       gemsReward: isJump ? 50 : 60,
@@ -2480,7 +2480,7 @@ function loadSchool(userId) {
       homework: Array.isArray(parsed?.homework) ? parsed.homework : []
     };
   } catch (err) {
-    console.error('Maktab ma’lumoti o‘qilmadi:', err);
+    console.error("School information not read:", err);
     return emptyState();
   }
 }
@@ -2489,7 +2489,7 @@ function saveSchool(userId, data) {
   try {
     localStorage.setItem(schoolKey(userId), JSON.stringify(data));
   } catch (err) {
-    console.error('Maktab ma’lumoti saqlanmadi:', err);
+    console.error("School information not saved:", err);
   }
 }
 function average(list) {
@@ -2711,7 +2711,7 @@ const gl = (id, question, pairs, explanation) => ({
 // kitob qo‘shilganda faqat shu faylga yangi yozuv qo‘shiladi.
 const SUBJECTS = [{
   id: 'math',
-  name: 'Matematika',
+  name: 'Mathematics',
   short: 'Math',
   icon: '📐',
   color: 'green',
@@ -2721,32 +2721,32 @@ const SUBJECTS = [{
   topics: [{
     id: 'math-algebra',
     name: 'Algebra (Registon)',
-    subtitle: 'Maktab algebra kitobi • 1-qism',
+    subtitle: "School algebra book • Part 1",
     available: true
   }, {
     id: 'math-sat-math',
     name: 'Sattashkent — Algebra',
-    subtitle: 'SAT Math • mavzu bo‘yicha testlar',
+    subtitle: "SAT Math • subject tests",
     available: true
   }, {
     id: 'en-sat-vocab',
     name: 'Sattashkent — Vocab',
-    subtitle: 'SAT so‘zlar • boblar, nazariya + test',
+    subtitle: "SAT words • chapters, theory + test",
     available: true
   }, {
     id: 'math-sat-verb',
     name: 'Sattashkent — Verb',
-    subtitle: 'SAT fe’l savollari',
+    subtitle: "SAT verb questions",
     available: false
   }, {
     id: 'math-sat-reading',
     name: 'Sattashkent — Reading',
-    subtitle: 'SAT o‘qib tushunish',
+    subtitle: "SAT Reading Comprehension",
     available: false
   }, {
     id: 'math-geometry',
     name: 'Registon — Geometry',
-    subtitle: 'Geometriya kitobi',
+    subtitle: "Geometry book",
     available: true
   }]
 }, {
@@ -2760,18 +2760,18 @@ const SUBJECTS = [{
   chipBorder: 'border-[#1cb0f6]',
   topics: [{
     id: 'en-a2-registon',
-    name: 'A2 — Registon kitobi',
-    subtitle: '10 unit + starter • lug‘at, grammatika, testlar',
+    name: "A2 — Registon book",
+    subtitle: "10 units + starter • vocabulary, grammar, tests",
     available: true
   }, {
     id: 'en-a1',
     name: 'A1',
-    subtitle: 'Boshlang‘ich daraja',
+    subtitle: "Elementary level",
     available: false
   }, {
     id: 'en-b1',
     name: 'B1',
-    subtitle: 'O‘rta daraja',
+    subtitle: "Middle level",
     available: false
   }]
 }, {
@@ -2785,13 +2785,13 @@ const SUBJECTS = [{
   chipBorder: 'border-[#2563eb]',
   topics: [{
     id: 'bio-9-sinf',
-    name: '9-sinf Biologiya (2014)',
-    subtitle: 'Sitologiya va genetika • 6 bo‘lim, nazariya + testlar',
+    name: "9th grade Biology (2014)",
+    subtitle: "Cytology and genetics • 6 sections, theory + tests",
     available: true
   }, {
     id: 'bio-soon',
-    name: 'Tez orada',
-    subtitle: 'Keyingi kitoblar qo‘shiladi',
+    name: "Coming soon",
+    subtitle: "More books will be added",
     available: false
   }]
 }, {
@@ -2805,8 +2805,8 @@ const SUBJECTS = [{
   chipBorder: 'border-[#ce82ff]',
   topics: [{
     id: 'chem-soon',
-    name: 'Tez orada',
-    subtitle: 'Kitob qo‘shilishi bilan ochiladi',
+    name: "Coming soon",
+    subtitle: "It opens when the book is added",
     available: false
   }]
 }];
@@ -2840,13 +2840,13 @@ const DEFAULT_SCHOOL_SUBJECTS = [{
   name: 'Ona tili'
 }, {
   id: 'matematika',
-  name: 'Matematika'
+  name: 'Mathematics'
 }, {
   id: 'kimyo',
   name: 'Kimyo'
 }, {
   id: 'kamondan-oq-otish',
-  name: "Kamondan o'q otish"
+  name: "Archery"
 }, {
   id: 'it',
   name: 'IT'
@@ -2991,78 +2991,78 @@ const enStarterUnit = {
   unitLabel: 'Starter',
   emoji: '📖',
   title: 'Starter Unit: First Steps',
-  titleUz: 'Boshlang‘ich Bo‘lim: Birinchi Qadamlar',
-  desc: "Sinf jihozlari, davlatlar va millatlar, oila, to be fe'li, have got (Kitob 6–13-betlar)",
+  titleUz: "Getting Started: First Steps",
+  desc: "Classroom equipment, states and nations, family, verb to be, have got (Book pages 6–13)",
   color: 'green',
   bannerBg: 'bg-gradient-to-r from-[#2563eb] to-[#1e40af]',
   lessons: [{
     id: 'es-1',
-    title: 'Lug‘at: Sinf va dunyo',
-    subtitle: '1-bosqich • Lug‘at',
+    title: "Vocabulary: Class and world",
+    subtitle: "Stage 1 • Vocabulary",
     kind: 'glossary',
     sessionSize: 6,
     xp: 15,
-    questions: [enGl('en_es_1_q1', 'Sinf jihozlarini o‘zbekcha tarjimasi bilan juftlang:', [{
+    questions: [enGl('en_es_1_q1', "Match the classroom words with their meaning:", [{
       en: 'whiteboard',
-      uz: 'oq doska'
+      uz: "white board"
     }, {
       en: 'desk',
-      uz: 'parta'
+      uz: "desk"
     }, {
       en: 'rubber',
-      uz: 'o‘chirg‘ich'
+      uz: "switch off"
     }, {
       en: 'ruler',
-      uz: 'chizg‘ich'
-    }], 'whiteboard — oq doska, desk — parta, rubber — o‘chirg‘ich, ruler — chizg‘ich.'), enGl('en_es_1_q2', 'Davlatlarni juftlang:', [{
+      uz: "ruler"
+    }], "whiteboard — white board, desk — table, rubber — eraser, ruler — ruler."), enGl('en_es_1_q2', "Match the states:", [{
       en: 'the UK',
-      uz: 'Buyuk Britaniya'
+      uz: "Great Britain"
     }, {
       en: 'Canada',
-      uz: 'Kanada'
+      uz: "Canada"
     }, {
       en: 'Australia',
-      uz: 'Avstraliya'
+      uz: "Australia"
     }, {
       en: 'Japan',
-      uz: 'Yaponiya'
-    }], 'the UK — Buyuk Britaniya. Davlat nomlari inglizchada bosh harf bilan yoziladi.'), enGl('en_es_1_q3', 'Oila a’zolarini juftlang:', [{
+      uz: "Japan"
+    }], "the UK — United Kingdom. Country names are capitalized in English."), enGl('en_es_1_q3', "Pair the family members:", [{
       en: 'cousin',
-      uz: 'amakivachcha'
+      uz: "cousin"
     }, {
       en: 'aunt',
-      uz: 'amma / xola'
+      uz: "but / aunt"
     }, {
       en: 'grandmother',
-      uz: 'buvi'
+      uz: "grandmother"
     }, {
       en: 'parents',
-      uz: 'ota-ona'
-    }], 'parents — ota-ona (ko‘plik), aunt — amma yoki xola.'), en('en_es_1_q4', '«o‘chirg‘ich» so‘zining inglizchasi qaysi?', 'Men doskadagi xatoni o‘chirdim: I need a ______ .', 'rubber', ['ruler', 'notebook', 'sharpener'], 'rubber (amerikancha: eraser) — o‘chirg‘ich.'), en('en_es_1_q5', 'Millatni to‘g‘ri tanlang:', 'Anna is from Canada. She is ______ .', 'Canadian', ['Canadan', 'Canada', 'Canadese'], 'Davlat + -ian/-an: Canada -> Canadian.'), en('en_es_1_q6', 'Oila a’zosini toping:', 'My mother’s brother is my ______ .', 'uncle', ['aunt', 'cousin', 'grandfather'], 'Onaning akasi/ukasi — uncle (amaki/tog‘a).'), en('en_es_1_q7', 'Maktab fanini toping:', '______ is my favourite subject. I love numbers and problems.', 'Maths', ['Art', 'PE', 'Geography'], 'Maths (matematika) — sonlar va masalalar. PE — jismoniy tarbiya.'), en('en_es_1_q8', 'Ta’rifni to‘ldiring:', 'My sister has got long ______ hair.', 'curly', ['curls', 'curling', 'curled'], 'Sifat ot oldidan o‘zgarmaydi: long curly hair.')]
+      uz: "parents"
+    }], "parents - parents (plural), aunt - aunt."), en('en_es_1_q4', "What is the English word for \"switch\"?", "I erased the error on the board: I need a ______ .", 'rubber', ['ruler', 'notebook', 'sharpener'], "rubber (American: eraser) - eraser."), en('en_es_1_q5', "Select the correct country:", 'Anna is from Canada. She is ______ .', 'Canadian', ['Canadan', 'Canada', 'Canadese'], "Country + -ian/-an: Canada -> Canadian."), en('en_es_1_q6', "Find a family member:", 'My mother’s brother is my ______ .', 'uncle', ['aunt', 'cousin', 'grandfather'], "Mother's brother is uncle."), en('en_es_1_q7', "Find a school subject:", "______ is my favorite subject. I love numbers and problems.", 'Maths', ['Art', 'PE', 'Geography'], "Maths — numbers and problems. PE is physical education."), en('en_es_1_q8', "Fill in the description:", 'My sister has got long ______ hair.', 'curly', ['curls', 'curling', 'curled'], "The adjective does not change before the noun: long curly hair.")]
   }, {
     id: 'es-2',
-    title: 'To be va ega olmoshlari',
-    subtitle: '2-bosqich',
+    title: "To be and possessive pronouns",
+    subtitle: "Stage 2",
     kind: 'lesson',
     sessionSize: 6,
     xp: 15,
-    questions: [en('en_es_2_q1', 'To‘g‘ri shaklni tanlang:', 'I ______ a student at School No. 12.', 'am', ['is', 'are', 'be'], 'I + am, he/she/it + is, we/you/they + are.'), en('en_es_2_q2', 'To‘g‘ri shaklni tanlang:', 'My brother ______ ten years old.', 'is', ['am', 'are', 'be'], 'My brother = he -> is.'), en('en_es_2_q3', 'To‘g‘ri shaklni tanlang:', 'We ______ from Uzbekistan.', 'are', ['is', 'am', 'be'], 'We + are.'), en('en_es_2_q4', 'Olmoshni tanlang:', '______ is my teacher. She is very kind.', 'She', ['He', 'It', 'They'], 'Ayol kishi haqida — she.'), en('en_es_2_q5', 'Olmoshni tanlang:', 'Tom and I are friends. ______ are in Class 8.', 'We', ['They', 'You', 'He'], 'Tom and I = we.'), en('en_es_2_q6', 'Olmoshni tanlang:', 'This is my bag. ______ is blue.', 'It', ['He', 'She', 'They'], 'Narsa (bag) — it.'), en('en_es_2_q7', 'Qisqa javobni to‘ldiring:', '— Are you from Tashkent? — Yes, I ______ .', 'am', ['is', 'are', 'be'], 'Are you...? — Yes, I am. (qisqa javobda olmosh + to be)'), en('en_es_2_q8', 'To‘g‘ri shaklni tanlang:', 'My parents ______ teachers.', 'are', ['is', 'am', 'be'], 'parents — ko‘plik, shuning uchun are.')]
+    questions: [en('en_es_2_q1', "Choose the correct form:", 'I ______ a student at School No. 12.', 'am', ['is', 'are', 'be'], 'I + am, he/she/it + is, we/you/they + are.'), en('en_es_2_q2', "Choose the correct form:", 'My brother ______ ten years old.', 'is', ['am', 'are', 'be'], 'My brother = he -> is.'), en('en_es_2_q3', "Choose the correct form:", 'We ______ from Uzbekistan.', 'are', ['is', 'am', 'be'], 'We + are.'), en('en_es_2_q4', "Choose a pronoun:", '______ is my teacher. She is very kind.', 'She', ['He', 'It', 'They'], "About a woman - she."), en('en_es_2_q5', "Choose a pronoun:", 'Tom and I are friends. ______ are in Class 8.', 'We', ['They', 'You', 'He'], 'Tom and I = we.'), en('en_es_2_q6', "Choose a pronoun:", 'This is my bag. ______ is blue.', 'It', ['He', 'She', 'They'], "A thing (bag) is a dog."), en('en_es_2_q7', "Complete the short answer:", '— Are you from Tashkent? — Yes, I ______ .', 'am', ['is', 'are', 'be'], "Are you...? - Yes, I am. (pronoun + to be in short answer)"), en('en_es_2_q8', "Choose the correct form:", 'My parents ______ teachers.', 'are', ['is', 'am', 'be'], "parents is plural, so are.")]
   }, {
     id: 'es-3',
-    title: 'Have got & ko‘rsatish olmoshlari',
-    subtitle: '3-bosqich',
+    title: "Have got & demonstrative pronouns",
+    subtitle: "Stage 3",
     kind: 'lesson',
     sessionSize: 6,
     xp: 15,
-    questions: [en('en_es_3_q1', 'Have got ning to‘g‘ri shakli:', 'I ______ got two sisters.', 'have', ['has', 'am', 'is'], 'I/you/we/they + have got; he/she/it + has got.'), en('en_es_3_q2', 'Have got ning to‘g‘ri shakli:', 'She ______ got a new bike.', 'has', ['have', 'is', 'are'], 'She (3-shaxs birlik) + has got.'), en('en_es_3_q3', 'Ko‘rsatish olmoshini tanlang:', '______ books are mine. (yaqin turgan, ko‘plik)', 'These', ['This', 'That', 'Those'], 'This/these — yaqin; that/those — uzoq. Ko‘plik: these / those.'), en('en_es_3_q4', 'Ko‘rsatish olmoshini tanlang:', '______ is my pen. (uzoqda turgan, birlik)', 'That', ['This', 'These', 'Those'], 'Birlik + uzoq = that.'), en('en_es_3_q5', 'Inkor gapni to‘ldiring:', 'We haven’t ______ a car.', 'got', ['get', 'have', 'has'], 'have got ning inkori: haven’t got.'), en('en_es_3_q6', 'Buyruq gapni tanlang:', '______ your books on the desk, please!', 'Put', ['To put', 'Putting', 'Puts'], 'Buyruq gap fe’lning boshlang‘ich shaklida boshlanadi: Put!'), en('en_es_3_q7', 'Vaqtni to‘g‘ri ayting:', 'Soat 7:15. Inglizchada qanday aytiladi?', 'It’s quarter past seven.', ['It’s quarter to seven.', 'It’s half past seven.', 'It’s half to seven.'], 'quarter past — o‘tgan 15 daqiqa; quarter to — qolgan 15 daqiqa.'), en('en_es_3_q8', 'Egalik olmoshini tanlang:', 'My father’s car is new. ______ colour is black.', 'Its', ['It’s', 'It', 'Their'], 'Narsaga tegishli egalik: its (apostrofsiz). It’s = it is.')]
+    questions: [en('en_es_3_q1', "The correct form of have got is:", 'I ______ got two sisters.', 'have', ['has', 'am', 'is'], 'I/you/we/they + have got; he/she/it + has got.'), en('en_es_3_q2', "The correct form of have got is:", 'She ______ got a new bike.', 'has', ['have', 'is', 'are'], "She (3rd person singular) + has got."), en('en_es_3_q3', "Choose a demonstrative pronoun:", "______ books are mine. (nearby, plural)", 'These', ['This', 'That', 'Those'], "This/these is close; that/those is long. Plural: these / those."), en('en_es_3_q4', "Choose a demonstrative pronoun:", "______ is my pen. (distant, singular)", 'That', ['This', 'These', 'Those'], "Unit + long = that."), en('en_es_3_q5', "Complete the negative sentence:", "We haven't ______ a car.", 'got', ['get', 'have', 'has'], "negation of have got: haven't got."), en('en_es_3_q6', "Choose a command:", '______ your books on the desk, please!', 'Put', ['To put', 'Putting', 'Puts'], "The imperative begins with the initial form of the verb: Put!"), en('en_es_3_q7', "Tell the time correctly:", "It's 7:15. How do you say it in English?", 'It’s quarter past seven.', ['It’s quarter to seven.', 'It’s half past seven.', 'It’s half to seven.'], "quarter past — past 15 minutes; quarter to — 15 minutes remaining."), en('en_es_3_q8', "Choose a possessive pronoun:", "My father's car is new. ______ color is black.", 'Its', ['It’s', 'It', 'Their'], "Possessive: dog (without apostrophe). It's = it is.")]
   }, {
     id: 'es-4',
-    title: 'Starter Sinov',
-    subtitle: '4-bosqich • Sinov',
+    title: "Starter Test",
+    subtitle: "Step 4 • Testing",
     kind: 'chest',
     sessionSize: 8,
     xp: 30,
-    questions: [en('en_es_4_q1', 'Egalik olmoshini tanlang:', '______ name is Aziza. (meniki)', 'My', ['I', 'Me', 'Mine'], 'Ot oldidan egalik sifatdoshi: my name.'), en('en_es_4_q2', 'Egalik olmoshini tanlang:', 'This is my friend. ______ name is Bekzod.', 'His', ['Her', 'Him', 'He'], 'Bekzod — o‘g‘il bola, shuning uchun his.'), en('en_es_4_q3', 'Egalik olmoshini tanlang:', 'Are these ______ pens? (sizniki)', 'your', ['you', 'yours', 'your’s'], 'Ot oldidan: your pens.'), en('en_es_4_q4', 'To‘g‘ri tarjimani tanlang:', '«Bu mening kitobim.»', 'This is my book.', ['This is book my.', 'This my is book.', 'This is mine book.'], 'Inglizchada tartib: ega + fe’l + egalik + ot.'), en('en_es_4_q5', 'To be shaklini tanlang:', 'The children ______ in the classroom.', 'are', ['is', 'am', 'be'], 'children — ko‘plik -> are.'), en('en_es_4_q6', 'Egalik olmoshini tanlang:', 'I have got a cat. ______ name is Tom.', 'Its', ['It’s', 'His', 'Hers'], 'Hayvon uchun — its.'), en('en_es_4_q7', 'To‘g‘ri tarjimani tanlang:', '«Sinfda yigirma nafar o‘quvchi bor.»', 'There are twenty students in the classroom.', ['There is twenty students in the classroom.', 'It has twenty students in classroom.', 'The classroom are twenty students.'], 'Ko‘plikda: There are + ko‘plik ot.'), en('en_es_4_q8', 'To‘g‘ri tarjimani tanlang:', '«Mening ismim Jasur.»', 'My name is Jasur.', ['I name is Jasur.', 'Me name is Jasur.', 'Mine name is Jasur.'], 'My name is ... — «mening ismim ...».')]
+    questions: [en('en_es_4_q1', "Choose a possessive pronoun:", "______ name is Aziza. (mine)", 'My', ['I', 'Me', 'Mine'], "Possessive adjective before a noun: my name."), en('en_es_4_q2', "Choose a possessive pronoun:", 'This is my friend. ______ name is Bekzod.', 'His', ['Her', 'Him', 'He'], "Bekzod is a boy, that's why."), en('en_es_4_q3', "Choose a possessive pronoun:", "Are these ______ pence? (yours)", 'your', ['you', 'yours', 'your’s'], "Before a noun: your pence."), en('en_es_4_q4', "Choose the correct translation:", "\"This is my book.\"", 'This is my book.', ['This is book my.', 'This my is book.', 'This is mine book.'], "Order in English: possessive + verb + possessive + noun."), en('en_es_4_q5', "Choose the form to be:", 'The children ______ in the classroom.', 'are', ['is', 'am', 'be'], "children — plural -> are."), en('en_es_4_q6', "Choose a possessive pronoun:", 'I have got a cat. ______ name is Tom.', 'Its', ['It’s', 'His', 'Hers'], "For an animal — dog."), en('en_es_4_q7', "Choose the correct translation:", "\"There are twenty students in the class.\"", 'There are twenty students in the classroom.', ['There is twenty students in the classroom.', 'It has twenty students in classroom.', 'The classroom are twenty students.'], "In plural: There are + plural noun."), en('en_es_4_q8', "Choose the correct translation:", "\"My name is Brave.\"", 'My name is Jasur.', ["My name is Jasur.", "My name is Jasur.", "My name is Jasur."], "My name is ... — «my name is ...».")]
   }]
 };
 const enUnit1 = {
@@ -3070,78 +3070,78 @@ const enUnit1 = {
   unitLabel: 'A2 • Unit 1',
   emoji: '⏰',
   title: 'Unit 1: From Day to Day',
-  titleUz: 'Kundan-kunga: Kundalik hayot',
-  desc: "Kundalik ishlar, bo‘sh vaqt mashg‘ulotlari, shahardagi joylar; Present Simple, chastota ravishlari va vaqt predloglari (Kitob 14–29-betlar)",
+  titleUz: "Day by day: Everyday life",
+  desc: "Daily activities, leisure activities, places in the city; Present Simple, frequency patterns, and time prepositions (Book pages 14–29)",
   color: 'blue',
   bannerBg: 'bg-gradient-to-r from-[#1cb0f6] to-[#0b8ad4]',
   lessons: [{
     id: 'e1-1',
-    title: 'Lug‘at: Kundalik ishlar',
-    subtitle: '1-bosqich • Lug‘at',
+    title: "Vocabulary: Everyday affairs",
+    subtitle: "Stage 1 • Vocabulary",
     kind: 'glossary',
     sessionSize: 6,
     xp: 15,
-    questions: [enGl('en_u1_1_q1', 'Kundalik ishlarni juftlang:', [{
+    questions: [enGl('en_u1_1_q1', "Pair daily activities:", [{
       en: 'get up',
-      uz: 'o‘rindan turmoq'
+      uz: "get up"
     }, {
       en: 'have breakfast',
-      uz: 'nonushta qilmoq'
+      uz: "have breakfast"
     }, {
       en: 'do homework',
-      uz: 'uyga vazifa qilmoq'
+      uz: "do homework"
     }, {
       en: 'go to bed',
-      uz: 'uxlashga yotmoq'
-    }], 'get up — o‘rindan turmoq. Diqqat: go to bed — yotmoq, go to sleep — uxlab qolmoq.'), enGl('en_u1_1_q2', 'Bo‘sh vaqt mashg‘ulotlarini juftlang:', [{
+      uz: "go to sleep"
+    }], "get up - get up. Attention: go to bed, go to sleep."), enGl('en_u1_1_q2', "Pair leisure activities:", [{
       en: 'play football',
-      uz: 'futbol o‘ynamoq'
+      uz: "to play football"
     }, {
       en: 'go swimming',
-      uz: 'suzishga bormoq'
+      uz: "go swimming"
     }, {
       en: 'ride a bike',
-      uz: 'velosiped minmoq'
+      uz: "ride a bike"
     }, {
       en: 'listen to music',
-      uz: 'musiqa tinglamoq'
-    }], 'go + -ing: go swimming, go shopping, go fishing.'), enGl('en_u1_1_q3', 'Shahardagi joylarni juftlang:', [{
+      uz: "listen to music"
+    }], 'go + -ing: go swimming, go shopping, go fishing.'), enGl('en_u1_1_q3', "Match the places in the city:", [{
       en: 'library',
-      uz: 'kutubxona'
+      uz: "library"
     }, {
       en: 'cinema',
-      uz: 'kinoteatr'
+      uz: "cinema"
     }, {
       en: 'shopping centre',
-      uz: 'savdo markazi'
+      uz: "the mall"
     }, {
       en: 'museum',
-      uz: 'muzey'
-    }], 'library — kutubxona, shopping centre — savdo markazi.'), en('en_u1_1_q4', 'Fe’lni to‘g‘ri tanlang:', 'I ______ up at seven o’clock every morning.', 'get', ['gets', 'getting', 'got'], 'I bilan fe’l -s olmaydi: I get up.'), en('en_u1_1_q5', 'Fe’lni to‘g‘ri tanlang:', 'She ______ her homework in the evening.', 'does', ['do', 'doing', 'did'], 'do homework — she does homework (3-shaxs: does).'), en('en_u1_1_q6', 'Predlogni tanlang:', 'We go to the sports centre ______ Saturday.', 'on', ['in', 'at', 'by'], 'Hafta kunlari bilan — on: on Saturday.'), en('en_u1_1_q7', '«tushlik qilmoq» qanday aytiladi?', 'We usually ______ at one o’clock.', 'have lunch', ['have breakfast', 'have dinner', 'have a shower'], 'have breakfast / lunch / dinner — nonushta / tushlik / kechki ovqat.'), en('en_u1_1_q8', 'So‘zni tanlang:', 'My favourite place is the ______ — I love reading books there.', 'library', ['cinema', 'museum', 'café'], 'Kitob o‘qiladigan joy — library.')]
+      uz: "museum"
+    }], "library — library, shopping center — shopping center."), en('en_u1_1_q4', "Choose the correct verb:", "I ______ up at seven o'clock every morning.", 'get', ['gets', 'getting', 'got'], "Verbs with I do not take -s: I get up."), en('en_u1_1_q5', "Choose the correct verb:", 'She ______ her homework in the evening.', 'does', ['do', 'doing', 'did'], "do homework — she does homework (3rd person: does)."), en('en_u1_1_q6', "Choose a template:", "We go to the sports center ______ Saturday.", 'on', ['in', 'at', 'by'], "With days of the week — on: on Saturday."), en('en_u1_1_q7', "How do you say \"have lunch\"?", "We usually ______ at one o'clock.", 'have lunch', ['have breakfast', 'have dinner', 'have a shower'], "have breakfast / lunch / dinner — breakfast / lunch / dinner."), en('en_u1_1_q8', "Choose a word:", "My favorite place is the ______ — I love reading books there.", 'library', ['cinema', 'museum', 'café'], "A place to read a book is a library.")]
   }, {
     id: 'e1-2',
     title: 'Present Simple: +, –, ?',
-    subtitle: '2-bosqich',
+    subtitle: "Stage 2",
     kind: 'lesson',
     sessionSize: 7,
     xp: 20,
-    questions: [en('en_u1_2_q1', 'Fe’lning to‘g‘ri shaklini tanlang:', 'She ______ to school by bus.', 'goes', ['go', 'going', 'goed'], 'he/she/it + fe’l + -s: she goes.'), en('en_u1_2_q2', 'Fe’lning to‘g‘ri shaklini tanlang:', 'They ______ football every Sunday.', 'play', ['plays', 'playing', 'is play'], 'they — ko‘plik, fe’l -s olmaydi.'), en('en_u1_2_q3', 'Inkor shaklni tanlang:', 'He ______ like fish.', 'doesn’t', ['don’t', 'isn’t', 'not'], 'he/she/it uchun inkor: doesn’t + fe’l.'), en('en_u1_2_q4', 'Savol shaklini tanlang:', '— ______ you live in Tashkent? — Yes, I do.', 'Do', ['Does', 'Are', 'Is'], 'you bilan savol: Do you ...?'), en('en_u1_2_q5', 'Fe’lning to‘g‘ri shaklini tanlang:', 'My sister ______ TV in the evening.', 'watches', ['watch', 'watching', 'watchs'], '-ch, -sh, -s, -x, -o bilan tugasa: -es: watch -> watches.'), en('en_u1_2_q6', 'Inkor shaklni tanlang:', 'We ______ get up early on Sundays.', 'don’t', ['doesn’t', 'aren’t', 'not'], 'we bilan inkor: don’t + fe’l.'), en('en_u1_2_q7', 'Savol shaklini tanlang:', '______ your brother play tennis?', 'Does', ['Do', 'Is', 'Are'], 'your brother = he -> Does ...?'), en('en_u1_2_q8', 'Fe’lning to‘g‘ri shaklini tanlang:', 'I ______ breakfast at 7:00.', 'have', ['has', 'having', 'haves'], 'I have; he/she has.')]
+    questions: [en('en_u1_2_q1', "Choose the correct form of the verb:", 'She ______ to school by bus.', 'goes', ['go', 'going', 'goed'], "he/she/it + verb + -s: she goes."), en('en_u1_2_q2', "Choose the correct form of the verb:", 'They ______ football every Sunday.', 'play', ['plays', 'playing', 'is play'], "they is plural, the verb does not take -s."), en('en_u1_2_q3', "Choose the negative form:", 'He ______ like fish.', 'doesn’t', ['don’t', 'isn’t', 'not'], "Negative for he/she/it: doesn't + verb."), en('en_u1_2_q4', "Choose a question form:", '— ______ you live in Tashkent? — Yes, I do.', 'Do', ['Does', 'Are', 'Is'], "question with you: Do you ...?"), en('en_u1_2_q5', "Choose the correct form of the verb:", 'My sister ______ TV in the evening.', 'watches', ['watch', 'watching', 'watchs'], "If it ends with -ch, -sh, -s, -x, -o: -es: watch -> watches."), en('en_u1_2_q6', "Choose the negative form:", 'We ______ get up early on Sundays.', 'don’t', ['doesn’t', 'aren’t', 'not'], "negative with we: don't + verb."), en('en_u1_2_q7', "Choose a question form:", '______ your brother play tennis?', 'Does', ['Do', 'Is', 'Are'], 'your brother = he -> Does ...?'), en('en_u1_2_q8', "Choose the correct form of the verb:", 'I ______ breakfast at 7:00.', 'have', ['has', 'having', 'haves'], 'I have; he/she has.')]
   }, {
     id: 'e1-3',
-    title: 'Chastota ravishlari & vaqt predloglari',
-    subtitle: '3-bosqich',
+    title: "Frequency patterns & time prepositions",
+    subtitle: "Stage 3",
     kind: 'lesson',
     sessionSize: 7,
     xp: 20,
-    questions: [en('en_u1_3_q1', 'To‘g‘ri gapni tanlang:', 'always (har doim) qaysi gapda to‘g‘ri joylashgan?', 'I usually go to bed at ten.', ['I go usually to bed at ten.', 'I go to bed usually at ten.', 'Usually I go at ten to bed.'], 'Chastota ravishi asosiy fe’ldan oldin turadi: I usually go ...'), en('en_u1_3_q2', 'To‘g‘ri shaklni tanlang:', 'She ______ late for school. (hech qachon)', 'is never', ['never is', 'never', 'is not never'], 'to be fe’lidan keyin: is never.'), en('en_u1_3_q3', '«har doim» so‘zining inglizchasi:', 'I ______ do my homework after school.', 'always', ['usually', 'sometimes', 'never'], 'always — har doim, usually — odatda, sometimes — ba’zan, never — hech qachon.'), en('en_u1_3_q4', 'Predlogni tanlang:', 'My birthday is ______ May.', 'in', ['on', 'at', 'by'], 'Oy va yil bilan — in: in May, in 2026.'), en('en_u1_3_q5', 'Predlogni tanlang:', 'The lesson starts ______ 9 o’clock.', 'at', ['in', 'on', 'by'], 'Aniq vaqt bilan — at: at 9 o’clock.'), en('en_u1_3_q6', 'Predlogni tanlang:', 'We play football ______ Friday.', 'on', ['in', 'at', 'by'], 'Hafta kuni bilan — on: on Friday.'), en('en_u1_3_q7', 'Savolni to‘ldiring:', '— ______ do you get up? — At half past six.', 'What time', ['How time', 'When time', 'What hour'], 'Vaqtni so‘rashda: What time ...?'), en('en_u1_3_q8', 'Predlogni tanlang:', 'I go to the swimming pool ______ the afternoon.', 'in', ['on', 'at', 'by'], 'in the morning / in the afternoon / in the evening, lekin at night.')]
+    questions: [en('en_u1_3_q1', "Choose the correct sentence:", "always (always) is correctly located in which sentence?", 'I usually go to bed at ten.', ['I go usually to bed at ten.', 'I go to bed usually at ten.', 'Usually I go at ten to bed.'], "The adverb of frequency precedes the main verb: I usually go ..."), en('en_u1_3_q2', "Choose the correct form:", "She ______ late for school. (never)", 'is never', ['never is', 'never', 'is not never'], "after the verb to be: is never."), en('en_u1_3_q3', "English for \"always\":", 'I ______ do my homework after school.', 'always', ['usually', 'sometimes', 'never'], "always, usually, sometimes, never."), en('en_u1_3_q4', "Choose a template:", 'My birthday is ______ May.', 'in', ['on', 'at', 'by'], "By month and year — in: in May, in 2026."), en('en_u1_3_q5', "Choose a template:", "The lesson starts ______ 9 o'clock.", 'at', ['in', 'on', 'by'], "With exact time — at: at 9 o'clock."), en('en_u1_3_q6', "Choose a template:", 'We play football ______ Friday.', 'on', ['in', 'at', 'by'], "With the day of the week — on: on Friday."), en('en_u1_3_q7', "Complete the question:", '— ______ do you get up? — At half past six.', 'What time', ['How time', 'When time', 'What hour'], "When asking the time: What time ...?"), en('en_u1_3_q8', "Choose a template:", 'I go to the swimming pool ______ the afternoon.', 'in', ['on', 'at', 'by'], "in the morning / in the afternoon / in the evening, but at night.")]
   }, {
     id: 'e1-4',
-    title: 'Unit 1 Sinov',
-    subtitle: '4-bosqich • Sinov',
+    title: "Unit 1 Test",
+    subtitle: "Step 4 • Testing",
     kind: 'chest',
     sessionSize: 8,
     xp: 35,
-    questions: [en('en_u1_4_q1', 'Fe’lning to‘g‘ri shaklini tanlang:', 'My mother ______ up at five o’clock.', 'gets', ['get', 'getting', 'getted'], 'my mother = she -> gets.'), en('en_u1_4_q2', 'Qisqa javobni tanlang:', '— Do you like tea? — No, I ______ .', 'don’t', ['doesn’t', 'am not', 'not'], 'Do ...? savoliga qisqa javob: Yes, I do / No, I don’t.'), en('en_u1_4_q3', 'Fe’lning to‘g‘ri shaklini tanlang:', 'He ______ his homework after dinner.', 'does', ['do', 'doing', 'dos'], 'he -> does.'), en('en_u1_4_q4', 'Fe’lning to‘g‘ri shaklini tanlang:', 'We ______ to the cinema on Sundays.', 'go', ['goes', 'going', 'are go'], 'we -> go.'), en('en_u1_4_q5', 'To‘g‘ri tarjimani tanlang:', '«Men hech qachon kech qolmayman.»', 'I am never late.', ['I never am late.', 'I am not never late.', 'Never I am late.'], 'never to be fe’lidan keyin: am never.'), en('en_u1_4_q6', 'Predlogni tanlang:', 'The film starts ______ 8 p.m.', 'at', ['in', 'on', 'of'], 'Soat vaqti bilan — at.'), en('en_u1_4_q7', 'Fe’lning to‘g‘ri shaklini tanlang:', 'She ______ English very well.', 'speaks', ['speak', 'speaking', 'is speak'], 'she -> speaks.'), en('en_u1_4_q8', 'Savol shaklini tanlang:', '______ your parents work in an office?', 'Do', ['Does', 'Are', 'Is'], 'your parents = they -> Do ...?')]
+    questions: [en('en_u1_4_q1', "Choose the correct form of the verb:", "My mother ______ up at five o'clock.", 'gets', ['get', 'getting', 'getted'], 'my mother = she -> gets.'), en('en_u1_4_q2', "Choose the short answer:", '— Do you like tea? — No, I ______ .', 'don’t', ['doesn’t', 'am not', 'not'], "Do ...? short answer to the question: Yes, I do / No, I don't."), en('en_u1_4_q3', "Choose the correct form of the verb:", 'He ______ his homework after dinner.', 'does', ['do', 'doing', 'dos'], 'he -> does.'), en('en_u1_4_q4', "Choose the correct form of the verb:", 'We ______ to the cinema on Sundays.', 'go', ['goes', 'going', 'are go'], 'we -> go.'), en('en_u1_4_q5', "Choose the correct translation:", "\"I'm never late.\"", 'I am never late.', ['I never am late.', 'I am not never late.', 'Never I am late.'], "after the verb never to be: am never."), en('en_u1_4_q6', "Choose a template:", 'The film starts ______ 8 p.m.', 'at', ['in', 'on', 'of'], "By the clock — at."), en('en_u1_4_q7', "Choose the correct form of the verb:", 'She ______ English very well.', 'speaks', ['speak', 'speaking', 'is speak'], 'she -> speaks.'), en('en_u1_4_q8', "Choose a question form:", '______ your parents work in an office?', 'Do', ['Does', 'Are', 'Is'], 'your parents = they -> Do ...?')]
   }]
 };
 const enUnit2 = {
@@ -3149,78 +3149,78 @@ const enUnit2 = {
   unitLabel: 'A2 • Unit 2',
   emoji: '🏠',
   title: 'Unit 2: Welcome Home',
-  titleUz: 'Uyga xush kelibsiz: Uy va jihozlar',
-  desc: "Uy xonalari, mebel va uy ishlari; there is/are, joy predloglari, Present Continuous (Kitob 30–45-betlar)",
+  titleUz: "Welcome Home: Home and Furnishings",
+  desc: "House rooms, furniture and housework; there is/are, prepositions of place, Present Continuous (Book pages 30–45)",
   color: 'purple',
   bannerBg: 'bg-gradient-to-r from-[#ce82ff] to-[#8b3fd1]',
   lessons: [{
     id: 'e2-1',
-    title: 'Lug‘at: Xonalar va mebel',
-    subtitle: '1-bosqich • Lug‘at',
+    title: "Vocabulary: Rooms and furniture",
+    subtitle: "Stage 1 • Vocabulary",
     kind: 'glossary',
     sessionSize: 6,
     xp: 15,
-    questions: [enGl('en_u2_1_q1', 'Uy xonalarini juftlang:', [{
+    questions: [enGl('en_u2_1_q1', "Pair house rooms:", [{
       en: 'living room',
-      uz: 'mehmonxona'
+      uz: "hotel"
     }, {
       en: 'bedroom',
-      uz: 'yotoqxona'
+      uz: "bedroom"
     }, {
       en: 'kitchen',
-      uz: 'oshxona'
+      uz: "kitchen"
     }, {
       en: 'bathroom',
-      uz: 'hammom'
-    }], 'living room — mehmonxona, kitchen — oshxona.'), enGl('en_u2_1_q2', 'Mebel va jihozlarni juftlang:', [{
+      uz: "bathroom"
+    }], "living room — hotel, kitchen — kitchen."), enGl('en_u2_1_q2', "Pair furniture and appliances:", [{
       en: 'sofa',
       uz: 'divan'
     }, {
       en: 'wardrobe',
-      uz: 'kiyim shkafi'
+      uz: "wardrobe"
     }, {
       en: 'fridge',
-      uz: 'muzlatgich'
+      uz: "refrigerator"
     }, {
       en: 'carpet',
-      uz: 'gilam'
-    }], 'wardrobe — kiyim shkafi, cupboard — oshxona javoni.'), enGl('en_u2_1_q3', 'Uy ishlarini juftlang:', [{
+      uz: "carpet"
+    }], "wardrobe — wardrobe, cupboard — kitchen shelf."), enGl('en_u2_1_q3', "Pair the chores:", [{
       en: 'do the washing-up',
-      uz: 'idish yuvmoq'
+      uz: "wash the dishes"
     }, {
       en: 'make the bed',
-      uz: 'karavotni yig‘ishtirmoq'
+      uz: "to make the bed"
     }, {
       en: 'sweep the floor',
-      uz: 'pol supurmoq'
+      uz: "sweep the floor"
     }, {
       en: 'take out the rubbish',
-      uz: 'axlatni chiqarmoq'
-    }], 'washing-up — idishlar; rubbish — axlat.'), en('en_u2_1_q4', 'So‘zni tanlang:', 'We cook and eat in the ______ .', 'kitchen', ['bedroom', 'bathroom', 'garage'], 'Ovqat pishiriladigan joy — kitchen.'), en('en_u2_1_q5', 'So‘zni tanlang:', 'I keep my clothes in the ______ .', 'wardrobe', ['fridge', 'sink', 'mirror'], 'Kiyim — wardrobe.'), en('en_u2_1_q6', 'So‘zni tanlang:', 'The plates are dirty. Let’s do the ______ .', 'washing-up', ['shopping', 'beds', 'floor'], 'Idish yuvish — do the washing-up.'), en('en_u2_1_q7', 'So‘zni tanlang:', 'There is a big ______ on the floor in the living room.', 'carpet', ['curtain', 'cupboard', 'cooker'], 'Poldagi gilam — carpet.'), en('en_u2_1_q8', '«kir yuvmoq» qanday aytiladi?', 'On Saturdays my mother ______ .', 'does the washing', ['does the washing-up', 'makes the bed', 'tidies up'], 'do the washing — kir yuvish; do the washing-up — idish yuvish.')]
+      uz: "take out the trash"
+    }], "washing-up — dishes; rubbish - garbage."), en('en_u2_1_q4', "Choose a word:", 'We cook and eat in the ______ .', 'kitchen', ['bedroom', 'bathroom', 'garage'], "The place where food is cooked is the kitchen."), en('en_u2_1_q5', "Choose a word:", 'I keep my clothes in the ______ .', 'wardrobe', ['fridge', 'sink', 'mirror'], "Clothes — wardrobe."), en('en_u2_1_q6', "Choose a word:", 'The plates are dirty. Let’s do the ______ .', 'washing-up', ['shopping', 'beds', 'floor'], "Do the washing-up."), en('en_u2_1_q7', "Choose a word:", 'There is a big ______ on the floor in the living room.', 'carpet', ['curtain', 'cupboard', 'cooker'], "The carpet on the floor is carpet."), en('en_u2_1_q8', "How do you say \"do the laundry\"?", 'On Saturdays my mother ______ .', 'does the washing', ['does the washing-up', 'makes the bed', 'tidies up'], "do the washing do the washing-up")]
   }, {
     id: 'e2-2',
-    title: 'There is / There are + joy predloglari',
-    subtitle: '2-bosqich',
+    title: "There is / There are + prepositions of place",
+    subtitle: "Stage 2",
     kind: 'lesson',
     sessionSize: 7,
     xp: 20,
-    questions: [en('en_u2_2_q1', 'To‘g‘ri shaklni tanlang:', '______ a book on the table.', 'There is', ['There are', 'It is', 'There have'], 'Birlik ot bilan: There is.'), en('en_u2_2_q2', 'To‘g‘ri shaklni tanlang:', '______ four chairs in the kitchen.', 'There are', ['There is', 'It is', 'There have'], 'Ko‘plik ot bilan: There are.'), en('en_u2_2_q3', 'So‘zni tanlang:', 'There aren’t ______ pictures on the wall.', 'any', ['some', 'a', 'much'], 'Inkor va savolda — any.'), en('en_u2_2_q4', 'Predlogni tanlang:', 'The cat is ______ the table. (stol ostida)', 'under', ['on', 'in', 'between'], 'under — ostida.'), en('en_u2_2_q5', 'Predlogni tanlang:', 'The bank is ______ the shop and the café.', 'between', ['next', 'opposite', 'behind'], 'between A and B — A va B orasida.'), en('en_u2_2_q6', 'To‘g‘ri shaklni tanlang:', 'There ______ some milk in the fridge.', 'is', ['are', 'have', 'be'], 'milk — sanab bo‘lmaydigan ot, shuning uchun is.'), en('en_u2_2_q7', 'Predlogni tanlang:', 'The lamp is ______ the bed. (karavot yonida)', 'next to', ['between', 'under', 'on'], 'next to — yonida.'), en('en_u2_2_q8', 'Savol shaklini tanlang:', '______ there a TV in your room?', 'Is', ['Are', 'Have', 'Do'], 'a TV — birlik -> Is there ...?')]
+    questions: [en('en_u2_2_q1', "Choose the correct form:", '______ a book on the table.', 'There is', ['There are', 'It is', 'There have'], "Singular noun: There is."), en('en_u2_2_q2', "Choose the correct form:", '______ four chairs in the kitchen.', 'There are', ['There is', 'It is', 'There have'], "With a plural noun: There are."), en('en_u2_2_q3', "Choose a word:", "There aren't ______ pictures on the wall.", 'any', ['some', 'a', 'much'], "In negative and question - any."), en('en_u2_2_q4', "Choose a template:", "The cat is ______ the table. (under the table)", 'under', ['on', 'in', 'between'], "under — under."), en('en_u2_2_q5', "Choose a template:", 'The bank is ______ the shop and the café.', 'between', ['next', 'opposite', 'behind'], "between A and B — between A and B."), en('en_u2_2_q6', "Choose the correct form:", 'There ______ some milk in the fridge.', 'is', ['are', 'have', 'be'], "milk is an uncountable noun, so is."), en('en_u2_2_q7', "Choose a template:", "The lamp is ______ the bed. (by the bed)", 'next to', ['between', 'under', 'on'], "next to — next to."), en('en_u2_2_q8', "Choose a question form:", '______ there a TV in your room?', 'Is', ['Are', 'Have', 'Do'], "a TV — unit -> Is there ...?")]
   }, {
     id: 'e2-3',
     title: 'Present Continuous',
-    subtitle: '3-bosqich',
+    subtitle: "Stage 3",
     kind: 'lesson',
     sessionSize: 7,
     xp: 20,
-    questions: [en('en_u2_3_q1', 'To‘g‘ri shaklni tanlang:', 'Look! The baby ______ .', 'is sleeping', ['sleeps', 'sleep', 'are sleeping'], 'Hozir bo‘layotgan ish: am/is/are + fe’l-ing.'), en('en_u2_3_q2', 'To‘g‘ri shaklni tanlang:', 'I ______ TV now.', 'am watching', ['watch', 'watches', 'is watching'], 'I + am + watching.'), en('en_u2_3_q3', 'To‘g‘ri shaklni tanlang:', 'They ______ football at the moment.', 'are playing', ['play', 'is playing', 'plays'], 'they + are + playing.'), en('en_u2_3_q4', 'To‘g‘ri shaklni tanlang:', 'She ______ a shower right now.', 'is having', ['has', 'have', 'are having'], 'she + is + having.'), en('en_u2_3_q5', 'Inkor shaklni tanlang:', 'We ______ dinner now — we are waiting for dad.', 'aren’t having', ['don’t have', 'not having', 'isn’t having'], 'Present Continuous inkori: aren’t + fe’l-ing.'), en('en_u2_3_q6', 'Javobni to‘ldiring:', '— What are you doing? — I ______ my homework.', 'am doing', ['do', 'does', 'are doing'], 'you -> I am doing.'), en('en_u2_3_q7', 'To‘g‘ri shaklni tanlang:', 'The children ______ in the garden now.', 'are playing', ['is playing', 'play', 'plays'], 'children — ko‘plik -> are.'), en('en_u2_3_q8', 'To‘g‘ri shaklni tanlang:', 'It ______ outside. Take an umbrella!', 'is raining', ['rains', 'rain', 'are raining'], 'Hozirgi payt: It is raining.')]
+    questions: [en('en_u2_3_q1', "Choose the correct form:", 'Look! The baby ______ .', 'is sleeping', ['sleeps', 'sleep', 'are sleeping'], "Current action: am/is/are + verb."), en('en_u2_3_q2', "Choose the correct form:", 'I ______ TV now.', 'am watching', ['watch', 'watches', 'is watching'], 'I + am + watching.'), en('en_u2_3_q3', "Choose the correct form:", 'They ______ football at the moment.', 'are playing', ['play', 'is playing', 'plays'], 'they + are + playing.'), en('en_u2_3_q4', "Choose the correct form:", 'She ______ a shower right now.', 'is having', ['has', 'have', 'are having'], 'she + is + having.'), en('en_u2_3_q5', "Choose the negative form:", 'We ______ dinner now — we are waiting for dad.', "aren't having", ["don't have", 'not having', "isn't having"], "Present Continuous negation: aren't + verb-ing."), en('en_u2_3_q6', "Complete the answer:", '— What are you doing? — I ______ my homework.', 'am doing', ['do', 'does', 'are doing'], 'you -> I am doing.'), en('en_u2_3_q7', "Choose the correct form:", 'The children ______ in the garden now.', 'are playing', ['is playing', 'play', 'plays'], "children — plural -> are."), en('en_u2_3_q8', "Choose the correct form:", 'It ______ outside. Take an umbrella!', 'is raining', ['rains', 'rain', 'are raining'], "Present tense: It is raining.")]
   }, {
     id: 'e2-4',
-    title: 'Simple vs Continuous + Sinov',
-    subtitle: '4-bosqich • Sinov',
+    title: "Simple vs Continuous + Test",
+    subtitle: "Step 4 • Testing",
     kind: 'chest',
     sessionSize: 8,
     xp: 35,
-    questions: [en('en_u2_4_q1', 'Ikkala bo‘sh joyni to‘g‘ri to‘ldiring:', 'I usually ______ tea, but today I ______ coffee.', 'drink / am drinking', ['am drinking / drink', 'drinks / am drinking', 'drink / drink'], 'Odat — Present Simple, hozirgi payt — Continuous.'), en('en_u2_4_q2', 'To‘g‘ri shaklni tanlang:', 'She ______ to school every day.', 'walks', ['is walking', 'walk', 'walking'], 'every day — odat, Present Simple.'), en('en_u2_4_q3', 'To‘g‘ri shaklni tanlang:', 'Be quiet! The baby ______ .', 'is sleeping', ['sleeps', 'sleep', 'are sleeping'], 'Hozir — Continuous.'), en('en_u2_4_q4', 'To‘g‘ri shaklni tanlang:', 'My father ______ work at 8 o’clock every morning.', 'starts', ['is starting', 'start', 'starting'], 'every morning — odat.'), en('en_u2_4_q5', 'To‘g‘ri shaklni tanlang:', 'They ______ TV at the moment.', 'are watching', ['watch', 'watches', 'is watching'], 'at the moment — Continuous.'), en('en_u2_4_q6', 'To‘g‘ri shaklni tanlang:', 'We ______ to the park on Sundays.', 'go', ['are going', 'goes', 'going'], 'on Sundays — odat, Present Simple.'), en('en_u2_4_q7', 'To‘g‘ri shaklni tanlang:', 'Look! It ______ .', 'is snowing', ['snows', 'snow', 'are snowing'], 'Look! — hozirgi payt.'), en('en_u2_4_q8', 'To‘g‘ri shaklni tanlang:', 'He never ______ meat.', 'eats', ['is eating', 'eat', 'eating'], 'never — odat, Present Simple; he -> eats.')]
+    questions: [en('en_u2_4_q1', "Fill in both blanks correctly:", 'I usually ______ tea, but today I ______ coffee.', 'drink / am drinking', ['am drinking / drink', 'drinks / am drinking', 'drink / drink'], "Habit — Present Simple, Present Time — Continuous."), en('en_u2_4_q2', "Choose the correct form:", 'She ______ to school every day.', 'walks', ['is walking', 'walk', 'walking'], "every day — habit, Present Simple."), en('en_u2_4_q3', "Choose the correct form:", 'Be quiet! The baby ______ .', 'is sleeping', ['sleeps', 'sleep', 'are sleeping'], "Now — Continuous."), en('en_u2_4_q4', "Choose the correct form:", "My father ______ work at 8 o'clock every morning.", 'starts', ['is starting', 'start', 'starting'], "every morning is a habit."), en('en_u2_4_q5', "Choose the correct form:", 'They ______ TV at the moment.', 'are watching', ['watch', 'watches', 'is watching'], 'at the moment — Continuous.'), en('en_u2_4_q6', "Choose the correct form:", 'We ______ to the park on Sundays.', 'go', ['are going', 'goes', 'going'], "on Sundays — custom, Present Simple."), en('en_u2_4_q7', "Choose the correct form:", 'Look! It ______ .', 'is snowing', ['snows', 'snow', 'are snowing'], "Look! — the present time."), en('en_u2_4_q8', "Choose the correct form:", 'He never ______ meat.', 'eats', ['is eating', 'eat', 'eating'], "never — habit, Present Simple; he -> eats.")]
   }]
 };
 
@@ -3237,78 +3237,78 @@ const enUnit3 = {
   unitLabel: 'A2 • Unit 3',
   emoji: '🏃',
   title: 'Unit 3: Active Living',
-  titleUz: 'Faol hayot: Tana va sport',
-  desc: "Tana a’zolari, jismoniy mashg‘ulotlar va sport; can/can’t, ravish uslubi, have to va must (Kitob 46–61-betlar)",
+  titleUz: "Active Life: Body and Sports",
+  desc: "Body parts, physical training and sports; can/can't, style, have to and must (Book pages 46-61)",
   color: 'green',
   bannerBg: 'bg-gradient-to-r from-[#2563eb] to-[#1e40af]',
   lessons: [{
     id: 'e3-1',
-    title: 'Lug‘at: Tana a’zolari',
-    subtitle: '1-bosqich • Lug‘at',
+    title: "Vocabulary: Body parts",
+    subtitle: "Stage 1 • Vocabulary",
     kind: 'glossary',
     sessionSize: 6,
     xp: 15,
-    questions: [enGl('en_u3_1_q1', 'Tana a’zolarini juftlang:', [{
+    questions: [enGl('en_u3_1_q1', "Match the body parts:", [{
       en: 'shoulder',
-      uz: 'yelka'
+      uz: "shoulder"
     }, {
       en: 'knee',
-      uz: 'tizza'
+      uz: "the knee"
     }, {
       en: 'finger',
-      uz: 'barmoq (qo‘l)'
+      uz: "finger (hand)"
     }, {
       en: 'back',
-      uz: 'orqa, bel'
-    }], 'shoulder — yelka, knee — tizza. Barmoq: finger (qo‘l), toe (oyoq).'), enGl('en_u3_1_q2', 'Sport va harakat fe’llarini juftlang:', [{
+      uz: "back, waist"
+    }], "shoulder — shoulder, knee — knee. Finger: finger (hand), toe (foot)."), enGl('en_u3_1_q2', "Match the verbs of sport and action:", [{
       en: 'run',
-      uz: 'yugurmoq'
+      uz: "to run"
     }, {
       en: 'jump',
-      uz: 'sakramoq'
+      uz: "to jump"
     }, {
       en: 'climb',
-      uz: 'tirmashib chiqmoq'
+      uz: "to scramble out"
     }, {
       en: 'swim',
-      uz: 'suzmoq'
-    }], 'climb — tirmashmoq, masalan climb a mountain.'), enGl('en_u3_1_q3', 'Sport turlarini juftlang:', [{
+      uz: "to swim"
+    }], "climb — climb, for example climb a mountain."), enGl('en_u3_1_q3', "Pair sports:", [{
       en: 'play basketball',
-      uz: 'basketbol o‘ynamoq'
+      uz: "to play basketball"
     }, {
       en: 'do exercise',
-      uz: 'mashq qilmoq'
+      uz: "to practice"
     }, {
       en: 'ride a bike',
-      uz: 'velosiped minmoq'
+      uz: "ride a bike"
     }, {
       en: 'go running',
-      uz: 'yugurishga bormoq'
-    }], 'O‘yin sportlari: play; mashqlar: do; go + -ing: go running.'), en('en_u3_1_q4', 'So‘zni tanlang:', 'I have five ______ on each hand.', 'fingers', ['knees', 'shoulders', 'toes'], 'Qo‘lda besh barmoq — five fingers.'), en('en_u3_1_q5', 'So‘zni tanlang:', 'You have 32 ______ in your mouth.', 'teeth', ['tooths', 'toothes', 'teeths'], 'tooth — birlik, teeth — ko‘plik.'), en('en_u3_1_q6', 'Fe’lni tanlang:', 'My brother can ______ 100 metres in 12 seconds.', 'run', ['runs', 'running', 'ran'], 'can + fe’lning boshlang‘ich shakli.'), en('en_u3_1_q7', 'So‘zni tanlang:', 'Football, tennis and swimming are all ______ .', 'sports', ['hobbies', 'homeworks', 'houseworks'], 'sport turlari — sports.'), en('en_u3_1_q8', 'So‘zni tanlang:', 'After running I can feel my heart in my ______ .', 'chest', ['finger', 'toe', 'hair'], 'Ko‘krak qafasi — chest.')]
+      uz: "go for a run"
+    }], "Game sports: play; exercises: do; go + -ing: go running."), en('en_u3_1_q4', "Choose a word:", 'I have five ______ on each hand.', 'fingers', ['knees', 'shoulders', 'toes'], "Five fingers on the hand."), en('en_u3_1_q5', "Choose a word:", 'You have 32 ______ in your mouth.', 'teeth', ['tooths', 'toothes', 'teeths'], "tooth — singular, teeth — plural."), en('en_u3_1_q6', "Choose a verb:", "My brother can ______ 100 meters in 12 seconds.", 'run', ['runs', 'running', 'ran'], "can + the initial form of the verb."), en('en_u3_1_q7', "Choose a word:", 'Football, tennis and swimming are all ______ .', 'sports', ['hobbies', 'homeworks', 'houseworks'], "types of sports - sports."), en('en_u3_1_q8', "Choose a word:", 'After running I can feel my heart in my ______ .', 'chest', ['finger', 'toe', 'hair'], "Chest - chest.")]
   }, {
     id: 'e3-2',
-    title: 'can / can’t + ravish uslubi',
-    subtitle: '2-bosqich',
+    title: "can / can't + manner of speaking",
+    subtitle: "Stage 2",
     kind: 'lesson',
     sessionSize: 7,
     xp: 20,
-    questions: [en('en_u3_2_q1', 'To‘g‘ri shaklni tanlang:', 'I ______ swim very well.', 'can', ['can to', 'cans', 'canning'], 'can dan keyin fe’l -to olmaydi: can swim.'), en('en_u3_2_q2', 'Inkor shaklni tanlang:', 'He ______ play the piano.', 'can’t', ['don’t can', 'not can', 'can not to'], 'Inkor: can’t (cannot) + fe’l.'), en('en_u3_2_q3', 'Savol shaklini tanlang:', '______ you ride a bike?', 'Can', ['Do can', 'Are', 'Have'], 'can savol boshiga chiqadi: Can you ...?'), en('en_u3_2_q4', 'Qisqa javobni tanlang:', '— Can she dance? — Yes, she ______ .', 'can', ['does', 'is', 'cans'], 'can savoliga: Yes, she can.'), en('en_u3_2_q5', 'Ravishni tanlang:', 'He speaks English very ______ .', 'well', ['good', 'goodly', 'better'], 'Fe’lni ravish aniqlaydi: speaks well.'), en('en_u3_2_q6', 'Ravishni tanlang:', 'The turtle moves ______ .', 'slowly', ['slow', 'slowness', 'slowing'], 'Sifat + -ly = ravish: slow -> slowly.'), en('en_u3_2_q7', 'Ravishni tanlang:', 'She is a ______ dancer. She dances ______ .', 'good / well', ['well / good', 'good / good', 'well / well'], 'Ot oldidan sifat (good), fe’l oldidan ravish (well).'), en('en_u3_2_q8', 'To‘g‘ri gapni tanlang:', '«Men velosiped mina olaman, lekin suza olmayman.»', 'I can ride a bike, but I can’t swim.', ['I can to ride a bike, but I can’t to swim.', 'I can ride a bike, but I don’t can swim.', 'I cans ride a bike, but I can’t swim.'], 'can/can’t dan keyin fe’l o‘zgarmaydi.')]
+    questions: [en('en_u3_2_q1', "Choose the correct form:", 'I ______ swim very well.', 'can', ['can to', 'cans', 'canning'], "The verb can't take -to after can: can swim."), en('en_u3_2_q2', "Choose the negative form:", 'He ______ play the piano.', 'can’t', ["don't can", 'not can', 'can not to'], "Negation: can't (cannot) + verb."), en('en_u3_2_q3', "Choose a question form:", '______ you ride a bike?', 'Can', ['Do can', 'Are', 'Have'], "can question comes to mind: Can you ...?"), en('en_u3_2_q4', "Choose the short answer:", '— Can she dance? — Yes, she ______ .', 'can', ['does', 'is', 'cans'], "can: Yes, she can."), en('en_u3_2_q5', "Choose a recipe:", 'He speaks English very ______ .', 'well', ['good', 'goodly', 'better'], "The verb is determined by the verb: speaks well."), en('en_u3_2_q6', "Choose a recipe:", 'The turtle moves ______ .', 'slowly', ['slow', 'slowness', 'slowing'], "Adjective + -ly = attitude: slow -> slowly."), en('en_u3_2_q7', "Choose a recipe:", 'She is a ______ dancer. She dances ______ .', 'good / well', ['well / good', 'good / good', 'well / well'], "Adjective (good) before noun, adverb (well) before verb."), en('en_u3_2_q8', "Choose the correct sentence:", "\"I can ride a bike, but I can't swim.\"", 'I can ride a bike, but I can’t swim.', ['I can to ride a bike, but I can’t to swim.', "I can ride a bike, but I can't swim.", 'I cans ride a bike, but I can’t swim.'], "The verb does not change after can/can't.")]
   }, {
     id: 'e3-3',
     title: 'have to / must',
-    subtitle: '3-bosqich',
+    subtitle: "Stage 3",
     kind: 'lesson',
     sessionSize: 7,
     xp: 20,
-    questions: [en('en_u3_3_q1', 'To‘g‘ri shaklni tanlang:', 'I ______ wear a school uniform every day.', 'have to', ['has to', 'having to', 'have'], 'I/you/we/they + have to; he/she/it + has to.'), en('en_u3_3_q2', 'To‘g‘ri shaklni tanlang:', 'She ______ get up early on Mondays.', 'has to', ['have to', 'haves to', 'have'], 'she -> has to.'), en('en_u3_3_q3', 'Inkor shaklni tanlang:', 'We ______ go to school on Sundays.', 'don’t have to', ['haven’t to', 'doesn’t have to', 'mustn’t to'], 'have to inkori: don’t have to (shart emas).'), en('en_u3_3_q4', 'Qoidani tanlang:', 'You ______ smoke here. It’s a hospital!', 'mustn’t', ['don’t have to', 'must', 'haven’t to'], 'mustn’t — qat’iyan taqiqlangan.'), en('en_u3_3_q5', 'Qoidani tanlang:', 'You ______ be quiet in the library.', 'must', ['mustn’t', 'don’t have to', 'can’t to'], 'must — majburiy/qoida.'), en('en_u3_3_q6', 'Ma’noni tanlang:', '«You don’t have to come.» — bu nima degani?', 'Kelishing shart emas.', ['Kelishing mumkin emas.', 'Kelishing kerak.', 'Albatta kelishing kerak.'], 'don’t have to — shart emas; mustn’t — mumkin emas.'), en('en_u3_3_q7', 'To‘g‘ri shaklni tanlang:', 'My father ______ work at weekends.', 'doesn’t have to', ['don’t have to', 'hasn’t to', 'mustn’t to'], 'my father = he -> doesn’t have to.'), en('en_u3_3_q8', 'To‘g‘ri gapni tanlang:', '«Mashg‘ulotdan keyin uy vazifasini qilishim kerak.»', 'I have to do my homework after the lesson.', ['I have to doing my homework after the lesson.', 'I has to do my homework after the lesson.', 'I must to do my homework after the lesson.'], 'have to + fe’l; must dan keyin to ishlatilmaydi.')]
+    questions: [en('en_u3_3_q1', "Choose the correct form:", 'I ______ wear a school uniform every day.', 'have to', ['has to', 'having to', 'have'], 'I/you/we/they + have to; he/she/it + has to.'), en('en_u3_3_q2', "Choose the correct form:", 'She ______ get up early on Mondays.', 'has to', ['have to', 'haves to', 'have'], 'she -> has to.'), en('en_u3_3_q3', "Choose the negative form:", 'We ______ go to school on Sundays.', "don't have to", ["haven't to", "doesn't have to", "mustn't to"], "negation of have to: don't have to (do not have to)."), en('en_u3_3_q4', "Select a rule:", 'You ______ smoke here. It’s a hospital!', 'mustn’t', ["don't have to", 'must', "haven't to"], "mustn't - strictly prohibited."), en('en_u3_3_q5', "Select a rule:", 'You ______ be quiet in the library.', 'must', ['mustn’t', "don't have to", 'can’t to'], "must — mandatory/rule."), en('en_u3_3_q6', "Choose a meaning:", "\"You don't have to come.\" - what does that mean?", "You don't have to come.", ["You can't come.", "You must come.", "Of course you should come."], "don't have to — it's not necessary; mustn't - impossible."), en('en_u3_3_q7', "Choose the correct form:", 'My father ______ work at weekends.', "doesn't have to", ["don't have to", "not yet", "mustn't to"], "my father = he -> doesn't have to."), en('en_u3_3_q8', "Choose the correct sentence:", "\"After class, I have to do my homework.\"", 'I have to do my homework after the lesson.', ['I have to doing my homework after the lesson.', 'I has to do my homework after the lesson.', 'I must to do my homework after the lesson.'], "have to + verb; to is not used after must.")]
   }, {
     id: 'e3-4',
-    title: 'Unit 3 Sinov',
-    subtitle: '4-bosqich • Sinov',
+    title: "Unit 3 Test",
+    subtitle: "Step 4 • Testing",
     kind: 'chest',
     sessionSize: 8,
     xp: 35,
-    questions: [en('en_u3_4_q1', 'To‘g‘ri shaklni tanlang:', 'My sister ______ swim when she was five.', 'could', ['can', 'cans', 'is can'], 'O‘tgan zamondagi qobiliyat: could.'), en('en_u3_4_q2', 'So‘zni tanlang:', 'Touch your ______ with your hand. (oyog‘ingni)', 'foot', ['knee', 'shoulder', 'head'], 'Oyoq — foot (ko‘plik: feet).'), en('en_u3_4_q3', 'Ravishni tanlang:', 'Please speak ______ , I can’t hear you.', 'loudly', ['loud', 'loudness', 'louding'], 'Sifat + -ly: loud -> loudly.'), en('en_u3_4_q4', 'To‘g‘ri shaklni tanlang:', 'You ______ wear a helmet when you ride a motorbike.', 'must', ['mustn’t', 'don’t have to', 'can’t to'], 'Xavfsizlik qoidasi — must.'), en('en_u3_4_q5', 'To‘g‘ri shaklni tanlang:', 'They ______ do sport at school twice a week.', 'have to', ['has to', 'haves to', 'having to'], 'they -> have to.'), en('en_u3_4_q6', 'Savolga javobni tanlang:', '— Can you play chess? — No, I ______ .', 'can’t', ['don’t', 'am not', 'not can'], 'Can ...? — No, I can’t.'), en('en_u3_4_q7', 'To‘g‘ri gapni tanlang:', '«U juda tez yuguradi.»', 'He runs very fast.', ['He runs very fastly.', 'He run very fast.', 'He is run very fast.'], 'fast — ravish ham, sifat ham bo‘la oladi; «fastly» yo‘q.'), en('en_u3_4_q8', 'So‘zni tanlang:', 'Basketball, volleyball and football are ______ games.', 'team', ['teams', 'single', 'alone'], 'Jamoa o‘yinlari — team games.')]
+    questions: [en('en_u3_4_q1', "Choose the correct form:", 'My sister ______ swim when she was five.', 'could', ['can', 'cans', 'is can'], "Past tense ability: could."), en('en_u3_4_q2', "Choose a word:", "Touch your ______ with your hand. (your leg)", 'foot', ['knee', 'shoulder', 'head'], "Foot - foot (plural: feet)."), en('en_u3_4_q3', "Choose a recipe:", 'Please speak ______ , I can’t hear you.', 'loudly', ['loud', 'loudness', 'louding'], "Adjective + -ly: loud -> loudly."), en('en_u3_4_q4', "Choose the correct form:", 'You ______ wear a helmet when you ride a motorbike.', 'must', ['mustn’t', "don't have to", 'can’t to'], "A safety rule is a must."), en('en_u3_4_q5', "Choose the correct form:", 'They ______ do sport at school twice a week.', 'have to', ['has to', 'haves to', 'having to'], 'they -> have to.'), en('en_u3_4_q6', "Choose the answer to the question:", '— Can you play chess? — No, I ______ .', 'can’t', ['don’t', 'am not', 'not can'], 'Can ...? — No, I can’t.'), en('en_u3_4_q7', "Choose the correct sentence:", "\"He runs very fast.\"", 'He runs very fast.', ['He runs very fastly.', 'He run very fast.', 'He is run very fast.'], "fast can be both an adverb and an adjective; There is no \"fastly\"."), en('en_u3_4_q8', "Choose a word:", 'Basketball, volleyball and football are ______ games.', 'team', ['teams', 'single', 'alone'], "Team games - team games.")]
   }]
 };
 const enUnit4 = {
@@ -3316,78 +3316,78 @@ const enUnit4 = {
   unitLabel: 'A2 • Unit 4',
   emoji: '✈️',
   title: 'Unit 4: On the Move',
-  titleUz: 'Yo‘lda: Sayohat va transport',
-  desc: "Transport, sayohat so‘zlari; Past Simple (was/were, there was/were), to‘g‘ri va noto‘g‘ri fe’llar, could (Kitob 62–77-betlar)",
+  titleUz: "On the Road: Travel and Transportation",
+  desc: "Transport, travel words; Past Simple (was/were, there was/were), correct and incorrect verbs, could (Book pages 62-77)",
   color: 'yellow',
   bannerBg: 'bg-gradient-to-r from-[#ffc800] to-[#e6a800]',
   lessons: [{
     id: 'e4-1',
-    title: 'Lug‘at: Transport va sayohat',
-    subtitle: '1-bosqich • Lug‘at',
+    title: "Vocabulary: Transport and travel",
+    subtitle: "Stage 1 • Vocabulary",
     kind: 'glossary',
     sessionSize: 6,
     xp: 15,
-    questions: [enGl('en_u4_1_q1', 'Transport turlarini juftlang:', [{
+    questions: [enGl('en_u4_1_q1', "Pair the types of transport:", [{
       en: 'train',
-      uz: 'poyezd'
+      uz: "train"
     }, {
       en: 'plane',
-      uz: 'samolyot'
+      uz: "plane"
     }, {
       en: 'ship',
-      uz: 'kema'
+      uz: "ship"
     }, {
       en: 'underground',
       uz: 'metro'
-    }], 'underground (metro) — yer ostidagi poyezd.'), enGl('en_u4_1_q2', 'Sayohat so‘zlarini juftlang:', [{
+    }], "underground (metro) — an underground train."), enGl('en_u4_1_q2', "Match the travel words:", [{
       en: 'ticket',
-      uz: 'chipta'
+      uz: "ticket"
     }, {
       en: 'luggage',
-      uz: 'yuk, bagaj'
+      uz: "luggage, baggage"
     }, {
       en: 'passport',
-      uz: 'pasport'
+      uz: "passport"
     }, {
       en: 'journey',
-      uz: 'sayohat, yo‘l'
-    }], 'luggage — sanab bo‘lmaydi: much luggage, not «luggages».'), enGl('en_u4_1_q3', 'Fe’llarni juftlang:', [{
+      uz: "journey, road"
+    }], "luggage - cannot be counted: much luggage, not «luggages»."), enGl('en_u4_1_q3', "Pair the verbs:", [{
       en: 'arrive',
-      uz: 'yetib kelmoq'
+      uz: "to arrive"
     }, {
       en: 'leave',
-      uz: 'jo‘nab ketmoq'
+      uz: "to leave"
     }, {
       en: 'book',
-      uz: 'band qilmoq'
+      uz: "to occupy"
     }, {
       en: 'catch',
-      uz: 'ulgurib olmoq (transport)'
-    }], 'catch a bus — avtobusga ulgurmoq.'), en('en_u4_1_q4', 'So‘zni tanlang:', 'You need a ______ to travel to another country.', 'passport', ['ticket office', 'luggage', 'platform'], 'Chet elga chiqish uchun pasport kerak.'), en('en_u4_1_q5', 'So‘zni tanlang:', 'We waited for the train on the ______ .', 'platform', ['airport', 'garage', 'harbour'], 'Poyezd kutish joyi — platform.'), en('en_u4_1_q6', 'So‘zni tanlang:', 'A ______ is a journey by plane.', 'flight', ['drive', 'ride', 'walk'], 'Samolyotda sayohat — flight.'), en('en_u4_1_q7', 'So‘zni tanlang:', 'I ______ the bus at 7:30 every morning.', 'catch', ['book', 'arrive', 'leave'], 'Transportga ulgurib minish — catch.'), en('en_u4_1_q8', 'So‘zni tanlang:', 'The train ______ at the station at 9:15.', 'arrives', ['arrive', 'arriving', 'is arrive'], '3-shaxs birlik: arrives.')]
+      uz: "catch up (transportation)"
+    }], "catch a bus — catch a bus."), en('en_u4_1_q4', "Choose a word:", 'You need a ______ to travel to another country.', 'passport', ['ticket office', 'luggage', 'platform'], "A passport is required to travel abroad."), en('en_u4_1_q5', "Choose a word:", 'We waited for the train on the ______ .', 'platform', ['airport', 'garage', 'harbour'], "The place where the train is waiting is the platform."), en('en_u4_1_q6', "Choose a word:", 'A ______ is a journey by plane.', 'flight', ['drive', 'ride', 'walk'], "Travel by plane — flight."), en('en_u4_1_q7', "Choose a word:", 'I ______ the bus at 7:30 every morning.', 'catch', ['book', 'arrive', 'leave'], "Catching up to transport — catch."), en('en_u4_1_q8', "Choose a word:", 'The train ______ at the station at 9:15.', 'arrives', ['arrive', 'arriving', 'is arrive'], "3rd person singular: arrives.")]
   }, {
     id: 'e4-2',
     title: 'Past Simple: was / were',
-    subtitle: '2-bosqich',
+    subtitle: "Stage 2",
     kind: 'lesson',
     sessionSize: 6,
     xp: 15,
-    questions: [en('en_u4_2_q1', 'To‘g‘ri shaklni tanlang:', 'I ______ at home yesterday evening.', 'was', ['were', 'am', 'been'], 'I/he/she/it + was.'), en('en_u4_2_q2', 'To‘g‘ri shaklni tanlang:', 'They ______ in Samarkand last summer.', 'were', ['was', 'are', 'be'], 'we/you/they + were.'), en('en_u4_2_q3', 'Inkor shaklni tanlang:', 'She ______ at school yesterday — she was ill.', 'wasn’t', ['weren’t', 'isn’t', 'didn’t'], 'she + wasn’t.'), en('en_u4_2_q4', 'Savol shaklini tanlang:', '______ you at the cinema last night?', 'Were', ['Was', 'Did', 'Are'], 'you + Were ...?'), en('en_u4_2_q5', 'To‘g‘ri shaklni tanlang:', 'There ______ two tickets in my bag.', 'were', ['was', 'are', 'is'], 'two tickets — ko‘plik -> there were.'), en('en_u4_2_q6', 'To‘g‘ri shaklni tanlang:', 'There ______ a big queue at the airport.', 'was', ['were', 'are', 'have'], 'a big queue — birlik -> there was.'), en('en_u4_2_q7', 'To‘g‘ri tarjimani tanlang:', '«Kecha men kutubxonada edim.»', 'I was at the library yesterday.', ['I were at the library yesterday.', 'I am at the library yesterday.', 'I was in library yesterday.'], 'was + at the library.'), en('en_u4_2_q8', 'To‘g‘ri shaklni tanlang:', '— Where ______ you last weekend?', 'were', ['was', 'did', 'are'], 'you -> were.')]
+    questions: [en('en_u4_2_q1', "Choose the correct form:", 'I ______ at home yesterday evening.', 'was', ['were', 'am', 'been'], 'I/he/she/it + was.'), en('en_u4_2_q2', "Choose the correct form:", 'They ______ in Samarkand last summer.', 'were', ['was', 'are', 'be'], 'we/you/they + were.'), en('en_u4_2_q3', "Choose the negative form:", 'She ______ at school yesterday — she was ill.', 'wasn’t', ['weren’t', 'isn’t', 'didn’t'], "she + wasn't."), en('en_u4_2_q4', "Choose a question form:", '______ you at the cinema last night?', 'Were', ['Was', 'Did', 'Are'], 'you + Were ...?'), en('en_u4_2_q5', "Choose the correct form:", 'There ______ two tickets in my bag.', 'were', ['was', 'are', 'is'], "two tickets — plural -> there were."), en('en_u4_2_q6', "Choose the correct form:", 'There ______ a big queue at the airport.', 'was', ['were', 'are', 'have'], "a big queue — unit -> there was."), en('en_u4_2_q7', "Choose the correct translation:", "\"Yesterday I was in the library.\"", 'I was at the library yesterday.', ['I were at the library yesterday.', 'I am at the library yesterday.', 'I was in library yesterday.'], 'was + at the library.'), en('en_u4_2_q8', "Choose the correct form:", '— Where ______ you last weekend?', 'were', ['was', 'did', 'are'], 'you -> were.')]
   }, {
     id: 'e4-3',
-    title: 'Past Simple: to‘g‘ri va noto‘g‘ri fe’llar',
-    subtitle: '3-bosqich',
+    title: "Past Simple: correct and incorrect verbs",
+    subtitle: "Stage 3",
     kind: 'lesson',
     sessionSize: 7,
     xp: 20,
-    questions: [en('en_u4_3_q1', 'Fe’lning to‘g‘ri shaklini tanlang:', 'We ______ to Bukhara last year.', 'went', ['goed', 'go', 'gone'], 'go -> went (noto‘g‘ri fe’l).'), en('en_u4_3_q2', 'Fe’lning to‘g‘ri shaklini tanlang:', 'She ______ a new dress yesterday.', 'bought', ['buyed', 'buys', 'buy'], 'buy -> bought.'), en('en_u4_3_q3', 'Fe’lning to‘g‘ri shaklini tanlang:', 'They ______ football on Saturday.', 'played', ['play', 'plaied', 'playing'], 'To‘g‘ri fe’l: play + -ed.'), en('en_u4_3_q4', 'Fe’lning to‘g‘ri shaklini tanlang:', 'I ______ my homework an hour ago.', 'did', ['doed', 'do', 'done'], 'do -> did.'), en('en_u4_3_q5', 'Inkor shaklni tanlang:', 'He ______ come to the party.', 'didn’t', ['doesn’t', 'wasn’t', 'not'], 'Past Simple inkori: didn’t + fe’l (to‘liq shakl).'), en('en_u4_3_q6', 'Savol shaklini tanlang:', '______ you see the match last night?', 'Did', ['Do', 'Were', 'Was'], 'Past Simple savoli: Did + fe’l.'), en('en_u4_3_q7', 'Fe’lning to‘g‘ri shaklini tanlang:', 'We ______ a lot of photos in Registan.', 'took', ['taked', 'take', 'taken'], 'take -> took.'), en('en_u4_3_q8', 'Fe’lning to‘g‘ri shaklini tanlang:', 'My mother ______ dinner for the whole family.', 'cooked', ['cook', 'cooks', 'cooking'], 'cook + -ed.')]
+    questions: [en('en_u4_3_q1', "Choose the correct form of the verb:", 'We ______ to Bukhara last year.', 'went', ['goed', 'go', 'gone'], "go -> went (incorrect verb)."), en('en_u4_3_q2', "Choose the correct form of the verb:", 'She ______ a new dress yesterday.', 'bought', ['buyed', 'buys', 'buy'], 'buy -> bought.'), en('en_u4_3_q3', "Choose the correct form of the verb:", 'They ______ football on Saturday.', 'played', ['play', 'plaied', 'playing'], "Correct verb: play + -ed."), en('en_u4_3_q4', "Choose the correct form of the verb:", 'I ______ my homework an hour ago.', 'did', ['doed', 'do', 'done'], 'do -> did.'), en('en_u4_3_q5', "Choose the negative form:", 'He ______ come to the party.', 'didn’t', ['doesn’t', 'wasn’t', 'not'], "Past Simple negative: didn't + verb (full form)."), en('en_u4_3_q6', "Choose a question form:", '______ you see the match last night?', 'Did', ['Do', 'Were', 'Was'], "Past Simple question: Did + verb."), en('en_u4_3_q7', "Choose the correct form of the verb:", 'We ______ a lot of photos in Registan.', 'took', ['taked', 'take', 'taken'], 'take -> took.'), en('en_u4_3_q8', "Choose the correct form of the verb:", 'My mother ______ dinner for the whole family.', 'cooked', ['cook', 'cooks', 'cooking'], 'cook + -ed.')]
   }, {
     id: 'e4-4',
-    title: 'could / couldn’t + Sinov',
-    subtitle: '4-bosqich • Sinov',
+    title: "could / couldn't + Test",
+    subtitle: "Step 4 • Testing",
     kind: 'chest',
     sessionSize: 8,
     xp: 35,
-    questions: [en('en_u4_4_q1', 'To‘g‘ri shaklni tanlang:', 'When I was five, I ______ read but I ______ write.', 'could / couldn’t', ['can / can’t', 'could / can’t', 'can / couldn’t'], 'O‘tgan zamon: could / couldn’t.'), en('en_u4_4_q2', 'Fe’lning to‘g‘ri shaklini tanlang:', 'We ______ a taxi to the airport.', 'took', ['taked', 'take', 'taken'], 'take -> took.'), en('en_u4_4_q3', 'To‘g‘ri shaklni tanlang:', 'There ______ many people at the station yesterday.', 'were', ['was', 'are', 'is'], 'many people — ko‘plik -> were.'), en('en_u4_4_q4', 'Predlogni tanlang:', 'We arrived ______ Tashkent at night.', 'in', ['at', 'to', 'on'], 'arrive in + shahar/davlat; arrive at + bino/joy.'), en('en_u4_4_q5', 'Savol shaklini tanlang:', '______ did you go last summer?', 'Where', ['What', 'When', 'Who'], 'Joy so‘rovi — Where.'), en('en_u4_4_q6', 'Fe’lning to‘g‘ri shaklini tanlang:', 'She ______ her ticket at home.', 'left', ['leaved', 'leave', 'leaving'], 'leave -> left.'), en('en_u4_4_q7', 'Inkor shaklni tanlang:', 'I ______ like the film yesterday.', 'didn’t', ['don’t', 'wasn’t', 'haven’t'], 'O‘tgan zamon inkori: didn’t.'), en('en_u4_4_q8', 'To‘g‘ri tarjimani tanlang:', '«Men poyezdda Buxoroga bordim.»', 'I went to Bukhara by train.', ['I go to Bukhara by train.', 'I went to Bukhara on train.', 'I did went to Bukhara by train.'], 'Transport bilan: by train; go -> went.')]
+    questions: [en('en_u4_4_q1', "Choose the correct form:", 'When I was five, I ______ read but I ______ write.', "could / couldn't", ['can / can’t', 'could / can’t', 'can / couldn’t'], "Low tense: could / couldn't."), en('en_u4_4_q2', "Choose the correct form of the verb:", 'We ______ a taxi to the airport.', 'took', ['taked', 'take', 'taken'], 'take -> took.'), en('en_u4_4_q3', "Choose the correct form:", 'There ______ many people at the station yesterday.', 'were', ['was', 'are', 'is'], "many people — plural -> were."), en('en_u4_4_q4', "Choose a template:", 'We arrived ______ Tashkent at night.', 'in', ['at', 'to', 'on'], "arrive in + city/state; arrive at + building/place."), en('en_u4_4_q5', "Choose a question form:", '______ did you go last summer?', 'Where', ['What', 'When', 'Who'], "Location request — Where."), en('en_u4_4_q6', "Choose the correct form of the verb:", 'She ______ her ticket at home.', 'left', ['leaved', 'leave', 'leaving'], 'leave -> left.'), en('en_u4_4_q7', "Choose the negative form:", 'I ______ like the film yesterday.', 'didn’t', ['don’t', 'wasn’t', 'haven’t'], "Low negative: didn't."), en('en_u4_4_q8', "Choose the correct translation:", "\"I went to Bukhara by train.\"", 'I went to Bukhara by train.', ['I go to Bukhara by train.', 'I went to Bukhara on train.', 'I did went to Bukhara by train.'], "By transport: by train; go -> went.")]
   }]
 };
 const enUnit5 = {
@@ -3395,78 +3395,78 @@ const enUnit5 = {
   unitLabel: 'A2 • Unit 5',
   emoji: '🎬',
   title: 'Unit 5: Stories',
-  titleUz: 'Hikoyalar: Kasblar, kino va san’at',
-  desc: "Kasblar, ish joylari va san’at turlari; Past Simple vs Past Continuous, when/while (Kitob 78–93-betlar)",
+  titleUz: "Stories: Professions, cinema and art",
+  desc: "Professions, jobs and arts; Past Simple vs Past Continuous, when/while (Book pages 78–93)",
   color: 'blue',
   bannerBg: 'bg-gradient-to-r from-[#1cb0f6] to-[#0b8ad4]',
   lessons: [{
     id: 'e5-1',
-    title: 'Lug‘at: Kasblar va san’at',
-    subtitle: '1-bosqich • Lug‘at',
+    title: "Vocabulary: Professions and arts",
+    subtitle: "Stage 1 • Vocabulary",
     kind: 'glossary',
     sessionSize: 6,
     xp: 15,
-    questions: [enGl('en_u5_1_q1', 'Kasblarni juftlang:', [{
+    questions: [enGl('en_u5_1_q1', "Match the occupations:", [{
       en: 'actor',
-      uz: 'aktyor'
+      uz: "actor"
     }, {
       en: 'director',
-      uz: 'rejissor'
+      uz: "director"
     }, {
       en: 'painter',
-      uz: 'rassom'
+      uz: "artist"
     }, {
       en: 'scientist',
-      uz: 'olim'
-    }], 'actor — aktyor, director — rejissor.'), enGl('en_u5_1_q2', 'Ish joylarini juftlang:', [{
+      uz: "scientist"
+    }], "actor - actor, director - director."), enGl('en_u5_1_q2', "Pair jobs:", [{
       en: 'cinema',
-      uz: 'kinoteatr'
+      uz: "cinema"
     }, {
       en: 'hospital',
-      uz: 'kasalxona'
+      uz: "hospital"
     }, {
       en: 'laboratory',
-      uz: 'laboratoriya'
+      uz: "laboratory"
     }, {
       en: 'garage',
-      uz: 'avtomobil ustaxonasi'
-    }], 'mechanic works in a garage; scientist works in a laboratory.'), enGl('en_u5_1_q3', 'San’at so‘zlarini juftlang:', [{
+      uz: "car workshop"
+    }], 'mechanic works in a garage; scientist works in a laboratory.'), enGl('en_u5_1_q3', "Match the art words:", [{
       en: 'orchestra',
-      uz: 'orkestr'
+      uz: "orchestra"
     }, {
       en: 'band',
-      uz: 'musiqa guruhi'
+      uz: "music group"
     }, {
       en: 'novel',
       uz: 'roman'
     }, {
       en: 'play',
-      uz: 'spektakl'
-    }], 'novel — roman, play — spektakl (teatr uchun).'), en('en_u5_1_q4', 'Kasbni tanlang:', 'A ______ plays roles in films and theatre.', 'actor', ['director', 'painter', 'dentist'], 'Rol o‘ynovchi — actor.'), en('en_u5_1_q5', 'Kasbni tanlang:', 'A ______ takes care of your teeth.', 'dentist', ['nurse', 'mechanic', 'singer'], 'Tish shifokori — dentist.'), en('en_u5_1_q6', 'Kasbni tanlang:', 'A ______ writes for a newspaper.', 'journalist', ['pianist', 'engineer', 'driver'], 'Gazeta uchun yozuvchi — journalist.'), en('en_u5_1_q7', 'Ish joyini tanlang:', 'A musician records songs in a ______ .', 'recording studio', ['garage', 'laboratory', 'hospital'], 'Qo‘shiq yozish joyi — recording studio.'), en('en_u5_1_q8', 'So‘zni tanlang:', 'He plays the guitar in a ______ .', 'band', ['novel', 'play', 'studio'], 'Musiqa guruhi — band.')]
+      uz: "performance"
+    }], "novel — novel, play — performance (for theater)."), en('en_u5_1_q4', "Choose a profession:", 'A ______ plays roles in films and theatre.', 'actor', ['director', 'painter', 'dentist'], "A role player is an actor."), en('en_u5_1_q5', "Choose a profession:", 'A ______ takes care of your teeth.', 'dentist', ['nurse', 'mechanic', 'singer'], "A dentist is a dentist."), en('en_u5_1_q6', "Choose a profession:", 'A ______ writes for a newspaper.', 'journalist', ['pianist', 'engineer', 'driver'], "A writer for a newspaper is a journalist."), en('en_u5_1_q7', "Choose a workplace:", "A musician records songs in a ______.", 'recording studio', ['garage', 'laboratory', 'hospital'], "The place of songwriting is a recording studio."), en('en_u5_1_q8', "Choose a word:", 'He plays the guitar in a ______ .', 'band', ['novel', 'play', 'studio'], "The band is busy.")]
   }, {
     id: 'e5-2',
     title: 'Past Simple vs Past Continuous',
-    subtitle: '2-bosqich',
+    subtitle: "Stage 2",
     kind: 'lesson',
     sessionSize: 7,
     xp: 20,
-    questions: [en('en_u5_2_q1', 'To‘g‘ri shaklni tanlang:', 'At 8 o’clock yesterday I ______ dinner.', 'was having', ['had', 'were having', 'am having'], 'Ma’lum bir vaqtda davom etgan ish — Past Continuous.'), en('en_u5_2_q2', 'To‘g‘ri shaklni tanlang:', 'They ______ TV when the phone rang.', 'were watching', ['watched', 'was watching', 'watch'], 'Davom etayotgan ish: were watching.'), en('en_u5_2_q3', 'To‘g‘ri shaklni tanlang:', 'While she ______ , her brother was playing.', 'was reading', ['read', 'were reading', 'reads'], 'While + Past Continuous.'), en('en_u5_2_q4', 'To‘g‘ri shaklni tanlang:', 'I ______ my leg while I was skiing.', 'broke', ['was breaking', 'break', 'broken'], 'Qisqa tugallangan ish — Past Simple: broke.'), en('en_u5_2_q5', 'To‘g‘ri shaklni tanlang:', 'It ______ when we left the house.', 'was raining', ['rained', 'were raining', 'rains'], 'Orqa fon holati — was raining.'), en('en_u5_2_q6', 'To‘g‘ri shaklni tanlang:', 'When I saw him, he ______ a book.', 'was reading', ['read', 'reads', 'were reading'], 'Ko‘rgan paytda davom etayotgan ish.'), en('en_u5_2_q7', 'To‘g‘ri shaklni tanlang:', 'We ______ to music when the lights went out.', 'were listening', ['listened', 'was listening', 'listen'], 'we + were + -ing.'), en('en_u5_2_q8', 'To‘g‘ri tarjimani tanlang:', '«Men uyga kirganimda, onam ovqat pishirayotgan edi.»', 'When I came home, my mother was cooking.', ['When I came home, my mother cooked.', 'When I was coming home, my mother cooked.', 'When I come home, my mother was cooking.'], 'Qisqa ish — came, fon — was cooking.')]
+    questions: [en('en_u5_2_q1', "Choose the correct form:", "At 8 o'clock yesterday I ______ dinner.", 'was having', ["had", 'were having', 'am having'], "Work that continued at a certain time — Past Continuous."), en('en_u5_2_q2', "Choose the correct form:", 'They ______ TV when the phone rang.', 'were watching', ['watched', 'was watching', 'watch'], "Work in progress: were watching."), en('en_u5_2_q3', "Choose the correct form:", 'While she ______ , her brother was playing.', 'was reading', ['read', 'were reading', 'reads'], 'While + Past Continuous.'), en('en_u5_2_q4', "Choose the correct form:", 'I ______ my leg while I was skiing.', 'broke', ['was breaking', 'break', 'broken'], "Short completed work — Past Simple: broke."), en('en_u5_2_q5', "Choose the correct form:", 'It ______ when we left the house.', 'was raining', ['rained', 'were raining', 'rains'], "Background state — was raining."), en('en_u5_2_q6', "Choose the correct form:", 'When I saw him, he ______ a book.', 'was reading', ['read', 'reads', 'were reading'], "Work in progress at the time of viewing."), en('en_u5_2_q7', "Choose the correct form:", 'We ______ to music when the lights went out.', 'were listening', ['listened', 'was listening', 'listen'], 'we + were + -ing.'), en('en_u5_2_q8', "Choose the correct translation:", "\"When I entered the house, my mother was cooking.\"", 'When I came home, my mother was cooking.', ['When I came home, my mother cooked.', 'When I was coming home, my mother cooked.', 'When I come home, my mother was cooking.'], "Short work — came, background — was cooking.")]
   }, {
     id: 'e5-3',
     title: 'when / while',
-    subtitle: '3-bosqich',
+    subtitle: "Stage 3",
     kind: 'lesson',
     sessionSize: 6,
     xp: 15,
-    questions: [en('en_u5_3_q1', 'Bog‘lovchini tanlang:', '______ I was walking home, I met an old friend.', 'While', ['When', 'During', 'As soon'], 'while + davomiy ish (Past Continuous).'), en('en_u5_3_q2', 'Bog‘lovchini tanlang:', 'I was cooking ______ the telephone rang.', 'when', ['while', 'during', 'that'], 'when + qisqa tugallangan ish (Past Simple).'), en('en_u5_3_q3', 'Bog‘lovchini tanlang:', 'She called me ______ I was doing my homework.', 'while', ['when', 'during', 'until'], 'while + Past Continuous.'), en('en_u5_3_q4', 'Bog‘lovchini tanlang:', '______ he opened the door, the cat ran out.', 'When', ['While', 'During', 'Since'], 'when + Past Simple.'), en('en_u5_3_q5', 'To‘g‘ri gapni tanlang:', '«U kitob o‘qiyotganda uxlab qoldi.»', 'He fell asleep while he was reading a book.', ['He fell asleep while he read a book.', 'He was falling asleep while he read a book.', 'He fell asleep when he was reading a book.'], 'while + was reading; asosiy ish — fell asleep.'), en('en_u5_3_q6', 'Bog‘lovchini tanlang:', 'We were playing football ______ it started to rain.', 'when', ['while', 'during', 'because'], 'when + qisqa hodisa.'), en('en_u5_3_q7', 'So‘zni tanlang:', '______ the film, I fell asleep.', 'During', ['While', 'When', 'Between'], 'Ot bilan — during; fe’l bilan — while/when.'), en('en_u5_3_q8', 'To‘g‘ri gapni tanlang:', '«Ular suzayotganda kema ko‘rindi.»', 'They saw a ship while they were swimming.', ['They saw a ship while they swam.', 'They were seeing a ship while they swam.', 'They saw a ship when they were swim.'], 'while + were swimming.')]
+    questions: [en('en_u5_3_q1', "Choose a connector:", '______ I was walking home, I met an old friend.', 'While', ['When', 'During', 'As soon'], "while + continuous work (Past Continuous)."), en('en_u5_3_q2', "Choose a connector:", 'I was cooking ______ the telephone rang.', 'when', ['while', 'during', 'that'], "when + short completed work (Past Simple)."), en('en_u5_3_q3', "Choose a connector:", 'She called me ______ I was doing my homework.', 'while', ['when', 'during', 'until'], 'while + Past Continuous.'), en('en_u5_3_q4', "Choose a connector:", '______ he opened the door, the cat ran out.', 'When', ['While', 'During', 'Since'], 'when + Past Simple.'), en('en_u5_3_q5', "Choose the correct sentence:", "\"He fell asleep while reading.\"", 'He fell asleep while he was reading a book.', ['He fell asleep while he read a book.', 'He was falling asleep while he read a book.', 'He fell asleep when he was reading a book.'], "while + was reading; main work — fell asleep."), en('en_u5_3_q6', "Choose a connector:", 'We were playing football ______ it started to rain.', 'when', ['while', 'during', 'because'], "when + short event."), en('en_u5_3_q7', "Choose a word:", '______ the film, I fell asleep.', 'During', ['While', 'When', 'Between'], "With a noun — during; with the verb - while/when."), en('en_u5_3_q8', "Choose the correct sentence:", "\"While they were sailing, a ship was seen.\"", 'They saw a ship while they were swimming.', ['They saw a ship while they swam.', 'They were seeing a ship while they swam.', 'They saw a ship when they were swim.'], 'while + were swimming.')]
   }, {
     id: 'e5-4',
-    title: 'Unit 5 Sinov',
-    subtitle: '4-bosqich • Sinov',
+    title: "Unit 5 Test",
+    subtitle: "Step 4 • Testing",
     kind: 'chest',
     sessionSize: 8,
     xp: 35,
-    questions: [en('en_u5_4_q1', 'To‘g‘ri shaklni tanlang:', 'At 10 p.m. last night I ______ .', 'was sleeping', ['slept', 'am sleeping', 'were sleeping'], 'O‘sha paytda davom etgan ish.'), en('en_u5_4_q2', 'Kasbni tanlang:', 'A ______ makes and repairs machines.', 'mechanic', ['singer', 'actor', 'dentist'], 'Mashina ta’mirlovchi — mechanic.'), en('en_u5_4_q3', 'To‘g‘ri shaklni tanlang:', 'She ______ when I called her.', 'was studying', ['studied', 'studies', 'were studying'], 'called — qisqa ish, studying — davomiy.'), en('en_u5_4_q4', 'Bog‘lovchini tanlang:', 'I broke my arm ______ I was playing basketball.', 'while', ['when', 'during', 'so'], 'while + Past Continuous.'), en('en_u5_4_q5', 'To‘g‘ri shaklni tanlang:', 'We ______ the museum last Sunday.', 'visited', ['were visiting', 'visit', 'visiting'], 'last Sunday — tugallangan ish: Past Simple.'), en('en_u5_4_q6', 'So‘zni tanlang:', 'A ______ writes novels and stories.', 'writer', ['director', 'pianist', 'nurse'], 'Yozuvchi — writer.'), en('en_u5_4_q7', 'To‘g‘ri gapni tanlang:', '«Men televizor ko‘rayotganimda u kirdi.»', 'He came in while I was watching TV.', ['He came in while I watched TV.', 'He was coming in while I watched TV.', 'He came in during I was watching TV.'], 'while + was watching.'), en('en_u5_4_q8', 'To‘g‘ri shaklni tanlang:', 'They ______ home at midnight.', 'got', ['were getting', 'get', 'getting'], 'Tugallangan harakat — got.')]
+    questions: [en('en_u5_4_q1', "Choose the correct form:", 'At 10 p.m. last night I ______ .', 'was sleeping', ['slept', 'am sleeping', 'were sleeping'], "A work in progress at that time."), en('en_u5_4_q2', "Choose a profession:", 'A ______ makes and repairs machines.', 'mechanic', ['singer', 'actor', 'dentist'], "Car repairer — mechanic."), en('en_u5_4_q3', "Choose the correct form:", 'She ______ when I called her.', 'was studying', ['studied', 'studies', 'were studying'], "called — short work, studying — continuous."), en('en_u5_4_q4', "Choose a connector:", 'I broke my arm ______ I was playing basketball.', 'while', ['when', 'during', 'so'], 'while + Past Continuous.'), en('en_u5_4_q5', "Choose the correct form:", 'We ______ the museum last Sunday.', 'visited', ['were visiting', 'visit', 'visiting'], "last Sunday — completed work: Past Simple."), en('en_u5_4_q6', "Choose a word:", 'A ______ writes novels and stories.', 'writer', ['director', 'pianist', 'nurse'], "Writer — writer."), en('en_u5_4_q7', "Choose the correct sentence:", "\"He came in while I was watching TV.\"", 'He came in while I was watching TV.', ['He came in while I watched TV.', 'He was coming in while I watched TV.', 'He came in during I was watching TV.'], 'while + was watching.'), en('en_u5_4_q8', "Choose the correct form:", 'They ______ home at midnight.', 'got', ['were getting', 'get', 'getting'], "Complete action — Goth.")]
   }]
 };
 
@@ -3483,78 +3483,78 @@ const enUnit6 = {
   unitLabel: 'A2 • Unit 6',
   emoji: '🍎',
   title: 'Unit 6: Fabulous Food!',
-  titleUz: 'Mazali taomlar: Ovqat va ichimlik',
-  desc: "Ovqat va ichimlik lug‘ati; sanaladigan/sanalmaydigan otlar, some/any, how much/how many, should/shouldn’t (Kitob 94–109-betlar)",
+  titleUz: "Delicious food: Food and drink",
+  desc: "Dictionary of food and drink; countable/uncountable nouns, some/any, how much/how many, should/shouldn’t (Book pages 94–109)",
   color: 'purple',
   bannerBg: 'bg-gradient-to-r from-[#ce82ff] to-[#8b3fd1]',
   lessons: [{
     id: 'e6-1',
-    title: 'Lug‘at: Ovqat va ichimlik',
-    subtitle: '1-bosqich • Lug‘at',
+    title: "Vocabulary: Food and drink",
+    subtitle: "Stage 1 • Vocabulary",
     kind: 'glossary',
     sessionSize: 6,
     xp: 15,
-    questions: [enGl('en_u6_1_q1', 'Meva-sabzavotlarni juftlang:', [{
+    questions: [enGl('en_u6_1_q1', "Pair the fruits and vegetables:", [{
       en: 'apple',
-      uz: 'olma'
+      uz: "apple"
     }, {
       en: 'carrot',
-      uz: 'sabzi'
+      uz: "carrot"
     }, {
       en: 'onion',
-      uz: 'piyoz'
+      uz: "onion"
     }, {
       en: 'strawberry',
-      uz: 'qulupnay'
-    }], 'carrot — sabzi, onion — piyoz.'), enGl('en_u6_1_q2', 'Oziq-ovqatlarni juftlang:', [{
+      uz: "strawberry"
+    }], "carrot, onion."), enGl('en_u6_1_q2', "Pair foods:", [{
       en: 'bread',
       uz: 'non'
     }, {
       en: 'butter',
-      uz: 'sariyog‘'
+      uz: "butter"
     }, {
       en: 'cheese',
-      uz: 'pishloq'
+      uz: "cheese"
     }, {
       en: 'honey',
-      uz: 'asal'
-    }], 'butter — sariyog‘, honey — asal.'), enGl('en_u6_1_q3', 'Ichimlik va taomlarni juftlang:', [{
+      uz: "honey"
+    }], "butter — butter, honey — honey."), enGl('en_u6_1_q3', "Drink and food pairing:", [{
       en: 'fizzy drink',
-      uz: 'gazli ichimlik'
+      uz: "carbonated drink"
     }, {
       en: 'yoghurt',
-      uz: 'qatiq, yogurt'
+      uz: "yogurt, yogurt"
     }, {
       en: 'pasta',
-      uz: 'makaron'
+      uz: "pasta"
     }, {
       en: 'chips',
-      uz: 'kartoshka fri'
-    }], 'fizzy drink — gazlangan ichimlik.'), en('en_u6_1_q4', 'So‘zni tanlang:', 'We need some ______ for the salad. (bodring)', 'cucumber', ['cabbage', 'pepper', 'pear'], 'Bodring — cucumber.'), en('en_u6_1_q5', 'So‘zni tanlang:', 'I would like a glass of ______ water.', 'mineral', ['meal', 'dish', 'plate'], 'Mineral suv — mineral water.'), en('en_u6_1_q6', 'So‘zni tanlang:', 'For breakfast I usually eat ______ with milk.', 'cereal', ['oil', 'salt', 'pepper'], 'Nonushtada sut bilan — cereal.'), en('en_u6_1_q7', 'So‘zni tanlang:', 'Fish, chicken and eggs are good sources of ______ .', 'protein', ['sugar', 'salt', 'fat'], 'Protein — oqsil.'), en('en_u6_1_q8', 'So‘zni tanlang:', 'This soup is too ______ — please add some salt.', 'tasteless', ['tasty', 'sweet', 'spicy'], 'Tuzsiz — tasteless.')]
+      uz: "french fries"
+    }], "fizzy drink — carbonated drink."), en('en_u6_1_q4', "Choose a word:", "We need some ______ for the salad. (cucumber)", 'cucumber', ['cabbage', 'pepper', 'pear'], "Cucumber - cucumber."), en('en_u6_1_q5', "Choose a word:", 'I would like a glass of ______ water.', 'mineral', ['meal', 'dish', 'plate'], 'Mineral suv — mineral water.'), en('en_u6_1_q6', "Choose a word:", 'For breakfast I usually eat ______ with milk.', 'cereal', ['oil', 'salt', 'pepper'], "Cereal with milk for breakfast."), en('en_u6_1_q7', "Choose a word:", 'Fish, chicken and eggs are good sources of ______ .', 'protein', ['sugar', 'salt', 'fat'], "Protein is protein."), en('en_u6_1_q8', "Choose a word:", 'This soup is too ______ — please add some salt.', 'tasteless', ['tasty', 'sweet', 'spicy'], "Saltless — tasteless.")]
   }, {
     id: 'e6-2',
-    title: 'Sanaladigan va sanalmaydigan otlar',
-    subtitle: '2-bosqich',
+    title: "Countable and uncountable nouns",
+    subtitle: "Stage 2",
     kind: 'lesson',
     sessionSize: 6,
     xp: 15,
-    questions: [en('en_u6_2_q1', 'To‘g‘ri shaklni tanlang:', 'I would like ______ apple, please.', 'an', ['a', 'some', 'any'], 'Unli tovush bilan boshlanadi: an apple.'), en('en_u6_2_q2', 'To‘g‘ri shaklni tanlang:', 'There is ______ bread on the table.', 'some', ['a', 'an', 'many'], 'Sanalmaydigan ot bilan — some bread.'), en('en_u6_2_q3', 'To‘g‘ri shaklni tanlang:', 'How ______ sugar do you want?', 'much', ['many', 'a', 'few'], 'Sanalmaydigan ot: how much.'), en('en_u6_2_q4', 'To‘g‘ri shaklni tanlang:', 'How ______ eggs are there in the fridge?', 'many', ['much', 'a', 'some'], 'Sanaladigan ko‘plik: how many.'), en('en_u6_2_q5', 'To‘g‘ri shaklni tanlang:', 'We haven’t got ______ milk.', 'any', ['some', 'a', 'many'], 'Inkor gapda — any.'), en('en_u6_2_q6', 'Qaysi so‘z sanalmaydi?', 'Quyidagi so‘zlardan qaysi biri sanalmaydigan ot?', 'rice', ['egg', 'tomato', 'banana'], 'rice — guruch (sanalmaydi): some rice.'), en('en_u6_2_q7', 'To‘g‘ri shaklni tanlang:', 'I have got ______ oranges and ______ cheese.', 'some / some', ['some / a', 'a / some', 'many / much'], 'Ko‘plik va sanalmaydigan ot bilan — some.'), en('en_u6_2_q8', 'To‘g‘ri gapni tanlang:', '«Men bir stakan suv ichdim.»', 'I drank a glass of water.', ['I drank a water.', 'I drank some waters.', 'I drank a glass of a water.'], 'Sanalmaydigan otga o‘lchov: a glass of water.')]
+    questions: [en('en_u6_2_q1', "Choose the correct form:", 'I would like ______ apple, please.', 'an', ['a', 'some', 'any'], "Starts with a vowel sound: an apple."), en('en_u6_2_q2', "Choose the correct form:", 'There is ______ bread on the table.', 'some', ['a', 'an', 'many'], "With an uncountable noun — some bread."), en('en_u6_2_q3', "Choose the correct form:", 'How ______ sugar do you want?', 'much', ['many', 'a', 'few'], "Uncountable noun: how much."), en('en_u6_2_q4', "Choose the correct form:", 'How ______ eggs are there in the fridge?', 'many', ['much', 'a', 'some'], "Countable plural: how many."), en('en_u6_2_q5', "Choose the correct form:", "We haven't got ______ milk.", 'any', ['some', 'a', 'many'], "In the negative sentence - any."), en('en_u6_2_q6', "Which word doesn't count?", "Which of the following words is an uncountable noun?", 'rice', ['egg', 'tomato', 'banana'], "rice — rice (not counted): some rice."), en('en_u6_2_q7', "Choose the correct form:", 'I have got ______ oranges and ______ cheese.', 'some / some', ['some / a', 'a / some', 'many / much'], "With plural and uncountable noun — some."), en('en_u6_2_q8', "Choose the correct sentence:", "\"I drank a glass of water.\"", 'I drank a glass of water.', ['I drank a water.', 'I drank some waters.', 'I drank a glass of a water.'], "Measure for an uncountable noun: a glass of water.")]
   }, {
     id: 'e6-3',
     title: 'a lot of, much, many',
-    subtitle: '3-bosqich',
+    subtitle: "Stage 3",
     kind: 'lesson',
     sessionSize: 6,
     xp: 15,
-    questions: [en('en_u6_3_q1', 'To‘g‘ri shaklni tanlang:', 'There are ______ tomatoes in the garden.', 'a lot of', ['much', 'a', 'any'], 'Ko‘plik ot bilan a lot of ishlatiladi.'), en('en_u6_3_q2', 'To‘g‘ri shaklni tanlang:', 'I don’t drink ______ coffee.', 'much', ['many', 'a', 'few'], 'Sanalmaydigan ot inkorda — much.'), en('en_u6_3_q3', 'To‘g‘ri shaklni tanlang:', 'She doesn’t have ______ friends at school.', 'many', ['much', 'a', 'some'], 'Ko‘plik ot inkorda — many.'), en('en_u6_3_q4', 'To‘g‘ri shaklni tanlang:', 'There is ______ milk in the fridge.', 'a lot of', ['many', 'a', 'an'], 'a lot of sanalmaydigan ot bilan ham ishlaydi.'), en('en_u6_3_q5', 'To‘g‘ri shaklni tanlang:', 'How ______ water should I drink every day?', 'much', ['many', 'a', 'few'], 'water — sanalmaydi -> much.'), en('en_u6_3_q6', 'To‘g‘ri shaklni tanlang:', 'I have ______ homework today.', 'a lot of', ['many', 'a', 'an'], 'homework — sanalmaydi, a lot of ishlatiladi.'), en('en_u6_3_q7', 'To‘g‘ri shaklni tanlang:', 'There aren’t ______ chairs in the kitchen.', 'many', ['much', 'a', 'some'], 'chairs — ko‘plik, inkor -> many.'), en('en_u6_3_q8', 'To‘g‘ri gapni tanlang:', '«Muzlatgichda ozgina sut bor.»', 'There is a little milk in the fridge.', ['There is a few milk in the fridge.', 'There are a little milk in the fridge.', 'There is many milk in the fridge.'], 'a little — sanalmaydigan ot bilan «ozgina».')]
+    questions: [en('en_u6_3_q1', "Choose the correct form:", 'There are ______ tomatoes in the garden.', 'a lot of', ['much', 'a', 'any'], "A lot of is used with a plural noun."), en('en_u6_3_q2', "Choose the correct form:", "I don't drink ______ coffee.", 'much', ['many', 'a', 'few'], "Uncountable noun in negative - much."), en('en_u6_3_q3', "Choose the correct form:", "She doesn't have ______ friends at school.", 'many', ['much', 'a', 'some'], "The plural noun is negative - many."), en('en_u6_3_q4', "Choose the correct form:", 'There is ______ milk in the fridge.', 'a lot of', ['many', 'a', 'an'], "a lot of also works with uncountable nouns."), en('en_u6_3_q5', "Choose the correct form:", 'How ______ water should I drink every day?', 'much', ['many', 'a', 'few'], "water — uncountable -> much."), en('en_u6_3_q6', "Choose the correct form:", 'I have ______ homework today.', 'a lot of', ['many', 'a', 'an'], "homework is not counted, a lot of is used."), en('en_u6_3_q7', "Choose the correct form:", "There aren't ______ chairs in the kitchen.", 'many', ['much', 'a', 'some'], "chairs — plural, negative -> many."), en('en_u6_3_q8', "Choose the correct sentence:", "\"There is some milk in the fridge.\"", 'There is a little milk in the fridge.', ['There is a few milk in the fridge.', 'There are a little milk in the fridge.', 'There is many milk in the fridge.'], "a little - \"a little\" with an uncountable noun.")]
   }, {
     id: 'e6-4',
-    title: 'should / shouldn’t + Sinov',
-    subtitle: '4-bosqich • Sinov',
+    title: "should / shouldn't + Test",
+    subtitle: "Step 4 • Testing",
     kind: 'chest',
     sessionSize: 8,
     xp: 35,
-    questions: [en('en_u6_4_q1', 'Maslahatni tanlang:', 'You look tired. You ______ go to bed.', 'should', ['shouldn’t', 'mustn’t', 'aren’t'], 'Maslahat uchun — should.'), en('en_u6_4_q2', 'Maslahatni tanlang:', 'You ______ eat too much sugar.', 'shouldn’t', ['should', 'must', 'don’t should'], 'Zararli odat uchun — shouldn’t.'), en('en_u6_4_q3', 'To‘g‘ri shaklni tanlang:', 'How ______ bananas do we need?', 'many', ['much', 'a', 'some'], 'bananas — ko‘plik -> many.'), en('en_u6_4_q4', 'To‘g‘ri shaklni tanlang:', 'There is ______ sugar in my tea.', 'some', ['many', 'a', 'an'], 'sugar — sanalmaydi -> some.'), en('en_u6_4_q5', 'So‘zni tanlang:', 'A ______ is a small meal you eat between meals.', 'snack', ['dish', 'menu', 'recipe'], 'Yengil tamaddi — snack.'), en('en_u6_4_q6', 'To‘g‘ri shaklni tanlang:', 'We haven’t got ______ bread for sandwiches.', 'any', ['some', 'many', 'a'], 'Inkor: haven’t got any.'), en('en_u6_4_q7', 'Maslahatni tanlang:', 'You ______ drink more water in summer.', 'should', ['shouldn’t', 'mustn’t', 'don’t'], 'Foydali maslahat — should.'), en('en_u6_4_q8', 'To‘g‘ri gapni tanlang:', '«Men har kuni meva yeyishim kerak.»', 'I should eat fruit every day.', ['I should to eat fruit every day.', 'I should eating fruit every day.', 'I should eats fruit every day.'], 'should + fe’lning boshlang‘ich shakli.')]
+    questions: [en('en_u6_4_q1', "Choose a tip:", 'You look tired. You ______ go to bed.', 'should', ['shouldn’t', 'mustn’t', 'aren’t'], "For advice — should."), en('en_u6_4_q2', "Choose a tip:", 'You ______ eat too much sugar.', 'shouldn’t', ['should', 'must', "don't should"], "For a bad habit — shouldn't."), en('en_u6_4_q3', "Choose the correct form:", 'How ______ bananas do we need?', 'many', ['much', 'a', 'some'], "bananas — plural -> many."), en('en_u6_4_q4', "Choose the correct form:", 'There is ______ sugar in my tea.', 'some', ['many', 'a', 'an'], "sugar — not counted -> some."), en('en_u6_4_q5', "Choose a word:", 'A ______ is a small meal you eat between meals.', 'snack', ['dish', 'menu', 'recipe'], "Light food - snack."), en('en_u6_4_q6', "Choose the correct form:", "We haven't got ______ bread for sandwiches.", 'any', ['some', 'many', 'a'], "Denial: haven't got any."), en('en_u6_4_q7', "Choose a tip:", 'You ______ drink more water in summer.', 'should', ['shouldn’t', 'mustn’t', 'don’t'], "Helpful advice — should."), en('en_u6_4_q8', "Choose the correct sentence:", "\"I must eat fruit every day.\"", 'I should eat fruit every day.', ['I should to eat fruit every day.', 'I should eating fruit every day.', 'I should eats fruit every day.'], "should + the initial form of the verb.")]
   }]
 };
 const enUnit7 = {
@@ -3562,78 +3562,78 @@ const enUnit7 = {
   unitLabel: 'A2 • Unit 7',
   emoji: '🗓️',
   title: 'Unit 7: Making Plans',
-  titleUz: 'Rejalar: Kelasi zamon',
-  desc: "Bo‘sh vaqt rejalari va taklif qilish; be going to, will/won’t, Present Continuous kelasi zamon uchun (Kitob 100–107-betlar)",
+  titleUz: "Plans: Future",
+  desc: "Free time plans and offers; be going to, will/won't, Present Continuous (Book pages 100-107)",
   color: 'green',
   bannerBg: 'bg-gradient-to-r from-[#2563eb] to-[#1e40af]',
   lessons: [{
     id: 'e7-1',
-    title: 'Lug‘at: Reja va takliflar',
-    subtitle: '1-bosqich • Lug‘at',
+    title: "Vocabulary: Plans and proposals",
+    subtitle: "Stage 1 • Vocabulary",
     kind: 'glossary',
     sessionSize: 6,
     xp: 15,
-    questions: [enGl('en_u7_1_q1', 'Bo‘sh vaqt mashg‘ulotlarini juftlang:', [{
+    questions: [enGl('en_u7_1_q1', "Pair leisure activities:", [{
       en: 'go bowling',
-      uz: 'bouling o‘ynamoq'
+      uz: "to play bowling"
     }, {
       en: 'have a barbecue',
-      uz: 'barbekyu qilmoq'
+      uz: "to have a barbecue"
     }, {
       en: 'go sightseeing',
-      uz: 'diqqatga sazovor joylarni ko‘rmoq'
+      uz: "sightseeing"
     }, {
       en: 'go camping',
-      uz: 'chodirda dam olmoq'
-    }], 'go sightseeing — shahar diqqatga sazovor joylarini ko‘rish.'), enGl('en_u7_1_q2', 'Tabiat va sport mashg‘ulotlarini juftlang:', [{
+      uz: "to rest in a tent"
+    }], "go sightseeing - see the sights of the city."), enGl('en_u7_1_q2', "Pair nature and sports activities:", [{
       en: 'go mountain biking',
-      uz: 'tog‘da velosiped uchmoq'
+      uz: "mountain biking"
     }, {
       en: 'play beach volleyball',
-      uz: 'plyaj voleyboli o‘ynamoq'
+      uz: "to play beach volleyball"
     }, {
       en: 'go fishing',
-      uz: 'baliq oviga bormoq'
+      uz: "go fishing"
     }, {
       en: 'stay at home',
-      uz: 'uyda qolmoq'
-    }], 'go + -ing: go fishing, go camping, go sightseeing.'), enGl('en_u7_1_q3', 'Taklif iboralarini juftlang:', [{
+      uz: "stay at home"
+    }], 'go + -ing: go fishing, go camping, go sightseeing.'), enGl('en_u7_1_q3', "Match the prepositional phrases:", [{
       en: 'How about ...?',
       uz: '...-chi?'
     }, {
       en: 'Do you want to ...?',
-      uz: '...-ni xohlaysanmi?'
+      uz: "do you want ..."
     }, {
       en: 'Sure, that sounds great!',
-      uz: 'Albatta, juda yaxshi fikr!'
+      uz: "Definitely a great idea!"
     }, {
       en: 'Sorry, I can’t.',
-      uz: 'Kechirasiz, kela olmayman.'
-    }], 'How about + fe’l-ing: How about going bowling?'), en('en_u7_1_q4', 'Taklifni to‘ldiring:', 'How about ______ to the cinema tonight?', 'going', ['go', 'to go', 'goes'], 'How about + fe’l-ing.'), en('en_u7_1_q5', 'Javobni tanlang:', '— Do you want to come with us? — ______ , I’d love to!', 'Sure', ['Sorry', 'No', 'Not'], 'Rozilik: Sure! / That sounds great!'), en('en_u7_1_q6', 'So‘zni tanlang:', 'We are going to ______ a barbecue on Sunday.', 'have', ['do', 'make', 'take'], 'have a barbecue — barbekyu qilmoq.'), en('en_u7_1_q7', 'So‘zni tanlang:', 'I’m ______ at home this weekend — I have a lot of homework.', 'staying', ['going', 'playing', 'having'], 'stay at home — uyda qolmoq.'), en('en_u7_1_q8', 'Taklifni tanlang:', '«Kinoga borish-chi?»', 'How about going to the cinema?', ['How about go to the cinema?', 'How about to go to the cinema?', 'What about go cinema?'], 'How about + -ing.')]
+      uz: "I'm sorry, I can't come."
+    }], "How about + verb: How about going bowling?"), en('en_u7_1_q4', "Complete the offer:", 'How about ______ to the cinema tonight?', 'going', ['go', 'to go', 'goes'], "How about + verb-ing."), en('en_u7_1_q5', "Choose the answer:", '— Do you want to come with us? — ______ , I’d love to!', 'Sure', ['Sorry', 'No', 'Not'], "Consent: Sure! / That sounds great!"), en('en_u7_1_q6', "Choose a word:", 'We are going to ______ a barbecue on Sunday.', 'have', ['do', 'make', 'take'], "have a barbecue"), en('en_u7_1_q7', "Choose a word:", 'I’m ______ at home this weekend — I have a lot of homework.', 'staying', ['going', 'playing', 'having'], "stay at home"), en('en_u7_1_q8', "Choose an offer:", "\"How about going to the movies?\"", 'How about going to the cinema?', ['How about go to the cinema?', 'How about to go to the cinema?', 'What about go cinema?'], 'How about + -ing.')]
   }, {
     id: 'e7-2',
     title: 'be going to',
-    subtitle: '2-bosqich',
+    subtitle: "Stage 2",
     kind: 'lesson',
     sessionSize: 6,
     xp: 15,
-    questions: [en('en_u7_2_q1', 'To‘g‘ri shaklni tanlang:', 'I ______ visit my grandmother tomorrow.', 'am going to', ['is going to', 'going to', 'am go to'], 'Reja: am/is/are + going to + fe’l.'), en('en_u7_2_q2', 'To‘g‘ri shaklni tanlang:', 'She ______ study medicine next year.', 'is going to', ['am going to', 'are going to', 'going to'], 'she -> is going to.'), en('en_u7_2_q3', 'To‘g‘ri shaklni tanlang:', 'They ______ play football on Saturday.', 'are going to', ['is going to', 'am going to', 'goes to'], 'they -> are going to.'), en('en_u7_2_q4', 'Inkor shaklni tanlang:', 'We ______ travel this summer.', 'aren’t going to', ['don’t going to', 'isn’t going to', 'not going to'], 'Inkor: aren’t going to.'), en('en_u7_2_q5', 'Savol shaklini tanlang:', '______ you going to buy a new phone?', 'Are', ['Do', 'Is', 'Will'], 'Are you going to ...?'), en('en_u7_2_q6', 'To‘g‘ri shaklni tanlang:', 'Look at those clouds! It ______ rain.', 'is going to', ['is raining', 'goes to', 'are going to'], 'Dalilga asoslangan bashorat — be going to.'), en('en_u7_2_q7', 'To‘g‘ri gapni tanlang:', '«Men ertaga kitob o‘qimoqchiman.»', 'I am going to read a book tomorrow.', ['I am going read a book tomorrow.', 'I going to read a book tomorrow.', 'I am go to read a book tomorrow.'], 'going to + fe’l.'), en('en_u7_2_q8', 'To‘g‘ri shaklni tanlang:', '— What ______ you going to do? — I’m going to rest.', 'are', ['is', 'do', 'will'], 'you -> are.')]
+    questions: [en('en_u7_2_q1', "Choose the correct form:", 'I ______ visit my grandmother tomorrow.', 'am going to', ['is going to', 'going to', 'am go to'], "Plan: am/is/are + going to + verb."), en('en_u7_2_q2', "Choose the correct form:", 'She ______ study medicine next year.', 'is going to', ['am going to', 'are going to', 'going to'], 'she -> is going to.'), en('en_u7_2_q3', "Choose the correct form:", 'They ______ play football on Saturday.', 'are going to', ['is going to', 'am going to', 'goes to'], 'they -> are going to.'), en('en_u7_2_q4', "Choose the negative form:", 'We ______ travel this summer.', "aren't going to", ["don't go to", "isn't going to", 'not going to'], "Negation: aren't going to."), en('en_u7_2_q5', "Choose a question form:", '______ you going to buy a new phone?', 'Are', ['Do', 'Is', 'Will'], 'Are you going to ...?'), en('en_u7_2_q6', "Choose the correct form:", 'Look at those clouds! It ______ rain.', 'is going to', ['is raining', 'goes to', 'are going to'], "Prophecy based on evidence — be going to."), en('en_u7_2_q7', "Choose the correct sentence:", "\"I want to read a book tomorrow.\"", 'I am going to read a book tomorrow.', ['I am going read a book tomorrow.', 'I going to read a book tomorrow.', 'I am go to read a book tomorrow.'], "going to + verb."), en('en_u7_2_q8', "Choose the correct form:", '— What ______ you going to do? — I’m going to rest.', 'are', ['is', 'do', 'will'], 'you -> are.')]
   }, {
     id: 'e7-3',
-    title: 'will / won’t & hozirgi zamon kelasi uchun',
-    subtitle: '3-bosqich',
+    title: "will / won't & present for future",
+    subtitle: "Stage 3",
     kind: 'lesson',
     sessionSize: 6,
     xp: 15,
-    questions: [en('en_u7_3_q1', 'To‘g‘ri shaklni tanlang:', 'I think it ______ rain tomorrow.', 'will', ['is going to', 'will to', 'wills'], '«I think ...» bilan odatda will ishlatiladi.'), en('en_u7_3_q2', 'To‘g‘ri shaklni tanlang:', 'Don’t worry, I ______ help you.', 'will', ['am', 'going', 'wills'], 'Qaror/taklif — will.'), en('en_u7_3_q3', 'Inkor shaklni tanlang:', 'She ______ come to the party. She is ill.', 'won’t', ['don’t', 'isn’t', 'not will'], 'will inkori — won’t.'), en('en_u7_3_q4', 'To‘g‘ri shaklni tanlang:', 'We ______ meet at the café at six. (kelishilgan reja)', 'are meeting', ['meet', 'will meet', 'meeting'], 'Aniq kelishilgan reja — Present Continuous.'), en('en_u7_3_q5', 'To‘g‘ri shaklni tanlang:', 'The train ______ at 7:15 tomorrow. (jadval)', 'leaves', ['is leaving', 'will leaving', 'leave'], 'Jadval bo‘yicha — Present Simple.'), en('en_u7_3_q6', 'To‘g‘ri shaklni tanlang:', '— I can’t open the door. — I ______ help you!', 'will', ['am going to be', 'going to', 'am'], 'Hozir qabul qilingan qaror — will.'), en('en_u7_3_q7', 'Farqni tanlang:', 'Qaysi gap kelishilgan rejani bildiradi?', 'I’m seeing the dentist at 10 tomorrow.', ['I will see the dentist one day.', 'I think I will see the dentist.', 'I should see the dentist.'], 'Present Continuous — aniq vaqtga kelishilgan reja.'), en('en_u7_3_q8', 'To‘g‘ri gapni tanlang:', '«Ertaga maktabga bormayman.»', 'I won’t go to school tomorrow.', ['I don’t go to school tomorrow.', 'I won’t to go to school tomorrow.', 'I not will go to school tomorrow.'], 'won’t + fe’l.')]
+    questions: [en('en_u7_3_q1', "Choose the correct form:", 'I think it ______ rain tomorrow.', 'will', ['is going to', 'will to', 'wills'], "Will is usually used with \"I think...\"."), en('en_u7_3_q2', "Choose the correct form:", "Don't worry, I ______ help you.", 'will', ['am', 'going', 'wills'], "Decision/proposal — will."), en('en_u7_3_q3', "Choose the negative form:", 'She ______ come to the party. She is ill.', 'won’t', ['don’t', 'isn’t', 'not will'], "negation of will — won't."), en('en_u7_3_q4', "Choose the correct form:", "We ______ meet at the café at six. (agreed plan)", 'are meeting', ['meet', 'will meet', 'meeting'], "A definite plan is Present Continuous."), en('en_u7_3_q5', "Choose the correct form:", "The train ______ at 7:15 tomorrow. (table)", 'leaves', ['is leaving', 'will leaving', 'leave'], "According to the schedule — Present Simple."), en('en_u7_3_q6', "Choose the correct form:", '— I can’t open the door. — I ______ help you!', 'will', ['am going to be', 'going to', 'am'], "The decision made now is will."), en('en_u7_3_q7', "Choose the difference:", "Which sentence refers to an agreed upon plan?", 'I’m seeing the dentist at 10 tomorrow.', ['I will see the dentist one day.', 'I think I will see the dentist.', 'I should see the dentist.'], "Present Continuous is a plan agreed upon at a specific time."), en('en_u7_3_q8', "Choose the correct sentence:", "\"I won't go to school tomorrow.\"", 'I won’t go to school tomorrow.', ["I don't go to school tomorrow.", 'I won’t to go to school tomorrow.', 'I not will go to school tomorrow.'], "won't + verb.")]
   }, {
     id: 'e7-4',
-    title: 'Unit 7 Sinov',
-    subtitle: '4-bosqich • Sinov',
+    title: "Unit 7 Test",
+    subtitle: "Step 4 • Testing",
     kind: 'chest',
     sessionSize: 8,
     xp: 35,
-    questions: [en('en_u7_4_q1', 'To‘g‘ri shaklni tanlang:', 'Next weekend we ______ go camping.', 'are going to', ['is going to', 'am going to', 'going to'], 'we -> are going to.'), en('en_u7_4_q2', 'Javobni tanlang:', '— How about playing tennis? — ______ .', 'That sounds great!', ['Not at all.', 'I don’t play.', 'You are welcome.'], 'Taklifga rozilik: That sounds great!'), en('en_u7_4_q3', 'To‘g‘ri shaklni tanlang:', 'I promise I ______ call you tonight.', 'will', ['am', 'going', 'wills'], 'Va’da — will.'), en('en_u7_4_q4', 'To‘g‘ri shaklni tanlang:', 'She ______ have a party on her birthday.', 'is going to', ['are going to', 'going to', 'is go to'], 'she -> is going to.'), en('en_u7_4_q5', 'To‘g‘ri shaklni tanlang:', 'Hurry up! The film ______ at 8:00.', 'starts', ['is starting', 'start', 'will starts'], 'Jadval — Present Simple.'), en('en_u7_4_q6', 'To‘g‘ri shaklni tanlang:', '— ______ you going to join us? — Yes, I am.', 'Are', ['Do', 'Is', 'Will'], 'Are you going to ...?'), en('en_u7_4_q7', 'So‘zni tanlang:', 'We are going ______ in the mountains this summer.', 'mountain biking', ['bowling', 'shopping', 'sightseeing'], 'Tog‘da velosiped — mountain biking.'), en('en_u7_4_q8', 'To‘g‘ri gapni tanlang:', '«U ertaga ishlaydi.» (bashorat)', 'I think she will work tomorrow.', ['I think she is work tomorrow.', 'I think she wills work tomorrow.', 'I think she working tomorrow.'], 'will + fe’l.')]
+    questions: [en('en_u7_4_q1', "Choose the correct form:", 'Next weekend we ______ go camping.', 'are going to', ['is going to', 'am going to', 'going to'], 'we -> are going to.'), en('en_u7_4_q2', "Choose the answer:", '— How about playing tennis? — ______ .', 'That sounds great!', ['Not at all.', "I don't play.", 'You are welcome.'], "Agree to the offer: That sounds great!"), en('en_u7_4_q3', "Choose the correct form:", 'I promise I ______ call you tonight.', 'will', ['am', 'going', 'wills'], "Promise - will."), en('en_u7_4_q4', "Choose the correct form:", 'She ______ have a party on her birthday.', 'is going to', ['are going to', 'going to', 'is go to'], 'she -> is going to.'), en('en_u7_4_q5', "Choose the correct form:", 'Hurry up! The film ______ at 8:00.', 'starts', ['is starting', 'start', 'will starts'], "Table — Present Simple."), en('en_u7_4_q6', "Choose the correct form:", '— ______ you going to join us? — Yes, I am.', 'Are', ['Do', 'Is', 'Will'], 'Are you going to ...?'), en('en_u7_4_q7', "Choose a word:", 'We are going ______ in the mountains this summer.', 'mountain biking', ['bowling', 'shopping', 'sightseeing'], "Mountain biking is mountain biking."), en('en_u7_4_q8', "Choose the correct sentence:", "\"He will work tomorrow.\" (prediction)", 'I think she will work tomorrow.', ['I think she is work tomorrow.', 'I think she wills work tomorrow.', 'I think she working tomorrow.'], "will + verb.")]
   }]
 };
 const enUnit8 = {
@@ -3641,78 +3641,78 @@ const enUnit8 = {
   unitLabel: 'A2 • Unit 8',
   emoji: '🤝',
   title: 'Unit 8: Making a Difference',
-  titleUz: 'O‘zgarish yaratish: Yordam va jamoa',
-  desc: "Xayriya, ko‘ngillilik va jamoa lug‘ati; Present Perfect (have/has + V3), ever/never, just/already/yet (Kitob 108–123-betlar)",
+  titleUz: "Making a difference: Support and community",
+  desc: "Glossary of charity, volunteerism and community; Present Perfect (have/has + V3), ever/never, just/already/yet (Book pages 108–123)",
   color: 'purple',
   bannerBg: 'bg-gradient-to-r from-[#ce82ff] to-[#8b3fd1]',
   lessons: [{
     id: 'e8-1',
-    title: 'Lug‘at: Xayriya va jamoa',
-    subtitle: '1-bosqich • Lug‘at',
+    title: "Vocabulary: Charity and community",
+    subtitle: "Stage 1 • Vocabulary",
     kind: 'glossary',
     sessionSize: 6,
     xp: 15,
-    questions: [enGl('en_u8_1_q1', 'Jamoa so‘zlarini juftlang:', [{
+    questions: [enGl('en_u8_1_q1', "Match the team words:", [{
       en: 'volunteer',
-      uz: 'ko‘ngilli'
+      uz: "volunteer"
     }, {
       en: 'donation',
-      uz: 'xayriya, hadya'
+      uz: "donation, gift"
     }, {
       en: 'community',
-      uz: 'jamoa, mahalla'
+      uz: "community, neighborhood"
     }, {
       en: 'neighbourhood',
-      uz: 'mahalla, ko‘cha'
-    }], 'volunteer — ko‘ngilli yordamchi, donation — xayriya.'), enGl('en_u8_1_q2', 'Muammo so‘zlarini juftlang:', [{
+      uz: "neighborhood, street"
+    }], "volunteer — volunteer assistant, donation — charity."), enGl('en_u8_1_q2', "Match the problem words:", [{
       en: 'homeless',
-      uz: 'uysiz'
+      uz: "homeless"
     }, {
       en: 'hungry',
-      uz: 'och qolgan'
+      uz: "hungry"
     }, {
       en: 'rubbish',
-      uz: 'axlat'
+      uz: "garbage"
     }, {
       en: 'waste',
-      uz: 'isrof, chiqindi'
-    }], 'homeless — uysiz; food waste — ovqat isrofi.'), enGl('en_u8_1_q3', 'Fe’llarni juftlang:', [{
+      uz: "wastage, waste"
+    }], "homeless — homeless; food waste"), enGl('en_u8_1_q3', "Pair the verbs:", [{
       en: 'recycle',
-      uz: 'qayta ishlamoq'
+      uz: "to recycle"
     }, {
       en: 'share',
-      uz: 'bo‘lishmoq'
+      uz: "to be"
     }, {
       en: 'raise money',
-      uz: 'mablag‘ yig‘moq'
+      uz: "to collect funds"
     }, {
       en: 'support',
-      uz: 'qo‘llab-quvvatlamoq'
-    }], 'raise money — pul yig‘moq (for charity).'), en('en_u8_1_q4', 'So‘zni tanlang:', 'A ______ helps other people without money.', 'volunteer', ['customer', 'director', 'passenger'], 'Ko‘ngilli yordamchi — volunteer.'), en('en_u8_1_q5', 'So‘zni tanlang:', 'We should ______ plastic bottles and paper.', 'recycle', ['throw', 'waste', 'buy'], 'Qayta ishlash — recycle.'), en('en_u8_1_q6', 'So‘zni tanlang:', 'The school organised a charity ______ to help poor families.', 'event', ['exam', 'lesson', 'ticket'], 'Xayriya tadbiri — charity event.'), en('en_u8_1_q7', 'So‘zni tanlang:', 'People who have no home are ______ .', 'homeless', ['hopeless', 'careless', 'useless'], 'Uysiz — homeless.'), en('en_u8_1_q8', 'So‘zni tanlang:', 'Don’t ______ food — give it to people who need it.', 'waste', ['cook', 'taste', 'share'], 'Isrof qilmoq — waste.')]
+      uz: "to support"
+    }], "raise money — to collect money (for charity)."), en('en_u8_1_q4', "Choose a word:", 'A ______ helps other people without money.', 'volunteer', ['customer', 'director', 'passenger'], "Volunteer assistant - volunteer."), en('en_u8_1_q5', "Choose a word:", 'We should ______ plastic bottles and paper.', 'recycle', ['throw', 'waste', 'buy'], "Recycling — recycle."), en('en_u8_1_q6', "Choose a word:", "The school organized a charity ______ to help poor families.", 'event', ['exam', 'lesson', 'ticket'], "Charity event."), en('en_u8_1_q7', "Choose a word:", 'People who have no home are ______ .', 'homeless', ['hopeless', 'careless', 'useless'], "Homeless."), en('en_u8_1_q8', "Choose a word:", "Don't ______ food — give it to people who need it.", 'waste', ['cook', 'taste', 'share'], "To waste — waste.")]
   }, {
     id: 'e8-2',
     title: 'Present Perfect: have/has + V3',
-    subtitle: '2-bosqich',
+    subtitle: "Stage 2",
     kind: 'lesson',
     sessionSize: 7,
     xp: 20,
-    questions: [en('en_u8_2_q1', 'To‘g‘ri shaklni tanlang:', 'I ______ my homework already.', 'have finished', ['has finished', 'finished', 'am finishing'], 'I/you/we/they + have + V3.'), en('en_u8_2_q2', 'To‘g‘ri shaklni tanlang:', 'She ______ her keys.', 'has lost', ['have lost', 'lost', 'is losing'], 'she -> has + V3.'), en('en_u8_2_q3', 'To‘g‘ri shaklni tanlang:', 'They ______ in Tashkent since 2019.', 'have lived', ['has lived', 'live', 'lived'], 'since + boshlanish nuqtasi -> Present Perfect.'), en('en_u8_2_q4', 'Inkor shaklni tanlang:', 'He ______ his room yet.', 'hasn’t tidied', ['haven’t tidied', 'didn’t tidied', 'isn’t tidying'], 'he + hasn’t + V3.'), en('en_u8_2_q5', 'Savol shaklini tanlang:', '______ you ever been to London?', 'Have', ['Has', 'Did', 'Are'], 'you -> Have you ever ...?'), en('en_u8_2_q6', 'To‘g‘ri shaklni tanlang:', 'We ______ just ______ our project.', 'have / started', ['has / started', 'have / start', 'are / starting'], 'just + Present Perfect: have just started.'), en('en_u8_2_q7', 'To‘g‘ri shaklni tanlang:', 'My mother ______ dinner. It’s ready!', 'has cooked', ['have cooked', 'cooked', 'is cook'], 'Natija hozir ko‘rinadi -> Present Perfect.'), en('en_u8_2_q8', 'To‘g‘ri gapni tanlang:', '«Men bu kitobni o‘qiganman.»', 'I have read this book.', ['I has read this book.', 'I have readed this book.', 'I am read this book.'], 'read — read — read (V3 = read).')]
+    questions: [en('en_u8_2_q1', "Choose the correct form:", 'I ______ my homework already.', 'have finished', ['has finished', 'finished', 'am finishing'], 'I/you/we/they + have + V3.'), en('en_u8_2_q2', "Choose the correct form:", 'She ______ her keys.', 'has lost', ['have lost', 'lost', 'is losing'], 'she -> has + V3.'), en('en_u8_2_q3', "Choose the correct form:", 'They ______ in Tashkent since 2019.', 'have lived', ['has lived', 'live', 'lived'], "since + starting point -> Present Perfect."), en('en_u8_2_q4', "Choose the negative form:", 'He ______ his room yet.', "hasn't tidied", ["haven't tidied", "didn't tidied", "isn't tidying"], "he + hasn't + V3."), en('en_u8_2_q5', "Choose a question form:", '______ you ever been to London?', 'Have', ['Has', 'Did', 'Are'], 'you -> Have you ever ...?'), en('en_u8_2_q6', "Choose the correct form:", 'We ______ just ______ our project.', 'have / started', ['has / started', 'have / start', 'are / starting'], 'just + Present Perfect: have just started.'), en('en_u8_2_q7', "Choose the correct form:", 'My mother ______ dinner. It’s ready!', 'has cooked', ['have cooked', 'cooked', 'is cook'], "The result is present -> Present Perfect."), en('en_u8_2_q8', "Choose the correct sentence:", "\"I have read this book.\"", 'I have read this book.', ['I has read this book.', 'I have readed this book.', 'I am read this book.'], 'read — read — read (V3 = read).')]
   }, {
     id: 'e8-3',
     title: 'ever / never, just / already / yet',
-    subtitle: '3-bosqich',
+    subtitle: "Stage 3",
     kind: 'lesson',
     sessionSize: 6,
     xp: 15,
-    questions: [en('en_u8_3_q1', 'So‘zni tanlang:', 'Have you ______ eaten Uzbek plov?', 'ever', ['never', 'yet', 'already'], 'Savolda tajriba so‘rash — ever.'), en('en_u8_3_q2', 'So‘zni tanlang:', 'I have ______ been to Japan. (hech qachon)', 'never', ['ever', 'just', 'yet'], 'never — hech qachon.'), en('en_u8_3_q3', 'So‘zni tanlang:', 'She has ______ arrived — she is here now.', 'just', ['yet', 'ever', 'never'], 'just — hozirgina.'), en('en_u8_3_q4', 'So‘zni tanlang:', 'I have ______ done my homework, so I can play.', 'already', ['yet', 'ever', 'never'], 'already — allaqachon.'), en('en_u8_3_q5', 'So‘zni tanlang:', 'He hasn’t called me ______ .', 'yet', ['already', 'just', 'ever'], 'Inkor gap oxirida — yet.'), en('en_u8_3_q6', 'To‘g‘ri gapni tanlang:', '«Men hech qachon xayriya tadbirida qatnashmaganman.»', 'I have never taken part in a charity event.', ['I never have taken part in a charity event.', 'I have ever taken part in a charity event.', 'I didn’t never take part in a charity event.'], 'never + V3.'), en('en_u8_3_q7', 'So‘zni tanlang:', '— Has she finished? — Yes, she has ______ finished.', 'already', ['yet', 'ever', 'never'], 'Rozilik javobida — already.'), en('en_u8_3_q8', 'To‘g‘ri gapni tanlang:', '«Sen Londonda bo‘lganmisan?»', 'Have you ever been to London?', ['Did you ever been to London?', 'Have you ever gone in London?', 'Do you ever be in London?'], 'have been to — bo‘lgan joy haqida.')]
+    questions: [en('en_u8_3_q1', "Choose a word:", 'Have you ______ eaten Uzbek plov?', 'ever', ['never', 'yet', 'already'], "Asking for experience in a question is never."), en('en_u8_3_q2', "Choose a word:", "I have ______ been to Japan. (never)", 'never', ['ever', 'just', 'yet'], "never"), en('en_u8_3_q3', "Choose a word:", 'She has ______ arrived — she is here now.', 'just', ['yet', 'ever', 'never'], "just — just now."), en('en_u8_3_q4', "Choose a word:", 'I have ______ done my homework, so I can play.', 'already', ['yet', 'ever', 'never'], "already — already."), en('en_u8_3_q5', "Choose a word:", "He hasn't called me ______.", 'yet', ['already', 'just', 'ever'], "At the end of the negative sentence - enough."), en('en_u8_3_q6', "Choose the correct sentence:", "\"I have never participated in a charity event.\"", 'I have never taken part in a charity event.', ['I never have taken part in a charity event.', 'I have ever taken part in a charity event.', "I never took part in a charity event."], 'never + V3.'), en('en_u8_3_q7', "Choose a word:", '— Has she finished? — Yes, she has ______ finished.', 'already', ['yet', 'ever', 'never'], "In the answer of consent - already."), en('en_u8_3_q8', "Choose the correct sentence:", "\"Have you been to London?\"", 'Have you ever been to London?', ['Did you ever been to London?', 'Have you ever gone in London?', 'Do you ever be in London?'], "have been to — about the place.")]
   }, {
     id: 'e8-4',
-    title: 'Unit 8 Sinov',
-    subtitle: '4-bosqich • Sinov',
+    title: "Unit 8 Test",
+    subtitle: "Step 4 • Testing",
     kind: 'chest',
     sessionSize: 8,
     xp: 35,
-    questions: [en('en_u8_4_q1', 'To‘g‘ri shaklni tanlang:', 'We ______ already ______ money for the food bank.', 'have / raised', ['has / raised', 'have / raise', 'are / raising'], 'have + already + V3.'), en('en_u8_4_q2', 'So‘zni tanlang:', 'A ______ is a place where free food is given to people in need.', 'food bank', ['food shop', 'book shop', 'food waste'], 'Food bank — oziq-ovqat banki.'), en('en_u8_4_q3', 'To‘g‘ri shaklni tanlang:', 'She ______ never ______ a volunteer.', 'has / been', ['have / been', 'has / be', 'is / been'], 'she + has never been.'), en('en_u8_4_q4', 'So‘zni tanlang:', 'We should ______ old clothes to poor families.', 'donate', ['throw', 'sell', 'waste'], 'Hadya qilmoq — donate.'), en('en_u8_4_q5', 'To‘g‘ri shaklni tanlang:', '— Have you finished the project? — No, not ______ .', 'yet', ['already', 'just', 'ever'], 'No, not yet — «hali yo‘q».'), en('en_u8_4_q6', 'So‘zni tanlang:', 'Our ______ cleaned the park last Saturday.', 'community', ['customer', 'company', 'country'], 'Jamoa — community.'), en('en_u8_4_q7', 'To‘g‘ri gapni tanlang:', '«U ikki yildan beri ko‘ngilli.»', 'He has been a volunteer for two years.', ['He is a volunteer for two years.', 'He has been a volunteer since two years.', 'He was a volunteer for two years.'], 'for + vaqt davri; since + nuqta.'), en('en_u8_4_q8', 'To‘g‘ri shaklni tanlang:', 'I ______ this film three times.', 'have watched', ['has watched', 'watched', 'am watching'], 'Tajriba/natija — Present Perfect.')]
+    questions: [en('en_u8_4_q1', "Choose the correct form:", 'We ______ already ______ money for the food bank.', 'have / raised', ['has / raised', 'have / raise', 'are / raising'], 'have + already + V3.'), en('en_u8_4_q2', "Choose a word:", 'A ______ is a place where free food is given to people in need.', 'food bank', ['food shop', 'book shop', 'food waste'], "Food bank is a food bank."), en('en_u8_4_q3', "Choose the correct form:", 'She ______ never ______ a volunteer.', 'has / been', ['have / been', 'has / be', 'is / been'], 'she + has never been.'), en('en_u8_4_q4', "Choose a word:", 'We should ______ old clothes to poor families.', 'donate', ['throw', 'sell', 'waste'], "Donate."), en('en_u8_4_q5', "Choose the correct form:", '— Have you finished the project? — No, not ______ .', 'yet', ['already', 'just', 'ever'], "No, not yet — \"not yet.\""), en('en_u8_4_q6', "Choose a word:", 'Our ______ cleaned the park last Saturday.', 'community', ['customer', 'company', 'country'], "Community — community."), en('en_u8_4_q7', "Choose the correct sentence:", "\"He has been a volunteer for two years.\"", 'He has been a volunteer for two years.', ['He is a volunteer for two years.', 'He has been a volunteer since two years.', 'He was a volunteer for two years.'], "for + timeperiod; since + dot."), en('en_u8_4_q8', "Choose the correct form:", 'I ______ this film three times.', 'have watched', ['has watched', 'watched', 'am watching'], "Experience/Result — Present Perfect.")]
   }]
 };
 
@@ -3729,78 +3729,78 @@ const enUnit9 = {
   unitLabel: 'A2 • Unit 9',
   emoji: '👕',
   title: 'Unit 9: Fashion & Shopping',
-  titleUz: 'Moda va xarid: Kiyim-kechak',
-  desc: "Kiyim-kechak va xarid lug‘ati; Present Perfect (for/since) va Past Simple bilan farqi (Kitob 114–129-betlar)",
+  titleUz: "Fashion and Shopping: Clothing",
+  desc: "Clothing and shopping dictionary; Difference between Present Perfect (for/since) and Past Simple (Book pp. 114–129)",
   color: 'blue',
   bannerBg: 'bg-gradient-to-r from-[#1cb0f6] to-[#0b8ad4]',
   lessons: [{
     id: 'e9-1',
-    title: 'Lug‘at: Kiyim va xarid',
-    subtitle: '1-bosqich • Lug‘at',
+    title: "Vocabulary: Clothing and shopping",
+    subtitle: "Stage 1 • Vocabulary",
     kind: 'glossary',
     sessionSize: 6,
     xp: 15,
-    questions: [enGl('en_u9_1_q1', 'Kiyimlarni juftlang:', [{
+    questions: [enGl('en_u9_1_q1', "Pair the clothes:", [{
       en: 'trousers',
       uz: 'shim'
     }, {
       en: 'jacket',
-      uz: 'kurtka'
+      uz: "jacket"
     }, {
       en: 'dress',
-      uz: 'ko‘ylak (ayollar)'
+      uz: "dress (women)"
     }, {
       en: 'scarf',
-      uz: 'sharf'
-    }], 'trousers — doim ko‘plikda: a pair of trousers.'), enGl('en_u9_1_q2', 'Poyabzal va aksessuarlarni juftlang:', [{
+      uz: "scarf"
+    }], "trousers - always in the plural: a pair of trousers."), enGl('en_u9_1_q2', "Pair shoes and accessories:", [{
       en: 'trainers',
-      uz: 'krossovka'
+      uz: "sneaker"
     }, {
       en: 'boots',
-      uz: 'etik'
+      uz: "boots"
     }, {
       en: 'gloves',
-      uz: 'qo‘lqop'
+      uz: "gloves"
     }, {
       en: 'belt',
-      uz: 'kamar'
-    }], 'trainers — krossovka, gloves — qo‘lqop (juft).'), enGl('en_u9_1_q3', 'Xarid so‘zlarini juftlang:', [{
+      uz: "belt"
+    }], "trainers — sneakers, gloves — gloves (pair)."), enGl('en_u9_1_q3', "Match the shopping words:", [{
       en: 'shop assistant',
-      uz: 'sotuvchi'
+      uz: "seller"
     }, {
       en: 'receipt',
-      uz: 'chek'
+      uz: "check"
     }, {
       en: 'discount',
-      uz: 'chegirma'
+      uz: "discount"
     }, {
       en: 'try on',
-      uz: 'kiyib ko‘rmoq'
-    }], 'receipt — xarid cheki; try on — kiyib ko‘rmoq.'), en('en_u9_1_q4', 'So‘zni tanlang:', 'I need a new ______ for winter — it’s very cold.', 'coat', ['T-shirt', 'shorts', 'socks'], 'Qishki ustki kiyim — coat.'), en('en_u9_1_q5', 'So‘zni tanlang:', 'Can I ______ this shirt, please?', 'try on', ['try', 'put', 'wear on'], 'Kiyib ko‘rish — try on.'), en('en_u9_1_q6', 'So‘zni tanlang:', 'These shoes are too small. I need a bigger ______ .', 'size', ['price', 'colour', 'receipt'], 'O‘lcham — size.'), en('en_u9_1_q7', 'So‘zni tanlang:', 'The jacket was 500 000 so‘m, but with a 20% ______ it’s cheaper.', 'discount', ['receipt', 'change', 'size'], 'Chegirma — discount.'), en('en_u9_1_q8', 'So‘zni tanlang:', 'She is wearing a beautiful silver ______ on her finger.', 'ring', ['belt', 'scarf', 'hat'], 'Barmoqqa taqiladigan taqinchoq — ring.')]
+      uz: "try on"
+    }], "receipt — purchase receipt; try on - try on."), en('en_u9_1_q4', "Choose a word:", 'I need a new ______ for winter — it’s very cold.', 'coat', ['T-shirt', 'shorts', 'socks'], "Winter outerwear — coat."), en('en_u9_1_q5', "Choose a word:", 'Can I ______ this shirt, please?', 'try on', ['try', 'put', 'wear on'], "Try on."), en('en_u9_1_q6', "Choose a word:", 'These shoes are too small. I need a bigger ______ .', 'size', ['price', 'colour', 'receipt'], "Size is yours."), en('en_u9_1_q7', "Choose a word:", "The jacket was 500,000 soums, but with a 20% ______ it's cheaper.", 'discount', ['receipt', 'change', 'size'], "Discount - discount."), en('en_u9_1_q8', "Choose a word:", 'She is wearing a beautiful silver ______ on her finger.', 'ring', ['belt', 'scarf', 'hat'], "Jewelry worn on the finger is a ring.")]
   }, {
     id: 'e9-2',
     title: 'Present Perfect: for / since',
-    subtitle: '2-bosqich',
+    subtitle: "Stage 2",
     kind: 'lesson',
     sessionSize: 6,
     xp: 15,
-    questions: [en('en_u9_2_q1', 'So‘zni tanlang:', 'I have known her ______ three years.', 'for', ['since', 'from', 'during'], 'for + vaqt davri (three years).'), en('en_u9_2_q2', 'So‘zni tanlang:', 'She has lived here ______ 2019.', 'since', ['for', 'from', 'in'], 'since + aniq nuqta (2019).'), en('en_u9_2_q3', 'So‘zni tanlang:', 'We have been friends ______ we were children.', 'since', ['for', 'during', 'from'], 'since + gap (we were children).'), en('en_u9_2_q4', 'So‘zni tanlang:', 'He has worked in this shop ______ six months.', 'for', ['since', 'in', 'at'], 'for + six months.'), en('en_u9_2_q5', 'To‘g‘ri shaklni tanlang:', 'They ______ married for ten years.', 'have been', ['has been', 'are', 'were'], 'they + have been.'), en('en_u9_2_q6', 'To‘g‘ri shaklni tanlang:', 'I ______ this jacket since Monday.', 'have had', ['has had', 'have', 'had'], 'have + V3 (had) + since.'), en('en_u9_2_q7', 'To‘g‘ri gapni tanlang:', '«U ikki soatdan beri xarid qilmoqda.»', 'She has been shopping for two hours.', ['She is shopping for two hours.', 'She has been shopping since two hours.', 'She shops for two hours.'], 'for + davr; since + nuqta.'), en('en_u9_2_q8', 'To‘g‘ri javobni tanlang:', '— How long have you had this bag? — ______ two years.', 'For', ['Since', 'From', 'During'], '«How long ...?» savoliga javob: For two years.')]
+    questions: [en('en_u9_2_q1', "Choose a word:", 'I have known her ______ three years.', 'for', ['since', 'from', 'during'], "for + time period (three years)."), en('en_u9_2_q2', "Choose a word:", 'She has lived here ______ 2019.', 'since', ['for', 'from', 'in'], "since + exact point (2019)."), en('en_u9_2_q3', "Choose a word:", 'We have been friends ______ we were children.', 'since', ['for', 'during', 'from'], 'since + gap (we were children).'), en('en_u9_2_q4', "Choose a word:", 'He has worked in this shop ______ six months.', 'for', ['since', 'in', 'at'], 'for + six months.'), en('en_u9_2_q5', "Choose the correct form:", 'They ______ married for ten years.', 'have been', ['has been', 'are', 'were'], 'they + have been.'), en('en_u9_2_q6', "Choose the correct form:", 'I ______ this jacket since Monday.', 'have had', ['has had', 'have', "had"], 'have + V3 (had) + since.'), en('en_u9_2_q7', "Choose the correct sentence:", "\"She's been shopping for two hours.\"", 'She has been shopping for two hours.', ['She is shopping for two hours.', 'She has been shopping since two hours.', 'She shops for two hours.'], "for + period; since + dot."), en('en_u9_2_q8', "Choose the correct answer:", '— How long have you had this bag? — ______ two years.', 'For', ['Since', 'From', 'During'], "\"How long ...?\" answer to the question: For two years.")]
   }, {
     id: 'e9-3',
     title: 'Present Perfect vs Past Simple',
-    subtitle: '3-bosqich',
+    subtitle: "Stage 3",
     kind: 'lesson',
     sessionSize: 6,
     xp: 15,
-    questions: [en('en_u9_3_q1', 'To‘g‘ri shaklni tanlang:', 'I ______ my keys yesterday.', 'lost', ['have lost', 'has lost', 'lose'], 'yesterday — aniq o‘tgan vaqt -> Past Simple.'), en('en_u9_3_q2', 'To‘g‘ri shaklni tanlang:', 'I ______ my keys. I can’t open the door now.', 'have lost', ['lost', 'has lost', 'lose'], 'Natija hozir muhim -> Present Perfect.'), en('en_u9_3_q3', 'To‘g‘ri shaklni tanlang:', 'She ______ to Samarkand last year.', 'went', ['has gone', 'has been', 'goes'], 'last year -> Past Simple.'), en('en_u9_3_q4', 'To‘g‘ri shaklni tanlang:', 'She ______ to Samarkand three times.', 'has been', ['went', 'was', 'has gone'], 'Tajriba (necha marta) -> have/has been.'), en('en_u9_3_q5', 'To‘g‘ri shaklni tanlang:', 'We ______ that film two days ago.', 'watched', ['have watched', 'has watched', 'watch'], 'ago -> Past Simple.'), en('en_u9_3_q6', 'To‘g‘ri shaklni tanlang:', '— ______ you ever bought clothes online?', 'Have', ['Did', 'Are', 'Do'], 'ever bilan — Have you ever ...?'), en('en_u9_3_q7', 'To‘g‘ri shaklni tanlang:', 'When ______ you buy this coat?', 'did', ['have', 'has', 'were'], 'When + Past Simple savoli.'), en('en_u9_3_q8', 'Farqni tanlang:', 'Qaysi gap «qachondir» ma’nosini beradi?', 'I have visited Paris.', ['I visited Paris in 2020.', 'I was visiting Paris.', 'I visit Paris.'], 'Aniq vaqtsiz tajriba -> Present Perfect.')]
+    questions: [en('en_u9_3_q1', "Choose the correct form:", 'I ______ my keys yesterday.', 'lost', ['have lost', 'has lost', 'lose'], "yesterday — past time -> Past Simple."), en('en_u9_3_q2', "Choose the correct form:", 'I ______ my keys. I can’t open the door now.', 'have lost', ['lost', 'has lost', 'lose'], "The result is now important -> Present Perfect."), en('en_u9_3_q3', "Choose the correct form:", 'She ______ to Samarkand last year.', 'went', ['has gone', 'has been', 'goes'], 'last year -> Past Simple.'), en('en_u9_3_q4', "Choose the correct form:", 'She ______ to Samarkand three times.', 'has been', ['went', 'was', 'has gone'], "Experience (how many times) -> have/has been."), en('en_u9_3_q5', "Choose the correct form:", 'We ______ that film two days ago.', 'watched', ['have watched', 'has watched', 'watch'], 'ago -> Past Simple.'), en('en_u9_3_q6', "Choose the correct form:", '— ______ you ever bought clothes online?', 'Have', ['Did', 'Are', 'Do'], "with ever — Have you ever ...?"), en('en_u9_3_q7', "Choose the correct form:", 'When ______ you buy this coat?', 'did', ['have', 'has', 'were'], "When + Past Simple question."), en('en_u9_3_q8', "Choose the difference:", "Which sentence means \"when\"?", 'I have visited Paris.', ['I visited Paris in 2020.', 'I was visiting Paris.', 'I visit Paris.'], "Experiencing without a definite tense -> Present Perfect.")]
   }, {
     id: 'e9-4',
-    title: 'Unit 9 Sinov',
-    subtitle: '4-bosqich • Sinov',
+    title: "Unit 9 Test",
+    subtitle: "Step 4 • Testing",
     kind: 'chest',
     sessionSize: 8,
     xp: 35,
-    questions: [en('en_u9_4_q1', 'So‘zni tanlang:', 'I have had this phone ______ two years.', 'for', ['since', 'from', 'during'], 'for + davr.'), en('en_u9_4_q2', 'To‘g‘ri shaklni tanlang:', 'She ______ her new dress yesterday.', 'wore', ['has worn', 'wear', 'worn'], 'yesterday -> Past Simple.'), en('en_u9_4_q3', 'So‘zni tanlang:', 'The shop assistant gave me a ______ after I paid.', 'receipt', ['discount', 'size', 'sale'], 'To‘lov cheki — receipt.'), en('en_u9_4_q4', 'To‘g‘ri shaklni tanlang:', 'I ______ never ______ designer clothes.', 'have / bought', ['has / bought', 'have / buy', 'did / bought'], 'have never bought.'), en('en_u9_4_q5', 'So‘zni tanlang:', 'These trousers are too tight. Do you have a bigger ______ ?', 'size', ['colour', 'price', 'discount'], 'O‘lcham — size.'), en('en_u9_4_q6', 'To‘g‘ri shaklni tanlang:', 'We ______ shopping last Saturday.', 'went', ['have gone', 'has gone', 'go'], 'last Saturday -> Past Simple.'), en('en_u9_4_q7', 'So‘zni tanlang:', 'She has been a shop assistant ______ last summer.', 'since', ['for', 'from', 'during'], 'since + nuqta (last summer).'), en('en_u9_4_q8', 'To‘g‘ri gapni tanlang:', '«Men bu kurtkani uch yildan beri kiyaman.»', 'I have worn this jacket for three years.', ['I wear this jacket for three years.', 'I have wore this jacket for three years.', 'I am wearing this jacket for three years.'], 'have + V3 (worn) + for.')]
+    questions: [en('en_u9_4_q1', "Choose a word:", 'I have had this phone ______ two years.', 'for', ['since', 'from', 'during'], "for + period."), en('en_u9_4_q2', "Choose the correct form:", 'She ______ her new dress yesterday.', 'wore', ['has worn', 'wear', 'worn'], 'yesterday -> Past Simple.'), en('en_u9_4_q3', "Choose a word:", 'The shop assistant gave me a ______ after I paid.', 'receipt', ['discount', 'size', 'sale'], "Payment check - receipt."), en('en_u9_4_q4', "Choose the correct form:", 'I ______ never ______ designer clothes.', 'have / bought', ['has / bought', 'have / buy', 'did / bought'], 'have never bought.'), en('en_u9_4_q5', "Choose a word:", 'These trousers are too tight. Do you have a bigger ______ ?', 'size', ['colour', 'price', 'discount'], "Size is yours."), en('en_u9_4_q6', "Choose the correct form:", 'We ______ shopping last Saturday.', 'went', ['have gone', 'has gone', 'go'], 'last Saturday -> Past Simple.'), en('en_u9_4_q7', "Choose a word:", 'She has been a shop assistant ______ last summer.', 'since', ['for', 'from', 'during'], "since + dot (last summer)."), en('en_u9_4_q8', "Choose the correct sentence:", "\"I've been wearing this jacket for three years.\"", 'I have worn this jacket for three years.', ['I wear this jacket for three years.', 'I have wore this jacket for three years.', 'I am wearing this jacket for three years.'], 'have + V3 (worn) + for.')]
   }]
 };
 const enUnit10 = {
@@ -3808,78 +3808,78 @@ const enUnit10 = {
   unitLabel: 'A2 • Unit 10',
   emoji: '🙂',
   title: 'Unit 10: The Inner World',
-  titleUz: 'Ichki dunyo: Fe’l-atvor va hislar',
-  desc: "Fe’l-atvor sifatlari va his-tuyg‘ular; -ed / -ing sifatlar, odamlar haqida savol berish (Kitob 124–139-betlar)",
+  titleUz: "Inner world: Character and feelings",
+  desc: "Character qualities and feelings; -ed / -ing adjectives, asking questions about people (Book pages 124–139)",
   color: 'yellow',
   bannerBg: 'bg-gradient-to-r from-[#ffc800] to-[#e6a800]',
   lessons: [{
     id: 'e10-1',
-    title: 'Lug‘at: Fe’l-atvor va hislar',
-    subtitle: '1-bosqich • Lug‘at',
+    title: "Vocabulary: Behavior and feelings",
+    subtitle: "Stage 1 • Vocabulary",
     kind: 'glossary',
     sessionSize: 6,
     xp: 15,
-    questions: [enGl('en_u10_1_q1', 'Ijobiy sifatlarni juftlang:', [{
+    questions: [enGl('en_u10_1_q1', "Match the positive adjectives:", [{
       en: 'cheerful',
-      uz: 'xushchaqchaq'
+      uz: "cheerful"
     }, {
       en: 'confident',
-      uz: 'o‘ziga ishongan'
+      uz: "confident"
     }, {
       en: 'generous',
-      uz: 'saxiy'
+      uz: "generous"
     }, {
       en: 'hard-working',
-      uz: 'mehnatkash'
-    }], 'cheerful — xushchaqchaq, generous — saxiy.'), enGl('en_u10_1_q2', 'Salbiy sifatlarni juftlang:', [{
+      uz: "hard worker"
+    }], "cheerful, generous."), enGl('en_u10_1_q2', "Pair the negative adjectives:", [{
       en: 'lazy',
-      uz: 'dangasa'
+      uz: "lazy"
     }, {
       en: 'shy',
-      uz: 'uyatchan'
+      uz: "shy"
     }, {
       en: 'serious',
-      uz: 'jiddiy'
+      uz: "serious"
     }, {
       en: 'talkative',
-      uz: 'gapdon'
-    }], 'shy — uyatchan, lazy — dangasa.'), enGl('en_u10_1_q3', 'His-tuyg‘ularni juftlang:', [{
+      uz: "talkative"
+    }], "shy - shy, lazy - lazy."), enGl('en_u10_1_q3', "Pair the feelings:", [{
       en: 'angry',
-      uz: 'jahli chiqqan'
+      uz: "angry"
     }, {
       en: 'bored',
-      uz: 'zerikkan'
+      uz: "bored"
     }, {
       en: 'excited',
-      uz: 'hayajonlangan'
+      uz: "excited"
     }, {
       en: 'worried',
-      uz: 'xavotirda'
-    }], 'bored — zerikkan; excited — hayajonlangan (ijobiy).'), en('en_u10_1_q4', 'Sifatni tanlang:', 'My friend always helps other people and gives money to charity. He is very ______ .', 'generous', ['lazy', 'shy', 'boring'], 'Saxiy — generous.'), en('en_u10_1_q5', 'Sifatni tanlang:', 'She never talks in class because she is ______ .', 'shy', ['talkative', 'confident', 'rude'], 'Uyatchan — shy.'), en('en_u10_1_q6', 'Hisni tanlang:', 'I have nothing to do. I am ______ .', 'bored', ['boring', 'excited', 'interested'], 'O‘zim zerikkanman — bored.'), en('en_u10_1_q7', 'Hisni tanlang:', 'The exam is tomorrow and I don’t know anything. I am ______ .', 'worried', ['relaxed', 'cheerful', 'pleased'], 'Xavotirda — worried.'), en('en_u10_1_q8', 'Sifatni tanlang:', 'He always tells the truth. He is very ______ .', 'honest', ['dishonest', 'lazy', 'noisy'], 'Halol — honest.')]
+      uz: "worried"
+    }], "bored - bored; excited — excited (positive)."), en('en_u10_1_q4', "Select quality:", 'My friend always helps other people and gives money to charity. He is very ______ .', 'generous', ['lazy', 'shy', 'boring'], "Sahiy - generous."), en('en_u10_1_q5', "Select quality:", 'She never talks in class because she is ______ .', 'shy', ['talkative', 'confident', 'rude'], "Shy - shy."), en('en_u10_1_q6', "Choose a feeling:", 'I have nothing to do. I am ______ .', 'bored', ['boring', 'excited', 'interested'], "I'm bored - bored."), en('en_u10_1_q7', "Choose a feeling:", "The exam is tomorrow and I don't know anything. I am ______.", 'worried', ['relaxed', 'cheerful', 'pleased'], "Worried - worried."), en('en_u10_1_q8', "Select quality:", 'He always tells the truth. He is very ______ .', 'honest', ['dishonest', 'lazy', 'noisy'], "Halal - honest.")]
   }, {
     id: 'e10-2',
-    title: '-ed / -ing sifatlar',
-    subtitle: '2-bosqich',
+    title: "-ed / -ing adjectives",
+    subtitle: "Stage 2",
     kind: 'lesson',
     sessionSize: 6,
     xp: 15,
-    questions: [en('en_u10_2_q1', 'Sifatni tanlang:', 'The film was ______ . I fell asleep.', 'boring', ['bored', 'bore', 'bores'], 'Narsa/hodisa -ing; odam -ed: The film is boring.'), en('en_u10_2_q2', 'Sifatni tanlang:', 'I was ______ during the film.', 'bored', ['boring', 'bore', 'bores'], 'Odam hissiyoti — bored.'), en('en_u10_2_q3', 'Sifatni tanlang:', 'The news was very ______ .', 'surprising', ['surprised', 'surprise', 'surprises'], 'Yangilik hayratga soladi — surprising.'), en('en_u10_2_q4', 'Sifatni tanlang:', 'We were ______ by the news.', 'surprised', ['surprising', 'surprise', 'surprises'], 'Bizni hayratga soldi — surprised.'), en('en_u10_2_q5', 'Sifatni tanlang:', 'Maths is ______ for me.', 'interesting', ['interested', 'interest', 'interests'], 'Narsa qiziqarli — interesting.'), en('en_u10_2_q6', 'Sifatni tanlang:', 'She is ______ in history.', 'interested', ['interesting', 'interest', 'interests'], 'Odam qiziqadi — interested in.'), en('en_u10_2_q7', 'Sifatni tanlang:', 'Walking in the rain is ______ .', 'tiring', ['tired', 'tire', 'tires'], 'Harakat charchatadi — tiring.'), en('en_u10_2_q8', 'To‘g‘ri gapni tanlang:', '«Men charchadim, chunki kun juda charchatuvchi edi.»', 'I am tired because the day was tiring.', ['I am tiring because the day was tired.', 'I am tired because the day was tired too.', 'I am boring because the day was bored.'], '-ed odam, -ing narsa/hodisa.')]
+    questions: [en('en_u10_2_q1', "Select quality:", 'The film was ______ . I fell asleep.', 'boring', ['bored', 'bore', 'bores'], "Thing/event -ing; man -ed: The film is go."), en('en_u10_2_q2', "Select quality:", 'I was ______ during the film.', 'bored', ['boring', 'bore', 'bores'], "Human emotion is bored."), en('en_u10_2_q3', "Select quality:", 'The news was very ______ .', 'surprising', ['surprised', 'surprise', 'surprises'], "News is surprising — surprising."), en('en_u10_2_q4', "Select quality:", 'We were ______ by the news.', 'surprised', ['surprising', 'surprise', 'surprises'], "We were surprised — surprised."), en('en_u10_2_q5', "Select quality:", 'Maths is ______ for me.', 'interesting', ['interested', 'interest', 'interests'], "Something interesting — interesting."), en('en_u10_2_q6', "Select quality:", 'She is ______ in history.', 'interested', ['interesting', 'interest', 'interests'], "A person is interested — interested in."), en('en_u10_2_q7', "Select quality:", 'Walking in the rain is ______ .', 'tiring', ['tired', 'tire', 'tires'], "Movement is exhausting - wake up."), en('en_u10_2_q8', "Choose the correct sentence:", "\"I am tired because the day has been very tiring.\"", 'I am tired because the day was tiring.', ['I am tiring because the day was tired.', 'I am tired because the day was tired too.', 'I am boring because the day was bored.'], "-ed person, -ing thing/event.")]
   }, {
     id: 'e10-3',
-    title: 'Odamlar haqida savol berish',
-    subtitle: '3-bosqich',
+    title: "Asking questions about people",
+    subtitle: "Stage 3",
     kind: 'lesson',
     sessionSize: 6,
     xp: 15,
-    questions: [en('en_u10_3_q1', 'Savolni tanlang:', '«U qanday odam?» (fe’l-atvor)', 'What is she like?', ['What does she like?', 'How is she like?', 'What is she look like?'], 'What is she like? — fe’l-atvori; What does she like? — nimani yaxshi ko‘radi.'), en('en_u10_3_q2', 'Savolni tanlang:', '«U qanday ko‘rinishda?» (tashqi ko‘rinish)', 'What does she look like?', ['What is she like?', 'How does she look like?', 'What she looks like?'], 'look like — tashqi ko‘rinish.'), en('en_u10_3_q3', 'Javobni tanlang:', '— What is your brother like? — ______ .', 'He is friendly and funny.', ['He likes football.', 'He is tall and thin.', 'He looks like his father.'], 'Fe’l-atvor haqidagi javob.'), en('en_u10_3_q4', 'Javobni tanlang:', '— What does your sister look like? — ______ .', 'She is tall with long dark hair.', ['She is kind and honest.', 'She likes music.', 'She is very talkative.'], 'Tashqi ko‘rinish haqidagi javob.'), en('en_u10_3_q5', 'To‘g‘ri shaklni tanlang:', 'My best friend is very ______ — she always makes me laugh.', 'funny', ['boring', 'shy', 'lazy'], 'Kuldiradigan — funny.'), en('en_u10_3_q6', 'To‘g‘ri shaklni tanlang:', 'He is a ______ person — he never changes his plans.', 'reliable', ['lazy', 'noisy', 'rude'], 'Ishonchli — reliable.'), en('en_u10_3_q7', 'To‘g‘ri gapni tanlang:', '«U futbolni yaxshi ko‘radi.»', 'He likes football.', ['He is like football.', 'He is liking football.', 'He like football.'], 'like (yaxshi ko‘rmoq) — fe’l; be like — «o‘xshamoq».'), en('en_u10_3_q8', 'Sifatni tanlang:', 'My neighbour is ______ — he says hello to everybody and smiles.', 'friendly', ['unfriendly', 'serious', 'quiet'], 'Do‘stona — friendly.')]
+    questions: [en('en_u10_3_q1', "Choose a question:", "\"What kind of person is he?\" (character)", 'What is she like?', ['What does she like?', 'How is she like?', 'What is she look like?'], "What is she like? - character; What does she like? - What does he like?"), en('en_u10_3_q2', "Choose a question:", "\"What does he look like?\" (appearance)", 'What does she look like?', ['What is she like?', 'How does she look like?', 'What she looks like?'], "look like - appearance."), en('en_u10_3_q3', "Choose the answer:", '— What is your brother like? — ______ .', 'He is friendly and funny.', ['He likes football.', 'He is tall and thin.', 'He looks like his father.'], "Answer about character."), en('en_u10_3_q4', "Choose the answer:", '— What does your sister look like? — ______ .', 'She is tall with long dark hair.', ['She is kind and honest.', 'She likes music.', 'She is very talkative.'], "An answer about appearance."), en('en_u10_3_q5', "Choose the correct form:", 'My best friend is very ______ — she always makes me laugh.', 'funny', ['boring', 'shy', 'lazy'], "Funny - funny."), en('en_u10_3_q6', "Choose the correct form:", 'He is a ______ person — he never changes his plans.', 'reliable', ['lazy', 'noisy', 'rude'], "Reliable — reliable."), en('en_u10_3_q7', "Choose the correct sentence:", "\"He likes football.\"", 'He likes football.', ['He is like football.', 'He is liking football.', 'He like football.'], "like is a verb; be like."), en('en_u10_3_q8', "Select quality:", "My neighbor is ______ — he says hello to everyone and smiles.", 'friendly', ['unfriendly', 'serious', 'quiet'], "Friendly.")]
   }, {
     id: 'e10-4',
-    title: 'Unit 10 Sinov',
-    subtitle: '4-bosqich • Sinov',
+    title: "Unit 10 Test",
+    subtitle: "Step 4 • Testing",
     kind: 'chest',
     sessionSize: 8,
     xp: 40,
-    questions: [en('en_u10_4_q1', 'Sifatni tanlang:', 'The lesson was ______ , so everybody listened carefully.', 'fascinating', ['fascinated', 'fascinate', 'fascinates'], 'Narsa — fascinating.'), en('en_u10_4_q2', 'Sifatni tanlang:', 'I was ______ when I got my exam results.', 'disappointed', ['disappointing', 'disappoint', 'disappoints'], 'Odam hissiyoti — disappointed.'), en('en_u10_4_q3', 'Savolni tanlang:', '«Uning fe’l-atvori qanday?»', 'What is he like?', ['What does he like?', 'What does he look like?', 'How he is?'], 'What is he like? — fe’l-atvor.'), en('en_u10_4_q4', 'Sifatni tanlang:', 'She is very ______ — she can speak in front of 500 people.', 'confident', ['shy', 'lazy', 'bored'], 'O‘ziga ishongan — confident.'), en('en_u10_4_q5', 'Sifatni tanlang:', 'My brother is ______ — he never does his homework.', 'lazy', ['hard-working', 'honest', 'polite'], 'Dangasa — lazy.'), en('en_u10_4_q6', 'To‘g‘ri gapni tanlang:', '«Men bu holatdan xavotirdaman.»', 'I am worried about this situation.', ['I am worrying about this situation.', 'I am worried of this situation.', 'This situation is worried me.'], 'be worried about — xavotirda bo‘lmoq.'), en('en_u10_4_q7', 'Hisni tanlang:', 'He received a prize and he feels very ______ .', 'proud', ['bored', 'angry', 'shy'], 'Faxrlanadi — proud.'), en('en_u10_4_q8', 'Sifatni tanlang:', 'It was an ______ book — I read it in two days.', 'exciting', ['excited', 'excite', 'excites'], 'Kitob hayajonli — exciting.')]
+    questions: [en('en_u10_4_q1', "Select quality:", 'The lesson was ______ , so everybody listened carefully.', 'fascinating', ['fascinated', 'fascinate', 'fascinates'], "The thing is fascinating."), en('en_u10_4_q2', "Select quality:", 'I was ______ when I got my exam results.', 'disappointed', ['disappointing', 'disappoint', 'disappoints'], "Human emotion — disappointed."), en('en_u10_4_q3', "Choose a question:", "\"What is his character?\"", 'What is he like?', ['What does he like?', 'What does he look like?', 'How he is?'], "What is he like? - character."), en('en_u10_4_q4', "Select quality:", 'She is very ______ — she can speak in front of 500 people.', 'confident', ['shy', 'lazy', 'bored'], "Confident."), en('en_u10_4_q5', "Select quality:", 'My brother is ______ — he never does his homework.', 'lazy', ['hard-working', 'honest', 'polite'], "Lazy - lazy."), en('en_u10_4_q6', "Choose the correct sentence:", "\"I am worried about this situation.\"", 'I am worried about this situation.', ['I am worrying about this situation.', 'I am worried of this situation.', 'This situation is worried me.'], "be worried about"), en('en_u10_4_q7', "Choose a feeling:", 'He received a prize and he feels very ______ .', 'proud', ['bored', 'angry', 'shy'], "He is proud."), en('en_u10_4_q8', "Select quality:", 'It was an ______ book — I read it in two days.', 'exciting', ['excited', 'excite', 'excites'], "The book is exciting.")]
   }]
 };
 
@@ -3942,126 +3942,126 @@ const bio = (id, question, correct, distractors, explanation) => ({
 
 const bioUnit1 = {
   id: 'bio1',
-  unitLabel: 'I bo‘lim',
+  unitLabel: "Section I",
   emoji: '🌍',
-  title: 'Organik olamning xilma-xilligi',
-  titleUz: 'Tirik va jonsiz tabiat, organizmlar dunyosi',
-  desc: '1–8-§: tiriklik belgilari, tuzilish darajalari, viruslar, prokariot va eukariotlar (Kitob 5–32-betlar)',
+  title: "The diversity of the organic world",
+  titleUz: "Living and inanimate nature, the world of organisms",
+  desc: "§ 1–8: signs of life, levels of structure, viruses, prokaryotes and eukaryotes (Book pp. 5–32)",
   color: 'green',
   bannerBg: 'bg-gradient-to-r from-[#2563eb] to-[#1e40af]',
   lessons: [{
     id: 'bio1-t',
-    title: 'Tushuntirish: Tiriklik belgilari va tuzilish darajalari',
-    subtitle: 'Nazariya • avval o‘qing',
+    title: "Explanation: Signs of vitality and levels of structure",
+    subtitle: "Theory • read first",
     kind: 'theory',
     xp: 10,
     questions: [],
     sections: [{
-      heading: 'Tirik va jonsiz tabiat',
-      text: 'Organizm — mustaqil hayot kechiradigan mavjudot. Jonsiz jism (qoya, metall) tashqi muhit ta’sirida yemiriladi, tirik organizmda esa oqsil tiklanadi — bu tiriklikning asosiy omili.',
-      bullets: ['Barcha tirik organizmlar hujayraviy tuzilishga ega', 'Kit ham, chivin ham hujayralardan tuzilgan', 'Hujayra — tiriklikning barcha xossalarini o‘zida mujassamlashtirgan eng kichik birlik']
+      heading: "Living and inanimate nature",
+      text: "An organism is an independent living entity. An inanimate object (rock, metal) decays under the influence of the external environment, and in a living organism, protein is restored - this is the main factor of life.",
+      bullets: ["All living organisms have a cellular structure", "Both the whale and the fly are made of cells", "A cell is the smallest unit that embodies all the properties of life"]
     }, {
-      heading: 'Tirik organizmlarning asosiy xususiyatlari',
-      text: '1-rasmda keltirilgan belgilarni yodda saqlang — testda aynan shular so‘raladi:',
-      bullets: ['Moddalar va energiya almashinuvi (metabolizm)', 'Oziqlanish, nafas olish, ajratish', 'Qo‘zg‘aluvchanlik va harakatlanish', 'Ko‘payish, o‘sish va rivojlanish', 'Gomeostaz — ichki muhitni bir me’yorda ushlab turish']
+      heading: "The main characteristics of living organisms",
+      text: "Remember the symbols in Figure 1—this is exactly what the test asks:",
+      bullets: ["Substance and energy exchange (metabolism)", "Nutrition, respiration, excretion", "Excitability and movement", "Reproduction, growth and development", "Homeostasis is keeping the internal environment at the same level"]
     }, {
-      heading: 'Tiriklikning tuzilish darajalari',
-      text: 'Biologik tizimlar quyi darajadan yuqori darajaga qarab ketadi:',
-      bullets: ['Molekula → hujayra → to‘qima → organ', 'Organizm → populyatsiya → biogeotsenoz (ekotizim) → biosfera', 'To‘qima — kelib chiqishi, tuzilishi va vazifasi o‘xshash hujayralar yig‘indisi', 'Populyatsiyada dastlabki evolutsion o‘zgarishlar boshlanadi']
+      heading: "Levels of structure of life",
+      text: "Biological systems go from lower to higher levels:",
+      bullets: ["Molecule → cell → tissue → organ", "Organism → population → biogeocenosis (ecosystem) → biosphere", "A tissue is a collection of cells of similar origin, structure and function", "Initial evolutionary changes begin in the population"]
     }, {
-      heading: 'Organizmlarning xilma-xilligi',
-      text: 'Barcha tirik mavjudotlar ikki katta guruhga bo‘linadi:',
-      bullets: ['Prokariotlar — yadrosi to‘liq shakllanmagan (bakteriyalar, ko‘k-yashil suv o‘tlari)', 'Eukariotlar — haqiqiy yadroga ega (o‘simlik, zamburug‘, hayvon)', 'Viruslar hujayrasiz shakl: faqat hujayra ichida yashaydi, DNK yoki RNK saqlaydi', 'Zamburug‘ va hayvonlar geterotrof, o‘simliklar asosan avtotrof']
+      heading: "Diversity of organisms",
+      text: "All living things are divided into two large groups:",
+      bullets: ["Prokaryotes - nucleus incompletely formed (bacteria, blue-green algae)", "Eukaryotes - have a true nucleus (plant, fungus, animal)", "Viruses are non-cellular form: they live only inside the cell, they store DNA or RNA", "Fungi and animals are heterotrophs, plants are mainly autotrophs"]
     }]
   }, {
     id: 'bio1-1',
-    title: 'Tiriklik belgilari va darajalar',
-    subtitle: '1-bosqich • Test',
+    title: "Life signs and degrees",
+    subtitle: "Stage 1 • Test",
     kind: 'lesson',
     forgiving: true,
     sessionSize: 12,
     xp: 20,
-    questions: [bio('bio1_1_q1', 'Jonsiz jismdan farqli ravishda tirik organizmda qanday jarayon kechadi?', 'oqsilning tiklanishi', ['qoya yemirilishi', 'metall zanglashi', 'suv muzlashi'], 'Tiriklikning asosiy omili — oqsilning tiklanishi.'), bio('bio1_1_q2', 'Tiriklikning eng kichik birligi nima?', 'hujayra', ['molekula', 'to‘qima', 'organ'], 'Hujayra tiriklikning barcha xossalarini o‘zida mujassamlashtirgan eng kichik birlik.'), bio('bio1_1_q3', 'Kelib chiqishi, tuzilishi va vazifasi o‘xshash hujayralar yig‘indisi nima deb ataladi?', 'to‘qima', ['organ', 'organizm', 'populyatsiya'], 'To‘qima — o‘xshash hujayralar yig‘indisi.'), bio('bio1_1_q4', 'Tuzilish darajalari qaysi qatorda to‘g‘ri ketma-ketlikda?', 'molekula → hujayra → to‘qima → organ', ['hujayra → molekula → organ → to‘qima', 'organ → to‘qima → hujayra → molekula', 'to‘qima → molekula → hujayra → organ'], 'Darajalar quyi darajadan yuqoriga qarab: molekula, hujayra, to‘qima, organ.'), bio('bio1_1_q5', 'Biogeotsenozning asosiy vazifasi nima?', 'energiyani to‘plash va taqsimlash', ['xromosomalarni saqlash', 'oqsil sintezini boshqarish', 'hujayrani bo‘lish'], 'Biogeotsenoz ochiq, o‘zini o‘zi boshqaradigan sistema bo‘lib, energiya to‘plash va taqsimlaydi.'), bio('bio1_1_q6', 'Ichki muhitni bir me’yorda ushlab turish qanday ataladi?', 'gomeostaz', ['metamorfoz', 'osmos', 'diffuziya'], 'Gomeostaz — organizm ichki muhitining doimiyligi.'), bio('bio1_1_q7', 'Qaysi organizmlar geterotrof usulda oziqlanadi?', 'zamburug‘lar va hayvonlar', ['yashil o‘simliklar', 'ko‘k-yashil suv o‘tlari', 'barcha bakteriyalar'], 'Zamburug‘ va hayvonlar tayyor organik modda bilan oziqlanadi.'), bio('bio1_1_q8', 'O‘simliklarning harakati nima uchun deyarli sezilmaydi?', 'juda sekin bo‘lgani uchun', ['umuman harakatlanmagani uchun', 'faqat kechasi harakatlangani uchun', 'suvsiz harakatlanmagani uchun'], 'O‘simliklar harakatlanadi, lekin bu juda sekin kechadi.'), bio('bio1_1_q9', 'Tiriklikning eng zaruriy omili bo‘lib, sayyoramizda hayotning davom etishini ta’minlaydigan xususiyat qaysi?', 'ko‘payish', ['nafas olish', 'harakatlanish', 'ajratish'], 'Ko‘payish tiriklikning eng zaruriy omili hisoblanadi.'), bio('bio1_1_q10', 'Irsiyat tufayli nima ta’minlanadi?', 'tur turg‘unligi', ['tur xilma-xilligi', 'hujayralar sonining ortishi', 'oqsil sintezi tezlashishi'], 'Irsiyat tur turg‘unligini ta’minlaydi.'), bio('bio1_1_q11', 'O‘zgaruvchanlik natijasida nima ortadi?', 'tur xilma-xilligi', ['tur turg‘unligi', 'hujayra o‘lchami', 'suv miqdori'], 'O‘zgaruvchanlik natijasida tur xilma-xilligi ortadi.'), bio('bio1_1_q12', 'Moddalar almashinuvi asosini qaysi ikki jarayon tashkil etadi?', 'assimilyatsiya va dissimilyatsiya', ['mitoz va meyoz', 'irsiyat va o‘zgaruvchanlik', 'fotosintez va bug‘lanish'], 'Assimilyatsiya — sintez, dissimilyatsiya — parchalanish.')]
+    questions: [bio('bio1_1_q1', "What process takes place in a living organism as opposed to an inanimate one?", "protein recovery", ["rock erosion", "metal rust", "water freezing"], "The main factor of life is protein regeneration."), bio('bio1_1_q2', "What is the smallest unit of life?", "cell", ["molecule", "tissue", 'organ'], "A cell is the smallest unit that embodies all the properties of life."), bio('bio1_1_q3', "What is a collection of cells of similar origin, structure and function called?", "tissue", ['organ', "organism", "population"], "A tissue is a collection of similar cells."), bio('bio1_1_q4', "In which row are the structural levels in the correct order?", "molecule → cell → tissue → organ", ["cell → molecule → organ → tissue", "organ → tissue → cell → molecule", "tissue → molecule → cell → organ"], "Levels from lower to higher: molecule, cell, tissue, organ."), bio('bio1_1_q5', "What is the main function of biogeocenosis?", "energy storage and distribution", ["maintenance of chromosomes", "control of protein synthesis", "cell division"], "Biogeocenosis is an open, self-regulating system that collects and distributes energy."), bio('bio1_1_q6', "What is the name of keeping the internal environment at the same level?", "homeostasis", ["metamorphosis", "osmosis", "diffusion"], "Homeostasis is the constancy of the body's internal environment."), bio('bio1_1_q7', "Which organisms feed on heterotrophs?", "fungi and animals", ["green plants", "blue-green algae", "all bacteria"], "Fungi and animals feed on ready-made organic matter."), bio('bio1_1_q8', "Why is the movement of plants almost invisible?", "because it's too slow", ["for not moving at all", "only because it moves at night", "as it does not move without water"], "Plants move, but very slowly."), bio('bio1_1_q9', "What is the most necessary factor of life, which ensures the continuation of life on our planet?", "increase", ["breathing", "movement", "separate"], "Reproduction is the most necessary factor of life."), bio('bio1_1_q10', "What is provided by heredity?", "species stagnation", ["species diversity", "an increase in the number of cells", "acceleration of protein synthesis"], "Heredity ensures the stability of the species."), bio('bio1_1_q11', "What increases as a result of volatility?", "species diversity", ["species stagnation", "cell size", "amount of water"], "Variation increases species diversity."), bio('bio1_1_q12', "What two processes form the basis of metabolism?", "assimilation and dissimilation", ["mitosis and meiosis", "heredity and variability", "photosynthesis and evaporation"], "Assimilation — synthesis, dissimilation — decomposition.")]
   }, {
     id: 'bio1-2',
-    title: 'Viruslar, prokariot va eukariotlar',
-    subtitle: '2-bosqich • Test',
+    title: "Viruses, prokaryotes and eukaryotes",
+    subtitle: "Stage 2 • Test",
     kind: 'lesson',
     forgiving: true,
     sessionSize: 12,
     xp: 20,
-    questions: [bio('bio1_2_q1', 'Viruslar qayerda ko‘payadi?', 'faqat boshqa hujayra ichida', ['tuproqda', 'suvda', 'havoda'], 'Viruslar hujayra ichi parazitlari; hujayradan tashqarida ko‘paymaydi.'), bio('bio1_2_q2', 'Viruslar tarkibida nuklein kislotalardan qaysi biri bo‘ladi?', 'faqat DNK yoki faqat RNK', ['ham DNK, ham RNK birga', 'umuman bo‘lmaydi', 'faqat oqsil'], 'Viruslar DNK saqlovchi yoki RNK saqlovchi guruhlarga ajratiladi.'), bio('bio1_2_q3', 'Tamaki mozaikasi virusi tarkibida nima bor?', 'RNK va oqsil qobiq', ['DNK va xitin', 'faqat oqsil', 'yadro va mitoxondriya'], '3-rasmda: 1 — oqsil qobig‘i, 2 — RNK.'), bio('bio1_2_q4', 'Prokariot hujayrada qaysi organoid bo‘lmaydi?', 'yadro', ['ribosoma', 'sitoplazmatik membrana', 'hujayra qobig‘i'], 'Prokariotlarda shakllangan yadro bo‘lmaydi, DNK halqasimon.'), bio('bio1_2_q5', 'Bakteriya hujayra qobig‘i asosan qanday moddadan tashkil topgan?', 'murein', ['xitin', 'sellyuloza', 'pektin'], 'Prokariot hujayra qobig‘i murein moddasidan iborat.'), bio('bio1_2_q6', 'Bakteriofag hujayraga nimalarni kiritadi?', 'DNK (yoki RNK) ni, kapsid tashqarida qoladi', ['butun kapsidni', 'faqat oqsilni', 'xivchinini'], 'Bakteriofag genomini ichi kovak tayoqcha orqali itarib kiritadi.'), bio('bio1_2_q7', 'Ko‘k-yashil suv o‘tlari qaysi guruhga kiradi?', 'prokariotlar', ['eukariotlar', 'viruslar', 'zamburug‘lar'], 'Bakteriyalar va ko‘k-yashil suv o‘tlari — prokariotlar.'), bio('bio1_2_q8', 'Eukariot hujayrada bo‘linish qanday yo‘l bilan boradi?', 'mitoz yo‘li bilan', ['amitoz yo‘li bilan', 'bo‘linmaydi', 'kurtaklanib'], 'Eukariotlarda hujayra markazi va mitotik ip bo‘lib, bo‘linish mitoz bilan kechadi.'), bio('bio1_2_q9', 'Viruslarni o‘rganuvchi fan qanday ataladi?', 'virusologiya', ['mikologiya', 'sitologiya', 'genetika'], 'Virusologiya — viruslar haqidagi fan sohasi.'), bio('bio1_2_q10', 'Tamaki mozaikasi kasalligi qo‘zg‘atuvchisini birinchi bo‘lib kim aniqlagan?', 'D.I. Ivanovskiy', ['F. d’Erell', 'L. Paster', 'R. Kok'], '1892-yilda rus olimi D.I. Ivanovskiy tamaki mozaikasi virusini aniqladi.'), bio('bio1_2_q11', 'Bakteriyalarni zararlovchi virus qanday ataladi?', 'bakteriofag', ['bakterioid', 'kapsid', 'vibrion'], '1917-yilda F. d’Erell bakteriofagni kashf etdi.'), bio('bio1_2_q12', 'Qaysi kasallik viruslar tomonidan qo‘zg‘atiladi?', 'gripp', ['qandli diabet', 'raxit', 'zanglash'], 'Gripp, quturish, qizilcha — virusli kasalliklar.')]
+    questions: [bio('bio1_2_q1', "Where do viruses multiply?", "just inside another cell", ["in the soil", "in the water", "in the air"], "Viruses are intracellular parasites; does not multiply outside the cell."), bio('bio1_2_q2', "Which of the nucleic acids are in the composition of viruses?", "only DNA or only RNA", ["both DNA and RNA together", "it won't happen at all", "only protein"], "Viruses are divided into DNA-containing or RNA-containing groups."), bio('bio1_2_q3', "What does tobacco mosaic virus contain?", "RNA and protein shell", ["DNA and chitin", "only protein", "nucleus and mitochondria"], "Figure 3: 1 — protein shell, 2 — RNA."), bio('bio1_2_q4', "Which organoid is not present in a prokaryotic cell?", "core", ["ribosome", "cytoplasmic membrane", "cell membrane"], "Prokaryotes do not have a formed nucleus, DNA is circular."), bio('bio1_2_q5', "What substance is the bacterial cell shell made of?", 'murein', ["chitin", "cellulose", "pectin"], "Prokaryotic cell envelope consists of murein substance."), bio('bio1_2_q6', "What does the bacteriophage enter the cell?", "The DNA (or RNA) remains outside the capsid", ["the entire capsid", "only protein", "khivchinini"], "The bacteriophage pushes its genome through a hollow rod."), bio('bio1_2_q7', "Blue-green algae belong to which group?", "prokaryotes", ["eukaryotes", "viruses", "fungi"], "Bacteria and blue-green algae are prokaryotes."), bio('bio1_2_q8', "What is the process of division in a eukaryotic cell?", "by mitosis", ["by amitosis", "is not divided", "budded"], "In eukaryotes, there is a cell center and a mitotic thread, and division takes place by mitosis."), bio('bio1_2_q9', "What is the name of the science that studies viruses?", "virology", ["mycology", "cytology", "genetics"], "Virology is the science of viruses."), bio('bio1_2_q10', "Who was the first to identify the causative agent of tobacco mosaic disease?", "D.I. Ivanovsky", ["F. d'Erell", 'L. Paster', "R. Cock"], "In 1892, the Russian scientist D.I. Ivanovsky discovered the tobacco mosaic virus."), bio('bio1_2_q11', "What is the name of a virus that infects bacteria?", "bacteriophage", ["bacteroid", "capsid", "vibrio"], "In 1917, F. d'Erell discovered the bacteriophage."), bio('bio1_2_q12', "What disease is caused by viruses?", "flu", ["diabetes", "rickets", "to rust"], "Influenza, rabies, rubella are viral diseases.")]
   }, {
     id: 'bio1-3',
-    title: 'I bo‘lim sinovi',
-    subtitle: 'Yakuniy sinov • 15 savol',
+    title: "Part I test",
+    subtitle: "Final test • 15 questions",
     kind: 'chest',
     forgiving: true,
     sessionSize: 15,
     xp: 35,
-    questions: [bio('bio1_3_q1', 'O‘simliklar dunyosi qanday guruhlarga bo‘linadi?', 'tuban va yuksak o‘simliklar', ['bir hujayrali va viruslar', 'prokariot va zamburug‘lar', 'avtotrof va viruslar'], 'O‘simliklar tuban (suv o‘tlari) va yuksak (poyabargli) o‘simliklarga bo‘linadi.'), bio('bio1_3_q2', 'Zamburug‘ hujayrasida xitinning ahamiyati nimada?', 'hujayra qobig‘i tarkibiga kiradi', ['fotosintezni amalga oshiradi', 'qonni oqartiradi', 'kislorod ajratadi'], 'Xitin zamburug‘ hujayrasi qobig‘i tarkibida uchraydi.'), bio('bio1_3_q3', 'Populyatsiya darajasida qanday o‘zgarishlar boshlanadi?', 'dastlabki evolutsion o‘zgarishlar', ['hujayra bo‘linishi', 'oqsil sintezi', 'fotosintez'], 'Populyatsiya — dastlabki evolutsion o‘zgarishlar kuzatiladigan daraja.'), bio('bio1_3_q4', 'Biosfera nima?', 'Yerdagi hayotning barcha ko‘rinishlarini qamrab olgan tizim', ['bitta hujayra', 'bitta organ', 'bitta to‘qima'], 'Biosfera — eng yuqori darajadagi tabiiy tizim.'), bio('bio1_3_q5', 'Ko‘k-yashil suv o‘tlari tuproqni nima bilan boyitadi?', 'azot bilan', ['temir bilan', 'kislorod bilan', 'fosfor bilan'], 'Ular atmosferadagi erkin azotni o‘zlashtirib, tuproqni azotga boyitadi.'), bio('bio1_3_q6', 'Organizm nima?', 'mustaqil hayot kechiradigan mavjudot', ['faqat ko‘p hujayrali tizim', 'hujayra organoidi', 'o‘simlik navi'], 'Organizm — mustaqil hayot kechiruvchi yaxlit tizim.'), bio('bio1_3_q7', 'O‘lat kasalligini tarqatuvchi organizmlar qaysilar?', 'sichqon va kalamushlardagi burgalar', ['chivinlar', 'kanalar', 'suv o‘tlari'], 'O‘lat bakteriyalari kemiruvchi burgalari orqali tarqaladi.'), bio('bio1_3_q8', 'Eukariotlarga qaysi organizmlar kiradi?', 'o‘simliklar, zamburug‘lar, hayvonlar', ['faqat bakteriyalar', 'viruslar va faglar', 'faqat ko‘k-yashil suv o‘tlari'], 'Eukariotlar — o‘simlik, zamburug‘ va hayvonlar.'), bio('bio1_3_q9', 'Zamburug‘lar qanday oziqlanadi?', 'tayyor organik moddalar hisobiga', ['fotosintez natijasida', 'faqat mineral tuzlar hisobiga', 'faqat suv hisobiga'], 'Zamburug‘lar geterotrof — tayyor organik modda bilan oziqlanadi.'), bio('bio1_3_q10', 'Lishaynik nimalardan tashkil topgan?', 'zamburug‘ va suv o‘tining simbiozidan', ['ikki zamburug‘dan', 'virus va bakteriyadan', 'mox va ildizdan'], 'Lishaynik — zamburug‘ va suv o‘ti (yoki ko‘k-yashil suv o‘ti) simbiozi.'), bio('bio1_3_q11', 'Tuproqdagi o‘simlik va hayvon qoldiqlarini chirituvchi bakteriyalar qanday ataladi?', 'chirituvchi (saprotrof) bakteriyalar', ['patogen bakteriyalar', 'tugunak bakteriyalar', 'sut kislotali bakteriyalar'], 'Chirituvchi bakteriyalar qoldiqlarni mineral moddalarga aylantiradi.'), bio('bio1_3_q12', 'Sut kislotali bakteriyalar qayerda keng foydalaniladi?', 'sut mahsulotlarini tayyorlashda', ['neftni qayta ishlashda', 'qog‘oz oqartirishda', 'metall eritishda'], 'Sut kislotali bakteriyalar qatiq, tvorog kabi mahsulotlarni tayyorlaydi.'), bio('bio1_3_q13', 'Tuban o‘simliklarga qaysi organizmlar kiradi?', 'suv o‘tlari', ['moxlar', 'qirqquloqlar', 'gulli o‘simliklar'], 'Tuban o‘simliklar — suv o‘tlari, yuksak o‘simliklar — poyabargli o‘simliklar.'), bio('bio1_3_q14', 'Viruslar hujayradan tashqarida qanday holatda bo‘ladi?', 'kristall (faolsiz) holatda', ['faol harakatda', 'bo‘linish holatida', 'kurtaklanish holatida'], 'Hujayradan tashqarida virus faol emas, kristall holatda saqlanadi.'), bio('bio1_3_q15', 'Kasallik qo‘zg‘atuvchi bakteriyalar qanday ataladi?', 'patogen bakteriyalar', ['saprotrof bakteriyalar', 'tugunak bakteriyalar', 'sut kislotali bakteriyalar'], 'Patogen bakteriyalar odam, hayvon va o‘simlikda kasallik qo‘zg‘atadi.')]
+    questions: [bio('bio1_3_q1', "What groups are the plant world divided into?", "bottom and high plants", ["unicellular and viruses", "prokaryotes and fungi", "autotrophs and viruses"], "Plants are divided into bottom (water plants) and high (stem) plants."), bio('bio1_3_q2', "What is the importance of chitin in the fungal cell?", "is part of the cell membrane", ["carries out photosynthesis", "whitens the blood", "releases oxygen"], "Chitin is found in the structure of the fungal cell shell."), bio('bio1_3_q3', "What changes will begin at the population level?", "initial evolutionary changes", ["cell division", "protein synthesis", "photosynthesis"], "Population is the level at which initial evolutionary changes are observed."), bio('bio1_3_q4', "What is the biosphere?", "A system that encompasses all forms of life on Earth", ["one cell", "one organ", "one tissue"], "The biosphere is the highest level natural system."), bio('bio1_3_q5', "What does blue-green algae enrich the soil with?", "with nitrogen", ["with iron", "with oxygen", "with phosphorus"], "They absorb free nitrogen from the atmosphere and enrich the soil with nitrogen."), bio('bio1_3_q6', "What is an organism?", "an independent living being", ["multicellular system only", "cell organoid", "plant variety"], "An organism is an independent living system."), bio('bio1_3_q7', "What are the organisms that spread plague?", "fleas on mice and rats", ["mosquitoes", "ticks", "algae"], "Plague bacteria are spread by rodent fleas."), bio('bio1_3_q8', "What organisms are eukaryotes?", "plants, fungi, animals", ["only bacteria", "viruses and phages", "only blue-green algae"], "Eukaryotes are plants, fungi and animals."), bio('bio1_3_q9', "How do fungi feed?", "at the expense of finished organic matter", ["as a result of photosynthesis", "only at the expense of mineral salts", "only at the expense of water"], "Fungi are heterotrophic and feed on ready-made organic matter."), bio('bio1_3_q10', "What is lichen composed of?", "from the symbiosis of fungus and algae", ["from two fungi", "from viruses and bacteria", "from moss and roots"], "Lichen is a symbiosis of fungus and algae (or blue-green algae)."), bio('bio1_3_q11', "What is the name of the bacteria that decompose plant and animal remains in the soil?", "putrefactive (saprotrophic) bacteria", ["pathogenic bacteria", "nodular bacteria", "lactic acid bacteria"], "Decomposing bacteria convert the residues into mineral substances."), bio('bio1_3_q12', "Where are lactic acid bacteria widely used?", "in the preparation of dairy products", ["in oil refining", "in paper bleaching", "in metal smelting"], "Lactic acid bacteria prepare products such as yogurt and cottage cheese."), bio('bio1_3_q13', "Which organisms belong to bottom plants?", "algae", ["mosses", "shears", "flowering plants"], "Bottom plants - algae, high plants - leguminous plants."), bio('bio1_3_q14', "How are viruses outside the cell?", "in the crystalline (inactive) state", ["in active motion", "in the state of division", "in budding state"], "Outside the cell, the virus is inactive, stored in a crystalline state."), bio('bio1_3_q15', "What are pathogenic bacteria called?", "pathogenic bacteria", ["saprotrophic bacteria", "nodular bacteria", "lactic acid bacteria"], "Pathogenic bacteria cause disease in humans, animals and plants.")]
   }]
 };
 const bioUnit2 = {
   id: 'bio2',
-  unitLabel: 'II bo‘lim',
+  unitLabel: "Part II",
   emoji: '🔬',
-  title: 'Hujayra haqidagi ta’limot',
-  titleUz: 'Sitologiya, hujayra tuzilishi va organoidlar',
-  desc: '9–18-§: hujayra nazariyasi, prokariot va eukariot hujayra, organoidlar, yadro, o‘simlik hujayrasi (Kitob 33–52-betlar)',
+  title: "The doctrine of the cell",
+  titleUz: "Cytology, cell structure and organoids",
+  desc: "§ 9–18: cell theory, prokaryotic and eukaryotic cell, organoids, nucleus, plant cell (Book pages 33–52)",
   color: 'blue',
   bannerBg: 'bg-gradient-to-r from-[#1cb0f6] to-[#0c8ecb]',
   lessons: [{
     id: 'bio2-t',
-    title: 'Tushuntirish: Hujayra va uning organoidlari',
-    subtitle: 'Nazariya • avval o‘qing',
+    title: "Explanation: The cell and its organoids",
+    subtitle: "Theory • read first",
     kind: 'theory',
     xp: 10,
     questions: [],
     sections: [{
-      heading: 'Hujayra nazariyasi',
-      text: '1665-yilda ingliz olimi Robert Guk daraxt po‘stlog‘i kesmasida katakchalarni ko‘rdi va ularni «sellula» deb atadi. XIX asrda M. Shleyden va T. Shvann hujayra nazariyasini asosladilar.',
-      bullets: ['Barcha tirik organizmlar hujayralardan tashkil topgan', 'Yangi hujayralar faqat mavjud hujayralarning bo‘linishidan hosil bo‘ladi', 'Organizmlarning hujayraviy tuzilishi ularning kelib chiqishi bir ekanini ko‘rsatadi']
+      heading: "Cell theory",
+      text: "In 1665, the English scientist Robert Hooke saw cells in a section of tree bark and called them \"cellula\". In the 19th century, M. Schleiden and T. Schwann founded the cell theory.",
+      bullets: ["All living organisms are made up of cells", "New cells are formed only by the division of existing cells", "The cellular structure of organisms shows that they have the same origin"]
     }, {
-      heading: 'Prokariot va eukariot hujayra',
-      text: 'Hujayra tuzilishiga ko‘ra organizmlar ikki guruhga bo‘linadi:',
-      bullets: ['Prokariot: yadro yo‘q, DNK halqasimon, mitoxondriya va plastida yo‘q, qobiq — murein', 'Eukariot: haqiqiy yadro, xromosomalar, mitoxondriya va plastidalar bor', 'Sitoplazmatik membrana tanlab o‘tkazadi — yarim o‘tkazuvchanlik', 'Pinotsitoz — suyuqlik, fagotsitoz — qattiq zarrachalar yutilishi']
+      heading: "Prokaryotic and eukaryotic cells",
+      text: "According to the cell structure, organisms are divided into two groups:",
+      bullets: ["Prokaryote: no nucleus, circular DNA, no mitochondria and plastids, shell - murein", "Eukaryote: has a true nucleus, chromosomes, mitochondria and plastids", "Cytoplasmic membrane conducts selectively - semi-permeability", "Pinocytosis - liquid, phagocytosis - ingestion of solid particles"]
     }, {
-      heading: 'Asosiy organoidlar va vazifalari',
-      text: 'Har bir organoidning vazifasini bilib oling — testda ko‘p so‘raladi:',
-      bullets: ['Endoplazmatik to‘r — moddalarni tashish kanallari', 'Ribosoma — oqsil sintezi', 'Golji majmuasi — moddalarni to‘plash va tashish', 'Lizosoma — hazm qiluvchi fermentlar, parchalash', 'Mitoxondriya — ATF sintezi, kristalar, o‘z DNKsi bor', 'Hujayra markazi (sentriola) — bo‘linishda iplarni hosil qiladi']
+      heading: "Main organoids and functions",
+      text: "Learn the function of each organelle—the test often asks:",
+      bullets: ["Endoplasmic reticulum - channels for transport of substances", "Ribosome - protein synthesis", "Golgi complex - collection and transport of substances", "Lysosome - digestive enzymes, decomposition", "Mitochondria - ATF synthesis, crystals, have their own DNA", "Cell center (centriole) - forms threads during division"]
     }, {
-      heading: 'Yadro va o‘simlik hujayrasi',
-      text: 'Yadro DNKni saqlaydi va moddalar almashinuvini idora qiladi. Yadroda xromatin (DNK + oqsil) va yadrocha bo‘ladi.',
-      bullets: ['Diploid to‘plam — 2n (odamda 46 ta), gaploid — n (gametalarda 23 ta)', 'Gomologik xromosomalar — shakl, o‘lcham va iplari bir xil juft xromosomalar', 'O‘simlik hujayrasi: qalin qobiq, plastidalar, yaxshi rivojlangan vakuola', 'Vakuola shirasi turgor holatini ta’minlaydi']
+      heading: "Nucleus and plant cell",
+      text: "The nucleus stores DNA and controls metabolism. The nucleus contains chromatin (DNA + protein) and nucleolus.",
+      bullets: ["Diploid set — 2n (46 in humans), haploid — n (23 in gametes)", "Homologous chromosomes are pairs of chromosomes that have the same shape, size, and strands", "Plant cell: thick shell, plastids, well-developed vacuole", "Vacuolar juice provides turgor"]
     }]
   }, {
     id: 'bio2-1',
-    title: 'Hujayra nazariyasi va tuzilishi',
-    subtitle: '1-bosqich • Test',
+    title: "Cell theory and structure",
+    subtitle: "Stage 1 • Test",
     kind: 'lesson',
     forgiving: true,
     sessionSize: 12,
     xp: 20,
-    questions: [bio('bio2_1_q1', 'Hujayrani birinchi bo‘lib kim kuzatgan va uni «sellula» deb atagan?', 'Robert Guk', ['Anton van Levenguk', 'M. Shleyden', 'T. Shvann'], '1665-yilda R. Guk po‘kak to‘qimasi kesmasida katakchalarni ko‘rdi.'), bio('bio2_1_q2', 'Hujayra nazariyasini kimlar asoslagan?', 'M. Shleyden va T. Shvann', ['J. Uotson va F. Krik', 'G. Mendel va T. Morgan', 'N. Vavilov va I. Michurin'], 'XIX asrda Shleyden va Shvann hujayra nazariyasini asoslagan.'), bio('bio2_1_q3', 'Yangi hujayralar qanday hosil bo‘ladi?', 'mavjud hujayralarning bo‘linishi natijasida', ['suvdan o‘z-o‘zidan', 'oqsil yig‘ilishidan', 'viruslardan'], 'Hujayra nazariyasining ikkinchi qoidasi shu.'), bio('bio2_1_q4', 'Prokariot hujayrada irsiy axborot qayerda joylashgan?', 'halqasimon DNK nukleotidida', ['yadrocha ichida', 'mitoxondriyada', 'xloroplastda'], 'Prokariotlarda DNK halqasimon shaklda bo‘ladi.'), bio('bio2_1_q5', 'Mikroskopning ko‘rish kuchi chegarasi qanday aniqlanadi?', 'yorug‘lik to‘lqin uzunligining yarmiga teng', ['ob’yekt kattaligiga teng', 'ikki hujayra orasidagi masofaga teng', 'mikroskop og‘irligiga bog‘liq'], 'Nazariyaga ko‘ra chegara yorug‘lik to‘lqin uzunligining yarmi — 200–300 mµ.'), bio('bio2_1_q6', 'Sitoplazmatik membrananing tanlab o‘tkazish xususiyati nima deb ataladi?', 'yarim o‘tkazuvchanlik', ['fagotsitoz', 'gomeostaz', 'diffuziya'], 'Membrana ayrim moddalarni o‘tkazadi, ayrimlarini o‘tkazmaydi — yarim o‘tkazuvchanlik.'), bio('bio2_1_q7', 'Suyuq moddalarning hujayra ichiga yutilishi qanday ataladi?', 'pinotsitoz', ['fagotsitoz', 'translyatsiya', 'transkripsiya'], 'Pinotsitoz — suyuqlik, fagotsitoz — qattiq zarrachalar yutilishi.'), bio('bio2_1_q8', 'Eukariot hujayrasining o‘lchami va shakli nimaga bog‘liq?', 'bajaradigan vazifasiga', ['yadro soniga', 'qobiq rangiga', 'yoshiga'], 'Hujayralar vazifasiga qarab yumaloq, yulduzsimon, o‘simtasimon shakl oladi.'), bio('bio2_1_q9', 'Tirik hujayrani birinchi bo‘lib o‘z mikroskopida kuzatgan olim kim?', 'A. van Levenguk', ['R. Guk', 'M. Shleyden', 'R. Virxov'], 'Levenguk yasagan mikroskopda tirik hujayralarni ko‘rgan.'), bio('bio2_1_q10', 'Hujayra nazariyasini «har bir hujayra — hujayradan» qoidasi bilan kim to‘ldirgan?', 'R. Virxov', ['R. Guk', 'A. van Levenguk', 'G. Mendel'], 'R. Virxov hujayra nazariyasiga bu qoidani qo‘shgan.'), bio('bio2_1_q11', 'Fagotsitoz deb nimaga aytiladi?', 'qattiq zarrachalarning hujayra ichiga yutilishi', ['suyuqlikning yutilishi', 'hujayraning bo‘linishi', 'oqsil sintezi'], 'Fagotsitoz — qattiq zarrachalar, pinotsitoz — suyuqlik yutilishi.'), bio('bio2_1_q12', 'Sitoplazmatik membrana asosan nimalardan tuzilgan?', 'oqsillar va lipidlardan', ['uglevod va tuzdan', 'DNK va RNKdan', 'xitin va mureindan'], 'Membrana asosini oqsil va lipid molekulalari tashkil qiladi.')]
+    questions: [bio('bio2_1_q1', "Who first observed the cell and called it \"cellula\"?", "Robert Hooke", ["Anton van Leeuwenhoek", "M. Schleiden", "T. Schwann"], "In 1665, R. Hooke saw cells in a cross-section of skin tissue."), bio('bio2_1_q2', "Who founded the cell theory?", "M. Schleiden and T. Schwann", ["J. Watson and F. Crick", 'G. Mendel va T. Morgan', "N. Vavilov and I. Michurin"], "In the 19th century, Schleiden and Schwann founded the cell theory."), bio('bio2_1_q3', "How are new cells formed?", "as a result of the division of existing cells", ["from water by itself", "from protein aggregation", "from viruses"], "This is the second law of cell theory."), bio('bio2_1_q4', "Where is genetic information located in a prokaryotic cell?", "in a circular DNA nucleotide", ["inside the nucleus", "in mitochondria", "in the chloroplast"], "In prokaryotes, DNA is circular."), bio('bio2_1_q5', "How is the limit of the microscope's visual power determined?", "half the wavelength of light", ["equal to the size of the object", "is equal to the distance between two cells", "depends on the weight of the microscope"], "According to the theory, the limit is half the wavelength of light — 200-300 µm."), bio('bio2_1_q6', "What is the selection feature of the cytoplasmic membrane called?", "semi-conductivity", ["phagocytosis", "homeostasis", "diffusion"], "The membrane passes some substances and does not pass some - semi-permeability."), bio('bio2_1_q7', "What is the absorption of liquids into cells called?", "pinocytosis", ["phagocytosis", "broadcasting", "transcription"], "Pinocytosis - liquid, phagocytosis - ingestion of solid particles."), bio('bio2_1_q8', "What determines the size and shape of a eukaryotic cell?", "to the task he performs", ["to the number of cores", "to the color of the shell", "at age"], "Depending on their function, the cells take a round, star-shaped, tumor-like shape."), bio('bio2_1_q9', "Who was the first scientist to observe a living cell under his microscope?", "A. van Leeuwenhoek", ["R. Hook", "M. Schleiden", "R. Virkhov"], "Levenguk saw living cells in a microscope he made."), bio('bio2_1_q10', "Who filled the cell theory with the rule \"every cell is from a cell\"?", "R. Virkhov", ["R. Hook", "A. van Leeuwenhoek", 'G. Mendel'], "R. Virkhov added this rule to the cell theory."), bio('bio2_1_q11', "What is phagocytosis?", "absorption of solid particles into cells", ["liquid absorption", "cell division", "protein synthesis"], "Phagocytosis - solid particles, pinocytosis - liquid absorption."), bio('bio2_1_q12', "What is the cytoplasmic membrane mainly made of?", "of proteins and lipids", ["of carbohydrate and salt", "From DNA and RNA", "from chitin and murein"], "The basis of the membrane is made up of protein and lipid molecules.")]
   }, {
     id: 'bio2-2',
-    title: 'Organoidlar va yadro',
-    subtitle: '2-bosqich • Test',
+    title: "Organoids and nucleus",
+    subtitle: "Stage 2 • Test",
     kind: 'lesson',
     forgiving: true,
     sessionSize: 12,
     xp: 20,
-    questions: [bio('bio2_2_q1', 'Oqsil sintezi qaysi organoidda kechadi?', 'ribosomada', ['mitoxondriyada', 'lizosomada', 'Golji majmuasida'], 'Ribosoma — oqsil sintez qiluvchi organoid.'), bio('bio2_2_q2', 'Mitoxondriyaning asosiy vazifasi nima?', 'ATF sintezi', ['oqsil sintezi', 'moddalarni tashish', 'hujayrani bo‘lish'], 'Mitoxondriya energiyaning universal manbai ATFni sintez qiladi.'), bio('bio2_2_q3', 'Mitoxondriya ichki membranasining burmalari nima deb ataladi?', 'kristalar', ['sisternalar', 'tillalar', 'granalar'], 'Ichki membrana burmalari — kristalar, ularda fermentlar ko‘p.'), bio('bio2_2_q4', 'Lizosomaning vazifasi nima?', 'moddalarni parchalash (hazm qilish)', ['oqsil sintez qilish', 'ATF sintez qilish', 'yadroni himoya qilish'], 'Lizosomada hazm qiluvchi fermentlar bo‘ladi.'), bio('bio2_2_q5', 'Yadro qanday ikkita asosiy vazifani bajaradi?', 'genetik axborotni saqlaydi va moddalar almashinuvini idora qiladi', ['oqsilni hazm qiladi va ajratadi', 'kislorod ajratadi va suvni parchalaydi', 'hujayrani bo‘ladi va oziqlantiradi'], 'Yadro DNKni saqlaydi, ko‘paytiradi va metabolizmni boshqaradi.'), bio('bio2_2_q6', 'Diploid to‘plam qanday belgilanadi?', '2n', ['n', '3n', '4n'], 'Diploid — 2n, gaploid — n.'), bio('bio2_2_q7', 'Odamning somatik hujayrasida nechta xromosoma bor?', '46', ['23', '48', '104'], 'Odamda diploid to‘plam 46 ta, gametalarda 23 ta.'), bio('bio2_2_q8', 'Xromatin nimalardan iborat?', 'DNK va oqsildan', ['RNK va lipidlardan', 'uglevod va tuzdan', 'suv va fermentdan'], 'Xromatin — DNK va oqsil birikmasi, xromosomaning yoyilgan qismi.'), bio('bio2_2_q9', 'Donador endoplazmatik to‘rda nima joylashgan?', 'ribosomalar', ['lizosomalar', 'kristalar', 'yadrochalar'], 'Donador EPS yuzasida ribosoma donachalari bo‘ladi.'), bio('bio2_2_q10', 'Hujayra markazi bo‘linish vaqtida nima hosil qiladi?', 'bo‘linish iplarini', ['yadro po‘stini', 'vakuola shirasini', 'oqsil qobig‘ini'], 'Sentriolalar bo‘linish ipini hosil qilib, xromosomalarni qutblarga tortadi.'), bio('bio2_2_q11', 'O‘simlik hujayrasida qaysi organoid yaxshi rivojlangan?', 'vakuola', ['sentriola', 'hujayra markazi', 'lizosoma'], 'O‘simlik hujayrasida katta vakuola va plastidalar yaxshi rivojlangan.'), bio('bio2_2_q12', 'Xloroplastda qanday pigment bo‘ladi?', 'xlorofill', ['gemoglobin', 'melanin', 'xitin'], 'Xlorofill yorug‘likni yutib, fotosintezni ta’minlaydi.')]
+    questions: [bio('bio2_2_q1', "Protein synthesis takes place in which organoid?", "in the ribosome", ["in mitochondria", "in the lysosome", "In the Golgi complex"], "A ribosome is a protein-synthesizing organelle."), bio('bio2_2_q2', "What is the main function of mitochondria?", "Synthesis of ATF", ["protein synthesis", "transportation of substances", "cell division"], "Mitochondria synthesize ATF, a universal source of energy."), bio('bio2_2_q3', "What are the folds of the mitochondrial inner membrane called?", "crystals", ["cisterns", "golds", "grenades"], "The folds of the inner membrane are crystals, there are many enzymes in them."), bio('bio2_2_q4', "What is the function of a lysosome?", "break down substances (digestion)", ["protein synthesis", "synthesis of ATF", "core protection"], "There are digestive enzymes in the lysosome."), bio('bio2_2_q5', "What are the two main functions of the nucleus?", "stores genetic information and controls metabolism", ["digests and breaks down protein", "releases oxygen and decomposes water", "divides and nourishes the cell"], "The nucleus stores DNA, reproduces and controls metabolism."), bio('bio2_2_q6', "How is a diploid set determined?", '2n', ['n', '3n', '4n'], "Diploid — 2n, haploid — n."), bio('bio2_2_q7', "How many chromosomes are there in a human somatic cell?", '46', ['23', '48', '104'], "In humans, there are 46 diploid sets, and 23 in gametes."), bio('bio2_2_q8', "What is chromatin?", "of DNA and protein", ["of RNA and lipids", "of carbohydrate and salt", "of water and enzyme"], "Chromatin is a combination of DNA and protein, an extended part of a chromosome."), bio('bio2_2_q9', "What is located in the granular endoplasmic reticulum?", "ribosomes", ["lysosomes", "crystals", "nuclei"], "Granular EPS contains ribosome particles on its surface."), bio('bio2_2_q10', "What does the center of the cell produce during division?", "division threads", ["nuclear skin", "vacuole juice", "protein shell"], "Centrioles form a division thread and pull chromosomes to the poles."), bio('bio2_2_q11', "Which organoid is best developed in a plant cell?", "vacuole", ["centriole", "cell center", "lysosome"], "Large vacuoles and plastids are well developed in the plant cell."), bio('bio2_2_q12', "What is the pigment in the chloroplast?", "chlorophyll", ["hemoglobin", 'melanin', "chitin"], "Chlorophyll absorbs light and provides photosynthesis.")]
   }, {
     id: 'bio2-3',
-    title: 'II bo‘lim sinovi',
-    subtitle: 'Yakuniy sinov • 15 savol',
+    title: "Section II test",
+    subtitle: "Final test • 15 questions",
     kind: 'chest',
     forgiving: true,
     sessionSize: 15,
     xp: 35,
-    questions: [bio('bio2_3_q1', 'O‘simlik hujayrasining hayvon hujayrasidan asosiy farqi nimada?', 'plastidalar va qalin qobiq bor', ['yadro umuman yo‘q', 'ribosoma yo‘q', 'membrana yo‘q'], 'O‘simlik hujayrasida plastidalar, qalin qobiq va katta vakuola bor.'), bio('bio2_3_q2', 'Xloroplastda qanday jarayon kechadi?', 'fotosintez', ['oqsil hazmi', 'ATF parchalanishi', 'DNK replikatsiyasi'], 'Plastidalarda yorug‘lik energiyasi hisobiga organik modda hosil bo‘ladi.'), bio('bio2_3_q3', 'Vakuola shirasi nima hosil qiladi?', 'osmotik bosim va turgor holat', ['genetik kod', 'oqsil qobiq', 'kristalar'], 'Vakuola shirasi osmotik bosim hosil qilib, hujayrani tarang (turgor) holatda tutadi.'), bio('bio2_3_q4', 'Gomologik xromosomalar deb qanday xromosomalarga aytiladi?', 'shakl, o‘lcham va iplari bir xil juft xromosomalar', ['turli shakldagi xromosomalar', 'faqat jinsiy xromosomalar', 'faqat bitta xromosoma'], 'Bir xil shakl, o‘lcham va ipli xromosomalar jufti — gomologik.'), bio('bio2_3_q5', 'Gametaning xromosoma to‘plami qanday bo‘ladi?', 'gaploid (n)', ['diploid (2n)', 'triploid (3n)', 'tetraploid (4n)'], 'Jinsiy hujayraga juftdan faqat bittasi o‘tadi — gaploid to‘plam.'), bio('bio2_3_q6', 'Simbioz gipotezasiga ko‘ra mitoxondriya qaysi hujayradan kelib chiqqan?', 'aerob prokariotdan', ['yadrodan', 'Golji majmuasidan', 'virusdan'], 'Mitoxondriya va xloroplast mustaqil kelib chiqqan prokariotlar deb taxmin qilinadi.'), bio('bio2_3_q7', 'Endoplazmatik to‘rning vazifasi nima?', 'moddalarni tashish', ['ATF sintezi', 'genetik axborotni saqlash', 'oqsilni hazm qilish'], 'EPS membranali kanallar bo‘lib, moddalarni tashiydi.'), bio('bio2_3_q8', 'Golji majmuasi nima qiladi?', 'moddalarni to‘playdi va tashiydi', ['hujayrani bo‘ladi', 'kislorod ajratadi', 'xromosomalarni saqlaydi'], 'EPSda hosil bo‘lgan moddalar Golji majmuasiga tashiladi va qayta ishlanadi.'), bio('bio2_3_q9', 'Lizosomalar qaysi organoiddan hosil bo‘ladi?', 'Golji majmuasidan', ['mitoxondriyadan', 'yadrodan', 'ribosomadan'], 'Lizosomalar Golji majmuasining bo‘rtib ajralishidan hosil bo‘ladi.'), bio('bio2_3_q10', 'Plastidalarning uch turi qaysilar?', 'xloroplast, xromoplast, leykoplast', ['ribosoma, lizosoma, vakuola', 'mitoxondriya, yadro, sentriola', 'EPS, Golji, yadrocha'], 'Plastidalar rangi va vazifasiga ko‘ra uch turga bo‘linadi.'), bio('bio2_3_q11', 'Yadro po‘sti necha qavat membranadan iborat?', '2 ta', ['1 ta', '3 ta', '4 ta'], 'Yadro po‘sti ikki qavat membrana; unda teshiklar bor.'), bio('bio2_3_q12', 'Yadrocha nima ishlab chiqaradi?', 'ribosoma RNK va ribosoma donachalarini', ['DNK nusxasini', 'ATF molekulalarini', 'hazm fermentlarini'], 'Yadrocha ribosoma RNK sintez qiladi.'), bio('bio2_3_q13', 'Mitoxondriya va xloroplastning o‘z DNKsi bo‘lishi nimani ko‘rsatadi?', 'ular mustaqil prokariotlardan kelib chiqqan', ['ular virusdan hosil bo‘lgan', 'ular yadroga bog‘liq emas', 'ular bo‘linmaydi'], 'Simbioz gipotezasiga ko‘ra ular avval mustaqil prokariot bo‘lgan.'), bio('bio2_3_q14', 'Hujayra organoidlari ichida eng kichigi qaysi?', 'ribosoma', ['mitoxondriya', 'yadro', 'lizosoma'], 'Ribosoma eng kichik, lekin juda ko‘p bo‘ladigan organoid.'), bio('bio2_3_q15', 'Eritilgan moddalar hujayrada qayerda to‘planadi va saqlanadi?', 'vakuolada', ['yadroda', 'ribosomada', 'mitoxondriyada'], 'Vakuola shirasi moddalarni to‘playdi va turgor holatini beradi.')]
+    questions: [bio('bio2_3_q1', "What is the main difference between a plant cell and an animal cell?", "have plastids and a thick shell", ["there is no core at all", "no ribosome", "there is no membrane"], "A plant cell has plastids, a thick membrane, and a large vacuole."), bio('bio2_3_q2', "What process takes place in the chloroplast?", "photosynthesis", ["protein digestion", "ATF breakdown", "DNA replication"], "Organic matter is formed in plastids at the expense of light energy."), bio('bio2_3_q3', "What does the vacuole produce?", "osmotic pressure and turgor state", ["genetic code", "protein shell", "crystals"], "Vacuolar juice creates osmotic pressure and keeps the cell in a tense (turgor) state."), bio('bio2_3_q4', "What chromosomes are called homologous chromosomes?", "a pair of chromosomes of the same shape, size and strands", ["chromosomes of different shapes", "only sex chromosomes", "only one chromosome"], "A pair of chromosomes of the same shape, size and strand is homologous."), bio('bio2_3_q5', "What is the set of chromosomes of a gamete?", "haploid", ['diploid (2n)', 'triploid (3n)', 'tetraploid (4n)'], "Only one of the pair becomes a gamete - the haploid set."), bio('bio2_3_q6', "According to the symbiosis hypothesis, mitochondria originated from which cell?", "from an aerobic prokaryote", ["from the nucleus", "from the Golgi complex", "from the virus"], "Mitochondria and chloroplasts are thought to be prokaryotes of independent origin."), bio('bio2_3_q7', "What is the role of the endoplasmic reticulum?", "transportation of substances", ["Synthesis of ATF", "storage of genetic information", "protein digestion"], "EPS are membrane channels that transport substances."), bio('bio2_3_q8', "What does the Golgi complex do?", "collects and transports substances", ["divides the cell", "releases oxygen", "stores chromosomes"], "Substances formed in EPS are transported to the Golgi complex and processed."), bio('bio2_3_q9', "Lysosomes are formed from which organoid?", "from the Golgi complex", ["from mitochondria", "from the nucleus", "from the ribosome"], "Lysosomes are formed from the swelling of the Golgi complex."), bio('bio2_3_q10', "What are the three types of plastids?", "chloroplast, chromoplast, leucoplast", ["ribosome, lysosome, vacuole", "mitochondria, nucleus, centriole", "EPS, Golgi, nucleolus"], "Plastids are divided into three types according to their color and function."), bio('bio2_3_q11', "How many layers of membrane does the nuclear shell consist of?", '2 ta', ['1 ta', '3 ta', '4 ta'], "The nuclear shell is a two-layer membrane; it has holes in it."), bio('bio2_3_q12', "What does the nucleus produce?", "ribosomal RNA and ribosomal particles", ["DNA copy", "ATF molecules", "digestive enzymes"], "The nucleus synthesizes ribosomal RNA."), bio('bio2_3_q13', "What does the fact that mitochondria and chloroplasts have their own DNA?", "they originated from independent prokaryotes", ["they are caused by a virus", "they do not depend on the nucleus", "they are indivisible"], "According to the symbiosis hypothesis, they were previously independent prokaryotes."), bio('bio2_3_q14', "What is the smallest cell organelle?", "ribosome", ["mitochondria", "core", "lysosome"], "The ribosome is the smallest but most abundant organelle."), bio('bio2_3_q15', "Where are dissolved substances collected and stored in the cell?", "in the vacuole", ["in the nucleus", "in the ribosome", "in mitochondria"], "Vacuolar juice accumulates substances and provides turgor.")]
   }]
 };
 
@@ -4076,126 +4076,126 @@ const bioUnit2 = {
 
 const bioUnit3 = {
   id: 'bio3',
-  unitLabel: 'III bo‘lim',
+  unitLabel: "Section III",
   emoji: '⚗️',
-  title: 'Hayotiy jarayonlarning kimyoviy asoslari',
-  titleUz: 'Hujayra tarkibi, oqsil, ATF va fotosintez',
-  desc: '19–34-§: elementar tarkib, biomolekulalar, nuklein kislotalar, moddalar va energiya almashinuvi, fotosintez (Kitob 53–76-betlar)',
+  title: "Chemical bases of life processes",
+  titleUz: "Cell composition, protein, ATF and photosynthesis",
+  desc: "§ 19–34: elemental composition, biomolecules, nucleic acids, metabolism of matter and energy, photosynthesis (Book pages 53–76)",
   color: 'purple',
   bannerBg: 'bg-gradient-to-r from-[#ce82ff] to-[#a559d9]',
   lessons: [{
     id: 'bio3-t',
-    title: 'Tushuntirish: Hujayraning kimyoviy tarkibi va almashinuv',
-    subtitle: 'Nazariya • avval o‘qing',
+    title: "Explanation: Cell chemistry and metabolism",
+    subtitle: "Theory • read first",
     kind: 'theory',
     xp: 10,
     questions: [],
     sections: [{
-      heading: 'Kimyoviy tarkib',
-      text: 'Hujayra tarkibida 80 dan ortiq element uchraydi. Ularning 98% ini to‘rtta element tashkil qiladi:',
-      bullets: ['Organogenlar: C, O, H, N', 'Kam miqdorda: K, Na, Ca, Mg, Fe, Cl', 'Suv — o‘simlik hujayrasida 90% dan ko‘p, ko‘p hujayrali organizmda o‘rtacha 80%', 'Suv gidrolizda qatnashadi, katta issiqlik sig‘imiga ega']
+      heading: "Chemical composition",
+      text: "There are more than 80 elements in the cell. Four elements make up 98% of them:",
+      bullets: ["Organogens: C, O, H, N", "In small amounts: K, Na, Ca, Mg, Fe, Cl", "Water - more than 90% in a plant cell, on average 80% in a multicellular organism", "Water participates in hydrolysis and has a large heat capacity"]
     }, {
-      heading: 'Organik moddalar',
-      text: 'Hujayraning 20–30% ini organik birikmalar (biomolekulalar) tashkil qiladi. Kichik molekulalar — monomerlar, ulardan hosil bo‘lgan katta molekulalar — polimerlar.',
-      bullets: ['Oqsillar: aminokislotalardan (20 xil) tuzilgan, fermentlar oqsil tabiatiga ega', 'Uglevodlar: Cn(H2O)m, asosiy energiya manbai — 1 g da 17,6 kJ', 'Lipidlar: energiya zaxirasi, fosfolipidlar membrana tarkibida', 'Nuklein kislotalar: DNK (A, T, G, C) va RNK (A, U, G, C)']
+      heading: "Organic substances",
+      text: "20-30% of the cell is made up of organic compounds (biomolecules). Small molecules are monomers, and large molecules formed from them are polymers.",
+      bullets: ["Proteins: made up of amino acids (20 types), enzymes are protein in nature", "Carbohydrates: Cn(H2O)m, the main source of energy — 17.6 kJ per 1 g", "Lipids: energy reserve, phospholipids in the membrane", "Nucleic acids: DNA (A, T, G, C) and RNA (A, U, G, C)"]
     }, {
-      heading: 'Plastik va energiya almashinuvi',
-      text: 'Metabolizm ikki tomonga bo‘linadi:',
-      bullets: ['Assimilatsiya (plastik almashinuv) — oddiy moddalardan murakkab modda sintezi', 'Dissimilatsiya (energiya almashinuvi) — murakkab moddalar parchalanishi, energiya ajralishi', 'Genetik kod — 20 aminokislotaning 4 nukleotid bilan ifodalanishi; har bir aminokislota 3 nukleotid (triplet) bilan kodlanadi', 'ATF — energiyaning universal manbai']
+      heading: "Plastic and energy exchange",
+      text: "Metabolism is divided into two parts:",
+      bullets: ["Assimilation (plastic exchange) is the synthesis of complex substances from simple substances", "Dissimilation (energy exchange) — breakdown of complex substances, energy release", "Genetic code — expression of 20 amino acids with 4 nucleotides; each amino acid is encoded by 3 nucleotides (triplet).", "ATF is a universal source of energy"]
     }, {
-      heading: 'Fotosintez va xemosintez',
-      text: 'Fotosintez xloroplastlarda kechadi, quyosh energiyasi organik modda (glukoza) bog‘laridagi energiyaga aylanadi.',
-      bullets: ['Atmosferaga chiqadigan kislorod manbai — suvning fotolizi', 'Xlorofill pigmenti yorug‘likni yutadi', 'Xemosintez — xlorofillsiz bakteriyalar kimyoviy reaksiyalar energiyasidan foydalanadi', 'Avtotroflar: fototroflar (yorug‘lik) va xemotroflar (kimyoviy energiya)']
+      heading: "Photosynthesis and chemosynthesis",
+      text: "Photosynthesis takes place in chloroplasts, solar energy is converted into energy in organic matter (glucose) bonds.",
+      bullets: ["The source of oxygen released into the atmosphere is photolysis of water", "Chlorophyll pigment absorbs light", "Chemosynthesis - bacteria without chlorophyll use the energy of chemical reactions", "Autotrophs: phototrophs (light) and chemotrophs (chemical energy)"]
     }]
   }, {
     id: 'bio3-1',
-    title: 'Elementlar, suv va biomolekulalar',
-    subtitle: '1-bosqich • Test',
+    title: "Elements, water and biomolecules",
+    subtitle: "Stage 1 • Test",
     kind: 'lesson',
     forgiving: true,
     sessionSize: 12,
     xp: 20,
-    questions: [bio('bio3_1_q1', 'Hujayra massasining asosiy qismini qaysi elementlar tashkil qiladi?', 'C, O, H, N', ['Fe, Cu, Zn, I', 'Na, K, Cl, Ca', 'Al, Si, Pb, Hg'], 'Organogenlar — uglerod, kislorod, vodorod, azot.'), bio('bio3_1_q2', 'O‘simlik hujayrasida suv miqdori qancha?', '90% dan ko‘proq', ['10% atrofida', '50% atrofida', '30% atrofida'], 'O‘simlik hujayrasida suv 90% dan ko‘p, tish emalida 10% ga yaqin.'), bio('bio3_1_q3', 'Suv qaysi reaksiyada bevosita qatnashadi?', 'gidroliz', ['kondensatsiya', 'polimerlanish', 'translyatsiya'], 'Katalizatorlar ta’sirida suv gidroliz reaksiyalarini amalga oshiradi.'), bio('bio3_1_q4', 'Monomer nima?', 'kichik molekulali oddiy organik molekula', ['juda katta polimer', 'anorganik tuz', 'ferment'], 'Monomerlar qo‘shilib polimer (makromolekula) hosil qiladi.'), bio('bio3_1_q5', 'Hujayrada qaysi organik modda miqdor va ahamiyati bo‘yicha birinchi o‘rinda turadi?', 'oqsillar', ['uglevodlar', 'lipidlar', 'nuklein kislotalar'], 'Oqsillar hujayradagi organik moddalar ichida birinchi o‘rinda.'), bio('bio3_1_q6', 'Oqsilning monomeri nima?', 'aminokislota', ['nukleotid', 'glukoza', 'glitserin'], 'Oqsillar aminokislotalardan tuziladi, ular 20 xil bo‘ladi.'), bio('bio3_1_q7', 'Fermentlar qanday tabiatga ega?', 'oqsil', ['lipid', 'uglevod', 'mineral tuz'], 'Barcha biologik katalizatorlar asosan oqsil tabiatiga ega.'), bio('bio3_1_q8', '1 g uglevod parchalanganda qancha energiya ajraladi?', '17,6 kJ', ['2,8 kJ', '38,9 kJ', '100 kJ'], 'Kitobda: 1 g uglevod parchalanganda 17,6 kJ energiya ajraladi.'), bio('bio3_1_q9', 'Hujayra tarkibida necha xil kimyoviy element uchraydi?', '80 dan ortiq', ['20 ta', '40 ta', '120 ta'], 'Hujayrada 80 dan ortiq element uchraydi, 98% ini 4 ta organogen tashkil qiladi.'), bio('bio3_1_q10', 'Lipidlarning monomeri nima?', 'glitserin va yog‘ kislotalari', ['aminokislota', 'nukleotid', 'glukoza'], 'Lipidlar glitserin va yog‘ kislotalaridan hosil bo‘ladi.'), bio('bio3_1_q11', 'Uglevodlarning umumiy formulasi qanday?', 'Cn(H2O)m', ['CnH2n', 'CnNmOm', 'C2H5OH'], 'Uglevodlar Cn(H2O)m umumiy formula bilan ifodalanadi.'), bio('bio3_1_q12', 'Tish emalida suv miqdori qancha?', '10% ga yaqin', ['90% dan ko‘p', '50% atrofida', '30% atrofida'], 'Tish emalida suv 10% ga yaqin, o‘simlik hujayrasida 90% dan ko‘p.')]
+    questions: [bio('bio3_1_q1', "What elements make up the bulk of cell mass?", 'C, O, H, N', ['Fe, Cu, Zn, I', 'Na, K, Cl, Ca', 'Al, Si, Pb, Hg'], "Organogens — carbon, oxygen, hydrogen, nitrogen."), bio('bio3_1_q2', "How much water is in a plant cell?", "More than 90%", ["around 10%", "around 50%", "around 30%"], "Water is more than 90% in a plant cell, and about 10% in tooth enamel."), bio('bio3_1_q3', "What reaction is water directly involved in?", "hydrolysis", ["condensation", "polymerization", "broadcasting"], "Under the influence of catalysts, water carries out hydrolysis reactions."), bio('bio3_1_q4', "What is a monomer?", "a simple organic molecule with a small molecule", ["very large polymer", "inorganic salt", "enzyme"], "Monomers combine to form a polymer (macromolecule)."), bio('bio3_1_q5', "Which organic substance is the most abundant and important in the cell?", "proteins", ["carbohydrates", "lipids", "nucleic acids"], "Proteins are the first among the organic substances in the cell."), bio('bio3_1_q6', "What is a monomer of a protein?", "amino acid", ["nucleotide", "glucose", "glycerin"], "Proteins are made up of 20 different amino acids."), bio('bio3_1_q7', "What is the nature of enzymes?", "protein", ['lipid', "carbohydrate", "mineral salt"], "All biological catalysts are mainly protein in nature."), bio('bio3_1_q8', "How much energy is released when 1 g of carbohydrate is broken down?", '17,6 kJ', ['2,8 kJ', '38,9 kJ', '100 kJ'], "In the book: when 1 g of carbohydrate is broken down, 17.6 kJ of energy is released."), bio('bio3_1_q9', "How many different chemical elements are found in the cell?", "More than 80", ['20 ta', '40 ta', '120 ta'], "There are more than 80 elements in the cell, 98% of which are 4 organogens."), bio('bio3_1_q10', "What is a monomer of lipids?", "glycerol and fatty acids", ["amino acid", "nucleotide", "glucose"], "Lipids are formed from glycerol and fatty acids."), bio('bio3_1_q11', "What is the general formula of carbohydrates?", 'Cn(H2O)m', ['CnH2n', 'CnNmOm', 'C2H5OH'], "Carbohydrates are represented by the general formula Cn(H2O)m."), bio('bio3_1_q12', "How much water is in tooth enamel?", "About 10%", ["More than 90%", "around 50%", "around 30%"], "Water is about 10% in tooth enamel, more than 90% in a plant cell.")]
   }, {
     id: 'bio3-2',
-    title: 'Nuklein kislotalar va almashinuv',
-    subtitle: '2-bosqich • Test',
+    title: "Nucleic acids and metabolism",
+    subtitle: "Stage 2 • Test",
     kind: 'lesson',
     forgiving: true,
     sessionSize: 12,
     xp: 20,
-    questions: [bio('bio3_2_q1', 'DNKning tuzilishini kim kashf etgan?', 'J. Uotson va F. Krik', ['G. Mendel va T. Morgan', 'R. Guk va M. Shleyden', 'N. Vavilov va I. Michurin'], 'DNK qo‘sh spirali 1953-yilda Uotson va Krik tomonidan aniqlangan.'), bio('bio3_2_q2', 'RNK tarkibida DNKdan farqli qaysi azot asosi bor?', 'uratsil', ['timin', 'adenin', 'guanin'], 'RNKda timin o‘rniga uratsil (U) bo‘ladi.'), bio('bio3_2_q3', 'Genetik kod nechta nukleotiddan iborat?', '3 ta (triplet)', ['1 ta', '2 ta', '4 ta'], 'Har bir aminokislota 3 ta nukleotid — triplet bilan kodlanadi.'), bio('bio3_2_q4', 'Genetik kod nechta aminokislotani ifodalaydi?', '20 ta', ['4 ta', '64 ta', '8 ta'], '20 xil aminokislota 4 xil nukleotid yordamida kodlanadi.'), bio('bio3_2_q5', 'Oqsil biosintezi qaysi organoidda amalga oshiriladi?', 'ribosomada', ['mitoxondriyada', 'yadrochada', 'vakuolada'], 'Translyatsiya ribosomada kechadi.'), bio('bio3_2_q6', 'Assimilatsiya nima?', 'oddiy moddalardan murakkab moddalar sintezi', ['murakkab moddalarning parchalanishi', 'suvning fotolizi', 'hujayra bo‘linishi'], 'Assimilatsiya — plastik almashinuv, biosintez.'), bio('bio3_2_q7', 'Energiyaning universal manbai nima?', 'ATF', ['DNK', 'glukoza', 'kraxmal'], 'ATF mitoxondriyada sintezlanadi va energiya beradi.'), bio('bio3_2_q8', 'Bir molekula glukozadagi potensial energiya qancha?', '2800 kJ', ['17,6 kJ', '600 kJ', '38 kJ'], '180 g glukozadagi bog‘lar energiyasi 2800 kJ ga teng.'), bio('bio3_2_q9', 'DNKda timin qaysi azot asosi bilan juftlashadi?', 'adenin', ['guanin', 'sitozin', 'uratsil'], 'Komplementarlik qoidasi: A—T, G—C.'), bio('bio3_2_q10', 'Transkripsiya deb nimaga aytiladi?', 'yadrodagi DNKdan RNK nusxasining sintezlanishi', ['RNKdan oqsil sintezlanishi', 'DNKning ikki barobar ko‘payishi', 'ATF sintezlanishi'], 'Transkripsiyada DNK matritsasidan axborot RNK sintezlanadi.'), bio('bio3_2_q11', '1 g lipid parchalanganda qancha energiya ajraladi?', '38,9 kJ', ['17,6 kJ', '2,8 kJ', '2800 kJ'], 'Lipidlar energiyasi uglevodlardan ikki barobar ko‘p — 38,9 kJ/g.'), bio('bio3_2_q12', 'Nuklein kislotalarning monomeri nima?', 'nukleotid', ['aminokislota', 'glukoza', 'glitserin'], 'DNK va RNK nukleotidlardan tuzilgan polimerlardir.')]
+    questions: [bio('bio3_2_q1', "Who discovered the structure of DNA?", "J. Watson and F. Crick", ['G. Mendel va T. Morgan', "R. Hook and M. Schleiden", "N. Vavilov and I. Michurin"], "The DNA double helix was discovered by Watson and Crick in 1953."), bio('bio3_2_q2', "What nitrogen base is different from DNA in RNA?", "uracil", ['timin', "adenine", "guanine"], "RNA contains uracil (U) instead of thymine."), bio('bio3_2_q3', "How many nucleotides does the genetic code consist of?", '3 ta (triplet)', ['1 ta', '2 ta', '4 ta'], "Each amino acid is encoded by 3 nucleotides - a triplet."), bio('bio3_2_q4', "How many amino acids does the genetic code represent?", '20 ta', ['4 ta', '64 ta', '8 ta'], "20 different amino acids are encoded using 4 different nucleotides."), bio('bio3_2_q5', "In which organelle is protein biosynthesis carried out?", "in the ribosome", ["in mitochondria", "in the nucleus", "in the vacuole"], "Translation takes place on the ribosome."), bio('bio3_2_q6', "What is assimilation?", "synthesis of complex substances from simple substances", ["decomposition of complex substances", "photolysis of water", "cell division"], "Assimilation — plastic exchange, biosynthesis."), bio('bio3_2_q7', "What is the universal source of energy?", 'ATF', ['DNK', "glucose", "starch"], "ATF is synthesized in mitochondria and provides energy."), bio('bio3_2_q8', "What is the potential energy in one molecule of glucose?", '2800 kJ', ['17,6 kJ', '600 kJ', '38 kJ'], "The energy of bonds in 180 g of glucose is equal to 2800 kJ."), bio('bio3_2_q9', "What nitrogen base does thymine pair with in DNA?", "adenine", ["guanine", "cytosine", "uracil"], "The rule of complementarity: A-T, G-C."), bio('bio3_2_q10', "What is transcription?", "synthesis of a copy of RNA from DNA in the nucleus", ["Protein synthesis from RNA", "DNA doubling", "Synthesis of ATF"], "In transcription, messenger RNA is synthesized from the DNA matrix."), bio('bio3_2_q11', "How much energy is released when 1 g of lipid is broken down?", '38,9 kJ', ['17,6 kJ', '2,8 kJ', '2800 kJ'], "The energy of lipids is twice as much as that of carbohydrates - 38.9 kJ/g."), bio('bio3_2_q12', "What is the monomer of nucleic acids?", "nucleotide", ["amino acid", "glucose", "glycerin"], "DNA and RNA are polymers made of nucleotides.")]
   }, {
     id: 'bio3-3',
-    title: 'III bo‘lim sinovi',
-    subtitle: 'Yakuniy sinov • 15 savol',
+    title: "Section III test",
+    subtitle: "Final test • 15 questions",
     kind: 'chest',
     forgiving: true,
     sessionSize: 15,
     xp: 35,
-    questions: [bio('bio3_3_q1', 'Fotosintez qayerda kechadi?', 'xloroplastlarda', ['mitoxondriyada', 'ribosomada', 'yadroda'], 'Fotosintez xloroplastlarda, xlorofill ishtirokida kechadi.'), bio('bio3_3_q2', 'Fotosintezda atmosferaga chiqadigan kislorod manbai nima?', 'suv', ['karbonat angidrid', 'glukoza', 'ATF'], 'Suvning fotolizi natijasida molekular kislorod hosil bo‘ladi.'), bio('bio3_3_q3', 'Xemosintez qanday organizmlarda uchraydi?', 'xlorofillsiz bakteriyalarda', ['yashil o‘simliklarda', 'hayvonlarda', 'zamburug‘larda'], 'Xemosintez — xlorofill pigmenti bo‘lmagan ayrim bakteriyalarda.'), bio('bio3_3_q4', 'Energiya almashinuvi necha bosqichga bo‘linadi?', '3 ta', ['2 ta', '4 ta', '5 ta'], 'Tayyorgarlik, kislorodsiz (to‘liqsiz) va kislorodli bosqich.'), bio('bio3_3_q5', 'Achish jarayoni qaysi bosqichga kiradi?', 'kislorodsiz (to‘liqsiz) parchalanish', ['tayyorgarlik bosqichi', 'kislorodli bosqich', 'fotosintez'], 'Ikkinchi bosqich — to‘liqsiz yoki kislorodsiz parchalanish (achish).'), bio('bio3_3_q6', 'Fototroflar qanday energiya manbaidan foydalanadi?', 'quyosh energiyasidan', ['kimyoviy reaksiyalar energiyasidan', 'ATFdan', 'issiqlikdan'], 'Fototroflar — quyosh, xemotroflar — kimyoviy reaksiya energiyasi.'), bio('bio3_3_q7', 'Tolasimon oqsillarga misol keltiring.', 'jun, soch, mushak va ipak oqsillari', ['gemoglobin va fermentlar', 'kraxmal va glikogen', 'DNK va RNK'], 'Tolasimon oqsillar — jun, soch, mushak, ipak qurti ipagi.'), bio('bio3_3_q8', 'Fosfolipidlar qayerda muhim?', 'hujayra membranalari tarkibida', ['xromosoma tarkibida', 'hujayra shirasida', 'yadrochada'], 'Fosfolipidlar membranalar hosil bo‘lishida qatnashadi.'), bio('bio3_3_q9', 'Xlorofill qaysi organoidda joylashgan?', 'xloroplastda', ['mitoxondriyada', 'ribosomada', 'vakuolada'], 'Xlorofill xloroplast granalarida bo‘ladi.'), bio('bio3_3_q10', 'Energiya almashinuvining tayyorgarlik bosqichida nima bo‘ladi?', 'murakkab moddalar oddiy moddalarga parchalanadi', ['glyukoza to‘liq oksidlanadi', 'ATF sintezlanadi', 'oqsil sintezlanadi'], 'Tayyorgarlik bosqichida ozuqa moddalari oddiy moddalarga parchalanadi.'), bio('bio3_3_q11', 'Kislorodsiz (to‘liqsiz) parchalanishda glyukozadan nima hosil bo‘ladi?', 'sut kislotasi yoki spirt', ['karbonat angidrid va suv', 'aminokislotalar', 'nukleotidlar'], 'Achishda glyukoza sut kislotasi yoki spirtga parchalanadi.'), bio('bio3_3_q12', 'Oqsilning birlamchi tuzilishi nima?', 'aminokislotalarning ketma-ketligi', ['spiral shakli', 'globula shakli', 'bir necha oqsil birikmasi'], 'Birlamchi tuzilish — aminokislotalar tartibi.'), bio('bio3_3_q13', 'Denaturatsiya nima?', 'oqsilning tabiiy tuzilishini yo‘qotishi', ['oqsil sintezi', 'ferment faollashuvi', 'hujayra bo‘linishi'], 'Qizdirish yoki kislota ta’sirida oqsil tuzilishi buziladi.'), bio('bio3_3_q14', 'Fermentlar reaksiya tezligini qanday o‘zgartiradi?', 'bir necha marta tezlashtiradi', ['o‘zgartirmaydi', 'sekinlashtiradi', 'to‘xtatadi'], 'Fermentlar biologik katalizator, reaksiyani tezlashtiradi.'), bio('bio3_3_q15', 'ATF qanday bog‘lar hisobiga energiya beradi?', 'fosfat bog‘lari hisobiga', ['vodorod bog‘lari hisobiga', 'peptid bog‘lari hisobiga', 'ion bog‘lari hisobiga'], 'ATFda fosfat bog‘lar uzilganda energiya ajraladi.')]
+    questions: [bio('bio3_3_q1', "Where does photosynthesis take place?", "in chloroplasts", ["in mitochondria", "in the ribosome", "in the nucleus"], "Photosynthesis takes place in chloroplasts with the participation of chlorophyll."), bio('bio3_3_q2', "What is the source of oxygen released into the atmosphere during photosynthesis?", 'suv', ["carbon dioxide", "glucose", 'ATF'], "As a result of photolysis of water, molecular oxygen is formed."), bio('bio3_3_q3', "In what organisms does chemosynthesis occur?", "in bacteria without chlorophyll", ["in green plants", "in animals", "in fungi"], "Chemosynthesis - in some bacteria without chlorophyll pigment."), bio('bio3_3_q4', "Energy exchange is divided into how many stages?", '3 ta', ['2 ta', '4 ta', '5 ta'], "Preparation, oxygen-free (incomplete) and oxygenated stage."), bio('bio3_3_q5', "What is the stage of the opening process?", "oxygen-free (incomplete) decomposition", ["preparatory stage", "oxygen phase", "photosynthesis"], "The second stage is incomplete or oxygen-free decomposition (decomposition)."), bio('bio3_3_q6', "What energy source do phototrophs use?", "from solar energy", ["from the energy of chemical reactions", "from the ATF", "from the heat"], "Phototrophs - the sun, chemotrophs - chemical reaction energy."), bio('bio3_3_q7', "Give an example of fibrous proteins.", "wool, hair, muscle and silk proteins", ["hemoglobin and enzymes", "starch and glycogen", "DNA and RNA"], "Fibrous proteins - wool, hair, muscle, silkworm silk."), bio('bio3_3_q8', "Where are phospholipids important?", "in cell membranes", ["in the chromosome", "in cell sap", "in the nucleus"], "Phospholipids participate in the formation of membranes."), bio('bio3_3_q9', "Chlorophyll is located in which organoid?", "in the chloroplast", ["in mitochondria", "in the ribosome", "in the vacuole"], "Chlorophyll is found in chloroplast granules."), bio('bio3_3_q10', "What happens in the preparatory phase of energy exchange?", "complex substances break down into simple substances", ["glucose is completely oxidized", "ATF is synthesized", "protein is synthesized"], "During the preparation stage, nutrients are broken down into simpler substances."), bio('bio3_3_q11', "What is formed from glucose in the absence of oxygen (incomplete) decomposition?", "lactic acid or alcohol", ["carbon dioxide and water", "amino acids", "nucleotides"], "During fermentation, glucose breaks down into lactic acid or alcohol."), bio('bio3_3_q12', "What is the primary structure of a protein?", "sequence of amino acids", ["spiral shape", "globule shape", "a combination of several proteins"], "Primary structure is the order of amino acids."), bio('bio3_3_q13', "What is denaturation?", "loss of the protein's natural structure", ["protein synthesis", "enzyme activation", "cell division"], "The protein structure is destroyed by heating or under the influence of acid."), bio('bio3_3_q14', "How do enzymes change the rate of a reaction?", "accelerates several times", ["does not change", "slows down", "stops"], "Enzymes are biological catalysts that accelerate reactions."), bio('bio3_3_q15', "ATF provides energy at the expense of what parks?", "due to phosphate bonds", ["due to hydrogen bonds", "due to peptide bonds", "due to ionic bonds"], "When the phosphate bonds in ATF are broken, energy is released.")]
   }]
 };
 const bioUnit4 = {
   id: 'bio4',
-  unitLabel: 'IV bo‘lim',
+  unitLabel: "Section IV",
   emoji: '🧬',
-  title: 'Ko‘payish va individual rivojlanish',
-  titleUz: 'Mitoz, meyoz, urug‘lanish va ontogenez',
-  desc: '35–42-§: hujayra sikli, mitoz, ko‘payish xillari, jinsiy hujayralar, meyoz, embrional va postembrional rivojlanish (Kitob 77–102-betlar)',
+  title: "Reproduction and individual development",
+  titleUz: "Mitosis, meiosis, fertilization and ontogenesis",
+  desc: "§ 35–42: cell cycle, mitosis, types of reproduction, germ cells, meiosis, embryonic and postembryonic development (Book pages 77–102)",
   color: 'yellow',
   bannerBg: 'bg-gradient-to-r from-[#ffc800] to-[#e6a800]',
   lessons: [{
     id: 'bio4-t',
-    title: 'Tushuntirish: Mitoz, meyoz va rivojlanish',
-    subtitle: 'Nazariya • avval o‘qing',
+    title: "Explanation: Mitosis, meiosis and development",
+    subtitle: "Theory • read first",
     kind: 'theory',
     xp: 10,
     questions: [],
     sections: [{
-      heading: 'Hujayra sikli va mitoz',
-      text: 'Hujayra sikli interfaza va bo‘linishdan iborat. Interfaza bosqichlari: G1 (oqsill va RNK sintezi), S (DNK reduplikatsiyasi), G2.',
-      bullets: ['Mitoz bosqichlari: profaza → metafaza → anafaza → telofaza', 'Metafazada xromosomalar ekvator tekisligida bir tekis joylashadi', 'Anafazada xromatidlar qutblarga tomon harakatlanadi', 'Mitoz natijasida 2 ta bir xil (diploid) hujayra hosil bo‘ladi']
+      heading: "Cell cycle and mitosis",
+      text: "The cell cycle consists of interphase and division. Interphase stages: G1 (protein and RNA synthesis), S (DNA reduplication), G2.",
+      bullets: ["Stages of mitosis: prophase → metaphase → anaphase → telophase", "In metaphase, the chromosomes are arranged evenly in the equatorial plane", "In anaphase, chromatids move towards the poles", "As a result of mitosis, 2 identical (diploid) cells are formed"]
     }, {
-      heading: 'Ko‘payish xillari',
-      text: 'Jinssiz ko‘payishda bitta yoki bir nechta somatik hujayradan yangi organizm rivojlanadi, genotip bir xil bo‘ladi.',
-      bullets: ['Bo‘linish: amyoba, evglena, infuzoriya', 'Kurtaklanish: achitqi zamburug‘i, gidra', 'Bo‘laklarga bo‘linish: oq planariya', 'Vegetativ ko‘payish: qulupnay (ormaluvchi poya), kartoshka (tugunak), piyoz (piyozbosh)']
+      heading: "Types of reproduction",
+      text: "In asexual reproduction, a new organism develops from one or more somatic cells, the genotype is the same.",
+      bullets: ["Division: amoeba, euglena, infusoria", "Budding: yeast, hydra", "Fragmentation: white planaria", "Vegetative reproduction: strawberry (creeping stem), potato (nodule), onion (bulb)"]
     }, {
-      heading: 'Jinsiy ko‘payish va meyoz',
-      text: 'Meyoz — kamayish bo‘linishi: bitta diploid hujayradan 4 ta gaploid hujayra hosil bo‘ladi, ikkita bo‘linishdan iborat.',
-      bullets: ['Meyozning I bo‘linishida gomologik xromosomalar juftlashadi (konyugatsiya)', 'Krossingover — gomologik xromosomalar qismlarining almashinuvi', 'Urug‘lanishda diploid to‘plam qayta tiklanadi, zigota hosil bo‘ladi', 'Gulli o‘simliklarda qo‘sh urug‘lanish (S.G. Navashin kashf etgan)']
+      heading: "Sexual reproduction and meiosis",
+      text: "Meiosis is a reduction division: 4 haploid cells are formed from one diploid cell, consists of two divisions.",
+      bullets: ["In division I of meiosis, homologous chromosomes are paired (conjugation)", "Crossing over is the exchange of parts of homologous chromosomes", "During fertilization, the diploid set is restored, a zygote is formed", "Double fertilization in flowering plants (discovered by S.G. Navashin)"]
     }, {
-      heading: 'Ontogenez',
-      text: 'Ontogenez — organizmning individual rivojlanishi. Embrional davr: maydalanish → blastula → gastrula → organogenez.',
-      bullets: ['Murtak varaqlari: ektoderma, entoderma, mezoderma', 'Postembrional rivojlanish: to‘g‘ri yoki noto‘g‘ri (metamorfoz)', 'Metamorfoz — baqa, kapalak, assidiya', 'Biogenetik qonun: ontogenez filogenezning qisqa takrori']
+      heading: "Ontogenesis",
+      text: "Ontogeny is the individual development of an organism. Embryonic period: cleavage → blastula → gastrula → organogenesis.",
+      bullets: ["Cell sheets: ectoderm, endoderm, mesoderm", "Postembryonic Development: True or False (Metamorphosis)", "Metamorphosis — frog, butterfly, ascidian", "Biogenetic law: ontogeny is a short repetition of phylogeny"]
     }]
   }, {
     id: 'bio4-1',
-    title: 'Mitoz va ko‘payish xillari',
-    subtitle: '1-bosqich • Test',
+    title: "Types of mitosis and reproduction",
+    subtitle: "Stage 1 • Test",
     kind: 'lesson',
     forgiving: true,
     sessionSize: 12,
     xp: 20,
-    questions: [bio('bio4_1_q1', 'Mitoz bosqichlari qaysi qatorda to‘g‘ri?', 'profaza → metafaza → anafaza → telofaza', ['anafaza → profaza → telofaza → metafaza', 'metafaza → telofaza → profaza → anafaza', 'telofaza → anafaza → metafaza → profaza'], 'Mitoz shu to‘rt bosqichda kechadi.'), bio('bio4_1_q2', 'DNK reduplikatsiyasi interfazaning qaysi bosqichida bo‘ladi?', 'S bosqichida', ['G1 bosqichida', 'G2 bosqichida', 'telofazada'], 'G1 — oqsil sintezi, S — DNK sintezi (reduplikatsiya).'), bio('bio4_1_q3', 'Mitoz natijasida nechta hujayra hosil bo‘ladi?', '2 ta bir xil hujayra', ['4 ta gaploid hujayra', '1 ta hujayra', '8 ta hujayra'], 'Mitoz — diploid to‘plamni saqlagan holda 2 ta hujayra beradi.'), bio('bio4_1_q4', 'Achitqi zamburug‘i qanday ko‘payadi?', 'kurtaklanib', ['bo‘linib', 'vegetativ', 'urug‘lanib'], 'Achitqi kurtaklanib ko‘payadi.'), bio('bio4_1_q5', 'Kartoshka qaysi organ bilan vegetativ ko‘payadi?', 'tugunak bilan', ['piyozbosh bilan', 'ildizpoya bilan', 'urug‘ bilan'], 'Kartoshka tugunaklari orqali ko‘payadi.'), bio('bio4_1_q6', 'Jinssiz ko‘payishda genotip qanday bo‘ladi?', 'bir xil (ona organizmga o‘xshash)', ['har doim har xil', 'gaploid', 'mutatsiyaga uchragan'], 'Jinssiz ko‘payishda avlod genotipi bir xil bo‘ladi.'), bio('bio4_1_q7', 'Amyoba qanday ko‘payadi?', 'teng ikkiga bo‘linish bilan', ['kurtaklanib', 'urug‘lanib', 'vegetativ'], 'Bir hujayrali sodda hayvonlar teng ikkiga bo‘linadi.'), bio('bio4_1_q8', 'Mitozning biologik ahamiyati nimada?', 'tanadagi hujayralar sonini tiklab, bir xil irsiyatni saqlaydi', ['gaploid hujayralar hosil qiladi', 'genlarni qayta taqsimlaydi', 'mutatsiya keltiradi'], 'Mitoz o‘sish, tiklanish va irsiyat doimiyligini ta’minlaydi.'), bio('bio4_1_q9', 'Interfazaning G2 bosqichida nima sodir bo‘ladi?', 'hujayra bo‘linishga tayyorlanadi', ['DNK ikki barobar ko‘payadi', 'xromosomalar qutblarga ketadi', 'yadro bo‘linadi'], 'G2 — bo‘linishga tayyorgarlik bosqichi.'), bio('bio4_1_q10', 'Gidra qanday ko‘payadi?', 'kurtaklanib', ['bo‘linib', 'urug‘lanib', 'vegetativ'], 'Gidra tanasida kurtak hosil bo‘lib, u yangi organizmga aylanadi.'), bio('bio4_1_q11', 'Qulupnay qaysi organ bilan vegetativ ko‘payadi?', 'ormaluvchi poya bilan', ['tugunak bilan', 'piyozbosh bilan', 'ildizpoya bilan'], 'Qulupnay ormaluvchi poyalar (vujalar) orqali ko‘payadi.'), bio('bio4_1_q12', 'Oq planariya qanday ko‘payadi?', 'bo‘laklarga bo‘linib', ['kurtaklanib', 'urug‘lanib', 'piyozbosh bilan'], 'Planariya tanasi bo‘laklarga bo‘linib, har bo‘lakdan yangi organizm chiqadi.')]
+    questions: [bio('bio4_1_q1', "In which row are the stages of mitosis correct?", "prophase → metaphase → anaphase → telophase", ["anaphase → prophase → telophase → metaphase", "metaphase → telophase → prophase → anaphase", "telophase → anaphase → metaphase → prophase"], "Mitosis takes place in these four stages."), bio('bio4_1_q2', "At what stage of interphase does DNA reduplication take place?", "In the C stage", ["in the G1 phase", "in the G2 phase", "in telophase"], "G1 — protein synthesis, S — DNA synthesis (reduplication)."), bio('bio4_1_q3', "How many cells are formed as a result of mitosis?", "2 identical cells", ["4 haploid cells", "1 cell", "8 cells"], "Mitosis - gives 2 cells, keeping the diploid set."), bio('bio4_1_q4', "How does yeast grow?", "budded", ["divided", "vegetative", "fertilized"], "Yeast grows by budding."), bio('bio4_1_q5', "With which organ does the potato reproduce vegetatively?", "with a knot", ["with onion head", "with rhizome", "with seeds"], "Propagate by potato nodules."), bio('bio4_1_q6', "What is the genotype in asexual reproduction?", "identical (similar to the parent organism)", ["always different", "haploid", "mutated"], "In asexual reproduction, the offspring have the same genotype."), bio('bio4_1_q7', "How does amoeba reproduce?", "with equal division into two", ["budded", "fertilized", "vegetative"], "Simple unicellular animals are divided into two equal parts."), bio('bio4_1_q8', "What is the biological significance of mitosis?", "restores the number of cells in the body and maintains the same heredity", ["produce haploid cells", "redistributes genes", "causes mutation"], "Mitosis ensures growth, repair and continuity of heredity."), bio('bio4_1_q9', "What happens in the G2 phase of interphase?", "the cell prepares to divide", ["DNA doubles", "chromosomes go to the poles", "the nucleus splits"], "G2 is the stage of preparation for division."), bio('bio4_1_q10', "How does a hydra reproduce?", "budded", ["divided", "fertilized", "vegetative"], "A bud is formed in the body of a hydra, which turns into a new organism."), bio('bio4_1_q11', "With which organ does strawberry reproduce vegetatively?", "with a creeping stem", ["with a knot", "with onion head", "with rhizome"], "Strawberries are propagated by creeping stems."), bio('bio4_1_q12', "How do white planaria reproduce?", "divided into pieces", ["budded", "fertilized", "with onion head"], "The body of the planaria is divided into pieces, and a new organism emerges from each piece.")]
   }, {
     id: 'bio4-2',
-    title: 'Meyoz, urug‘lanish va ontogenez',
-    subtitle: '2-bosqich • Test',
+    title: "Meiosis, fertilization and ontogenesis",
+    subtitle: "Stage 2 • Test",
     kind: 'lesson',
     forgiving: true,
     sessionSize: 12,
     xp: 20,
-    questions: [bio('bio4_2_q1', 'Meyoz natijasida nechta hujayra hosil bo‘ladi?', '4 ta gaploid hujayra', ['2 ta diploid hujayra', '1 ta zigota', '8 ta diploid hujayra'], 'Meyoz — 2 bo‘linish, natijada 4 ta gaploid hujayra.'), bio('bio4_2_q2', 'Meyoz nechta bo‘linishdan iborat?', '2 ta', ['1 ta', '3 ta', '4 ta'], 'Meyoz I va meyoz II bo‘linishlaridan iborat.'), bio('bio4_2_q3', 'Odamning jinsiy hujayrasida nechta xromosoma bo‘ladi?', '23 ta', ['46 ta', '92 ta', '48 ta'], 'Diploid 46, gaploid gametada 23 ta.'), bio('bio4_2_q4', 'Urug‘lanish natijasida nima hosil bo‘ladi?', 'zigota', ['blastula', 'gastrula', 'gameta'], 'Spermatozoid va tuxum hujayra qo‘shilib zigota hosil qiladi.'), bio('bio4_2_q5', 'Murtak varaqlari qaysilar?', 'ektoderma, entoderma, mezoderma', ['blastula, gastrula, zigota', 'profaza, metafaza, anafaza', 'spermatozoid, tuxum, zigota'], 'Gastrulyatsiyada uchta murtak varaqasi hosil bo‘ladi.'), bio('bio4_2_q6', 'Baqada rivojlanish qanday kechadi?', 'noto‘g‘ri (metamorfoz bilan)', ['to‘g‘ri, o‘zgarishsiz', 'jinssiz', 'partenogenez bilan'], 'Baqa itbaliq bosqichidan metamorfoz orqali o‘tadi.'), bio('bio4_2_q7', 'Gulli o‘simliklardagi qo‘sh urug‘lanishni kim kashf etgan?', 'S.G. Navashin', ['G. Mendel', 'T. Morgan', 'N. Vavajlov'], 'Qo‘sh urug‘lanishni S.G. Navashin kashf etgan.'), bio('bio4_2_q8', 'Biogenetik qonunning mazmuni nima?', 'ontogenez filogenezning qisqa takroridir', ['ontogenez filogenezga bog‘liq emas', 'har bir organizm bir xil rivojlanadi', 'meyoz mitozni takrorlaydi'], 'Organizm rivojlanishida ajdodlar tarixi qisqa takrorlanadi.'), bio('bio4_2_q9', 'Meyoz I da gomologik xromosomalarning juftlashuvi nima deb ataladi?', 'konyugatsiya', ['krossingover', 'reduplikatsiya', 'transkripsiya'], 'Konyugatsiyada gomologik xromosomalar juftlashadi.'), bio('bio4_2_q10', 'Meyozda xromosoma to‘plami qanday o‘zgaradi?', 'diploiddan gaploidga kamayadi', ['gaploiddan diploidga ortadi', 'o‘zgarmaydi', 'ikki barobar ortadi'], 'Meyoz — kamayish bo‘linishi: 2n dan n hosil bo‘ladi.'), bio('bio4_2_q11', 'Urug‘lanishdan keyin zigotada birinchi jarayon nima boshlanadi?', 'maydalanish', ['gastrulyatsiya', 'organogenez', 'metamorfoz'], 'Zigota maydalanib blastula hosil qiladi.'), bio('bio4_2_q12', 'Gastrula bosqichida nechta murtak varaqasi hosil bo‘ladi?', '3 ta', ['1 ta', '2 ta', '4 ta'], 'Ektoderma, entoderma va mezoderma — uch murtak varaqasi.')]
+    questions: [bio('bio4_2_q1', "How many cells are formed as a result of meiosis?", "4 haploid cells", ["2 diploid cells", "1 zygote", "8 diploid cells"], "Meiosis is 2 divisions resulting in 4 haploid cells."), bio('bio4_2_q2', "How many divisions does meiosis consist of?", '2 ta', ['1 ta', '3 ta', '4 ta'], "It consists of meiosis I and meiosis II divisions."), bio('bio4_2_q3', "How many chromosomes are there in a human germ cell?", '23 ta', ['46 ta', '92 ta', '48 ta'], "Diploid 46, haploid gamete 23."), bio('bio4_2_q4', "What happens as a result of fertilization?", "zygote", ['blastula', 'gastrula', "gamete"], "Sperm and egg cell unite to form a zygote."), bio('bio4_2_q5', "What are the leaf blades?", "ectoderm, endoderm, mesoderm", ["blastula, gastrula, zygote", "prophase, metaphase, anaphase", "sperm, egg, zygote"], "Three leaflets are formed during gastrulation."), bio('bio4_2_q6', "How is development in Baga?", "false (with metamorphosis)", ["right, unchanged", "sexless", "with parthenogenesis"], "A frog goes through a metamorphosis stage."), bio('bio4_2_q7', "Who discovered double fertilization in flowering plants?", 'S.G. Navashin', ['G. Mendel', 'T. Morgan', 'N. Vavajlov'], "S.G. double fertilization Navashin discovered."), bio('bio4_2_q8', "What is the essence of biogenetic law?", "ontogeny is a short repetition of phylogeny", ["ontogeny does not depend on phylogeny", "every organism develops the same", "meiosis replicates mitosis"], "During the development of the organism, the history of the ancestors is briefly repeated."), bio('bio4_2_q9', "What is the pairing of homologous chromosomes called in meiosis I?", "conjugation", ["crossover", "reduplication", "transcription"], "Homologous chromosomes are paired in conjugation."), bio('bio4_2_q10', "How does the set of chromosomes change in meiosis?", "decreases from diploid to haploid", ["increases from haploid to diploid", "does not change", "doubles"], "Meiosis is a reduction division: n is formed from 2n."), bio('bio4_2_q11', "What is the first process that begins in the zygote after fertilization?", "crushing", ["gastrulation", "organogenesis", "metamorphosis"], "The zygote breaks down to form a blastula."), bio('bio4_2_q12', "How many leaflets are formed at the gastrula stage?", '3 ta', ['1 ta', '2 ta', '4 ta'], "Ectoderm, endoderm and mesoderm - three folds.")]
   }, {
     id: 'bio4-3',
-    title: 'IV bo‘lim sinovi',
-    subtitle: 'Yakuniy sinov • 15 savol',
+    title: "Section IV test",
+    subtitle: "Final test • 15 questions",
     kind: 'chest',
     forgiving: true,
     sessionSize: 15,
     xp: 35,
-    questions: [bio('bio4_3_q1', 'Metafazada xromosomalar qanday joylashadi?', 'ekvator tekisligida bir tekis', ['qutblarda to‘planadi', 'yadrochada', 'sitoplazmada sochilgan'], 'Metafazada xromosomalar ekvatorda bir xil masofada turadi.'), bio('bio4_3_q2', 'Krossingover nima?', 'gomologik xromosomalar qismlarining almashinuvi', ['DNK reduplikatsiyasi', 'hujayra bo‘linishi', 'oqsil sintezi'], 'Konyugatsiyada xromosomalar qism almashadi — krossingover.'), bio('bio4_3_q3', 'Mezoz I anafazasida nima ajraladi?', 'gomologik xromosomalar', ['xromatidlar', 'yadrocha', 'sentriola'], 'Anafaza I da gomologik xromosomalar qutblarga ketadi, xromatidlar ajralmaydi.'), bio('bio4_3_q4', 'Tuxum hujayraning spermatozoiddan asosiy farqi nimada?', 'kattaligi va oziq moddaga boyligi', ['harakatchanligi', 'xivchinining borligi', 'xromosoma soni'], 'Tuxum hujayra katta va oziq moddaga boy, harakatsiz.'), bio('bio4_3_q5', 'Maydalanish natijasida qanday tuzilma hosil bo‘ladi?', 'blastula', ['gastrula', 'zigota', 'organizm'], 'Zigota maydalanib blastulani hosil qiladi.'), bio('bio4_3_q6', 'Metamorfozning biologik ahamiyati nimada?', 'lichinka va voyaga yetgan individ turli sharoitda yashab, raqobat kamayadi', ['rivojlanish tezlashadi', 'xromosoma soni ortadi', 'genotip o‘zgaradi'], 'Lichinka va kattalar har xil muhitda yashaydi — oziq uchun raqobat kamayadi.'), bio('bio4_3_q7', 'Hujayra siklining G1 bosqichida nima bo‘ladi?', 'oqsil va RNK tez sintezlanadi', ['DNK ikki barobar ko‘payadi', 'xromosomalar qutblarga ketadi', 'hujayra bo‘linadi'], 'G1 — DNK sinteziga tayyorgarlik, oqsil va RNK sintezi.'), bio('bio4_3_q8', 'Partogenez nima?', 'urug‘lanmasdan ko‘payish', ['ikkiga bo‘linish', 'kurtaklanish', 'vegetativ ko‘payish'], 'Eukariotlar ba’zan urug‘lanmasdan ham ko‘payadi — partenogenez.'), bio('bio4_3_q9', 'Hujayra siklidagi interfaza qaysi bosqichlarni o‘z ichiga oladi?', 'G1, S va G2', ['profaza, metafaza, anafaza', 'meyoz I va meyoz II', 'blastula va gastrula'], 'Interfaza uch bosqichdan iborat: G1, S, G2.'), bio('bio4_3_q10', 'Telofazada nima sodir bo‘ladi?', 'yadro po‘sti tiklanib, ikkita yadro hosil bo‘ladi', ['xromosomalar ekvatorga joylashadi', 'DNK ikki barobar ko‘payadi', 'hujayra kurtaklanadi'], 'Telofazada xromosomalar yechiladi, yadro po‘sti tiklanadi.'), bio('bio4_3_q11', 'Meyozning biologik ahamiyati nimada?', 'gaploid jinsiy hujayralar hosil qilib, irsiy xilma-xillik yaratadi', ['hujayralar sonini ikki barobar oshiradi', 'irsiyatni o‘zgartirmaydi', 'oqsil sintezini tezlashtiradi'], 'Meyoz xromosoma sonini saqlaydi va kombinativ xilma-xillik beradi.'), bio('bio4_3_q12', 'Spermatozoidda qanday jinsiy xromosoma bo‘ladi?', 'X yoki Y', ['faqat X', 'faqat Y', 'XX'], 'Spermatozoid X yoki Y olib keladi, tuxum hujayrada faqat X bor.'), bio('bio4_3_q13', 'Ontogenez nima?', 'organizmning individual rivojlanishi', ['turni tarixiy rivojlanishi', 'hujayra bo‘linishi', 'xromosoma o‘zgarishi'], 'Ontogenez — urug‘lanishdan to hayot oxirigacha rivojlanish.'), bio('bio4_3_q14', 'Embrional rivojlanish bosqichlarining to‘g‘ri ketma-ketligi qaysi?', 'maydalanish → blastula → gastrula → organogenez', ['blastula → maydalanish → organogenez → gastrula', 'gastrula → blastula → maydalanish → organogenez', 'organogenez → gastrula → blastula → maydalanish'], 'Embrional davr shu tartibda kechadi.'), bio('bio4_3_q15', 'Hujayra siklida S bosqichining vazifasi nima?', 'DNK reduplikatsiyasi', ['oqsil sintezi tugashi', 'yadro bo‘linishi', 'hujayra o‘sishining to‘xtashi'], 'S bosqichida DNK ikki barobar ko‘payadi.')]
+    questions: [bio('bio4_3_q1', "How are chromosomes arranged in metaphase?", "flat in the equatorial plane", ["accumulates at the poles", "in the nucleus", "scattered in the cytoplasm"], "In metaphase, the chromosomes are equidistant from the equator."), bio('bio4_3_q2', "What is a crossover?", "exchange of parts of homologous chromosomes", ["DNA reduplication", "cell division", "protein synthesis"], "In conjugation, chromosomes exchange parts - crossing over."), bio('bio4_3_q3', "What is separated in anaphase of meiosis I?", "homologous chromosomes", ["chromatids", "nucleus", "centriole"], "In anaphase I, homologous chromosomes go to the poles, chromatids do not separate."), bio('bio4_3_q4', "What is the main difference between an egg cell and a sperm cell?", "size and nutrient content", ["mobility", "the presence of the khivchini", "chromosome number"], "Egg cell is large and rich in nutrients, inactive."), bio('bio4_3_q5', "What structure is formed as a result of crushing?", 'blastula', ['gastrula', "zygote", "organism"], "The zygote breaks down to form a blastula."), bio('bio4_3_q6', "What is the biological significance of metamorphosis?", "Larvae and adults live in different conditions and competition is reduced", ["development accelerates", "the number of chromosomes increases", "the genotype changes"], "Larvae and adults live in different environments—competition for food is reduced."), bio('bio4_3_q7', "What happens in the G1 phase of the cell cycle?", "protein and RNA are synthesized rapidly", ["DNA doubles", "chromosomes go to the poles", "the cell divides"], "G1 — preparation for DNA synthesis, protein and RNA synthesis."), bio('bio4_3_q8', "What is Partogenesis?", "reproduction without fertilization", ["split into two", "budding", "vegetative reproduction"], "Eukaryotes sometimes reproduce without fertilization - parthenogenesis."), bio('bio4_3_q9', "What stages does interphase in the cell cycle include?", 'G1, S va G2', ["prophase, metaphase, anaphase", "meiosis I and meiosis II", "blastula and gastrula"], "Interphase consists of three phases: G1, S, G2."), bio('bio4_3_q10', "What happens in telophase?", "the nuclear envelope is restored and two nuclei are formed", ["chromosomes are located at the equator", "DNA doubles", "cell budding"], "In telophase, chromosomes are separated, the nuclear envelope is restored."), bio('bio4_3_q11', "What is the biological significance of meiosis?", "creating genetic diversity by forming haploid gametes", ["doubles the number of cells", "does not change heredity", "accelerates protein synthesis"], "Meiosis maintains chromosome number and provides combinatorial diversity."), bio('bio4_3_q12', "What kind of sex chromosome does a sperm have?", "X or Y", ["only X", "only Y", 'XX'], "The sperm carries X or Y, the egg has only X."), bio('bio4_3_q13', "What is ontogeny?", "individual development of the organism", ["historical development of the species", "cell division", "chromosomal change"], "Ontogeny - development from fertilization to the end of life."), bio('bio4_3_q14', "What is the correct sequence of stages of embryonic development?", "cleavage → blastula → gastrula → organogenesis", ["blastula → crushing → organogenesis → gastrula", "gastrula → blastula → crushing → organogenesis", "organogenesis → gastrula → blastula → crushing"], "The embryonic period passes in this order."), bio('bio4_3_q15', "What is the function of the S phase in the cell cycle?", "DNA reduplication", ["completion of protein synthesis", "nuclear fission", "cell growth arrest"], "In the C phase, DNA doubles.")]
   }]
 };
 
@@ -4210,126 +4210,126 @@ const bioUnit4 = {
 
 const bioUnit5 = {
   id: 'bio5',
-  unitLabel: 'V bo‘lim',
+  unitLabel: "Section V",
   emoji: '⚛️',
-  title: 'Genetika asoslari',
-  titleUz: 'Mendel qonunlari, irsiyat va o‘zgaruvchanlik',
-  desc: '43–59-§: irsiyat, Mendel qonunlari, meyozning sitologik asoslari, jins genetikasi, mutatsiyalar, odam genetikasi (Kitob 103–140-betlar)',
+  title: "Basics of genetics",
+  titleUz: "Mendel's laws, heredity and variation",
+  desc: "§ 43–59: heredity, Mendelian laws, cytological basis of meiosis, sex genetics, mutations, human genetics (Book pages 103–140)",
   color: 'green',
   bannerBg: 'bg-gradient-to-r from-[#2563eb] to-[#1e40af]',
   lessons: [{
     id: 'bio5-t',
-    title: 'Tushuntirish: Mendel qonunlari va irsiyat',
-    subtitle: 'Nazariya • avval o‘qing',
+    title: "Explanation: Mendel's laws and heredity",
+    subtitle: "Theory • read first",
     kind: 'theory',
     xp: 10,
     questions: [],
     sections: [{
-      heading: 'Asosiy tushunchalar',
-      text: 'Genetika irsiyat va o‘zgaruvchanlikni o‘rganadi. Irsiyat — belgi va xususiyatlarni avlodlarga o‘tkazish xossasi.',
-      bullets: ['Gen — belgi uchun javob beruvchi irsiy omil', 'Genotip — organizmning barcha genlari, fenotip — ko‘rinadigan belgilar', 'Dominant belgi — F1 da namoyon bo‘ladi (katta harf A)', 'Retsessiv belgi — F1 da yashiringan (kichik harf a)', 'Gomozigota — AA yoki aa, geterozigota — Aa']
+      heading: "Basic concepts",
+      text: "Genetics is the study of heredity and variation. Heredity is the property of passing traits and characteristics to generations.",
+      bullets: ["A gene is a hereditary factor responsible for a trait", "Genotype - all genes of an organism, phenotype - visible signs", "Dominant character — appears in F1 (capital letter A)", "Recessive trait — hidden in F1 (lower case a)", "Homozygous — AA or aa, heterozygous — Aa"]
     }, {
-      heading: 'Mendel qonunlari',
-      text: 'G. Mendel xushbo‘y no‘xat o‘simligida 7 juft belgini kuzatgan va gibridologik usuldan foydalangan.',
-      bullets: ['I qonun — birinchi bo‘g‘in duragaylarining bir xilligi (dominantlik)', 'II qonun — ajralish qonuni: F2 da 3:1 nisbatda ajralish', 'III qonun — belgilarning mustaqil taqsimlanishi: diduragayda 9:3:3:1', 'Chala dominantlik — oraliq (pushti) irsiylanish', 'Tahliliy chatishtirish — geterozigotani retsessiv gomozigota bilan chatishtirish (1:1)']
+      heading: "Mendel's laws",
+      text: "G. Mendel observed 7 pairs of characters in the sweet pea plant and used the hybridological method.",
+      bullets: ["Law I — homogeneity (dominance) of hybrids of the first syllable", "Law II is the law of segregation: 3:1 segregation in F2", "Law III — independent distribution of symbols: 9:3:3:1 in diduragai", "Under-dominance — intermediate (pink) inheritance", "Analytical crossing - crossing of a heterozygote with a recessive homozygote (1:1)"]
     }, {
-      heading: 'Xromosoma va jins genetikasi',
-      text: 'Genlar xromosomalarda joylashgan. Bir xromosomadagi genlar birikkan holda irsiylanadi (T. Morgan).',
-      bullets: ['Odam: 46 xromosoma — 44 autosoma + 2 jinsiy xromosoma', 'Ayol — XX (gomogametali), erkak — XY (geterogametali)', 'Jinsni otadan kelgan X yoki Y spermatozoid belgilaydi', 'Jinsga birikkan kasalliklar: gemofiliya, daltonizm (X xromosomada)']
+      heading: "Chromosome and gender genetics",
+      text: "Genes are located on chromosomes. Genes on one chromosome are inherited together (T. Morgan).",
+      bullets: ["Man: 46 chromosomes — 44 autosomes + 2 sex chromosomes", "Female - XX (homogametic), male - XY (heterogametic)", "Sex is determined by X or Y sperm from the father", "Sex-linked diseases: hemophilia, color blindness (on the X chromosome)"]
     }, {
-      heading: 'O‘zgaruvchanlik',
-      text: 'O‘zgaruvchanlik irsiy (genotipik) va irsiy bo‘lmagan (fenotipik) bo‘ladi.',
-      bullets: ['Mutatsiya — irsiy materialning o‘zgarishi, ko‘pincha retsessiv', 'Generativ mutatsiya — jinsiy hujayralarda, naslga o‘tadi', 'Somatik mutatsiya — tana hujayralarida, naslga o‘tmaydi', 'Modifikatsion o‘zgaruvchanlik — muhit ta’sirida, naslga o‘tmaydi', 'Reaksiya normasi — belgining muhit ta’sirida o‘zgarish chegarasi']
+      heading: "Variability",
+      text: "Variation is genetic (genotypic) and non-heritable (phenotypic).",
+      bullets: ["A mutation is a change in genetic material, often recessive", "Generative mutation is transmitted to the offspring in germ cells", "Somatic mutation - in body cells, not transmitted to offspring", "Modification variation is influenced by the environment and is not inherited", "The reaction norm is the limit of change of the sign under the influence of the environment"]
     }]
   }, {
     id: 'bio5-1',
-    title: 'Irsiyat tushunchalari va Mendel I–II',
-    subtitle: '1-bosqich • Test',
+    title: "Concepts of heredity and Mendel I–II",
+    subtitle: "Stage 1 • Test",
     kind: 'lesson',
     forgiving: true,
     sessionSize: 12,
     xp: 20,
-    questions: [bio('bio5_1_q1', 'Genetika nimani o‘rganadi?', 'irsiyat va o‘zgaruvchanlikni', ['hujayra tuzilishini', 'fotosintezni', 'seleksiyani'], 'Genetika — irsiyat va o‘zgaruvchanlik haqidagi fan.'), bio('bio5_1_q2', 'F1 da namoyon bo‘ladigan belgi qanday ataladi?', 'dominant belgi', ['retsessiv belgi', 'gomozigota', 'modifikatsiya'], 'Dominant belgi birinchi bo‘g‘inda namoyon bo‘ladi.'), bio('bio5_1_q3', 'Geterozigota organizm qanday yoziladi?', 'Aa', ['AA', 'aa', 'AABB'], 'Geterozigotada har xil allellar: Aa.'), bio('bio5_1_q4', 'Mendel qaysi o‘simlikda tajriba o‘tkazgan?', 'xushbo‘y no‘xat', ['g‘o‘za', 'bug‘doy', 'makkajo‘xori'], 'Mendel xushbo‘y no‘xatning 7 juft belgisini o‘rgangan.'), bio('bio5_1_q5', 'Mendelning birinchi qonuni nima deyiladi?', 'birinchi bo‘g‘in duragaylarining bir xilligi qonuni', ['ajralish qonuni', 'mustaqil taqsimlanish qonuni', 'gametalar sofligi qonuni'], 'F1 duragaylari bir xil — dominantlik qonuni.'), bio('bio5_1_q6', 'Geterozigotalarni chatishtirishda F2 da qanday nisbat olinadi?', '3 : 1', ['9 : 3 : 3 : 1', '1 : 1', '1 : 2 : 1 fenotip bo‘yicha'], 'Fenotip bo‘yicha 3:1, genotip bo‘yicha 1:2:1.'), bio('bio5_1_q7', 'Chala dominantlikda F1 da qanday belgi namoyon bo‘ladi?', 'oraliq (pushti) belgi', ['faqat dominant belgi', 'faqat retsessiv belgi', 'belgi umuman chiqmaydi'], 'Chala dominantlikda oraliq irsiylanish kuzatiladi.'), bio('bio5_1_q8', 'Gametalar sofligi gipotezasining mazmuni nima?', 'duragayda irsiy omillar aralashmaydi, gametaga bittasi o‘tadi', ['genlar doim qo‘shilib ketadi', 'gametada faqat dominant gen bo‘ladi', 'gametalar diploid bo‘ladi'], 'Har bir gametaga juftdan faqat bitta allel o‘tadi.'), bio('bio5_1_q9', '«Genetika» atamasini fanga kim kiritgan?', 'V. Betson', ['G. Mendel', 'T. Morgan', 'N.I. Vavilov'], '1906-yilda angliyalik olim V. Betson kiritgan.'), bio('bio5_1_q10', 'Mendel qonunlarini 1900-yilda qayta kashf etgan olimlar kimlar?', 'G. de-Friz, E. Chermak, K. Korrens', ['R. Guk, M. Shleyden, T. Shvann', 'J. Uotson va F. Krik', 'Morgan va Navashin'], '1900-yil genetika fani asos solingan yil hisoblanadi.'), bio('bio5_1_q11', 'Qanday chatishtirishda F2 da fenotip bo‘yicha 3:1 ajralish olinadi?', 'geterozigotalarni o‘zaro chatishtirishda (Aa × Aa)', ['gomozigotani gomozigota bilan chatishtirishda', 'geterozigotani retsessiv bilan chatishtirishda', 'mahalliy navlarni ekishda'], 'Aa × Aa natijasida F2 fenotipi 3:1, genotipi 1:2:1 bo‘ladi.'), bio('bio5_1_q12', 'Allel genlar deb nimaga aytiladi?', 'bir belgini belgilovchi juft genlarga', ['turli belgilarni belgilovchi genlarga', 'xromosomalar juftiga', 'gametalar yig‘indisiga'], 'No‘xat doni rangi genlari juft genlar — allel genlar.')]
+    questions: [bio('bio5_1_q1', "What does genetics study?", "heredity and variability", ["cell structure", "photosynthesis", "selection"], "Genetics is the science of heredity and variation."), bio('bio5_1_q2', "What is the name of the symbol that appears in F1?", "dominant sign", ["recessive trait", "homozygous", "modification"], "The dominant character appears in the first syllable."), bio('bio5_1_q3', "How is a heterozygous organism spelled?", 'Aa', ['AA', 'aa', 'AABB'], "Different alleles in a heterozygote: Aa."), bio('bio5_1_q4', "What plant did Mendel experiment with?", "sweet peas", ["cotton", "wheat", "corn"], "Mendel studied 7 pairs of traits of sweet peas."), bio('bio5_1_q5', "What is Mendel's first law?", "the law of homogeneity of hybrids of the first term", ["divorce law", "law of independent distribution", "the law of gamete purity"], "F1 hybrids are identical - the law of dominance."), bio('bio5_1_q6', "What is the F2 ratio when crossing heterozygotes?", '3 : 1', ['9 : 3 : 3 : 1', '1 : 1', "1 : 2 : 1 according to phenotype"], "3:1 according to phenotype, 1:2:1 according to genotype."), bio('bio5_1_q7', "What is the sign of premature dominance in F1?", "intermediate (pink) symbol", ["only dominant sign", "only a recessive trait", "the icon does not appear at all"], "Intermediate inheritance is observed in Chala dominance."), bio('bio5_1_q8', "What is the content of the gamete purity hypothesis?", "in a hybrid, genetic factors do not mix, only one is transferred to the gamete", ["genes are always added", "a gamete contains only a dominant gene", "gametes are diploid"], "Only one allele from a pair is passed to each gamete."), bio('bio5_1_q9', "Who introduced the term \"genetics\" to science?", "W. Bateson", ['G. Mendel', 'T. Morgan', 'N.I. Vavilov'], "Introduced in 1906 by the English scientist W. Bateson."), bio('bio5_1_q10', "Who are the scientists who rediscovered Mendel's laws in 1900?", "G. de-Fries, E. Chermak, K. Correns", ["R. Hook, M. Schleiden, T. Schwann", "J. Watson and F. Crick", "Morgan and Navashin"], "1900 is the year of the foundation of the science of genetics."), bio('bio5_1_q11', "In what cross will a 3:1 segregation in phenotype be obtained in the F2?", "in crossbreeding of heterozygotes (Aa × Aa)", ["when crossing a homozygote with a homozygote", "when crossing a heterozygote with a recessive", "when planting local varieties"], "As a result of Aa × Aa, the F2 phenotype is 3:1, and the genotype is 1:2:1."), bio('bio5_1_q12', "What are allele genes?", "to a pair of genes specifying a character", ["to genes that determine different traits", "to a pair of chromosomes", "to the sum of gametes"], "The pea color genes are paired genes - allelic genes.")]
   }, {
     id: 'bio5-2',
-    title: 'Diduragay chatishtirish va o‘zgaruvchanlik',
-    subtitle: '2-bosqich • Test',
+    title: "Interbreeding and variation",
+    subtitle: "Stage 2 • Test",
     kind: 'lesson',
     forgiving: true,
     sessionSize: 12,
     xp: 20,
-    questions: [bio('bio5_2_q1', 'Diduragay chatishtirishda F2 da qanday nisbat kuzatiladi?', '9 : 3 : 3 : 1', ['3 : 1', '1 : 1', '1 : 2 : 1'], 'Ikki juft belgi bo‘yicha ajralish 9:3:3:1.'), bio('bio5_2_q2', 'Tahliliy chatishtirish nimani aniqlaydi?', 'geterozigota organizmning genotipini', ['dominantlik darajasini', 'mutatsiya sonini', 'xromosoma sonini'], 'Geterozigotani retsessiv gomozigota bilan chatishtirib genotip aniqlanadi.'), bio('bio5_2_q3', 'Bir xromosomadagi genlar qanday irsiylanadi?', 'birikkan holda', ['mustaqil', 'faqat dominant holda', 'faqat retsessiv holda'], 'Bir xromosomadagi genlar birikkan holda o‘tadi (Morgan).'), bio('bio5_2_q4', 'Odamda jinsiy xromosomalar qanday?', 'ayolda XX, erkakda XY', ['ayolda XY, erkakda XX', 'ikkalasida ham XX', 'ikkalasida ham XY'], 'Ayol gomogametali (XX), erkak geterogametali (XY).'), bio('bio5_2_q5', 'Bolaning jinsini nima belgilaydi?', 'otadan kelgan X yoki Y spermatozoid', ['onadan kelgan tuxum hujayra', 'xromosoma soni', 'muhit harorati'], 'Tuxum hujayrada faqat X bo‘ladi, jinsni spermatozoid belgilaydi.'), bio('bio5_2_q6', 'Mutatsiya deb nimaga aytiladi?', 'irsiy materialning o‘zgarishiga', ['muhit ta’siridagi o‘zgarishga', 'hujayra bo‘linishiga', 'oqsil sinteziga'], 'Mutatsiya — DNK (gen, xromosoma) darajasidagi o‘zgarish.'), bio('bio5_2_q7', 'Modifikatsion o‘zgaruvchanlik naslga o‘tadimi?', 'yo‘q, o‘tmaydi', ['ha, doim o‘tadi', 'faqat o‘simliklarda o‘tadi', 'faqat hayvonlarda o‘tadi'], 'Modifikatsiya muhit ta’sirida bo‘lib, irsiylanmaydi.'), bio('bio5_2_q8', 'Reaksiya normasi nima?', 'belgining muhit ta’sirida o‘zgarish chegarasi', ['mutatsiya chastotasi', 'xromosoma uzunligi', 'genlar soni'], 'Reaksiya normasi — organizmning moslashuv chegarasi.'), bio('bio5_2_q9', 'Diduragay chatishtirishda F2 nechta fenotipik guruhga ajraladi?', '4 ta', ['2 ta', '3 ta', '8 ta'], 'Fenotip bo‘yicha 9:3:3:1 — to‘rt guruh.'), bio('bio5_2_q10', 'Genlarning birikkan holda irsiylanishini kim aniqlagan?', 'T. Morgan', ['G. Mendel', 'N.I. Vavilov', 'S.G. Navashin'], 'T. Morgan va uning shogirdlari aniqlagan.'), bio('bio5_2_q11', 'Ayol organizmi qanday jinsiy hujayralar hosil qiladi?', 'faqat X xromosomali', ['X va Y xromosomali', 'faqat Y xromosomali', 'XX va XY xromosomali'], 'Ayolda XX bo‘lgani uchun tuxum hujayra faqat X olib yuradi.'), bio('bio5_2_q12', 'Irsiy o‘zgaruvchanlikning ikki turi qaysilar?', 'mutatsion va kombinativ', ['modifikatsion va fenotipik', 'somatik va modifikatsion', 'faqat mutatsion'], 'Irsiy o‘zgaruvchanlik mutatsion va kombinativ bo‘ladi.')]
+    questions: [bio('bio5_2_q1', "What ratio is observed in the F2 in a diduragay cross?", '9 : 3 : 3 : 1', ['3 : 1', '1 : 1', '1 : 2 : 1'], "Separation of two pairs of characters is 9:3:3:1."), bio('bio5_2_q2', "What does analytical hybridization determine?", "the genotype of a heterozygous organism", ["level of dominance", "number of mutations", "chromosome number"], "The genotype is determined by crossing a heterozygote with a recessive homozygote."), bio('bio5_2_q3', "How are genes on one chromosome inherited?", "together", ["independent", "only dominantly", "only recessively"], "Genes on one chromosome are passed on together (Morgan)."), bio('bio5_2_q4', "What are sex chromosomes in humans?", "XX in a woman, XY in a man", ["XY in a woman, XX in a man", "both have XX", "XY in both"], "Female homogametic (XX), male heterogametic (XY)."), bio('bio5_2_q5', "What determines the sex of a child?", "X or Y sperm from the father", ["an egg cell from the mother", "chromosome number", "ambient temperature"], "There is only X in the egg cell, the sex is determined by the spermatozoa."), bio('bio5_2_q6', "What is mutation?", "to the change of genetic material", ["to environmental changes", "to cell division", "to protein synthesis"], "Mutation is a change at the level of DNA (gene, chromosome)."), bio('bio5_2_q7', "Is modification variation inherited?", "no, it won't pass", ["yes, it will always pass", "passes only in plants", "it passes only in animals"], "The modification is environmental and not hereditary."), bio('bio5_2_q8', "What is the reaction rate?", "the limit of change of the character under the influence of the environment", ["mutation frequency", "chromosome length", "number of genes"], "The reaction rate is the adaptation limit of the organism."), bio('bio5_2_q9', "How many phenotypic groups does the F2 divide into in a diduragay cross?", '4 ta', ['2 ta', '3 ta', '8 ta'], "Phenotype 9:3:3:1 — four groups."), bio('bio5_2_q10', "Who discovered that genes are inherited together?", 'T. Morgan', ['G. Mendel', 'N.I. Vavilov', 'S.G. Navashin'], "T. Morgan and his students identified."), bio('bio5_2_q11', "What kind of sex cells does the female body produce?", "X-chromosomal only", ["X and Y chromosomes", "only with a Y chromosome", "XX and XY chromosomes"], "Since the female has XX, the egg cell carries only X."), bio('bio5_2_q12', "What are the two types of genetic variation?", "mutational and combinatorial", ["modification and phenotypic", "somatic and modification", "only mutation"], "Hereditary variation is mutational and combinatorial.")]
   }, {
     id: 'bio5-3',
-    title: 'V bo‘lim sinovi',
-    subtitle: 'Yakuniy sinov • 15 savol',
+    title: "Section V test",
+    subtitle: "Final test • 15 questions",
     kind: 'chest',
     forgiving: true,
     sessionSize: 15,
     xp: 35,
-    questions: [bio('bio5_3_q1', 'Fenotip nima?', 'organizmning ko‘rinadigan belgilari yig‘indisi', ['barcha genlar yig‘indisi', 'xromosomalar soni', 'mutatsiyalar soni'], 'Fenotip — tashqi va ichki ko‘rinadigan belgilar.'), bio('bio5_3_q2', 'Gemofiliya qanday irsiylanadi?', 'X xromosomaga birikkan holda', ['Y xromosomaga birikkan holda', 'avtosoma orqali', 'faqat onadan qizlarga'], 'Gemofiliya va daltonizm X xromosomaga birikkan retsessiv belgilar.'), bio('bio5_3_q3', 'Daun sindromi qanday kasallik?', 'xromosoma sonining o‘zgarishi bilan bog‘liq', ['faqat oziqlanish bilan bog‘liq', 'virusli kasallik', 'immunitet kasalligi'], 'Daun, Klaynfelter, Shershevskiy-Terner — xromosoma kasalliklari.'), bio('bio5_3_q4', 'Irsiy kasalliklarni o‘rganishda qaysi usul shajaralarni tahlil qiladi?', 'geneologik usul', ['biokimyoviy usul', 'sitologik usul', 'statistik usul'], 'Geneologik usul nasl-shajara bo‘yicha irsiyatni o‘rganadi.'), bio('bio5_3_q5', 'Qandli diabetda qaysi gormon yetishmaydi?', 'insulin', ['adrenalin', 'tiroksin', 'testosteron'], 'Me’da osti bezi insulin kam ajratsa, qondagi qand miqdori ortadi.'), bio('bio5_3_q6', 'Generativ mutatsiya qayerda yuz beradi?', 'jinsiy hujayralarda', ['teri hujayralarida', 'mushak hujayralarida', 'qon hujayralarida'], 'Jinsiy hujayradagi mutatsiya naslga o‘tadi.'), bio('bio5_3_q7', 'Pleyotropiya nima?', 'bitta genning bir nechta belgiga ta’siri', ['bir belgining bir nechta gen bilan aniqlanishi', 'genlarning almashinuvi', 'xromosoma sonining ortishi'], 'Pleyotropiya — bitta gen ko‘p belgilarga ta’sir qiladi.'), bio('bio5_3_q8', 'Allel bo‘lmagan genlarning bir belgiga o‘xshash ta’siri nima deb ataladi?', 'polimeriya', ['komplementarlik', 'krossingover', 'dominantlik'], 'Polimer ta’sirda bir nechta gen bir belgini kuchaytirib ta’sir qiladi.'), bio('bio5_3_q9', 'Genotip nima?', 'organizmning barcha genlari yig‘indisi', ['tashqi belgilar yig‘indisi', 'xromosomalar soni', 'bir belgining o‘zgarishi'], 'Genotip — irsiy omillar (genlar) yig‘indisi.'), bio('bio5_3_q10', 'Kombinativ o‘zgaruvchanlik nima hisobiga yuzaga keladi?', 'genlarning qayta birikishi (krossingover, mustaqil taqsimlanish) hisobiga', ['muhit ta’sirida', 'suv miqdori o‘zgarishi hisobiga', 'oziqlanish hisobiga'], 'Kombinativ o‘zgaruvchanlikda yangi gen birikmalari hosil bo‘ladi.'), bio('bio5_3_q11', 'Daltonizm qanday irsiylanadi?', 'X xromosomaga birikkan retsessiv belgi sifatida', ['Y xromosomaga birikkan holda', 'faqat onadan qizlarga', 'avtosoma orqali dominant'], 'Daltonizm va gemofiliya X xromosomaga birikkan retsessiv belgilar.'), bio('bio5_3_q12', 'Klaynfelter sindromida xromosoma to‘plami qanday bo‘ladi?', 'XXY', ['XO', 'XXX', 'XYY'], 'Klaynfelter — XXY, Shershevskiy-Terner — XO.'), bio('bio5_3_q13', 'Biokimyoviy usul nimani aniqlashga yordam beradi?', 'moddalar almashinuvidagi buzilishlarni', ['xromosoma tuzilishini', 'nasl-shajarani', 'mutatsiya sonini'], 'Biokimyoviy usul ferment va metabolizm buzilishlarini topadi.'), bio('bio5_3_q14', 'Sitologik usul nimani o‘rganadi?', 'xromosomalar sonini va tuzilishini', ['belgilarning rivojlanishini', 'qon guruhlarini', 'oqsil tarkibini'], 'Sitologik usulda xromosomalar mikroskopda tekshiriladi.'), bio('bio5_3_q15', 'Egizaklar usuli qanday savolga javob beradi?', 'genotip va muhitning belgiga ta’sirini aniqlaydi', ['xromosoma sonini aniqlaydi', 'nav yaratishga yordam beradi', 'mutatsiya keltiradi'], 'Bir xil egizaklarni taqqoslab, muhit ta’siri o‘rganiladi.')]
+    questions: [bio('bio5_3_q1', "What is a phenotype?", "the totality of visible signs of an organism", ["the sum of all genes", "number of chromosomes", "number of mutations"], "Phenotype - external and internal signs."), bio('bio5_3_q2', "How is hemophilia inherited?", "Attached to the X chromosome", ["Attached to the Y chromosome", "via an autosome", "only from mother to daughters"], "Hemophilia and color blindness are recessive traits linked to the X chromosome."), bio('bio5_3_q3', "What is Down syndrome?", "associated with changes in the number of chromosomes", ["only related to nutrition", "viral disease", "immune disease"], "Down, Klinefelter, Shershevsky-Turner - chromosomal diseases."), bio('bio5_3_q4', "Which method of studying genetic diseases analyzes family trees?", "geneological method", ["biochemical method", "cytological method", "statistical method"], "The genealogical method studies heredity by genealogy."), bio('bio5_3_q5', "Which hormone is deficient in diabetes?", 'insulin', ['adrenalin', "thyroxine", "testosterone"], "If the pancreas secretes less insulin, the amount of sugar in the blood increases."), bio('bio5_3_q6', "Where does generative mutation occur?", "in germ cells", ["in skin cells", "in muscle cells", "in blood cells"], "A mutation in a germ cell is passed on to the offspring."), bio('bio5_3_q7', "What is pleiotropy?", "effect of one gene on several traits", ["determination of one trait by more than one gene", "exchange of genes", "an increase in the number of chromosomes"], "Pleiotropy — one gene affects many traits."), bio('bio5_3_q8', "What is the effect of non-allelic genes on the same trait called?", "polymer", ["complementarity", "crossover", "dominance"], "In the polymorphic effect, several genes amplify one trait."), bio('bio5_3_q9', "What is a genotype?", "the sum of all the genes of an organism", ["sum of external characters", "number of chromosomes", "change of one sign"], "Genotype is a set of genetic factors (genes)."), bio('bio5_3_q10', "What causes combinatorial variability?", "due to the recombination of genes (crossover, independent distribution).", ["under the influence of the environment", "due to the change in the amount of water", "at the expense of nutrition"], "New combinations of genes are formed in combinatorial variation."), bio('bio5_3_q11', "How is color blindness inherited?", "As a recessive trait linked to the X chromosome", ["Attached to the Y chromosome", "only from mother to daughters", "autosomal dominant"], "Color blindness and hemophilia are recessive traits linked to the X chromosome."), bio('bio5_3_q12', "What is the chromosome set in Klinefelter syndrome?", 'XXY', ['XO', 'XXX', 'XYY'], "Klinefelter — XXY, Shershevsky-Turner — XO."), bio('bio5_3_q13', "What does the biochemical method help to determine?", "disorders in metabolism", ["chromosome structure", "genealogy", "number of mutations"], "The biochemical method detects enzyme and metabolic disorders."), bio('bio5_3_q14', "What does the cytological method study?", "the number and structure of chromosomes", ["character development", "blood groups", "protein content"], "In the cytological method, chromosomes are examined under a microscope."), bio('bio5_3_q15', "What question does the twins method answer?", "determines the effect of genotype and environment on the character", ["determines the number of chromosomes", "helps to create variety", "causes mutation"], "Environmental effects are studied by comparing identical twins.")]
   }]
 };
 const bioUnit6 = {
   id: 'bio6',
-  unitLabel: 'VI bo‘lim',
+  unitLabel: "Section VI",
   emoji: '🌾',
-  title: 'Seleksiya asoslari',
-  titleUz: 'Nav va zotlar, seleksiya usullari',
-  desc: '60–64-§: kelib chiqish markazlari, sun’iy tanlash, duragaylash, poliploidiya, o‘zbekistonlik seleksionerlar (Kitob 141–148-betlar)',
+  title: "Basis of selection",
+  titleUz: "Varieties and breeds, selection methods",
+  desc: "§ 60-64: centers of origin, artificial selection, hybridization, polyploidy, Uzbek breeders (Book pages 141-148)",
   color: 'blue',
   bannerBg: 'bg-gradient-to-r from-[#1cb0f6] to-[#0c8ecb]',
   lessons: [{
     id: 'bio6-t',
-    title: 'Tushuntirish: Seleksiya va nav yaratish',
-    subtitle: 'Nazariya • avval o‘qing',
+    title: "Explanation: Breeding and breeding",
+    subtitle: "Theory • read first",
     kind: 'theory',
     xp: 10,
     questions: [],
     sections: [{
-      heading: 'Seleksiya nima',
-      text: 'Seleksiya — odam tomonidan foydali belgilarga ega yangi nav, zot va shtamm yaratish fani va amaliyoti.',
-      bullets: ['Nav — odam yaratgan o‘simliklar populatsiyasi', 'Zot — odam yaratgan hayvonlar populatsiyasi', 'Shtamm — mikroorganizmlarning sun’iy populatsiyasi', 'Har bir nav va zot o‘z reaksiya normasiga ega']
+      heading: "What is selection?",
+      text: "Breeding is the science and practice of creating new varieties, breeds, and strains with beneficial traits by humans.",
+      bullets: ["A variety is a population of plants created by humans", "A breed is a population of animals created by humans", "A strain is an artificial population of microorganisms", "Each variety and breed has its own reaction norm"]
     }, {
-      heading: 'Kelib chiqish markazlari',
-      text: 'N.I. Vavilov madaniy o‘simliklarning kelib chiqish markazlarini aniqladi.',
-      bullets: ['Dastlab 7 ta, hozir 12 tagacha markaz aniqlangan', 'Abissiniya (Efiopiya) — arpa, banan, kofe', 'Markaziy Amerika — makkajo‘xori, loviya, qalampir, kakao', 'Janubiy Amerika — kartoshka, ananas, tamaki']
+      heading: "Centers of origin",
+      text: "N.I. Vavilov identified the centers of origin of cultivated plants.",
+      bullets: ["Initially 7, now up to 12 centers have been identified", "Abyssinia (Ethiopia) - barley, bananas, coffee", "Central America - corn, beans, pepper, cocoa", "South America — potatoes, pineapples, tobacco"]
     }, {
-      heading: 'Seleksiya usullari',
-      text: 'Asosiy usullar — sun’iy tanlash va duragaylash:',
-      bullets: ['Sun’iy tanlash: ommaviy va individual', 'Duragaylash: yaqin (bir tur ichida) va uzoq (turlararo)', 'Geterozis — birinchi avlod duragayining kuchli rivojlanishi', 'Poliploidiya — xromosoma sonini sun’iy ko‘paytirish (hosildorlik ortadi)', 'Mutagenez — sun’iy mutatsiyalar hosil qilish']
+      heading: "Selection methods",
+      text: "The main methods are artificial selection and hybridization:",
+      bullets: ["Artificial selection: public and individual", "Hybridization: proximate (within species) and distant (interspecies)", "Heterosis is the strong development of the first generation hybrid", "Polyploidy - artificial increase in the number of chromosomes (increases fertility)", "Mutagenesis is the creation of artificial mutations"]
     }, {
-      heading: 'O‘zbekiston seleksiyasi',
-      text: 'Mamlakatimizda g‘o‘za, bug‘doy va meva navlari yaratilgan.',
-      bullets: ['Bug‘doyning «Ulug‘bek-600» va «Sanzor» navlari', 'Akademik J.A. Musayev — g‘o‘za genetik kolleksiyasi', 'Xalq seleksioneri Rizamat ota', 'Mikroorganizmlar seleksiyasi — dori, oqsil, metallarni ajratishda ishlatiladi']
+      heading: "Selection of Uzbekistan",
+      text: "Cotton, wheat and fruit varieties have been created in our country.",
+      bullets: ["\"Ulugbek-600\" and \"Sanzor\" varieties of wheat", "Academician J.A. Musayev - cotton genetic collection", "People's breeder Mr. Rizamat", "Microorganism selection is used in the separation of drugs, proteins, and metals"]
     }]
   }, {
     id: 'bio6-1',
-    title: 'Nav, zot va kelib chiqish markazlari',
-    subtitle: '1-bosqich • Test',
+    title: "Variety, breed and centers of origin",
+    subtitle: "Stage 1 • Test",
     kind: 'lesson',
     forgiving: true,
     sessionSize: 12,
     xp: 20,
-    questions: [bio('bio6_1_q1', 'Seleksiya nimani o‘rganadi va yaratadi?', 'yangi nav, zot va shtammlar yaratishni', ['hujayra tuzilishini', 'genetik kodni', 'fotosintezni'], 'Seleksiya — foydali belgili nav, zot, shtamm yaratish.'), bio('bio6_1_q2', 'Nav nima?', 'odam yaratgan o‘simliklar populatsiyasi', ['yovvoyi o‘simlik turi', 'hayvonlar guruhi', 'mikroorganizm turi'], 'Nav — madaniy o‘simliklarning sun’iy populatsiyasi.'), bio('bio6_1_q3', 'Madaniy o‘simliklarning kelib chiqish markazlarini kim aniqlagan?', 'N.I. Vavilov', ['G. Mendel', 'T. Morgan', 'I. Michurin'], 'Vavilov 7 ta markazni aniqlagan, hozir 12 ta.'), bio('bio6_1_q4', 'Kartoshka qaysi markazdan kelib chiqqan?', 'Janubiy Amerika', ['Abissiniya', 'Markaziy Amerika', 'O‘rta yer dengizi'], 'Janubiy Amerika — kartoshka, ananas, tamaki vatani.'), bio('bio6_1_q5', 'Makkajo‘xori qaysi markazga mansub?', 'Markaziy Amerika', ['Abissiniya', 'Janubiy Amerika', 'Hindiston'], 'Markaziy Amerika — makkajo‘xori, loviya, qalampir, kakao.'), bio('bio6_1_q6', 'Zot va nav nimasi bilan tavsiflanadi?', 'o‘z reaksiya normasiga ega bo‘ladi', ['yovvoyi tabiatda yashaydi', 'irsiyatsiz bo‘ladi', 'faqat bir yil yashaydi'], 'Har bir zot va nav o‘z reaksiya normasiga ega.'), bio('bio6_1_q7', 'Mikroorganizmlarning sun’iy populatsiyasi nima deb ataladi?', 'shtamm', ['nav', 'zot', 'populyatsiya'], 'Shtamm — mikroorganizmlarning sun’iy populatsiyasi.'), bio('bio6_1_q8', 'Tovuqning oq leggorn zoti nimasi bilan mashhur?', 'ko‘p tuxum berishi', ['go‘shtining ko‘pligi', 'katta o‘lchami', 'yovvoyiligi'], 'Oq leggorn — tuxumdor zot.'), bio('bio6_1_q9', 'Madaniy o‘simliklarning kelib chiqish markazlari hozir nechta?', '12 ta', ['7 ta', '5 ta', '20 ta'], 'Vavilov dastlab 7 ta, keyin 12 tagacha markazni aniqladi.'), bio('bio6_1_q10', 'Loviya qaysi markazga mansub?', 'Markaziy Amerika', ['Abissiniya', 'Janubiy Amerika', 'Hindiston'], 'Markaziy Amerika — makkajo‘xori, loviya, qalampir, kakao.'), bio('bio6_1_q11', 'Xalq seleksioneri sifatida tanilgan inson kim?', 'Rizamat ota', ['J.A. Musayev', 'N.I. Vavilov', 'S.G. Navashin'], 'Rizamat ota xalq seleksioneri sifatida mashhur.'), bio('bio6_1_q12', 'Zot nima?', 'odam yaratgan hayvonlar populatsiyasi', ['yovvoyi hayvonlar guruhi', 'o‘simlik navi', 'mikroorganizm shtammi'], 'Zot — sun’iy yaratilgan hayvonlar populatsiyasi.')]
+    questions: [bio('bio6_1_q1', "What does selection learn and create?", "to create new varieties, breeds and strains", ["cell structure", "the genetic code", "photosynthesis"], "Breeding is the creation of a variety, breed, strain with useful characteristics."), bio('bio6_1_q2', "What is the variety?", "man-made plant population", ["wild plant species", "group of animals", "type of microorganism"], "A variety is an artificial population of cultivated plants."), bio('bio6_1_q3', "Who identified the centers of origin of cultivated plants?", 'N.I. Vavilov', ['G. Mendel', 'T. Morgan', 'I. Michurin'], "Vavilov identified 7 centers, now there are 12."), bio('bio6_1_q4', "Where did the potato come from?", "South America", ["Abyssinia", "Central America", "Mediterranean Sea"], "South America is the homeland of potatoes, pineapples and tobacco."), bio('bio6_1_q5', "What center does corn belong to?", "Central America", ["Abyssinia", "South America", "India"], "Central America - corn, beans, pepper, cocoa."), bio('bio6_1_q6', "What is the breed and variety defined by?", "will have its own reaction norm", ["lives in the wild", "it will be without heredity", "lives only one year"], "Each breed and variety has its own reaction norm."), bio('bio6_1_q7', "What is an artificial population of microorganisms called?", "strain", ["variety", "breed", "population"], "A strain is an artificial population of microorganisms."), bio('bio6_1_q8', "What is the white leghorn chicken breed famous for?", "lays many eggs", ["abundance of meat", "large size", "wildness"], "White Leghorn is an egg-laying breed."), bio('bio6_1_q9', "How many centers of origin of cultivated plants are there now?", '12 ta', ['7 ta', '5 ta', '20 ta'], "Vavilov first identified 7, then up to 12 centers."), bio('bio6_1_q10', "What center does the bean belong to?", "Central America", ["Abyssinia", "South America", "India"], "Central America - corn, beans, pepper, cocoa."), bio('bio6_1_q11', "Who is the person known as the people's breeder?", "Thank you father", ['J.A. Musayev', 'N.I. Vavilov', 'S.G. Navashin'], "Father Rizamat is famous as a national breeder."), bio('bio6_1_q12', "What is a breed?", "human-created animal populations", ["a group of wild animals", "plant variety", "strain of microorganism"], "A breed is an artificially created population of animals.")]
   }, {
     id: 'bio6-2',
-    title: 'Seleksiya usullari',
-    subtitle: '2-bosqich • Test',
+    title: "Selection methods",
+    subtitle: "Stage 2 • Test",
     kind: 'lesson',
     forgiving: true,
     sessionSize: 12,
     xp: 20,
-    questions: [bio('bio6_2_q1', 'Seleksiyaning asosiy usullari qaysilar?', 'sun’iy tanlash va duragaylash', ['fotosintez va nafas olish', 'mitoz va meyoz', 'diffuziya va osmos'], 'Seleksiya tanlash va duragaylashga asoslanadi.'), bio('bio6_2_q2', 'Geterozis nima?', 'birinchi avlod duragayining kuchli rivojlanishi', ['irsiy kasallik', 'mutatsiya turi', 'xromosoma sonining kamayishi'], 'Geterozis — duragay quvvati (gibrid kuchi).'), bio('bio6_2_q3', 'Poliploidiya nima?', 'xromosomalar sonining sun’iy ko‘payishi', ['xromosomalar sonining kamayishi', 'genlarning birikishi', 'mutatsiya yo‘qolishi'], 'Poliploid o‘simliklar yirik va hosildor bo‘ladi.'), bio('bio6_2_q4', 'Qaysi o‘simliklarning poliploid navlari keng tarqalgan?', 'beda, qand lavlagi, javdar', ['g‘o‘za va sholi', 'kartoshka va makkajo‘xori', 'olma va nok'], 'Beda, qand lavlagi, javdar, grechixa, moyli o‘simliklar.'), bio('bio6_2_q5', 'Uzoq duragaylash nima?', 'turlararo yoki avlodlararo chatishtirish', ['bir turning ichida chatishtirish', 'faqat o‘z-o‘zi bilan chatishtirish', 'sun’iy mutatsiya'], 'Uzoq duragaylash — har xil turlarni chatishtirish.'), bio('bio6_2_q6', 'Sun’iy mutatsiyalar seleksiyada nima uchun ishlatiladi?', 'genetik xilma-xillikni oshirish uchun', ['irsiyatni yo‘q qilish uchun', 'hujayrani bo‘lish uchun', 'navni quritish uchun'], 'Mutagenez seleksionerga yangi material beradi.'), bio('bio6_2_q7', 'Mikroorganizmlar seleksiyasi qaysi sohada qo‘llanadi?', 'dori, oqsil olish va rudalarni boyitishda', ['faqat oziq-ovqatda', 'faqat qurilishda', 'faqat to‘qimachilikda'], 'Mikroorganizmlar tibbiyot, metallurgiya va ozuqa ishlab chiqarishda ishlatiladi.'), bio('bio6_2_q8', 'Individual tanlash nimaga asoslanadi?', 'alohida organizmlarni belgisiga qarab tanlashga', ['butun populatsiyani tanlashga', 'chatishtirmaslikka', 'mutatsiya kutishga'], 'Individual tanlashda har bir organizm alohida baholanadi.'), bio('bio6_2_q9', 'Ommaviy tanlash nimaga asoslanadi?', 'butun populatsiyani belgisiga qarab tanlashga', ['faqat bitta organizmni tanlashga', 'duragaylashga', 'poliploidiya hosil qilishga'], 'Ommaviy tanlashda bir xil belgili ko‘p individlar ajratiladi.'), bio('bio6_2_q10', 'Yaqin duragaylash nima?', 'bir tur ichidagi formalarni chatishtirish', ['har xil turlarni chatishtirish', 'sun’iy mutatsiya hosil qilish', 'faqat o‘z-o‘zi bilan chatishtirish'], 'Yaqin duragaylash bir tur ichida olib boriladi.'), bio('bio6_2_q11', 'Geterozis qaysi avlodda kuchli namoyon bo‘ladi?', 'birinchi (F1) avlodda', ['ikkinchi (F2) avlodda', 'faqat keyingi avlodlarda', 'nomalum'], 'Geterozis F1 da kuchli bo‘lib, keyingi avlodda susayadi.'), bio('bio6_2_q12', 'Mutagenez nima?', 'sun’iy mutatsiyalar hosil qilish', ['tabiiy tanlanish', 'duragaylash', 'vegetativ ko‘paytirish'], 'Mutagenez rentgen, ultrabinafsha va kimyoviy moddalar bilan olib boriladi.')]
+    questions: [bio('bio6_2_q1', "What are the main methods of selection?", "artificial selection and hybridization", ["photosynthesis and respiration", "mitosis and meiosis", "diffusion and osmosis"], "Breeding is based on selection and hybridization."), bio('bio6_2_q2', "What is heterosis?", "strong development of the first generation hybrid", ["hereditary disease", "type of mutation", "a decrease in the number of chromosomes"], "Heterosis - hybrid power (hybrid power)."), bio('bio6_2_q3', "What is polyploidy?", "artificial increase in the number of chromosomes", ["decrease in the number of chromosomes", "fusion of genes", "loss mutation"], "Polyploid plants are large and productive."), bio('bio6_2_q4', "What are the most common polyploid varieties of plants?", "alfalfa, sugar beet, rye", ["cotton and rice", "potatoes and corn", "apple and pear"], "Alfalfa, sugar beet, rye, buckwheat, oil plants."), bio('bio6_2_q5', "What is long hybridization?", "interspecific or intergenerational hybridization", ["interbreeding within the same species", "only self-breeding", "artificial mutation"], "Long range hybridization is the crossing of different species."), bio('bio6_2_q6', "Why are artificial mutations used in selection?", "to increase genetic diversity", ["to destroy heredity", "to divide the cell", "to dry the variety"], "Mutagenesis gives the breeder new material."), bio('bio6_2_q7', "In which field is selection of microorganisms used?", "in obtaining medicine, protein and beneficiating ores", ["only in food", "only in construction", "only in textiles"], "Microorganisms are used in medicine, metallurgy and food production."), bio('bio6_2_q8', "What is the basis of individual selection?", "to select individual organisms based on their characteristics", ["to select the entire population", "not to confuse", "to wait for the mutation"], "In individual selection, each organism is evaluated individually."), bio('bio6_2_q9', "What is mass selection based on?", "to select the entire population based on its sign", ["to select only one organism", "hybridization", "to form polyploidy"], "In mass selection, many individuals with the same characteristics are separated."), bio('bio6_2_q10', "What is close hybridization?", "hybridization of forms within the same species", ["crossbreeding different species", "creation of artificial mutation", "only self-breeding"], "Close hybridization is carried out within a species."), bio('bio6_2_q11', "In which generation is heterosis strongly manifested?", "in the first (F1) generation", ["in the second (F2) generation", "only in later generations", "unknown"], "Heterosis is strong in F1 and decreases in the next generation."), bio('bio6_2_q12', "What is mutagenesis?", "creation of artificial mutations", ["natural selection", "Hybridization", "vegetative propagation"], "Mutagenesis is carried out by X-rays, ultraviolet rays and chemicals.")]
   }, {
     id: 'bio6-3',
-    title: 'VI bo‘lim sinovi',
-    subtitle: 'Yakuniy sinov • 15 savol',
+    title: "Section VI test",
+    subtitle: "Final test • 15 questions",
     kind: 'chest',
     forgiving: true,
     sessionSize: 15,
     xp: 35,
-    questions: [bio('bio6_3_q1', '«Ulug‘bek-600» va «Sanzor» nima?', 'O‘zbekistonda yaratilgan serhosil bug‘doy navlari', ['g‘o‘za navlari', 'mikroorganizm shtammlari', 'hayvon zotlari'], 'Bu navlar mamlakatimiz sharoitiga moslab yaratilgan.'), bio('bio6_3_q2', 'G‘o‘za genetik kolleksiyasini yaratishda kim katta hissa qo‘shgan?', 'akademik J.A. Musayev', ['S.G. Navashin', 'N.I. Vavilov', 'R. Guk'], 'J.A. Musayev va uning shogirdlari g‘o‘za seleksiyasida ishlagan.'), bio('bio6_3_q3', 'Toza liniya (nav) qanday organizmlar populatsiyasi?', 'odam tomonidan sun’iy yaratilgan', ['tabiiy tanlanish natijasida hosil bo‘lgan', 'faqat yovvoyi', 'viruslardan hosil bo‘lgan'], 'Nav — sun’iy yaratilgan, barqaror xossalarga ega populatsiya.'), bio('bio6_3_q4', 'Abissiniya (Efiopiya) markazi qaysi o‘simliklarning vatani?', 'arpa, banan, kofe', ['kartoshka, ananas', 'makkajo‘xori, loviya', 'g‘o‘za, bug‘doy'], 'Abissiniya markazi — arpa, banan, kofe daraxti.'), bio('bio6_3_q5', 'Seleksiyada tanlash nimaga qaratilgan?', 'foydali xo‘jalik belgilarini mustahkamlashga', ['belgilarni yo‘qotishga', 'irsiyatni buzishga', 'xromosoma sonini kamaytirishga'], 'Tanlash foydali belgilarni saqlab, keraksizlarini chiqarib tashlaydi.'), bio('bio6_3_q6', 'Poliploidiya natijasida o‘simliklarda nima kuzatiladi?', 'yiriklik va yuqori hosildorlik', ['maydalanish', 'mutatsiyaning yo‘qolishi', 'xromosoma yo‘qolishi'], 'Poliploid o‘simliklar organik moddani faol sintez qiladi.'), bio('bio6_3_q7', 'O‘simliklarning yangi navlari bilan tanishtirish qanday tadbir orqali o‘tkaziladi?', 'ekskursiya', ['imtihon', 'laboratoriya', 'diktant'], '64-§ — ekskursiya, yangi navlarni o‘rganish.'), bio('bio6_3_q8', 'Mikroorganizmlar yordamida rudalardan nima ajratib olinadi?', 'metallar', ['suv', 'shakar', 'kraxmal'], 'Mikroorganizmlar metallurgiyada metallarni ajratib olishda qo‘llanadi.'), bio('bio6_3_q9', 'Seleksiyaning nazariy asoslarini kim yaratgan?', 'N.I. Vavilov', ['G. Mendel', 'R. Guk', 'S.G. Navashin'], 'N.I. Vavilov kelib chiqish markazlari ta’limotini yaratgan.'), bio('bio6_3_q10', 'Nav va zot o‘rtasidagi asosiy farq nimada?', 'nav — o‘simlik, zot — hayvon populatsiyasi', ['nav — yovvoyi, zot — madaniy', 'ikkisi bir xil', 'zot faqat mikroorganizmlarda bo‘ladi'], 'Nav o‘simliklarga, zot hayvonlarga, shtamm mikroorganizmlarga taalluqli.'), bio('bio6_3_q11', 'Sun’iy tanlashning ikki turi qaysilar?', 'ommaviy va individual', ['yaqin va uzoq', 'mutatsion va kombinativ', 'tabiiy va sun’iy'], 'Tanlash ommaviy yoki individual bo‘ladi.'), bio('bio6_3_q12', 'Duragaylashning ikki turi qaysilar?', 'yaqin va uzoq', ['ommaviy va individual', 'quruq va ho‘l', 'sun’iy va tabiiy'], 'Duragaylash bir tur ichida yoki turlararo bo‘ladi.'), bio('bio6_3_q13', 'Mikroorganizmlar seleksiyasida nima yaratiladi?', 'shtamm', ['nav', 'zot', 'duragay'], 'Mikroorganizmlarda yangi shtamm yaratiladi.'), bio('bio6_3_q14', '«Sanzor» nomi qaysi ekinga tegishli?', 'bug‘doy', ['g‘o‘za', 'sholi', 'makkajo‘xori'], '«Sanzor» va «Ulug‘bek-600» — bug‘doy navlari.'), bio('bio6_3_q15', 'Kartoshka, ananas va tamaki qaysi markazdan kelib chiqqan?', 'Janubiy Amerika', ['Abissiniya', 'Markaziy Amerika', 'O‘rta yer dengizi'], 'Janubiy Amerika markazi — kartoshka, ananas, tamaki.')]
+    questions: [bio('bio6_3_q1', "What are \"Ulugbek-600\" and \"Sanzor\"?", "High-yielding wheat varieties created in istan", ["cotton varieties", "strains of microorganisms", "animal breeds"], "These varieties are adapted to the conditions of our country."), bio('bio6_3_q2', "Who contributed to the creation of the cotton genetic collection?", "Academician J.A. Musayev", ['S.G. Navashin', 'N.I. Vavilov', "R. Hook"], "J.A. Musayev and his students worked in cotton selection."), bio('bio6_3_q3', "A pure line (variety) is a population of organisms of what kind?", "artificially created by man", ["formed as a result of natural selection", "only wild", "formed by viruses"], "A breed is an artificially created population with stable properties."), bio('bio6_3_q4', "What plants are native to the center of Abyssinia (Ethiopia)?", "barley, banana, coffee", ["potato, pineapple", "corn, beans", "cotton, wheat"], "The center of Abyssinia is barley, banana, coffee tree."), bio('bio6_3_q5', "What is the purpose of selection in selection?", "to strengthen profitable economic signs", ["to lose the characters", "to break heredity", "to reduce the number of chromosomes"], "Selection preserves useful characters and excludes unnecessary ones."), bio('bio6_3_q6', "What is observed in plants as a result of polyploidy?", "large size and high productivity", ["crushing", "loss of mutation", "chromosome loss"], "Polyploid plants actively synthesize organic matter."), bio('bio6_3_q7', "What event is used to introduce new varieties of plants?", "excursion", ["exam", "laboratory", "dictation"], "§ 64 - excursion, study of new varieties."), bio('bio6_3_q8', "What is extracted from ores using microorganisms?", "metals", ['suv', "sugar", "starch"], "Microorganisms are used to extract metals in metallurgy."), bio('bio6_3_q9', "Who created the theoretical foundations of selection?", 'N.I. Vavilov', ['G. Mendel', "R. Hook", 'S.G. Navashin'], "N.I. Vavilov created the doctrine of centers of origin."), bio('bio6_3_q10', "What is the main difference between breed and breed?", "variety - plant, breed - animal population", ["variety - wild, breed - cultivated", "the two are the same", "breed exists only in microorganisms"], "Varieties apply to plants, breeds of animals, strains of microorganisms."), bio('bio6_3_q11', "What are the two types of artificial selection?", "public and individual", ["near and far", "mutational and combinatorial", "natural and artificial"], "Selection can be public or individual."), bio('bio6_3_q12', "What are the two types of hybridization?", "near and far", ["public and individual", "dry and wet", "artificial and natural"], "Hybridization can be within a species or between species."), bio('bio6_3_q13', "What is created in the selection of microorganisms?", "strain", ["variety", "breed", "hybrid"], "A new strain is created in microorganisms."), bio('bio6_3_q14', "What crop does the name \"Sanzor\" belong to?", "wheat", ["cotton", "rice", "corn"], "\"Sanzor\" and \"Ulugbek-600\" are wheat varieties."), bio('bio6_3_q15', "Potatoes, pineapples and tobacco originated from which center?", "South America", ["Abyssinia", "Central America", "Mediterranean Sea"], "Central South America — potatoes, pineapples, tobacco.")]
   }]
 };
 
@@ -4349,7 +4349,7 @@ const SAT_VOCAB_SETS = [{
   id: 'sv1',
   book: 'College Panda 400 Words',
   pages: '8–13',
-  title: 'Set 1: Asosiy SAT so‘zlari',
+  title: "Set 1: Key SAT words",
   words: [{
     word: 'erratic',
     definition: 'unpredictable, inconsistent, irregular',
@@ -4455,7 +4455,7 @@ const SAT_VOCAB_SETS = [{
   id: 'sv2',
   book: 'College Panda 400 Words',
   pages: '14–20',
-  title: 'Set 2: Fikr va jamiyat so‘zlari',
+  title: "Set 2: Words of thought and society",
   words: [{
     word: 'eloquent',
     definition: 'fluent or persuasive in speaking or writing',
@@ -4561,7 +4561,7 @@ const SAT_VOCAB_SETS = [{
   id: 'sv3',
   book: 'College Panda 400 Words',
   pages: '20–24',
-  title: 'Set 3: Fikr va til so‘zlari',
+  title: "Set 3: Thought and language words",
   words: [{
     word: 'paucity',
     definition: 'poverty, scarcity',
@@ -4667,7 +4667,7 @@ const SAT_VOCAB_SETS = [{
   id: 'sv4',
   book: 'College Panda 400 Words',
   pages: '25–32',
-  title: 'Set 4: Harakat va fe’l so‘zlari',
+  title: "Set 4: Action and verb words",
   words: [{
     word: 'imprudent',
     definition: 'foolish, reckless',
@@ -4828,22 +4828,22 @@ function buildVocabQuestions(set) {
       type: EXERCISE_TYPES.SAT_MC,
       lessonId: `${set.id}-2`,
       question: `Which word means «${item.definition}»?`,
-      questionUz: `«${item.definition}» ma’nosini bildiruvchi so‘zni tanlang:`,
+      questionUz: `«${item.definition}» choose the word meaning:`,
       mathPlain: true,
       math: null,
       options: makeVocabOptions(item.word, wordDistractors),
-      explanation: `«${item.word}» — ${item.definition}. Antonim: ${item.antonym}.`
+      explanation: `«${item.word}» — ${item.definition}. Antonym: ${item.antonym}.`
     });
     questions.push({
       id: `${set.id}_word_${idx + 1}`,
       type: EXERCISE_TYPES.SAT_MC,
       lessonId: `${set.id}-2`,
       question: `What does «${item.word}» mean?`,
-      questionUz: `«${item.word}» so‘zi nimani anglatadi?`,
+      questionUz: `«${item.word}What does the word mean?`,
       mathPlain: true,
       math: null,
       options: makeVocabOptions(item.definition, defDistractors),
-      explanation: `«${item.word}» — ${item.definition}. Antonim: ${item.antonym}.`
+      explanation: `«${item.word}» — ${item.definition}. Antonym: ${item.antonym}.`
     });
   });
   return questions;
@@ -4863,18 +4863,18 @@ function buildGlossaryQuestions(set) {
   return questions;
 }
 function vocabTheorySections(set, index) {
-  const bullets = set.words.map(w => `${w.word} — ${w.definition} (antonim: ${w.antonym})`);
+  const bullets = set.words.map(w => `${w.word} — ${w.definition} (antonym: ${w.antonym})`);
   return [{
-    heading: 'Bu bob nima haqida?',
-    text: `Bu — Sattashkent Vocabook kitobining ${set.book} to‘plamidan ${set.pages}-betlar. Bobda ${set.words.length} ta SAT so‘zi bor. Har bir so‘z uchun izoh (definition) va qarama-qarshi ma’no (antonym) beriladi.`
+    heading: "What is this chapter about?",
+    text: `This is from Sattashkent Vocabook ${set.book} from the collection ${set.pages}-pages. In chapter ${set.words.length} There is a word SAT. A definition and an antonym are given for each word.`
   }, {
-    heading: 'Qanday o‘rganamiz?',
-    text: 'Avval so‘zlar ro‘yxatini o‘qing. Keyin «So‘z testi» darsida izohga mos so‘zni tanlaysiz. Javob variantlari ingliz tilida qoladi. Oxirida «Lug‘at mashqi» darsida so‘z va izohni juftlaysiz.'
+    heading: "How do we learn?",
+    text: "Read the word list first. Then in the \"Word Test\" lesson, you choose the word that matches the explanation. Answer options remain in English. At the end of the \"Vocabulary exercise\" lesson, you will match the word and the explanation."
   }, {
-    heading: 'Tilni almashtirish',
-    text: 'Agar darajangiz past bo‘lsa, o‘ng yuqori burchakdagi EN / UZ tugmasini bosing. Savol o‘zbekcha bo‘ladi, javoblar esa ingliz tilida qoladi. Testdan keyin til yana inglizchaga qaytadi.'
+    heading: "Change language",
+    text: "If your level is low, click the EN / US button in the upper right corner. The question will be , and the answers will be in English. After the test, the language will switch back to English."
   }, {
-    heading: `Bob ${index + 1} so‘zlari (${set.words.length} ta)`,
+    heading: `Bob ${index + 1} words (${set.words.length} ta)`,
     bullets
   }];
 }
@@ -4886,21 +4886,21 @@ function buildVocabUnit(set, index) {
     unitLabel: `Chapter ${index + 1}`,
     title: `Chapter ${index + 1}: ${set.title}`,
     titleUz: `Bob ${index + 1} — ${set.title}`,
-    desc: `${set.book} • ${set.pages}-betlar • ${set.words.length} ta so‘z`,
+    desc: `${set.book} • ${set.pages}-pages • ${set.words.length} a word`,
     color: theme.color,
     bannerBg: theme.bannerBg,
     lessons: [{
       id: `${set.id}-1`,
-      title: `Bob ${index + 1}: So‘zlar ro‘yxati`,
-      subtitle: '1-bosqich • Nazariya',
+      title: `Bob ${index + 1}: List of words`,
+      subtitle: "Stage 1 • Theory",
       kind: 'theory',
       xp: 10,
       alwaysUnlocked: index === 0,
       sections: vocabTheorySections(set, index)
     }, {
       id: `${set.id}-2`,
-      title: `Bob ${index + 1}: So‘z testi`,
-      subtitle: '2-bosqich • Test • 10 savol',
+      title: `Bob ${index + 1}: Word test`,
+      subtitle: "Stage 2 • Test • 10 questions",
       kind: 'vocab',
       sessionSize: 10,
       xp: 30,
@@ -4909,8 +4909,8 @@ function buildVocabUnit(set, index) {
       questions
     }, {
       id: `${set.id}-3`,
-      title: `Bob ${index + 1}: Lug‘at mashqi`,
-      subtitle: '3-bosqich • Juftlash • 5 savol',
+      title: `Bob ${index + 1}: Vocabulary exercise`,
+      subtitle: "Stage 3 • Pairing • 5 questions",
       kind: 'glossary',
       sessionSize: 5,
       xp: 15,
@@ -4932,49 +4932,49 @@ const satMathUnits = [{
   unitLabel: 'Algebra',
   title: 'Algebra',
   titleUz: 'Algebra',
-  desc: 'SAT MathBook • Expressions (9–13-betlar)',
+  desc: "SAT MathBook • Expressions (pages 9–13)",
   color: 'green',
   bannerBg: 'bg-gradient-to-r from-[#2563eb] to-[#1e40af]',
   lessons: [{
     id: 'sm-alg-1',
     title: 'Algebra formulas',
-    subtitle: '1-bosqich • Nazariya',
+    subtitle: "Stage 1 • Theory",
     kind: 'theory',
     xp: 10,
     alwaysUnlocked: true,
     sections: [{
       heading: 'Integer, domain, range',
-      bullets: ['Integer — butun son, kasr emas.', 'Domain (x) — x ning mumkin bo‘lgan qiymatlari.', 'Range (y) — y ning mumkin bo‘lgan qiymatlari.', 'x-intercept — y = 0 bo‘lgan nuqta.', 'y-intercept — x = 0 bo‘lgan nuqta.']
+      bullets: ["Integer is a whole number, not a decimal.", "Domain (x) is the possible values ​​of x.", "Range (y) — possible values ​​of y.", "The x-intercept is the point where y = 0.", "The y-intercept is the point where x = 0."]
     }, {
       heading: 'Line: slope-intercept form',
-      bullets: ['y = mx + b', 'm — slope (og‘ish): m = (y2 − y1) / (x2 − x1) = rise / run', 'b — y-intercept (x = 0 dagi qiymat)', 'Ikki chiziq bir xil m ga ega bo‘lsa — parallel (yechim yo‘q, agar b har xil bo‘lsa).', 'm va b ikkalasi bir xil bo‘lsa — cheksiz yechim.']
+      bullets: ['y = mx + b', "m — slope (deviation): m = (y2 − y1) / (x2 − x1) = rise / run", "b — y-intercept (value at x = 0)", "Two lines are parallel if they have the same m (no solution if b is different).", "If both m and b are the same, it is an infinite solution."]
     }, {
       heading: 'Standard form: a1x + b1y = c1, a2x + b2y = c2',
-      bullets: ['Bitta yechim: a1/a2 ≠ b1/b2', 'Yechim yo‘q: a1/a2 = b1/b2 ≠ c1/c2', 'Cheksiz yechim: a1/a2 = b1/b2 = c1/c2']
+      bullets: ["One solution: a1/a2 ≠ b1/b2", "No solution: a1/a2 = b1/b2 ≠ c1/c2", "Infinite solution: a1/a2 = b1/b2 = c1/c2"]
     }, {
-      heading: 'Bu bo‘limda nimalar bor?',
-      text: 'Quyidagi testlar kitobning «Expressions» mavzusidan. Savollar kitobdagi tartibda beriladi va mavzu aralashtirilmaydi. Har bir savol ostida javob va qisqa izoh bor.'
+      heading: "What's in this section?",
+      text: "The following tests are from the \"Expressions\" topic of the book. The questions are asked in the order of the book and the topic is not mixed. Under each question there is an answer and a short explanation."
     }]
   }, {
     id: 'sm-alg-2',
     title: 'Expressions I (1–12)',
-    subtitle: '2-bosqich • Test • 12 savol',
+    subtitle: "Stage 2 • Test • 12 questions",
     kind: 'lesson',
     fixedOrder: true,
     sessionSize: 12,
     xp: 30,
     forgiving: true,
-    questions: [mc('sm_exp_1', 'Which expression is equivalent to 7x(x + 4)?', '7x(x + 4)', '7x^2 + 28x', ['7x^2 + 4', '8x^2 + 4', '8x^2 + 11x'], '7x · x = 7x², 7x · 4 = 28x.'), mc('sm_exp_2', 'For an object with a mass of 65 kilograms, the equation relates kinetic energy K (joules) to speed v (m/s). Which equation expresses v in terms of K?', '65 = \\frac{2K}{v^2}', 'v = \\sqrt{\\frac{2K}{65}}', ['v = \\frac{2K}{65^2}', 'v = \\frac{65^2}{2K}', 'v = \\sqrt{\\frac{65}{2K}}'], 'v² = 2K/65, shuning uchun v = √(2K/65).'), mc('sm_exp_3', 'The percent increase in mass of a red kangaroo from 110 to 210 days old was 773%. If its mass was k grams at 110 days, which expression gives its mass at 210 days?', null, '8.73k', ['0.07k', '1.07k', '7.73k'], '773% o‘sish: k + 7.73k = 8.73k.'), mc('sm_exp_4', 'The percent increase in mass of a red kangaroo from 90 to 160 days old was 438%. If its mass was k grams at 90 days, which expression gives its mass at 160 days?', null, '5.38k', ['0.06k', '1.06k', '4.38k'], '438% o‘sish: k + 4.38k = 5.38k.'), mc('sm_exp_5', 'Which expression is equivalent to (8nr² + 2nr) + (4n²r + 3nr)?', null, '8nr^2 + 4n^2r + 5nr', ['12n^2r^2 + 5nr', '12n^3r^3 + 5n^2r^2', '32n^3r^3 + 6n^2r^2'], '2nr + 3nr = 5nr; qolgan hadlar o‘z holida qo‘shiladi.'), mc('sm_exp_6', 'R = 0.43l / A relates the resistance R (ohms) of a wire to its length l (meters) and area A (m²). Which equation expresses l in terms of R and A?', 'R = \\frac{0.43l}{A}', 'l = \\frac{AR}{0.43}', ['l = \\frac{R - A}{0.43}', 'l = \\frac{R + A}{0.43}', 'l = \\frac{0.43R}{A}'], 'R·A = 0.43l, shuning uchun l = AR / 0.43.'), mc('sm_exp_7', 'Which expression is equivalent to 6x(x + 7)?', '6x(x + 7)', '6x^2 + 42x', ['6x^2 + 7x', '7x^2 + 7x', '6x^2 + 13x'], '6x · x = 6x², 6x · 7 = 42x.'), mc('sm_exp_8', 'b − 38 = x / y relates the positive numbers b, x and y. Which equation expresses x in terms of b and y?', 'b - 38 = \\frac{x}{y}', 'x = by - 38y', ['x = by - 38', 'x = \\frac{b - 38}{y}', 'x = \\frac{by - 38}{y}'], 'Ikkala tomonni y ga ko‘paytiramiz: x = y(b − 38) = by − 38y.'), mc('sm_exp_9', 'Which expression represents the product of (x⁻⁹y⁸z⁴) and (x⁵z⁴ + y³z⁻⁷)?', '(x^{-9}y^{8}z^{4})(x^{5}z^{4} + y^{3}z^{-7})', 'x^{-4}y^{8}z^{8} + x^{-9}y^{11}z^{-3}', ['x^{-4}y^{8}z^{8} + y^{3}z^{-7}', 'x^{-4}z^{8} + x^{-9}z^{-3}', 'x^{-4}z^{8} + y^{11}z^{-3}'], 'Darajalarni qo‘shamiz: x⁻⁹·x⁵ = x⁻⁴, z⁴·z⁴ = z⁸; ikkinchi hadda x⁻⁹, y⁸·y³ = y¹¹, z⁴·z⁻⁷ = z⁻³.'), mc('sm_exp_10', 'a(b + c) = 55 relates the positive numbers a, b and c. Which equation expresses a in terms of b and c?', 'a(b + c) = 55', 'a = \\frac{55}{b + c}', ['a = b + c', 'a = 55 - (b + c)', 'a = 55(b + c)'], 'Ikkala tomonni (b + c) ga bo‘lamiz.'), mc('sm_exp_11', 'a / (b + c) = 64 relates the positive numbers a, b and c. Which equation expresses a in terms of b and c?', '\\frac{a}{b + c} = 64', 'a = 64(b + c)', ['a = b + c', 'a = 64 - (b + c)', 'a = \\frac{64}{b + c}'], 'Ikkala tomonni (b + c) ga ko‘paytiramiz.'), mc('sm_exp_12', 'Which expression is equivalent to (3x³ − 8x + 5) − (4x⁶ + 9x − 2)?', '(3x^{3} - 8x + 5) - (4x^{6} + 9x - 2)', '-4x^6 + 3x^3 - 17x + 7', ['-x^9 - 17x - 7', '-x^9 - x + 3', '-4x^6 + 3x^3 + x + 3'], 'Qavsdagi ishoralar teskari: −8x − 9x = −17x, 5 + 2 = 7.')]
+    questions: [mc("cm_exp_1", 'Which expression is equivalent to 7x(x + 4)?', '7x(x + 4)', '7x^2 + 28x', ['7x^2 + 4', '8x^2 + 4', '8x^2 + 11x'], '7x · x = 7x², 7x · 4 = 28x.'), mc('sm_exp_2', 'For an object with a mass of 65 kilograms, the equation relates kinetic energy K (joules) to speed v (m/s). Which equation expresses v in terms of K?', '65 = \\frac{2K}{v^2}', 'v = \\sqrt{\\frac{2K}{65}}', ['v = \\frac{2K}{65^2}', 'v = \\frac{65^2}{2K}', 'v = \\sqrt{\\frac{65}{2K}}'], "v² = 2K/65, so v = √(2K/65)."), mc("cm_exp_3", 'The percent increase in mass of a red kangaroo from 110 to 210 days old was 773%. If its mass was k grams at 110 days, which expression gives its mass at 210 days?', null, '8.73k', ['0.07k', '1.07k', '7.73k'], "773% increase: k + 7.73k = 8.73k."), mc("cm_exp_4", 'The percent increase in mass of a red kangaroo from 90 to 160 days old was 438%. If its mass was k grams at 90 days, which expression gives its mass at 160 days?', null, '5.38k', ['0.06k', '1.06k', '4.38k'], "438% increase: k + 4.38k = 5.38k."), mc("cm_exp_5", 'Which expression is equivalent to (8nr² + 2nr) + (4n²r + 3nr)?', null, '8nr^2 + 4n^2r + 5nr', ['12n^2r^2 + 5nr', '12n^3r^3 + 5n^2r^2', '32n^3r^3 + 6n^2r^2'], "2nr + 3nr = 5nr; the remaining terms are added as they are."), mc("cm_exp_6", 'R = 0.43l / A relates the resistance R (ohms) of a wire to its length l (meters) and area A (m²). Which equation expresses l in terms of R and A?', 'R = \\frac{0.43l}{A}', 'l = \\frac{AR}{0.43}', ['l = \\frac{R - A}{0.43}', 'l = \\frac{R + A}{0.43}', 'l = \\frac{0.43R}{A}'], "R·A = 0.43l, so λ = AR / 0.43."), mc("cm_exp_7", 'Which expression is equivalent to 6x(x + 7)?', '6x(x + 7)', '6x^2 + 42x', ['6x^2 + 7x', '7x^2 + 7x', '6x^2 + 13x'], '6x · x = 6x², 6x · 7 = 42x.'), mc("cm_exp_8", 'b − 38 = x / y relates the positive numbers b, x and y. Which equation expresses x in terms of b and y?', 'b - 38 = \\frac{x}{y}', 'x = by - 38y', ['x = by - 38', 'x = \\frac{b - 38}{y}', 'x = \\frac{by - 38}{y}'], "We multiply both sides by y: x = y(b − 38) = by − 38y."), mc("cm_exp_9", 'Which expression represents the product of (x⁻⁹y⁸z⁴) and (x⁵z⁴ + y³z⁻⁷)?', '(x^{-9}y^{8}z^{4})(x^{5}z^{4} + y^{3}z^{-7})', 'x^{-4}y^{8}z^{8} + x^{-9}y^{11}z^{-3}', ['x^{-4}y^{8}z^{8} + y^{3}z^{-7}', 'x^{-4}z^{8} + x^{-9}z^{-3}', 'x^{-4}z^{8} + y^{11}z^{-3}'], "Add degrees: x⁻⁹·x⁵ = x⁻⁴, z⁴·z⁴ = z⁸; in the second term x⁻⁹, y⁸·y³ = y¹¹, z⁴·z⁻⁷ = z⁻³."), mc("cm_exp_10", 'a(b + c) = 55 relates the positive numbers a, b and c. Which equation expresses a in terms of b and c?', 'a(b + c) = 55', 'a = \\frac{55}{b + c}', ['a = b + c', 'a = 55 - (b + c)', 'a = 55(b + c)'], "We divide both sides by (b + c)."), mc('sm_exp_11', 'a / (b + c) = 64 relates the positive numbers a, b and c. Which equation expresses a in terms of b and c?', '\\frac{a}{b + c} = 64', 'a = 64(b + c)', ['a = b + c', 'a = 64 - (b + c)', 'a = \\frac{64}{b + c}'], "Multiply both sides by (b + c)."), mc("cm_exp_12", 'Which expression is equivalent to (3x³ − 8x + 5) − (4x⁶ + 9x − 2)?', '(3x^{3} - 8x + 5) - (4x^{6} + 9x - 2)', '-4x^6 + 3x^3 - 17x + 7', ['-x^9 - 17x - 7', '-x^9 - x + 3', '-4x^6 + 3x^3 + x + 3'], "The signs in the parentheses are reversed: −8x − 9x = −17x, 5 + 2 = 7.")]
   }, {
     id: 'sm-alg-3',
     title: 'Expressions II (13–24)',
-    subtitle: '3-bosqich • Test • 10 savol',
+    subtitle: "Stage 3 • Test • 10 questions",
     kind: 'lesson',
     fixedOrder: true,
     sessionSize: 10,
     xp: 30,
     forgiving: true,
-    questions: [mc('sm_exp_13', 'Which expression is equivalent to v⁴ − 590v³?', 'v^{4} - 590v^{3}', 'v^3(v - 590)', ['v^3(v + 590)', '(v^2 + 59)(v^2 - 10)', '(v^2 - 59)(v^2 - 10)'], 'Umumiy v³ ni chiqaramiz: v³(v − 590).'), mc('sm_exp_14', 'b − 19 = x / y relates the positive numbers b, x and y. Which equation expresses x in terms of b and y?', 'b - 19 = \\frac{x}{y}', 'x = by - 19y', ['x = \\frac{b - 19}{y}', 'x = \\frac{by - 19}{y}', 'x = by - 19'], 'x = y(b − 19) = by − 19y.'), mc('sm_exp_15', 'The length of a rectangle is 35 centimeters greater than its width. Which equation gives the area A, in square centimeters, in terms of the width w, in centimeters?', null, 'A = w(w + 35)', ['A = w(35w)', 'A = w\\left(\\frac{w}{35}\\right)', 'A = w(w - 35)'], 'Uzunlik = w + 35, yuza = w(w + 35).'), mc('sm_exp_16', 'Which expression represents the product of (x⁻⁹y⁶z⁵) and (x⁴z⁵ + y⁸z⁻⁷)?', '(x^{-9}y^{6}z^{5})(x^{4}z^{5} + y^{8}z^{-7})', 'x^{-5}y^{6}z^{10} + x^{-9}y^{14}z^{-2}', ['x^{-5}y^{6}z^{10} + y^{8}z^{-7}', 'x^{-5}z^{10} + x^{-9}z^{-2}', 'x^{-5}z^{10} + y^{14}z^{-2}'], 'x⁻⁹·x⁴ = x⁻⁵, z⁵·z⁵ = z¹⁰; ikkinchi hadda y⁶·y⁸ = y¹⁴, z⁵·z⁻⁷ = z⁻².'), mc('sm_exp_18', 'If 5c = 15, what is the value of 5c − 8?', '5c = 15', '7', ['3', '67', '23'], '5c − 8 = 15 − 8 = 7.'), mc('sm_exp_19', 'A city has area x square miles and population density 1035 people per square mile. The adjacent suburb has area y square miles and density 535 people per square mile. The combined population is 13,165. Which equation represents this situation?', null, '1035x + 535y = 13165', ['1035x + 535 = 13165y', '1035x + 535 = 1570y', '1035x + 535y = 1570'], 'Har bir aholi soni = zichlik × yuza, yig‘indi 13,165.'), mc('sm_exp_21', 'Which expression is equivalent to 4x(5xy)?', '4x(5xy)', '20x^2y', ['4x^2y', '20x^2y^2', '5x^2y^2'], '4 · 5 = 20, x · x = x², y o‘z holida.'), mc('sm_exp_22', 'Which expression is equivalent to 72t²s³ − 48t³s?', '72t^{2}s^{3} - 48t^{3}s', '4t^2s(18s^2 - 12t)', ['4t^2s(18ts - 12s)', '4ts(18s^2 - 12ts)', '4ts(18t^2s^2 - 12t)'], 'Umumiy 4t²s ni chiqaramiz: 4t²s(18s² − 12t).'), mc('sm_exp_23', 'b² + 4c = 7d relates the real numbers b, c and d, where d > 4c/7. Which equation expresses b in terms of c and d?', 'b^{2} + 4c = 7d', 'b = \\pm\\sqrt{7d - 4c}', ['b = \\frac{7d + 4c}{2}', 'b = \\frac{7d - 4c}{2}', 'b = \\pm\\sqrt{7d + 4c}'], 'b² = 7d − 4c, shuning uchun b = ±√(7d − 4c).'), mc('sm_exp_24', 'f(x) = 2x + 3, g(x) = 7x − 2, h(x) = 5x + 6. If f(x)·g(x) − h(x) = ax² + bx + c, what is the value of b?', 'f(x) = 2x + 3,\\; g(x) = 7x - 2,\\; h(x) = 5x + 6', '12', ['-5', '20', '22'], 'f·g = 14x² + 17x − 6; minus h: 14x² + 12x − 12. b = 12.')]
+    questions: [mc("cm_exp_13", 'Which expression is equivalent to v⁴ − 590v³?', 'v^{4} - 590v^{3}', 'v^3(v - 590)', ['v^3(v + 590)', '(v^2 + 59)(v^2 - 10)', '(v^2 - 59)(v^2 - 10)'], "We get the general v³: v³(v − 590)."), mc("cm_exp_14", 'b − 19 = x / y relates the positive numbers b, x and y. Which equation expresses x in terms of b and y?', 'b - 19 = \\frac{x}{y}', 'x = by - 19y', ['x = \\frac{b - 19}{y}', 'x = \\frac{by - 19}{y}', 'x = by - 19'], 'x = y(b − 19) = by − 19y.'), mc("cm_exp_15", 'The length of a rectangle is 35 centimeters greater than its width. Which equation gives the area A, in square centimeters, in terms of the width w, in centimeters?', null, 'A = w(w + 35)', ['A = w(35w)', 'A = w\\left(\\frac{w}{35}\\right)', 'A = w(w - 35)'], "Length = w + 35, area = w(w + 35)."), mc('sm_exp_16', 'Which expression represents the product of (x⁻⁹y⁶z⁵) and (x⁴z⁵ + y⁸z⁻⁷)?', '(x^{-9}y^{6}z^{5})(x^{4}z^{5} + y^{8}z^{-7})', 'x^{-5}y^{6}z^{10} + x^{-9}y^{14}z^{-2}', ['x^{-5}y^{6}z^{10} + y^{8}z^{-7}', 'x^{-5}z^{10} + x^{-9}z^{-2}', 'x^{-5}z^{10} + y^{14}z^{-2}'], "x⁻⁹·x⁴ = x⁻⁵, z⁵·z⁵ = z¹⁰; in the second term y⁶·y⁸ = y¹⁴, z⁵·z⁻⁷ = z⁻²."), mc('sm_exp_18', 'If 5c = 15, what is the value of 5c − 8?', '5c = 15', '7', ['3', '67', '23'], '5c − 8 = 15 − 8 = 7.'), mc('sm_exp_19', 'A city has area x square miles and population density 1035 people per square mile. The adjacent suburb has area y square miles and density 535 people per square mile. The combined population is 13,165. Which equation represents this situation?', null, '1035x + 535y = 13165', ['1035x + 535 = 13165y', '1035x + 535 = 1570y', '1035x + 535y = 1570'], "Per population = density × area, sum 13,165."), mc("cm_exp_21", 'Which expression is equivalent to 4x(5xy)?', '4x(5xy)', '20x^2y', ['4x^2y', '20x^2y^2', '5x^2y^2'], "4 · 5 = 20, x · x = x², y is independent."), mc('sm_exp_22', 'Which expression is equivalent to 72t²s³ − 48t³s?', '72t^{2}s^{3} - 48t^{3}s', '4t^2s(18s^2 - 12t)', ['4t^2s(18ts - 12s)', '4ts(18s^2 - 12ts)', '4ts(18t^2s^2 - 12t)'], "We subtract the total 4t²s: 4t²s(18s² − 12t)."), mc("cm_exp_23", 'b² + 4c = 7d relates the real numbers b, c and d, where d > 4c/7. Which equation expresses b in terms of c and d?', 'b^{2} + 4c = 7d', 'b = \\pm\\sqrt{7d - 4c}', ['b = \\frac{7d + 4c}{2}', 'b = \\frac{7d - 4c}{2}', 'b = \\pm\\sqrt{7d + 4c}'], "b² = 7d − 4c, so b = ±√(7d − 4c)."), mc("cm_exp_24", 'f(x) = 2x + 3, g(x) = 7x − 2, h(x) = 5x + 6. If f(x)·g(x) − h(x) = ax² + bx + c, what is the value of b?', 'f(x) = 2x + 3,\\; g(x) = 7x - 2,\\; h(x) = 5x + 6', '12', ['-5', '20', '22'], 'f·g = 14x² + 17x − 6; minus h: 14x² + 12x − 12. b = 12.')]
   }]
 }];
 
@@ -5600,7 +5600,7 @@ function buildBankLesson({
   return {
     id,
     title,
-    subtitle: subtitle || `${questions.length} savol`,
+    subtitle: subtitle || `${questions.length} question`,
     kind: 'chest',
     isTest: true,
     forgiving: true,
@@ -5663,7 +5663,7 @@ const GRADE9_ALGEBRA = [{
   o: ['(x - 7)²', '(x - 7)(x + 7)', '(x + 49)(x - 1)', '(x + 7)²'],
   a: 1
 }, {
-  q: 'Factorise completely: 6x² + 9x.',
+  q: "Factorize completely: 6x² + 9x.",
   o: ['3x(2x + 3)', '3(2x² + 9x)', '6x(x + 9)', 'x(6x + 9x)'],
   a: 0
 }, {
@@ -5767,7 +5767,7 @@ const GRADE9_ALGEBRA = [{
   o: ['(x + 3)(x - 3)', '(x + 3)²', '(x - 3)²', '(x + 9)²'],
   a: 1
 }, {
-  q: 'Factorise 3x + 3y + ax + ay by grouping.',
+  q: "Factorize 3x + 3y + ax + ay by grouping.",
   o: ['(a + x)(3 + y)', '(a + 3)(x + y)', '(a + 3)(x - y)', '(a - 3)(x + y)'],
   a: 1
 }, {
@@ -6047,8 +6047,8 @@ function buildGrade9TestLesson(section = 'algebra') {
   const questions = items.map((item, index) => toQuestion(item, index, isGeometry ? 'geo9' : 'alg9', isGeometry ? 'geometry' : 'algebra'));
   return {
     id: isGeometry ? 'g9-weekly-geometry' : 'g9-weekly-algebra',
-    title: isGeometry ? '9-sinf. Geometriya testi' : '9-sinf. Algebra testi',
-    subtitle: '50 savol • faqat ' + (isGeometry ? 'geometriya' : 'algebra'),
+    title: isGeometry ? "9th grade. Geometry test" : "9th grade. Algebra test",
+    subtitle: "50 questions • only " + (isGeometry ? "geometry" : 'algebra'),
     kind: 'chest',
     isTest: true,
     forgiving: true,
@@ -6073,103 +6073,103 @@ function buildGrade9TestLesson(section = 'algebra') {
 const ALGEBRA_TOPICS = bankTopicIds('algebra');
 const GEOMETRY_TOPICS = bankTopicIds('geometry');
 const WEEKLY_TEST_INFO = {
-  note: 'Tayyor 50 savol. Har savolda bitta to‘g‘ri javob (A–D).'
+  note: "Ready 50 questions. Each question has one correct answer (A–D)."
 };
 
 // Algebra va geometriya — alohida sahifa va alohida test.
 const WEEKLY_TEST_SECTIONS = [{
   section: 'algebra',
-  title: 'Algebra testi',
-  subtitle: '50 savol • faqat algebra'
+  title: "Algebra test",
+  subtitle: "50 questions • algebra only"
 }, {
   section: 'geometry',
-  title: 'Geometriya testi',
-  subtitle: '50 savol • faqat geometriya'
+  title: "Geometry test",
+  subtitle: "50 questions • geometry only"
 }];
 const QUARTER_TEST_INFO = {
-  title: 'Chorak test',
-  subtitle: 'Unit 1–6 • 50 ta aralash savol',
-  note: 'Chorak imtihoniga tayyorgarlik. Har urinishda savollar yangilanadi.'
+  title: "Quarter test",
+  subtitle: "Unit 1–6 • 50 mixed questions",
+  note: "Preparation for the quarterly exam. Questions are updated on each attempt."
 };
 const OPTIONAL_TEST_SETS = [{
   id: 'alg-1',
-  title: 'Qo‘shimcha to‘plam A1',
+  title: "Additional set A1",
   section: 'algebra',
   count: 50
 }, {
   id: 'alg-2',
-  title: 'Qo‘shimcha to‘plam A2',
+  title: "Additional set A2",
   section: 'algebra',
   count: 50
 }, {
   id: 'alg-3',
-  title: 'Qo‘shimcha to‘plam A3',
+  title: "Additional set A3",
   section: 'algebra',
   count: 50
 }, {
   id: 'geo-1',
-  title: 'Qo‘shimcha to‘plam G1',
+  title: "Additional set G1",
   section: 'geometry',
   count: 50
 }, {
   id: 'geo-2',
-  title: 'Qo‘shimcha to‘plam G2',
+  title: "Additional set G2",
   section: 'geometry',
   count: 50
 }, {
   id: 'geo-3',
-  title: 'Qo‘shimcha to‘plam G3',
+  title: "Add-on kit G3",
   section: 'geometry',
   count: 50
 }];
 const PREP_TEST_SETS = [{
   id: 'alg-1',
-  title: 'Algebra tayyorgarlik 1',
+  title: "Algebra preparation 1",
   section: 'algebra',
   count: 50
 }, {
   id: 'alg-2',
-  title: 'Algebra tayyorgarlik 2',
+  title: "Algebra preparation 2",
   section: 'algebra',
   count: 50
 }, {
   id: 'alg-3',
-  title: 'Algebra tayyorgarlik 3',
+  title: "Algebra preparation 3",
   section: 'algebra',
   count: 50
 }, {
   id: 'alg-4',
-  title: 'Algebra tayyorgarlik 4',
+  title: "Algebra preparation 4",
   section: 'algebra',
   count: 50
 }, {
   id: 'alg-5',
-  title: 'Algebra tayyorgarlik 5',
+  title: "Algebra preparation 5",
   section: 'algebra',
   count: 50
 }, {
   id: 'geo-1',
-  title: 'Geometriya tayyorgarlik 1',
+  title: "Preparation of geometry 1",
   section: 'geometry',
   count: 50
 }, {
   id: 'geo-2',
-  title: 'Geometriya tayyorgarlik 2',
+  title: "Preparation of geometry 2",
   section: 'geometry',
   count: 50
 }, {
   id: 'geo-3',
-  title: 'Geometriya tayyorgarlik 3',
+  title: "Preparation of geometry 3",
   section: 'geometry',
   count: 50
 }, {
   id: 'geo-4',
-  title: 'Geometriya tayyorgarlik 4',
+  title: "Preparation of geometry 4",
   section: 'geometry',
   count: 50
 }, {
   id: 'geo-5',
-  title: 'Geometriya tayyorgarlik 5',
+  title: "Preparation of geometry 5",
   section: 'geometry',
   count: 50
 }];
@@ -6184,7 +6184,7 @@ function buildOptionalTestLesson(setId, seed = Date.now()) {
   return buildBankLesson({
     id: `extra_${set.id}`,
     title: set.title,
-    subtitle: `${set.count} savol • majburiy emas`,
+    subtitle: `${set.count} question • optional`,
     sections: [{
       topics: set.section === 'algebra' ? ALGEBRA_TOPICS : GEOMETRY_TOPICS,
       count: set.count
@@ -6200,7 +6200,7 @@ function buildPrepTestLesson(setId, seed = Date.now()) {
   return buildBankLesson({
     id: `prep_${set.id}`,
     title: set.title,
-    subtitle: `${set.count} savol • tayyorgarlik`,
+    subtitle: `${set.count} question • preparation`,
     sections: [{
       topics: set.section === 'algebra' ? ALGEBRA_TOPICS : GEOMETRY_TOPICS,
       count: set.count
@@ -6218,7 +6218,7 @@ function buildPracticeLesson(topicId, seed = Date.now(), count = 25) {
   return buildBankLesson({
     id: `practice_${topic.id}`,
     title: `Practice: ${topic.label}`,
-    subtitle: `${count} savol • xato mavzusi bo‘yicha`,
+    subtitle: `${count} question • on the topic of error`,
     sections: [{
       topics: [topic.id],
       count
@@ -6255,8 +6255,8 @@ function buildCompletedLessonsTest(units = [], completedLessons = [], seed = Dat
   const picked = shuffled.slice(0, Math.min(50, shuffled.length));
   return {
     id: 'g9-completed',
-    title: 'Tugatgan darslarimdan test',
-    subtitle: `${picked.length} savol • siz yechgan darslardan`,
+    title: "A test from my finished lessons",
+    subtitle: `${picked.length} question • from the lessons you have solved`,
     kind: 'chest',
     isTest: true,
     forgiving: true,
@@ -6290,8 +6290,8 @@ function buildUnitTestLesson(unit, seed = Date.now(), count = 10) {
   const picked = shuffled.slice(0, Math.min(count, shuffled.length));
   return {
     id: `unit_test_${unit.id}`,
-    title: `${unit.unitLabel || unit.title} testi`,
-    subtitle: `${picked.length} savol • test`,
+    title: `${unit.unitLabel || unit.title} test`,
+    subtitle: `${picked.length} question • test`,
     kind: 'chest',
     isTest: true,
     forgiving: true,
@@ -6338,8 +6338,8 @@ function buildQuarterTestLesson(units = [], seed = Date.now(), count = 50) {
   const picked = shuffled.slice(0, Math.min(count, shuffled.length));
   return {
     id: 'quarter_test',
-    title: 'Chorak test',
-    subtitle: `${picked.length} savol • Unit 1–6 aralash`,
+    title: "Quarter test",
+    subtitle: `${picked.length} question • Unit 1–6 mixed`,
     kind: 'chest',
     isTest: true,
     forgiving: true,
@@ -6383,106 +6383,106 @@ function countCompletedLessonQuestions(units = [], completedLessons = []) {
 const unit1Data = {
   id: 1,
   title: "Unit 1: Transformation of Algebraic Expressions",
-  titleUz: "Algebraik Ifodalarni Almashtirish",
-  desc: "Qavslarni ochish, o‘xshash hadlarni ixchamlash, GCF va SAT testlari (Kitob 8–11 betlar)",
+  titleUz: "Transforming Algebraic Expressions",
+  desc: "Unbracketing, Collapsing Like Terms, GCF and SAT Tests (Book Pages 8–11)",
   color: "green",
   bannerBg: "bg-gradient-to-r from-[#2563eb] to-[#1e40af]",
   lessons: [{
     id: "1-1",
-    title: "Qavslarni ochish (+ / - qavslar)",
-    subtitle: "1-bosqich",
+    title: "Open parentheses (+ / - parentheses)",
+    subtitle: "Stage 1",
     kind: "lesson",
     sessionSize: 6,
     xp: 15,
-    questions: [fb("u1_n1_q1", "Qavs oldidagi minus ishorasi qoidasini to‘ldiring (p. 8):", "-(2x - 3y + 4) = -2x ", "+", " 3y - 4", ["+", "-", "\\times", "\\div"], "Qavs oldida minus bo‘lsa, ichidagi har bir had teskari ishoraga o‘zgaradi: -(-3y) = +3y."), fb("u1_n1_q2", "Qavs ochish qoidasini to‘ldiring (p. 8):", "-(x - 4y + 2) = -x + ", "4y", " - 2", ["4y", "-4y", "2y", "y"], "-(-4y) = +4y."), mc("u1_n1_q3", "Qavslarni oching (p. 8, ex 2c):", "x + y - (b + c - m)", "x + y - b - c + m", ["x + y - b + c - m", "x + y - b - c - m", "x + y + b + c - m"], "Qavs oldida minus: b -> -b, +c -> -c, -m -> +m."), mc("u1_n1_q4", "Qavslarni oching (p. 8, ex 2b):", "a - (b - c - d)", "a - b + c + d", ["a - b - c - d", "a - b + c - d", "a + b - c - d"], "Minus ishora qavs ichidagi har bir had ishorasini almashtiradi: a - b + c + d."), mc("u1_n1_q5", "Qavsni oching (p. 8, ex 2j):", "-(m - n + 5)", "-m + n - 5", ["-m - n + 5", "-m + n + 5", "m - n - 5"], "Har bir had qarama-qarshi ishoraga o‘tadi: -m + n - 5."), mc("u1_n1_q6", "Qavslarni oching (p. 8, ex 2l):", "-(2a - b) + (m - 1)", "-2a + b + m - 1", ["-2a - b + m - 1", "-2a + b - m + 1", "2a - b + m - 1"], "Birinchi qavs ishoralari o‘zgaradi, ikkinchi qavs oldida + bo‘lgani uchun o‘zgarishsiz ochiladi."), mc("u1_n1_q7", "Ichki qavslarni oching (p. 8, ex 2m):", "a + (b - (c - d))", "a + b - c + d", ["a + b - c - d", "a + b + c - d", "a - b + c - d"], "Avval ichki qavs: b - c + d, so‘ng a + b - c + d."), mc("u1_n1_q8", "Ichki qavslarni oching (p. 8, ex 2n):", "x - (y - (p + k))", "x - y + p + k", ["x - y - p - k", "x - y + p - k", "x + y - p - k"], "y - p - k qavs oldidagi minus bilan: x - y + p + k."), mc("u1_n1_q9", "Qavslarni ochib soddalashtiring (p. 11, ex 11):", "(3a - 1) + (2a + 4)", "5a + 3", ["5a + 5", "6a + 3", "6a + 5"], "(3a + 2a) + (-1 + 4) = 5a + 3."), mc("u1_n1_q10", "Ayirmani hisoblang (p. 11, ex 12):", "(8y + 6) - (3y + 2)", "5y + 4", ["5y + 8", "11y + 4", "11y + 8"], "8y + 6 - 3y - 2 = 5y + 4.")]
+    questions: [fb("u1_n1_q1", "Complete the minus sign rule before the parenthesis (p. 8):", "-(2x - 3y + 4) = -2x ", "+", " 3y - 4", ["+", "-", "\\times", "\\div"], "If there is a minus in front of the parenthesis, each term inside is reversed: -(-3y) = +3y."), fb("u1_n1_q2", "Complete the bracketing rule (p. 8):", "-(x - 4y + 2) = -x + ", "4y", " - 2", ["4y", "-4y", "2y", "y"], "-(-4y) = +4y."), mc("u1_n1_q3", "Open the brackets (p. 8, ex 2c):", "x + y - (b + c - m)", "x + y - b - c + m", ["x + y - b + c - m", "x + y - b - c - m", "x + y + b + c - m"], "Minus before parenthesis: b -> -b, +c -> -c, -m -> +m."), mc("u1_n1_q4", "Open the brackets (p. 8, ex 2b):", "a - (b - c - d)", "a - b + c + d", ["a - b - c - d", "a - b + c - d", "a + b - c - d"], "A minus sign replaces each term in parentheses: a - b + c + d."), mc("u1_n1_q5", "Open the bracket (p. 8, ex 2j):", "-(m - n + 5)", "-m + n - 5", ["-m - n + 5", "-m + n + 5", "m - n - 5"], "Each term goes to the opposite sign: -m + n - 5."), mc("u1_n1_q6", "Open the brackets (p. 8, ex 2l):", "-(2a - b) + (m - 1)", "-2a + b + m - 1", ["-2a - b + m - 1", "-2a + b - m + 1", "2a - b + m - 1"], "The signs of the first parenthesis will change, and the second parenthesis will be opened unchanged because it is + in front of it."), mc("u1_n1_q7", "Open the inner brackets (p. 8, ex 2m):", "a + (b - (c - d))", "a + b - c + d", ["a + b - c - d", "a + b + c - d", "a - b + c - d"], "First the inner parenthesis: b - c + d, then a + b - c + d."), mc("u1_n1_q8", "Open the inner brackets (p. 8, ex 2n):", "x - (y - (p + k))", "x - y + p + k", ["x - y - p - k", "x - y + p - k", "x + y - p - k"], "y - p - k with a minus in front of the parenthesis: x - y + p + k."), mc("u1_n1_q9", "Simplify by opening the parentheses (p. 11, ex 11):", "(3a - 1) + (2a + 4)", "5a + 3", ["5a + 5", "6a + 3", "6a + 5"], "(3a + 2a) + (-1 + 4) = 5a + 3."), mc("u1_n1_q10", "Calculate the difference (p. 11, ex 12):", "(8y + 6) - (3y + 2)", "5y + 4", ["5y + 8", "11y + 4", "11y + 8"], "8y + 6 - 3y - 2 = 5y + 4.")]
   }, {
     id: "1-2",
-    title: "O‘xshash hadlarni ixchamlash",
-    subtitle: "2-bosqich",
+    title: "Consolidation of like terms",
+    subtitle: "Stage 2",
     kind: "lesson",
     sessionSize: 6,
     xp: 15,
-    questions: [mc("u1_n2_q1", "O‘xshash hadlarni qo‘shing (p. 11, ex 10):", "2x + 3x + 4x", "9x", ["7x", "8x", "10x"], "(2 + 3 + 4)x = 9x."), mc("u1_n2_q2", "Soddalashtiring (p. 10, ex 1):", "5x + 12x - 3x", "14x", ["15x", "16x", "17x"], "(5 + 12 - 3)x = 14x."), mc("u1_n2_q3", "Ixchamlang (p. 10, ex 2):", "9a - 4a + 7a", "12a", ["10a", "11a", "13a"], "(9 - 4 + 7)a = 12a."), mc("u1_n2_q4", "O‘xshash hadlarni ixchamlang (p. 10, ex 3):", "3y + 8 - 5y + 2", "-2y + 10", ["8y + 10", "-2y + 6", "2y + 10"], "(3y - 5y) + (8 + 2) = -2y + 10."), mc("u1_n2_q5", "Ixchamlang (p. 8, ex 1a):", "5a + 27a - a", "31a", ["32a", "33a", "30a"], "5 + 27 - 1 = 31 => 31a."), mc("u1_n2_q6", "O‘xshash hadlarni ixchamlang (p. 8, ex 1b):", "12b - 17b - b", "-6b", ["-5b", "6b", "-4b"], "(12 - 17 - 1)b = -6b."), mc("u1_n2_q7", "Soddalashtiring (p. 8, ex 1c):", "6x - 14 - 13x + 26", "-7x + 12", ["7x + 12", "-7x - 12", "19x + 12"], "(6x - 13x) + (-14 + 26) = -7x + 12."), mc("u1_n2_q8", "Soddalashtiring (p. 8, ex 1d):", "-8 - y + 17 - 10y", "9 - 11y", ["9 - 9y", "-25 - 11y", "9 + 11y"], "(-8 + 17) + (-y - 10y) = 9 - 11y."), mc("u1_n2_q9", "Ixchamlang (p. 8, ex 1e):", "13a + 2b - 2a - b", "11a + b", ["11a - b", "15a + b", "11a + 3b"], "(13a - 2a) + (2b - b) = 11a + b."), fb("u1_n2_q10", "O‘xshash hadlar yig‘indisini yozing (p. 8):", "7x + 2x = ", "9x", "", ["9x", "14x", "5x", "9x^2"], "7x + 2x = (7 + 2)x = 9x.")]
+    questions: [mc("u1_n2_q1", "Add similar terms (p. 11, ex 10):", "2x + 3x + 4x", "9x", ["7x", "8x", "10x"], "(2 + 3 + 4)x = 9x."), mc("u1_n2_q2", "Simplify (p. 10, ex 1):", "5x + 12x - 3x", "14x", ["15x", "16x", "17x"], "(5 + 12 - 3)x = 14x."), mc("u1_n2_q3", "Collapse (p. 10, ex 2):", "9a - 4a + 7a", "12a", ["10a", "11a", "13a"], "(9 - 4 + 7)a = 12a."), mc("u1_n2_q4", "Summarize similar terms (p. 10, ex 3):", "3y + 8 - 5y + 2", "-2y + 10", ["8y + 10", "-2y + 6", "2y + 10"], "(3y - 5y) + (8 + 2) = -2y + 10."), mc("u1_n2_q5", "Collapse (p. 8, ex 1a):", "5a + 27a - a", "31a", ["32a", "33a", "30a"], "5 + 27 - 1 = 31 => 31a."), mc("u1_n2_q6", "Summarize similar terms (p. 8, ex 1b):", "12b - 17b - b", "-6b", ["-5b", "6b", "-4b"], "(12 - 17 - 1)b = -6b."), mc("u1_n2_q7", "Simplify (p. 8, ex 1c):", "6x - 14 - 13x + 26", "-7x + 12", ["7x + 12", "-7x - 12", "19x + 12"], "(6x - 13x) + (-14 + 26) = -7x + 12."), mc("u1_n2_q8", "Simplify (p. 8, ex 1d):", "-8 - y + 17 - 10y", "9 - 11y", ["9 - 9y", "-25 - 11y", "9 + 11y"], "(-8 + 17) + (-y - 10y) = 9 - 11y."), mc("u1_n2_q9", "Collapse (p. 8, ex 1e):", "13a + 2b - 2a - b", "11a + b", ["11a - b", "15a + b", "11a + 3b"], "(13a - 2a) + (2b - b) = 11a + b."), fb("u1_n2_q10", "Write the sum of similar terms (p. 8):", "7x + 2x = ", "9x", "", ["9x", "14x", "5x", "9x^2"], "7x + 2x = (7 + 2)x = 9x.")]
   }, {
     id: "1-3",
-    title: "Taqsimot qonuni & O‘nlik hadlar",
-    subtitle: "3-bosqich",
+    title: "Distributive Law & Decimal Terms",
+    subtitle: "Stage 3",
     kind: "lesson",
     sessionSize: 7,
     xp: 20,
-    questions: [fb("u1_n3_q1", "Taqsimot qonuni formulasini to‘ldiring (p. 8):", "a(b + c) = ab + ", "ac", "", ["ac", "bc", "a^2", "c"], "Qavs tashqarisidagi ko‘paytuvchi har bir hadga ko‘paytiriladi: ab + ac."), mc("u1_n3_q2", "Ifodani yoying (p. 10, ex 6):", "3(2x + 5)", "6x + 15", ["6x + 5", "5x + 15", "6x + 10"], "3·2x + 3·5 = 6x + 15."), mc("u1_n3_q3", "Soddalashtiring (p. 10, ex 7):", "4(3a - 2) + a", "13a - 8", ["12a - 8", "12a - 2", "13a - 2"], "12a - 8 + a = 13a - 8."), mc("u1_n3_q4", "Soddalashtiring (p. 10, ex 8):", "5(2y + 3) - 3y", "7y + 15", ["10y + 15", "7y + 3", "13y + 15"], "10y + 15 - 3y = 7y + 15."), mc("u1_n3_q5", "Soddalashtiring (p. 11, ex 13):", "6(2x - 1) + x", "13x - 6", ["12x - 6", "13x - 1", "12x - 1"], "12x - 6 + x = 13x - 6."), mc("u1_n3_q6", "Soddalashtiring (p. 11, ex 14):", "4(3y + 2) - 5y", "7y + 8", ["12y + 8", "7y + 2", "12y + 2"], "12y + 8 - 5y = 7y + 8."), mc("u1_n3_q7", "O‘nlik koeffitsiyentli qavslarni oching (p. 9, ex 3a):", "(x - 1) + (12 - 7.5x)", "-6.5x + 11", ["8.5x + 11", "-6.5x + 13", "-8.5x + 11"], "(x - 7.5x) + (-1 + 12) = -6.5x + 11."), mc("u1_n3_q8", "O‘nlik hadlarni soddalashtiring (p. 9, ex 3b):", "(2p + 1.9) - (7 - p)", "3p - 5.1", ["p - 5.1", "3p + 8.9", "p + 5.1"], "2p + 1.9 - 7 + p = 3p - 5.1."), mc("u1_n3_q9", "Qavsni oching (p. 9, ex 5a):", "3(6 - 5x) + 17x - 10", "2x + 8", ["-2x + 8", "2x + 28", "32x + 8"], "18 - 15x + 17x - 10 = 2x + 8."), mc("u1_n3_q10", "Soddalashtiring (p. 9, ex 5b):", "2(7.3 - 1.6a) + 3.2a - 9.6", "5", ["6.4a + 5", "14.6", "5 - 3.2a"], "14.6 - 3.2a + 3.2a - 9.6 = 5 (-3.2a va +3.2a qisqaradi!).")]
+    questions: [fb("u1_n3_q1", "Fill in the formula of the distribution law (p. 8):", "a(b + c) = ab + ", "ac", "", ["ac", "bc", "a^2", "c"], "The multiplier outside the parentheses is multiplied by each term: ab + ac."), mc("u1_n3_q2", "Expand the expression (p. 10, ex 6):", "3(2x + 5)", "6x + 15", ["6x + 5", "5x + 15", "6x + 10"], "3·2x + 3·5 = 6x + 15."), mc("u1_n3_q3", "Simplify (p. 10, ex 7):", "4(3a - 2) + a", "13a - 8", ["12a - 8", "12a - 2", "13a - 2"], "12a - 8 + a = 13a - 8."), mc("u1_n3_q4", "Simplify (p. 10, ex 8):", "5(2y + 3) - 3y", "7y + 15", ["10y + 15", "7y + 3", "13y + 15"], "10y + 15 - 3y = 7y + 15."), mc("u1_n3_q5", "Simplify (p. 11, ex 13):", "6(2x - 1) + x", "13x - 6", ["12x - 6", "13x - 1", "12x - 1"], "12x - 6 + x = 13x - 6."), mc("u1_n3_q6", "Simplify (p. 11, ex 14):", "4(3y + 2) - 5y", "7y + 8", ["12y + 8", "7y + 2", "12y + 2"], "12y + 8 - 5y = 7y + 8."), mc("u1_n3_q7", "Open the brackets with decimal coefficients (p. 9, ex 3a):", "(x - 1) + (12 - 7.5x)", "-6.5x + 11", ["8.5x + 11", "-6.5x + 13", "-8.5x + 11"], "(x - 7.5x) + (-1 + 12) = -6.5x + 11."), mc("u1_n3_q8", "Simplify the decimal terms (p. 9, ex 3b):", "(2p + 1.9) - (7 - p)", "3p - 5.1", ["p - 5.1", "3p + 8.9", "p + 5.1"], "2p + 1.9 - 7 + p = 3p - 5.1."), mc("u1_n3_q9", "Open the bracket (p. 9, ex 5a):", "3(6 - 5x) + 17x - 10", "2x + 8", ["-2x + 8", "2x + 28", "32x + 8"], "18 - 15x + 17x - 10 = 2x + 8."), mc("u1_n3_q10", "Simplify (p. 9, ex 5b):", "2(7.3 - 1.6a) + 3.2a - 9.6", "5", ["6.4a + 5", "14.6", "5 - 3.2a"], "14.6 - 3.2a + 3.2a - 9.6 = 5 (-3.2a and +3.2a are reduced!).")]
   }, {
     id: "1-4",
-    title: "Lug‘at va GCF qoidalari",
-    subtitle: "4-bosqich • Lug‘at",
+    title: "Vocabulary and GCF rules",
+    subtitle: "Stage 4 • Vocabulary",
     kind: "glossary",
     sessionSize: 6,
     xp: 20,
-    questions: [gl("u1_n4_q1", "Atamalarni o‘zbekcha tarjimasi bilan juftlang (p. 10):", [{
+    questions: [gl("u1_n4_q1", "Match each term with its meaning (p. 10):", [{
       en: "distributive property",
-      uz: "taqsimot qonuni"
+      uz: "distributive law"
     }, {
       en: "combine like terms",
-      uz: "o‘xshash hadlarni ixchamlash"
+      uz: "combining like terms"
     }, {
       en: "remove parentheses",
-      uz: "qavslarni ochish"
+      uz: "expanding brackets"
     }, {
       en: "constant",
-      uz: "o‘zgarmas son"
-    }], "Distributive property — a(b+c) = ab + ac."), gl("u1_n4_q2", "Algebraik atamalarni juftlang (p. 10):", [{
+      uz: "constant"
+    }], "Distributive property — a(b+c) = ab + ac."), gl("u1_n4_q2", "Pair the algebraic terms (p. 10):", [{
       en: "common factor",
-      uz: "umumiy ko‘paytuvchi"
+      uz: "common multiplier"
     }, {
       en: "coefficient",
-      uz: "koeffitsiyent"
+      uz: "coefficient"
     }, {
       en: "expression",
-      uz: "ifoda"
+      uz: "expression"
     }, {
       en: "evaluate",
-      uz: "qiymatini topmoq"
-    }], "Common factor — umumiy ko‘paytuvchi, Evaluate — qiymat hisoblamoq."), gl("u1_n4_q3", "Tushunchalarni juftlang (p. 10):", [{
+      uz: "find the value of"
+    }], "Common factor — a common multiplier, Evaluate — to calculate a value."), gl("u1_n4_q3", "Pair the concepts (p. 10):", [{
       en: "term",
       uz: "had"
     }, {
       en: "like terms",
-      uz: "o‘xshash hadlar"
+      uz: "similar terms"
     }, {
       en: "variable",
-      uz: "o‘zgaruvchi"
+      uz: "variable"
     }, {
       en: "simplified form",
-      uz: "soddalashtirilgan ko‘rinish"
-    }], "Like terms — bir xil harfli qismga ega hadlar."), gl("u1_n4_q4", "Amallarni tarjimasi bilan juftlang (p. 10):", [{
+      uz: "simplified view"
+    }], "Like terms are terms with the same letter part."), gl("u1_n4_q4", "Match the verbs with their translation (p. 10):", [{
       en: "simplify",
-      uz: "soddalashtirish"
+      uz: "simplification"
     }, {
       en: "expand",
-      uz: "qavsni ochmoq"
+      uz: "expand brackets"
     }, {
       en: "subtract",
-      uz: "ayirmoq"
+      uz: "subtract"
     }, {
       en: "factor",
-      uz: "ko‘paytuvchiga ajratmoq"
-    }], "Expand — qavslarni ochish, Factor — ko‘paytuvchilarga ajratish."), fb("u1_n4_q5", "Umumiy ko‘paytuvchini (GCF) chiqaring (p. 8):", "6x + 9 = 3 \\cdot (2x + ", "3", ")", ["2", "3", "6", "9"], "6x va 9 ning EKUBi 3."), fb("u1_n4_q6", "Umumiy ko‘paytuvchini toping (p. 8):", "12a^2b + 8ab^2 = ", "4ab", "(3a + 2b)", ["2ab", "4ab", "4a", "8ab"], "12 va 8 ning EKUBi 4, umumiy harflar ab."), fb("u1_n4_q7", "GCF bilan ajrating (p. 8):", "15x + 20 = 5(", "3x", " + 4)", ["3x", "5x", "10x", "x"], "15x / 5 = 3x."), mc("u1_n4_q8", "O‘nlik hadlarni ixchamlang (p. 8, ex 1f):", "-5.1a - 4b - 4.9a + b", "-10a - 3b", ["-10a - 5b", "-0.2a - 3b", "10a - 3b"], "(-5.1 - 4.9)a + (-4 + 1)b = -10a - 3b."), mc("u1_n4_q9", "O‘xshash hadlarni ixchamlang (p. 8, ex 1h):", "7.5x + y - 8.5x - 3.5y", "-x - 2.5y", ["-x + 2.5y", "x - 2.5y", "-16x - 2.5y"], "(7.5 - 8.5)x + (1 - 3.5)y = -x - 2.5y."), mc("u1_n4_q10", "Soddalashtiring (p. 8, ex 1l):", "1.6a + 4x - 2.8a - 7.5x", "-1.2a - 3.5x", ["1.2a - 3.5x", "-1.2a + 3.5x", "-4.4a - 3.5x"], "(1.6 - 2.8)a + (4 - 7.5)x = -1.2a - 3.5x.")]
+      uz: "factor"
+    }], "Expand - to open brackets, Factor - to divide into multipliers."), fb("u1_n4_q5", "Derive the common factor (GCF) (p. 8):", "6x + 9 = 3 \\cdot (2x + ", "3", ")", ["2", "3", "6", "9"], "ECU of 6x and 9 is 3."), fb("u1_n4_q6", "Find the common factor (p. 8):", "12a^2b + 8ab^2 = ", "4ab", "(3a + 2b)", ["2ab", "4ab", "4a", "8ab"], "ECUBi 4 of 12 and 8, common letters ab."), fb("u1_n4_q7", "Divide by GCF (p. 8):", "15x + 20 = 5(", "3x", " + 4)", ["3x", "5x", "10x", "x"], "15x / 5 = 3x."), mc("u1_n4_q8", "Compact the decimal terms (p. 8, ex 1f):", "-5.1a - 4b - 4.9a + b", "-10a - 3b", ["-10a - 5b", "-0.2a - 3b", "10a - 3b"], "(-5.1 - 4.9)a + (-4 + 1)b = -10a - 3b."), mc("u1_n4_q9", "Summarize similar terms (p. 8, ex 1h):", "7.5x + y - 8.5x - 3.5y", "-x - 2.5y", ["-x + 2.5y", "x - 2.5y", "-16x - 2.5y"], "(7.5 - 8.5)x + (1 - 3.5)y = -x - 2.5y."), mc("u1_n4_q10", "Simplify (p. 8, ex 1l):", "1.6a + 4x - 2.8a - 7.5x", "-1.2a - 3.5x", ["1.2a - 3.5x", "-1.2a + 3.5x", "-4.4a - 3.5x"], "(1.6 - 2.8)a + (4 - 7.5)x = -1.2a - 3.5x.")]
   }, {
     id: "1-5",
-    title: "SAT Sprint: Qavs & Ixchamlash",
-    subtitle: "5-bosqich • Sprint",
+    title: "SAT Sprint: Bracketing & Condensing",
+    subtitle: "Phase 5 • Sprint",
     kind: "sprint",
     sessionSize: 8,
     xp: 25,
     questions: [mc("u1_n5_q1", "SAT Practice (p. 10, ex 4):", "(x + 5) + (3x - 2)", "4x + 3", ["3x + 3", "4x - 3", "5x + 3"], "x + 3x + 5 - 2 = 4x + 3."), mc("u1_n5_q2", "SAT Practice (p. 10, ex 5):", "(6x - 4) - (2x - 1)", "4x - 3", ["4x - 5", "8x - 3", "8x - 5"], "6x - 4 - 2x + 1 = 4x - 3."), mc("u1_n5_q3", "SAT Practice (p. 10, ex 9):", "(7x + 2) - (3x + 5)", "4x - 3", ["4x + 3", "10x - 3", "4x + 7"], "7x - 3x + 2 - 5 = 4x - 3."), mc("u1_n5_q4", "SAT Practice (p. 11, ex 15):", "(5x - 3) + (2x + 6)", "7x + 3", ["7x + 9", "3x + 3", "3x + 9"], "5x + 2x - 3 + 6 = 7x + 3."), mc("u1_n5_q5", "SAT Practice (p. 11, ex 16):", "(9a + 4) - (4a + 1)", "5a + 3", ["5a + 5", "13a + 3", "13a + 5"], "9a - 4a + 4 - 1 = 5a + 3."), mc("u1_n5_q6", "SAT Practice (p. 11, ex 17):", "3(4x + 2) - 2x", "10x + 6", ["12x + 6", "10x + 2", "12x + 2"], "12x + 6 - 2x = 10x + 6."), mc("u1_n5_q7", "SAT Practice (p. 11, ex 18):", "7(2y + 1) - 3y", "11y + 7", ["14y + 7", "11y + 1", "14y + 1"], "14y + 7 - 3y = 11y + 7."), mc("u1_n5_q8", "SAT Practice (p. 11, ex 19):", "(6x + 5) - (2x + 3)", "4x + 2", ["4x + 8", "8x + 2", "8x + 8"], "6x - 2x + 5 - 3 = 4x + 2."), mc("u1_n5_q9", "SAT Practice (p. 11, ex 21):", "5(2x - 3) + 4x", "14x - 15", ["10x - 15", "14x - 3", "9x - 15"], "10x - 15 + 4x = 14x - 15."), mc("u1_n5_q10", "SAT Practice (p. 11, ex 25):", "7(2p + 3) - 4(p - 1)", "10p + 25", ["18p + 17", "10p + 17", "14p + 25"], "14p + 21 - 4p + 4 = 10p + 25.")]
   }, {
     id: "1-6",
-    title: "Unit 1 Yakuniy Sinov",
-    subtitle: "6-bosqich • Sinov",
+    title: "Unit 1 Final Test",
+    subtitle: "Step 6 • Testing",
     kind: "chest",
     sessionSize: 8,
     xp: 35,
-    questions: [mc("u1_n6_q1", "SAT Practice (p. 11, ex 22):", "3(4a + 1) - 2(a - 5)", "10a + 13", ["14a - 7", "10a - 7", "12a + 13"], "12a + 3 - 2a + 10 = 10a + 13."), mc("u1_n6_q2", "SAT Practice (p. 11, ex 23):", "6(2m - 1) - 3(m + 4)", "9m - 18", ["9m + 6", "15m - 18", "9m - 12"], "12m - 6 - 3m - 12 = 9m - 18."), mc("u1_n6_q3", "SAT Practice (p. 11, ex 29):", "6(3p + 2) - 4(2p - 1) - 5", "10p + 11", ["10p + 9", "26p + 1", "14p + 9"], "18p + 12 - 8p + 4 - 5 = 10p + 11."), mc("u1_n6_q4", "SAT Practice (p. 11, ex 34):", "5(2b + 1) - 7 + (3 - 4b)", "6b + 1", ["6b - 3", "14b - 3", "6b + 11"], "10b + 5 - 7 + 3 - 4b = 6b + 1."), mc("u1_n6_q5", "SAT Practice (p. 11, ex 36):", "3(4n - 5) - 2(3n - 1) + 8", "6n - 5", ["18n - 20", "6n - 4", "12n + 4"], "12n - 15 - 6n + 2 + 8 = 6n - 5."), mc("u1_n6_q6", "Ichma-ich qavslar (p. 11, ex 42):", "4(3t + 1) - 2[5 - (t - 2)]", "14t - 10", ["14t - 6", "10t + 6", "12t - 6"], "12t + 4 - 2(7 - t) = 12t + 4 - 14 + 2t = 14t - 10."), mc("u1_n6_q7", "Ichma-ich qavslar (p. 11, ex 43):", "3(2x - 5) - 2[4 - (x - 3)] + 7", "8x - 22", ["8x - 5", "4x - 8", "6x - 5"], "6x - 15 - 2(7 - x) + 7 = 6x - 15 - 14 + 2x + 7 = 8x - 22."), mc("u1_n6_q8", "Ichma-ich qavslar (p. 11, ex 44):", "5(3a - 2) - 4[a - (2a - 1)]", "19a - 14", ["11a - 6", "19a - 6", "15a - 14"], "15a - 10 - 4(-a + 1) = 15a - 10 + 4a - 4 = 19a - 14."), mc("u1_n6_q9", "Ichma-ich qavslar (p. 11, ex 47):", "6m - [3(2m - 5) - 2(m + 4)]", "2m + 23", ["2m + 7", "4m + 7", "2m - 7"], "6m - [6m - 15 - 2m - 8] = 6m - 4m + 23 = 2m + 23."), mc("u1_n6_q10", "Ichma-ich qavslar (p. 11, ex 49):", "2(4k - 1) + 5[3 - (k - 2)]", "3k + 23", ["13k + 13", "3k + 13", "8k + 23"], "8k - 2 + 5(5 - k) = 8k - 2 + 25 - 5k = 3k + 23.")]
+    questions: [mc("u1_n6_q1", "SAT Practice (p. 11, ex 22):", "3(4a + 1) - 2(a - 5)", "10a + 13", ["14a - 7", "10a - 7", "12a + 13"], "12a + 3 - 2a + 10 = 10a + 13."), mc("u1_n6_q2", "SAT Practice (p. 11, ex 23):", "6(2m - 1) - 3(m + 4)", "9m - 18", ["9m + 6", "15m - 18", "9m - 12"], "12m - 6 - 3m - 12 = 9m - 18."), mc("u1_n6_q3", "SAT Practice (p. 11, ex 29):", "6(3p + 2) - 4(2p - 1) - 5", "10p + 11", ["10p + 9", "26p + 1", "14p + 9"], "18p + 12 - 8p + 4 - 5 = 10p + 11."), mc("u1_n6_q4", "SAT Practice (p. 11, ex 34):", "5(2b + 1) - 7 + (3 - 4b)", "6b + 1", ["6b - 3", "14b - 3", "6b + 11"], "10b + 5 - 7 + 3 - 4b = 6b + 1."), mc("u1_n6_q5", "SAT Practice (p. 11, ex 36):", "3(4n - 5) - 2(3n - 1) + 8", "6n - 5", ["18n - 20", "6n - 4", "12n + 4"], "12n - 15 - 6n + 2 + 8 = 6n - 5."), mc("u1_n6_q6", "Parentheses (p. 11, ex 42):", "4(3t + 1) - 2[5 - (t - 2)]", "14t - 10", ["14t - 6", "10t + 6", "12t - 6"], "12t + 4 - 2(7 - t) = 12t + 4 - 14 + 2t = 14t - 10."), mc("u1_n6_q7", "Parentheses (p. 11, ex 43):", "3(2x - 5) - 2[4 - (x - 3)] + 7", "8x - 22", ["8x - 5", "4x - 8", "6x - 5"], "6x - 15 - 2(7 - x) + 7 = 6x - 15 - 14 + 2x + 7 = 8x - 22."), mc("u1_n6_q8", "Parentheses (p. 11, ex 44):", "5(3a - 2) - 4[a - (2a - 1)]", "19a - 14", ["11a - 6", "19a - 6", "15a - 14"], "15a - 10 - 4(-a + 1) = 15a - 10 + 4a - 4 = 19a - 14."), mc("u1_n6_q9", "Parentheses (p. 11, ex 47):", "6m - [3(2m - 5) - 2(m + 4)]", "2m + 23", ["2m + 7", "4m + 7", "2m - 7"], "6m - [6m - 15 - 2m - 8] = 6m - 4m + 23 = 2m + 23."), mc("u1_n6_q10", "Parentheses (p. 11, ex 49):", "2(4k - 1) + 5[3 - (k - 2)]", "3k + 23", ["13k + 13", "3k + 13", "8k + 23"], "8k - 2 + 5(5 - k) = 8k - 2 + 25 - 5k = 3k + 23.")]
   }]
 };
 
@@ -6493,114 +6493,114 @@ const unit1Data = {
 const unit2Data = {
   id: 2,
   title: "Unit 2: Linear Equations with One Variable",
-  titleUz: "Bir O‘zgaruvchili Chiziqli Tenglamalar",
-  desc: "Tenglashtirish usuli, o‘nlik kasrli va qavsli tenglamalar hamda SAT masalalari (Kitob 12–22 betlar)",
+  titleUz: "Linear Equations in One Variable",
+  desc: "Equations, Decimals and Parentheses, and SAT Problems (Book Pages 12-22)",
   color: "blue",
   bannerBg: "bg-gradient-to-r from-[#1cb0f6] to-[#0b8ad4]",
   lessons: [{
     id: "2-1",
-    title: "Tenglama asoslari & Balance Method",
-    subtitle: "1-bosqich",
+    title: "Fundamentals of Equation & Balance Method",
+    subtitle: "Stage 1",
     kind: "lesson",
     sessionSize: 6,
     xp: 15,
-    questions: [mc("u2_n1_q1", "Tenglamani yeching (p. 12, ex 1):", "5x = -60 \\implies x = ?", "-12", ["12", "-15", "-10"], "Ikkala tomonni 5 ga bo‘lamiz: x = -60 / 5 = -12."), fb("u2_n1_q2", "Balance method qadamini to‘ldiring:", "12x - 1 = 35 \\implies 12x = 35 ", "+", " 1", ["+", "-", "\\times", "\\div"], "Har ikki tomonga 1 qo‘shiladi: 12x = 36 => x = 3."), mc("u2_n1_q3", "Tenglamani yeching (p. 12):", "3x + 2x = 25 \\implies x = ?", "5", ["4", "6", "25"], "5x = 25 => x = 5."), mc("u2_n1_q4", "Qavsli tenglamani yeching (p. 12):", "2(x + 5) = 14 \\implies x = ?", "2", ["4.5", "7", "9"], "x + 5 = 7 => x = 2."), mc("u2_n1_q5", "SAT Practice (p. 15, ex 1): n dan 18 ko‘p son 125 ga teng:", "n + 18 = 125 \\implies n = ?", "107", ["117", "143", "125"], "n = 125 - 18 = 107."), mc("u2_n1_q6", "Tenglamani yeching (p. 13, ex a):", "2x + 9 = 13 - x", "\\frac{4}{3}", ["4", "\\frac{3}{4}", "2"], "2x + x = 13 - 9 => 3x = 4 => x = 4/3."), mc("u2_n1_q7", "Katta sonli tenglama (p. 13, ex c):", "100000 - x = 25609", "74391", ["75391", "74491", "125609"], "x = 100000 - 25609 = 74391."), mc("u2_n1_q8", "Tenglamani yeching (p. 13, ex d):", "15036 - x = 7204", "7832", ["7822", "8832", "22240"], "x = 15036 - 7204 = 7832."), fb("u2_n1_q9", "Chiziqli tenglamaning umumiy yechimi (p. 12):", "ax + b = 0 \\implies x = ", "-\\frac{b}{a}", "\\; (a \\neq 0)", ["-\\frac{b}{a}", "\\frac{b}{a}", "-\\frac{a}{b}", "a - b"], "ax = -b => x = -b/a."), mc("u2_n1_q10", "Tenglamani yeching (p. 13, ex f):", "7000 - (3000 + x) = 909", "3091", ["4091", "3909", "2091"], "4000 - x = 909 => x = 4000 - 909 = 3091.")]
+    questions: [mc("u2_n1_q1", "Solve the equation (p. 12, ex 1):", "5x = -60 \\implies x = ?", "-12", ["12", "-15", "-10"], "We divide both sides by 5: x = -60 / 5 = -12."), fb("u2_n1_q2", "Complete the Balance method step:", "12x - 1 = 35 \\implies 12x = 35 ", "+", " 1", ["+", "-", "\\times", "\\div"], "1 is added to both sides: 12x = 36 => x = 3."), mc("u2_n1_q3", "Solve the equation (p. 12):", "3x + 2x = 25 \\implies x = ?", "5", ["4", "6", "25"], "5x = 25 => x = 5."), mc("u2_n1_q4", "Solve the equation with brackets (p. 12):", "2(x + 5) = 14 \\implies x = ?", "2", ["4.5", "7", "9"], "x + 5 = 7 => x = 2."), mc("u2_n1_q5", "SAT Practice (p. 15, ex 1): A multiple of 18 from n is 125:", "n + 18 = 125 \\implies n = ?", "107", ["117", "143", "125"], "n = 125 - 18 = 107."), mc("u2_n1_q6", "Solve the equation (p. 13, ex a):", "2x + 9 = 13 - x", "\\frac{4}{3}", ["4", "\\frac{3}{4}", "2"], "2x + x = 13 - 9 => 3x = 4 => x = 4/3."), mc("u2_n1_q7", "The large number equation (p. 13, ex c):", "100000 - x = 25609", "74391", ["75391", "74491", "125609"], "x = 100000 - 25609 = 74391."), mc("u2_n1_q8", "Solve the equation (p. 13, ex d):", "15036 - x = 7204", "7832", ["7822", "8832", "22240"], "x = 15036 - 7204 = 7832."), fb("u2_n1_q9", "The general solution of the linear equation (p. 12):", "ax + b = 0 \\implies x = ", "-\\frac{b}{a}", "\\; (a \\neq 0)", ["-\\frac{b}{a}", "\\frac{b}{a}", "-\\frac{a}{b}", "a - b"], "ax = -b => x = -b/a."), mc("u2_n1_q10", "Solve the equation (p. 13, ex f):", "7000 - (3000 + x) = 909", "3091", ["4091", "3909", "2091"], "4000 - x = 909 => x = 4000 - 909 = 3091.")]
   }, {
     id: "2-2",
-    title: "O‘nlik kasrli tenglamalar",
-    subtitle: "2-bosqich",
+    title: "Decimal equations",
+    subtitle: "Stage 2",
     kind: "lesson",
     sessionSize: 6,
     xp: 15,
-    questions: [fb("u2_n2_q1", "O‘nlik tenglamani yeching (p. 12):", "0.5x + 3 = 8 \\implies 0.5x = 5 \\implies x = ", "10", "", ["2.5", "5", "10", "16"], "x = 5 / 0.5 = 10."), mc("u2_n2_q2", "Tenglamani yeching (p. 13, ex b):", "1.7 - 0.3m = 2 + 1.7m", "-0.15", ["0.15", "-0.3", "1.5"], "-0.3m - 1.7m = 2 - 1.7 => -2m = 0.3 => m = -0.15."), mc("u2_n2_q3", "Tenglamani yeching (p. 13, ex d):", "14 - y = 19 - 11y", "0.5", ["2", "-0.5", "5"], "10y = 5 => y = 0.5."), mc("u2_n2_q4", "Tenglamani yeching (p. 13, ex e):", "0.8x + 14 = 2 - 1.6x", "-5", ["5", "-12", "-6"], "2.4x = -12 => x = -12 / 2.4 = -5."), mc("u2_n2_q5", "Tenglamani yeching (p. 13, ex g):", "0.5a + 11 = 4 - 3a", "-2", ["2", "-3.5", "4"], "3.5a = -7 => a = -2."), mc("u2_n2_q6", "Tenglamani yeching (p. 13, ex j):", "1.2n + 1 = 1 - n", "0", ["1", "-1", "2.2"], "2.2n = 0 => n = 0."), mc("u2_n2_q7", "O‘nlik tenglamani yeching (p. 13, ex 6a):", "x + 12.4 = 15.83", "3.43", ["2.43", "3.83", "28.23"], "x = 15.83 - 12.4 = 3.43."), mc("u2_n2_q8", "Tenglamani yeching (p. 13, ex 6g):", "14.2 - (x + 3.4) = 10.8", "0", ["3.4", "1.4", "2"], "10.8 - x = 10.8 => x = 0."), mc("u2_n2_q9", "Qavsli o‘nlik tenglama (p. 14, ex 11b):", "3(2.5 - 2x) = 13.5 - 14x", "0.75", ["1.5", "-0.75", "2.25"], "7.5 - 6x = 13.5 - 14x => 8x = 6 => x = 0.75."), mc("u2_n2_q10", "Tenglamani yeching (p. 14, ex 11d):", "0.6y - 1.5 = 0.3(y - 4)", "1", ["0.1", "3", "-1"], "0.6y - 1.5 = 0.3y - 1.2 => 0.3y = 0.3 => y = 1.")]
+    questions: [fb("u2_n2_q1", "Solve the decimal equation (p. 12):", "0.5x + 3 = 8 \\implies 0.5x = 5 \\implies x = ", "10", "", ["2.5", "5", "10", "16"], "x = 5 / 0.5 = 10."), mc("u2_n2_q2", "Solve the equation (p. 13, ex b):", "1.7 - 0.3m = 2 + 1.7m", "-0.15", ["0.15", "-0.3", "1.5"], "-0.3m - 1.7m = 2 - 1.7 => -2m = 0.3 => m = -0.15."), mc("u2_n2_q3", "Solve the equation (p. 13, ex d):", "14 - y = 19 - 11y", "0.5", ["2", "-0.5", "5"], "10y = 5 => y = 0.5."), mc("u2_n2_q4", "Solve the equation (p. 13, ex e):", "0.8x + 14 = 2 - 1.6x", "-5", ["5", "-12", "-6"], "2.4x = -12 => x = -12 / 2.4 = -5."), mc("u2_n2_q5", "Solve the equation (p. 13, ex g):", "0.5a + 11 = 4 - 3a", "-2", ["2", "-3.5", "4"], "3.5a = -7 => a = -2."), mc("u2_n2_q6", "Solve the equation (p. 13, ex j):", "1.2n + 1 = 1 - n", "0", ["1", "-1", "2.2"], "2.2n = 0 => n = 0."), mc("u2_n2_q7", "Solve the decimal equation (p. 13, ex 6a):", "x + 12.4 = 15.83", "3.43", ["2.43", "3.83", "28.23"], "x = 15.83 - 12.4 = 3.43."), mc("u2_n2_q8", "Solve the equation (p. 13, ex 6g):", "14.2 - (x + 3.4) = 10.8", "0", ["3.4", "1.4", "2"], "10.8 - x = 10.8 => x = 0."), mc("u2_n2_q9", "Decimal equation with brackets (p. 14, ex 11b):", "3(2.5 - 2x) = 13.5 - 14x", "0.75", ["1.5", "-0.75", "2.25"], "7.5 - 6x = 13.5 - 14x => 8x = 6 => x = 0.75."), mc("u2_n2_q10", "Solve the equation (p. 14, ex 11d):", "0.6y - 1.5 = 0.3(y - 4)", "1", ["0.1", "3", "-1"], "0.6y - 1.5 = 0.3y - 1.2 => 0.3y = 0.3 => y = 1.")]
   }, {
     id: "2-3",
-    title: "Qavsli va ko‘p bosqichli tenglamalar",
-    subtitle: "3-bosqich",
+    title: "Brackets and multi-step equations",
+    subtitle: "Stage 3",
     kind: "lesson",
     sessionSize: 7,
     xp: 20,
-    questions: [mc("u2_n3_q1", "Tenglamani yeching (p. 14, ex 9b):", "(x - 7) - (2x + 9) = -13", "-3", ["3", "-29", "11"], "x - 7 - 2x - 9 = -13 => -x - 16 = -13 => x = -3."), mc("u2_n3_q2", "Tenglamani yeching (p. 14, ex 9c):", "3a - (10 + 5a) = 54", "-32", ["32", "-22", "22"], "-2a - 10 = 54 => -2a = 64 => a = -32."), mc("u2_n3_q3", "Tenglamani yeching (p. 14, ex 9a):", "5x + (3x - 3) = 6x + 11", "7", ["4", "-7", "14"], "8x - 3 = 6x + 11 => 2x = 14 => x = 7."), mc("u2_n3_q4", "Tenglamani yeching (p. 14, ex 9e):", "15(x + 2) - 30 = 12x", "0", ["2", "-2", "10"], "15x + 30 - 30 = 12x => 3x = 0 => x = 0."), mc("u2_n3_q5", "SAT Practice (p. 16, ex 12):", "x - (3 - 2x) + (4 - 5x) = -7", "4", ["2", "-2", "-4"], "x - 3 + 2x + 4 - 5x = -7 => -2x + 1 = -7 => x = 4."), mc("u2_n3_q6", "SAT Practice (p. 18, ex 56):", "2(5x - 20) - (15 + 8x) = 7", "31", ["-61", "-31", "61"], "10x - 40 - 15 - 8x = 7 => 2x = 62 => x = 31."), mc("u2_n3_q7", "SAT Practice (p. 16, ex 9):", "-11 + x = 9 \\implies 20 - (11 - x) = ?", "29", ["38", "18", "9"], "x = 20 => 20 - (11 - 20) = 20 + 9 = 29."), mc("u2_n3_q8", "SAT Practice (p. 16, ex 10):", "33 - a = a + 27 - 5a \\implies 33 + 3a = ?", "27", ["36", "30", "24"], "33 - a = 27 - 4a => 3a = -6 => a = -2 => 33 + 3(-2) = 27."), mc("u2_n3_q9", "SAT Practice (p. 18, ex 50):", "2(3x - 6) + 5(2x - 3) = 5 \\implies x = ?", "2", ["-2", "1", "8"], "6x - 12 + 10x - 15 = 5 => 16x = 32 => x = 2."), mc("u2_n3_q10", "SAT Practice (p. 22, ex 118):", "6x - 4x + 9 = 6x + 4 - 9 \\implies x = ?", "3.5", ["-3.5", "1", "-9"], "2x + 9 = 6x - 5 => 4x = 14 => x = 3.5.")]
+    questions: [mc("u2_n3_q1", "Solve the equation (p. 14, ex 9b):", "(x - 7) - (2x + 9) = -13", "-3", ["3", "-29", "11"], "x - 7 - 2x - 9 = -13 => -x - 16 = -13 => x = -3."), mc("u2_n3_q2", "Solve the equation (p. 14, ex 9c):", "3a - (10 + 5a) = 54", "-32", ["32", "-22", "22"], "-2a - 10 = 54 => -2a = 64 => a = -32."), mc("u2_n3_q3", "Solve the equation (p. 14, ex 9a):", "5x + (3x - 3) = 6x + 11", "7", ["4", "-7", "14"], "8x - 3 = 6x + 11 => 2x = 14 => x = 7."), mc("u2_n3_q4", "Solve the equation (p. 14, ex 9e):", "15(x + 2) - 30 = 12x", "0", ["2", "-2", "10"], "15x + 30 - 30 = 12x => 3x = 0 => x = 0."), mc("u2_n3_q5", "SAT Practice (p. 16, ex 12):", "x - (3 - 2x) + (4 - 5x) = -7", "4", ["2", "-2", "-4"], "x - 3 + 2x + 4 - 5x = -7 => -2x + 1 = -7 => x = 4."), mc("u2_n3_q6", "SAT Practice (p. 18, ex 56):", "2(5x - 20) - (15 + 8x) = 7", "31", ["-61", "-31", "61"], "10x - 40 - 15 - 8x = 7 => 2x = 62 => x = 31."), mc("u2_n3_q7", "SAT Practice (p. 16, ex 9):", "-11 + x = 9 \\implies 20 - (11 - x) = ?", "29", ["38", "18", "9"], "x = 20 => 20 - (11 - 20) = 20 + 9 = 29."), mc("u2_n3_q8", "SAT Practice (p. 16, ex 10):", "33 - a = a + 27 - 5a \\implies 33 + 3a = ?", "27", ["36", "30", "24"], "33 - a = 27 - 4a => 3a = -6 => a = -2 => 33 + 3(-2) = 27."), mc("u2_n3_q9", "SAT Practice (p. 18, ex 50):", "2(3x - 6) + 5(2x - 3) = 5 \\implies x = ?", "2", ["-2", "1", "8"], "6x - 12 + 10x - 15 = 5 => 16x = 32 => x = 2."), mc("u2_n3_q10", "SAT Practice (p. 22, ex 118):", "6x - 4x + 9 = 6x + 4 - 9 \\implies x = ?", "3.5", ["-3.5", "1", "-9"], "2x + 9 = 6x - 5 => 4x = 14 => x = 3.5.")]
   }, {
     id: "2-4",
-    title: "Tenglama atamalari & Xossalari",
-    subtitle: "4-bosqich • Lug‘at",
+    title: "Equation Terms & Properties",
+    subtitle: "Stage 4 • Vocabulary",
     kind: "glossary",
     sessionSize: 6,
     xp: 20,
-    questions: [gl("u2_n4_q1", "Tenglama atamalarini juftlang (p. 15):", [{
+    questions: [gl("u2_n4_q1", "Pair the terms of the equation (p. 15):", [{
       en: "linear equation",
-      uz: "chiziqli tenglama"
+      uz: "linear equation"
     }, {
       en: "opposite operation",
-      uz: "teskari amal"
+      uz: "reverse action"
     }, {
       en: "root of equation",
-      uz: "tenglama ildizi"
+      uz: "root of the equation"
     }, {
       en: "check the solution",
-      uz: "yechimni tekshirish"
-    }], "Root of equation — tenglamani qanoatlantiruvchi noma'lum qiymat."), gl("u2_n4_q2", "Tenglama xossalarini juftlang (p. 15):", [{
+      uz: "check the solution"
+    }], "Root of equation is an unknown value that satisfies the equation."), gl("u2_n4_q2", "Match the properties of the equation (p. 15):", [{
       en: "properties of equality",
-      uz: "tenglik xossalari"
+      uz: "properties of equality"
     }, {
       en: "equivalent equations",
-      uz: "teng kuchli tenglamalar"
+      uz: "equal power equations"
     }, {
       en: "solution set",
-      uz: "yechimlar to‘plami"
+      uz: "a set of solutions"
     }, {
       en: "left-hand side (LHS)",
-      uz: "chap tomon"
-    }], "Equivalent equations — aynan bir xil yechimga ega tenglamalar."), gl("u2_n4_q3", "Atamalarni bog‘lang (p. 15):", [{
+      uz: "left side"
+    }], "Equivalent equations are equations with exactly the same solution."), gl("u2_n4_q3", "Match the terms (p. 15):", [{
       en: "equality",
-      uz: "tenglik"
+      uz: "equality"
     }, {
       en: "right-hand side (RHS)",
-      uz: "o‘ng tomon"
+      uz: "right side"
     }, {
       en: "one-variable equation",
-      uz: "bir noma'lumli tenglama"
+      uz: "equation in one unknown"
     }, {
       en: "solve an equation",
-      uz: "tenglamani yechmoq"
-    }], "RHS — tenglamaning o‘ng tarafi."), gl("u2_n4_q4", "Maxsus holat terminlarini juftlang (p. 15–21):", [{
+      uz: "solve the equation"
+    }], "RHS is the right side of the equation."), gl("u2_n4_q4", "Match the special case terms (pp. 15–21):", [{
       en: "identity equation",
-      uz: "aynan tenglama"
+      uz: "identity"
     }, {
       en: "no solution",
-      uz: "yechimi yo‘q"
+      uz: "there is no solution"
     }, {
       en: "infinitely many solutions",
-      uz: "cheksiz ko‘p yechim"
+      uz: "infinitely many solutions"
     }, {
       en: "balance method",
-      uz: "tenglashtirish usuli"
-    }], "0x = 0 holatida cheksiz ko‘p yechim mavjud."), mc("u2_n4_q5", "Tenglama yechimlar sonini aniqlang (p. 14, ex 8g):", "5(2y - 4) = 2(5y - 10)", "\\text{Cheksiz ko‘p yechim}", ["\\text{Yechimi yo‘q}", "y = 0", "y = 2"], "10y - 20 = 10y - 20 ayniyat bo‘lgani uchun barcha y larda o‘rinli."), mc("u2_n4_q6", "Tenglamani tekshiring (p. 14, ex 9h):", "6x = 1 - (4 - 6x)", "\\text{Yechimi yo‘q}", ["\\text{Cheksiz ko‘p yechim}", "x = 3", "x = -3"], "6x = -3 + 6x => 0 = -3 (noto‘g‘ri tenglik), demak yechimi yo‘q."), mc("u2_n4_q7", "Yechimlar sonini toping (p. 14, ex 9f):", "3y - (y - 19) = 2y", "\\text{Yechimi yo‘q}", ["y = 19", "y = 0", "\\text{Cheksiz ko‘p yechim}"], "2y + 19 = 2y => 19 = 0, demak yechim yo‘q."), mc("u2_n4_q8", "Teng kuchli tenglamani toping (p. 14, ex 8h):", "6(1 + 5x) = 5(1 + 6x)", "\\text{Yechimi yo‘q}", ["x = 1", "x = 0", "\\text{Cheksiz ko‘p yechim}"], "6 + 30x = 5 + 30x => 6 = 5, demak yechimi yo‘q."), fb("u2_n4_q9", "Tenglik xossasini to‘ldiring (p. 12):", "x - a = b \\implies x = b ", "+", " a", ["+", "-", "\\times", "\\div"], "Ikkala tomonga a qo‘shiladi."), mc("u2_n4_q10", "Tenglama yechimlar soni (p. 14, ex 8j):", "3y + (y - 2) = 2(2y - 1)", "\\text{Cheksiz ko‘p yechim}", ["\\text{Yechimi yo‘q}", "y = 1", "y = 2"], "4y - 2 = 4y - 2 — aynan tenglama.")]
+      uz: "equalization method"
+    }], "0x = 0 has infinitely many solutions."), mc("u2_n4_q5", "Determine the number of solutions to the equation (p. 14, ex 8g):", "5(2y - 4) = 2(5y - 10)", "\\text{Infinitely many solutions}", ["\\text{No solution}", "y = 0", "y = 2"], "10y - 20 = 10y - 20 is valid for all y's."), mc("u2_n4_q6", "Check the equation (p. 14, ex 9h):", "6x = 1 - (4 - 6x)", "\\text{No solution}", ["\\text{Infinitely many solutions}", "x = 3", "x = -3"], "6x = -3 + 6x => 0 = -3 (false equality), so there is no solution."), mc("u2_n4_q7", "Find the number of solutions (p. 14, ex 9f):", "3y - (y - 19) = 2y", "\\text{No solution}", ["y = 19", "y = 0", "\\text{Infinitely many solutions}"], "2y + 19 = 2y => 19 = 0, so there is no solution."), mc("u2_n4_q8", "Find the equivalent power equation (p. 14, ex 8h):", "6(1 + 5x) = 5(1 + 6x)", "\\text{No solution}", ["x = 1", "x = 0", "\\text{Infinitely many solutions}"], "6 + 30x = 5 + 30x => 6 = 5, so there is no solution."), fb("u2_n4_q9", "Complete the property of equality (p. 12):", "x - a = b \\implies x = b ", "+", " a", ["+", "-", "\\times", "\\div"], "Add a to both sides."), mc("u2_n4_q10", "The number of solutions to the equation (p. 14, ex 8j):", "3y + (y - 2) = 2(2y - 1)", "\\text{Infinitely many solutions}", ["\\text{No solution}", "y = 1", "y = 2"], "4y - 2 = 4y - 2 is an exact equation.")]
   }, {
     id: "2-5",
-    title: "O‘zgaruvchini ajratish & Kasr tenglamalar",
-    subtitle: "5-bosqich",
+    title: "Separation of Variables & Fractional Equations",
+    subtitle: "Step 5",
     kind: "lesson",
     sessionSize: 7,
     xp: 20,
-    questions: [mc("u2_n5_q1", "SAT Practice (p. 21, ex 100):", "\\frac{1}{2}x = 13 \\implies x - 1 = ?", "25", ["5", "10", "26"], "x = 26 => x - 1 = 25."), mc("u2_n5_q2", "SAT Practice (p. 16, ex 13):", "\\frac{3}{4}n - 20 = n - 25 \\implies n = ?", "20", ["15", "16", "24"], "5 = (1/4)n => n = 20."), fb("u2_n5_q3", "O‘zgaruvchini ajrating (p. 17, ex 36): ab - 1 = c tenglamadan b ni toping:", "b = \\frac{", "c + 1", "}{a}", ["c + 1", "c - 1", "ac + 1", "1 - c"], "ab = c + 1 => b = (c + 1)/a."), mc("u2_n5_q4", "SAT Practice (p. 17, ex 37): g ni f va h orqali toping:", "gh - f = g - h \\implies g = ?", "\\frac{f - h}{h - 1}", ["\\frac{f + h}{h - 1}", "\\frac{f - h}{h + 1}", "\\frac{h - f}{h + 1}"], "g(h - 1) = f - h => g = (f - h)/(h - 1)."), mc("u2_n5_q5", "SAT Practice (p. 18, ex 44): Berilgan tenglamadan b ni toping:", "a = \\frac{1}{2}c - b \\implies b = ?", "\\frac{1}{2}c - a", ["a - \\frac{1}{2}c", "2a - c", "c - 2a"], "b = (1/2)c - a."), mc("u2_n5_q6", "SAT Practice (p. 18, ex 53): c + d ni toping:", "3(c + d) = 5 \\implies c + d = ?", "\\frac{5}{3}", ["\\frac{3}{5}", "2", "15"], "Ikkala tomonni 3 ga bo‘lsak: c + d = 5/3."), mc("u2_n5_q7", "SAT Practice (p. 18, ex 62): ax - 0.5 qiymatini toping:", "12ax - 6 = 36 \\implies ax - 0.5 = ?", "3", ["6", "12", "24"], "Ikkala tomonni 12 ga bo‘lamiz: ax - 0.5 = 36/12 = 3."), mc("u2_n5_q8", "SAT Practice (p. 18, ex 57):", "2x + 8 = 16 \\implies x + 4 = ?", "8", ["4", "12", "16"], "Ikkala tomonni 2 ga bo‘lsak: x + 4 = 8."), mc("u2_n5_q9", "SAT Practice (p. 21, ex 99):", "5k + 15 = 35 \\implies 10k = ?", "40", ["4", "10", "100"], "5k = 20 => 10k = 40."), mc("u2_n5_q10", "SAT Practice (p. 30, ex 52): Agar 3x + 1 = a bo‘lsa, 6x + 5 nimaga teng?", "6x + 5 = ?", "2a + 3", ["a + 3", "a - 3", "2a"], "6x + 5 = 2(3x + 1) + 3 = 2a + 3.")]
+    questions: [mc("u2_n5_q1", "SAT Practice (p. 21, ex 100):", "\\frac{1}{2}x = 13 \\implies x - 1 = ?", "25", ["5", "10", "26"], "x = 26 => x - 1 = 25."), mc("u2_n5_q2", "SAT Practice (p. 16, ex 13):", "\\frac{3}{4}n - 20 = n - 25 \\implies n = ?", "20", ["15", "16", "24"], "5 = (1/4)n => n = 20."), fb("u2_n5_q3", "Isolate the variable (p. 17, ex 36): find b from the equation ab - 1 = c:", "b = \\frac{", "c + 1", "}{a}", ["c + 1", "c - 1", "ac + 1", "1 - c"], "ab = c + 1 => b = (c + 1)/a."), mc("u2_n5_q4", "SAT Practice (p. 17, ex 37): Find g in terms of f and h:", "gh - f = g - h \\implies g = ?", "\\frac{f - h}{h - 1}", ["\\frac{f + h}{h - 1}", "\\frac{f - h}{h + 1}", "\\frac{h - f}{h + 1}"], "g(h - 1) = f - h => g = (f - h)/(h - 1)."), mc("u2_n5_q5", "SAT Practice (p. 18, ex 44): Find b from the given equation:", "a = \\frac{1}{2}c - b \\implies b = ?", "\\frac{1}{2}c - a", ["a - \\frac{1}{2}c", "2a - c", "c - 2a"], "b = (1/2)c - a."), mc("u2_n5_q6", "SAT Practice (p. 18, ex 53): Find c + d:", "3(c + d) = 5 \\implies c + d = ?", "\\frac{5}{3}", ["\\frac{3}{5}", "2", "15"], "If we divide both sides by 3: c + d = 5/3."), mc("u2_n5_q7", "SAT Practice (p. 18, ex 62): Find the value of ax - 0.5:", "12ax - 6 = 36 \\implies ax - 0.5 = ?", "3", ["6", "12", "24"], "We divide both sides by 12: ax - 0.5 = 36/12 = 3."), mc("u2_n5_q8", "SAT Practice (p. 18, ex 57):", "2x + 8 = 16 \\implies x + 4 = ?", "8", ["4", "12", "16"], "Divide both sides by 2: x + 4 = 8."), mc("u2_n5_q9", "SAT Practice (p. 21, ex 99):", "5k + 15 = 35 \\implies 10k = ?", "40", ["4", "10", "100"], "5k = 20 => 10k = 40."), mc("u2_n5_q10", "SAT Practice (p. 30, ex 52): If 3x + 1 = a, what is 6x + 5?", "6x + 5 = ?", "2a + 3", ["a + 3", "a - 3", "2a"], "6x + 5 = 2(3x + 1) + 3 = 2a + 3.")]
   }, {
     id: "2-6",
-    title: "SAT Matnli Masalalar Sprint",
-    subtitle: "6-bosqich • Sprint",
+    title: "SAT Word Problems Sprint",
+    subtitle: "Phase 6 • Sprint",
     kind: "sprint",
     sessionSize: 8,
     xp: 25,
-    questions: [mc("u2_n6_q1", "SAT Practice (p. 15, ex 2): 20 soni w ning ikkilanganidan 7 ga kam:", "2w - 7 = 20 \\implies w = ?", "13.5", ["6.5", "5", "10"], "2w = 27 => w = 13.5."), mc("u2_n6_q2", "SAT Practice (p. 16, ex 22): 2n + 11 = 6n - 9 tenglamadan n = ?", "2n + 11 = 6n - 9", "5", ["3", "4", "6"], "20 = 4n => n = 5."), fb("u2_n6_q3", "Jumladan tenglama tuzing: \"2n ga 11 qo‘shilsa, 6n dan 9 kam bo‘ladi\":", "2n + 11 = 6n ", "-", " 9", ["+", "-", "\\times", "="], "\"9 kam\" ayirish amalini bildiradi."), mc("u2_n6_q4", "SAT Masala (p. 16, ex 21): $48 ko‘ylak shim narxining yarmidan $22 qimmat. Shim necha dollar?", "48 = \\frac{1}{2}p + 22", "\\$52", ["\\$40", "\\$60", "\\$80"], "0.5p = 26 => p = $52."), mc("u2_n6_q5", "SAT Masala (p. 18, ex 46): Sonning 5 ga bo‘linmasi uning yarmidan 9 ga kam:", "\\frac{x}{5} = \\frac{x}{2} - 9", "30", ["-20", "-10", "20"], "3x/10 = 9 => x = 30."), mc("u2_n6_q6", "SAT Bak masalasi (p. 22, ex 108): Bo‘sh 1200 galonlik bak 6 gal/min da to‘lyapti, to‘la 1200 galonlik bak 9 gal/min da bo‘shayapti. Necha daqiqada tenglashadi?", "6t = 1200 - 9t \\implies t = ?", "80", ["60", "100", "120"], "15t = 1200 => t = 80 daqiqa."), mc("u2_n6_q7", "SAT Xarid masalasi (p. 22, ex 111): Dastlabki 6 ta bulochka 55 sentdan, qolganlari c sentdan. Jami 12 ta uchun $5.70 to‘landi. c = ?", "6(55) + 6c = 570 \\implies c = ?", "40", ["25", "30", "35"], "330 + 6c = 570 => 6c = 240 => c = 40 sent."), mc("u2_n6_q8", "SAT Yugurish masalasi (p. 22, ex 109): Finishgacha masofa: Jeyson = -8t + 200, Meri = -7.5t + 200. Jeyson finishga yetganda Meri necha metr orqada?", "t = 25 \\implies -7.5(25) + 200 = ?", "12.5", ["10.5", "11.5", "13.5"], "200 - 187.5 = 12.5 metr."), mc("u2_n6_q9", "Ketma-ket toq sonlar (p. 22, ex 119): To‘rtta ketma-ket toq son yig‘indisi 48 ga teng. Eng kattasini toping:", "x + (x+2) + (x+4) + (x+6) = 48", "15", ["9", "11", "13"], "4x + 12 = 48 => x = 9. Sonlar: 9, 11, 13, 15. Eng kattasi 15."), mc("u2_n6_q10", "SAT Klub a'zoligi (p. 21, ex 104): Bir martalik to‘lov d, oylik w, birinchi oy bepul. x oylik jami to‘lov y:", "y(x) = ?", "w(x - 1) + d", ["wx - 1 + d", "d(x - 1) + w", "dx - 1 + w"], "1-oy bepul bo‘lgani uchun w to‘lov (x - 1) oyga hisoblanadi: w(x - 1) + d.")]
+    questions: [mc("u2_n6_q1", "SAT Practice (p. 15, ex 2): 20 is 7 less than the double of w:", "2w - 7 = 20 \\implies w = ?", "13.5", ["6.5", "5", "10"], "2w = 27 => w = 13.5."), mc("u2_n6_q2", "SAT Practice (p. 16, ex 22): From the equation 2n + 11 = 6n - 9, n = ?", "2n + 11 = 6n - 9", "5", ["3", "4", "6"], "20 = 4n => n = 5."), fb("u2_n6_q3", "Write an equation including: \"2n plus 11 equals 6n less than 9\":", "2n + 11 = 6n ", "-", " 9", ["+", "-", "\\times", "="], "\"9 less\" means subtraction."), mc("u2_n6_q4", "SAT Problem (p. 16, ex 21): A $48 shirt is $22 more than half the price of a pair of pants. How much are pants?", "48 = \\frac{1}{2}p + 22", "\\$52", ["\\$40", "\\$60", "\\$80"], "0.5p = 26 => p = $52."), mc("u2_n6_q5", "SAT Problem (p. 18, ex 46): Dividing a number by 5 is less than its half by 9:", "\\frac{x}{5} = \\frac{x}{2} - 9", "30", ["-20", "-10", "20"], "3x/10 = 9 => x = 30."), mc("u2_n6_q6", "SAT Tank Problem (p. 22, ex 108): An empty 1200 gallon tank is filling at 6 gal/min, a full 1200 gallon tank is emptying at 9 gal/min. How many minutes will it equal?", "6t = 1200 - 9t \\implies t = ?", "80", ["60", "100", "120"], "15t = 1200 => t = 80 minutes."), mc("u2_n6_q7", "SAT Shopping problem (p. 22, ex 111): The first 6 buns are 55 cents, the rest are c cents. Paid $5.70 for a total of 12. c = ?", "6(55) + 6c = 570 \\implies c = ?", "40", ["25", "30", "35"], "330 + 6c = 570 => 6c = 240 => c = 40 sent."), mc("u2_n6_q8", "SAT Running Problem (p. 22, ex 109): Distance to finish: Jason = -8t + 200, Mary = -7.5t + 200. How many meters behind Mary is Jason when he reaches the finish line?", "t = 25 \\implies -7.5(25) + 200 = ?", "12.5", ["10.5", "11.5", "13.5"], "200 - 187.5 = 12.5 meters."), mc("u2_n6_q9", "Consecutive odd numbers (p. 22, ex 119): The sum of four consecutive odd numbers is 48. Find the largest:", "x + (x+2) + (x+4) + (x+6) = 48", "15", ["9", "11", "13"], "4x + 12 = 48 => x = 9. The numbers are: 9, 11, 13, 15. The largest is 15."), mc("u2_n6_q10", "SAT Club Membership (p. 21, ex 104): One-time fee d, monthly w, first month free. x monthly total payment y:", "y(x) = ?", "w(x - 1) + d", ["wx - 1 + d", "d(x - 1) + w", "dx - 1 + w"], "Since month 1 is free, the payment w is calculated for (x - 1) months: w(x - 1) + d.")]
   }, {
     id: "2-7",
-    title: "Unit 2 Yakuniy Sinov",
-    subtitle: "7-bosqich • Sinov",
+    title: "Unit 2 Final Test",
+    subtitle: "Step 7 • Testing",
     kind: "chest",
     sessionSize: 8,
     xp: 40,
-    questions: [mc("u2_n7_q1", "SAT Practice (p. 21, ex 97): Agar tenglama yechimsiz bo‘lsa, r = ?", "4x + 2 = rx + 8", "4", ["2", "6", "8"], "x koeffitsiyentlari teng (r = 4), ozod hadlar har xil (2 ≠ 8)."), mc("u2_n7_q2", "SAT Practice (p. 21, ex 98): Cheksiz ko‘p yechim bo‘lsa, a va b ni toping:", "a(3 - x) - b = -1 - 2x", "a = 2,\\; b = 7", ["a = 2,\\; b = 1", "a = -2,\\; b = 5", "a = -2,\\; b = -5"], "-a = -2 => a = 2; 3(2) - b = -1 => b = 7."), mc("u2_n7_q3", "SAT Practice (p. 20, ex 82): Hech bir x qanoatlantirmasa, a = ?", "2ax - 15 = 3(x + 5) + 5(x - 1)", "4", ["2", "8", "-4"], "2ax - 15 = 8x + 10 => 2a = 8 => a = 4."), mc("u2_n7_q4", "SAT Practice (p. 19, ex 65): 1 - ax ning qiymatini toping:", "2(10ax - 5) = 2ax + 26 \\implies 1 - ax = ?", "-1", ["-3", "-2", "0"], "20ax - 10 = 2ax + 26 => 18ax = 36 => ax = 2 => 1 - 2 = -1."), mc("u2_n7_q5", "SAT Practice (p. 20, ex 90): 4ax qiymatini toping:", "2(2ax - 4) = 12 \\implies 4ax = ?", "20", ["6", "12", "16"], "4ax - 8 = 12 => 4ax = 20."), mc("u2_n7_q6", "SAT Sistema (p. 18, ex 45): x ni toping:", "x = 1 - y,\\; 3x = 8 - 5y \\implies x = ?", "-\\frac{3}{2}", ["\\frac{3}{2}", "-2", "\\frac{5}{2}"], "3x = 8 - 5(1 - x) = 3 + 5x => -2x = 3 => x = -3/2."), mc("u2_n7_q7", "SAT Cheklov masalasi (p. 19, ex 71): C = 10x + 4y, C ≤ 2000 va y = 150 bo‘lsa, x ning eng katta qiymati:", "10x + 4(150) \\le 2000", "140", ["125", "500", "1400"], "10x + 600 ≤ 2000 => 10x ≤ 1400 => x ≤ 140."), mc("u2_n7_q8", "SAT Parametr (p. 20, ex 89): Ayniyat o‘rinli bo‘lsa a = ?", "(3x + a) - 4(ax - 3) = 7x + 11", "-1", ["6", "4", "1"], "3 - 4a = 7 => -4a = 4 => a = -1 (va -1 + 12 = 11!)."), mc("u2_n7_q9", "SAT Maksimum (p. 18, ex 52): a = 0.8c, b = 0.4c - 3 va -100 ≤ c ≤ 200. a + b ning eng katta qiymati:", "a + b = 1.2c - 3", "237", ["117", "120", "177"], "c = 200 da eng katta: 1.2(200) - 3 = 237."), mc("u2_n7_q10", "SAT Yechimsiz tenglama (p. 17, ex 28): Yechimi bo‘lmasligi uchun b = ?", "4x + 13 = 7(x - 2) + bx", "-3", ["3", "4", "-7"], "4x + 13 = (7 + b)x - 14 => 7 + b = 4 => b = -3.")]
+    questions: [mc("u2_n7_q1", "SAT Practice (p. 21, ex 97): If the equation has no solution, r = ?", "4x + 2 = rx + 8", "4", ["2", "6", "8"], "x coefficients are equal (r = 4), free terms are different (2 ≠ 8)."), mc("u2_n7_q2", "SAT Practice (p. 21, ex 98): Find a and b if there are infinitely many solutions:", "a(3 - x) - b = -1 - 2x", "a = 2,\\; b = 7", ["a = 2,\\; b = 1", "a = -2,\\; b = 5", "a = -2,\\; b = -5"], "-a = -2 => a = 2; 3(2) - b = -1 => b = 7."), mc("u2_n7_q3", "SAT Practice (p. 20, ex 82): If no x satisfies a = ?", "2ax - 15 = 3(x + 5) + 5(x - 1)", "4", ["2", "8", "-4"], "2ax - 15 = 8x + 10 => 2a = 8 => a = 4."), mc("u2_n7_q4", "SAT Practice (p. 19, ex 65): 1 - Find the value of ax:", "2(10ax - 5) = 2ax + 26 \\implies 1 - ax = ?", "-1", ["-3", "-2", "0"], "20ax - 10 = 2ax + 26 => 18ax = 36 => ax = 2 => 1 - 2 = -1."), mc("u2_n7_q5", "SAT Practice (p. 20, ex 90): Find the value of 4ax:", "2(2ax - 4) = 12 \\implies 4ax = ?", "20", ["6", "12", "16"], "4ax - 8 = 12 => 4ax = 20."), mc("u2_n7_q6", "SAT Sistema (p. 18, ex 45): find x:", "x = 1 - y,\\; 3x = 8 - 5y \\implies x = ?", "-\\frac{3}{2}", ["\\frac{3}{2}", "-2", "\\frac{5}{2}"], "3x = 8 - 5(1 - x) = 3 + 5x => -2x = 3 => x = -3/2."), mc("u2_n7_q7", "SAT Limitation Problem (p. 19, ex 71): If C = 10x + 4y, C ≤ 2000, and y = 150, the largest value of x is:", "10x + 4(150) \\le 2000", "140", ["125", "500", "1400"], "10x + 600 ≤ 2000 => 10x ≤ 1400 => x ≤ 140."), mc("u2_n7_q8", "SAT Parameter (p. 20, ex 89): If the situation is appropriate, a = ?", "(3x + a) - 4(ax - 3) = 7x + 11", "-1", ["6", "4", "1"], "3 - 4a = 7 => -4a = 4 => a = -1 (va -1 + 12 = 11!)."), mc("u2_n7_q9", "SAT Maximum (p. 18, ex 52): a = 0.8c, b = 0.4c - 3 and -100 ≤ c ≤ 200. The largest value of a + b:", "a + b = 1.2c - 3", "237", ["117", "120", "177"], "Largest at c = 200: 1.2(200) - 3 = 237."), mc("u2_n7_q10", "SAT Unsolved equation (p. 17, ex 28): To have no solution b = ?", "4x + 13 = 7(x - 2) + bx", "-3", ["3", "4", "-7"], "4x + 13 = (7 + b)x - 14 => 7 + b = 4 => b = -3.")]
   }]
 };
 
@@ -6611,106 +6611,106 @@ const unit2Data = {
 const unit3Data = {
   id: 3,
   title: "Unit 3: Properties of Exponents",
-  titleUz: "Daraja Xossalari",
-  desc: "Darajalar ko‘paytmasi, bo‘linmasi, daraja darajasi va eksponensial tenglamalar (Kitob 23–30 betlar)",
+  titleUz: "Level Properties",
+  desc: "Multiplication, Division of Powers, Powers and Exponential Equations (Book pages 23–30)",
   color: "purple",
   bannerBg: "bg-gradient-to-r from-[#ce82ff] to-[#993aff]",
   lessons: [{
     id: "3-1",
-    title: "Darajalar ko‘paytmasi va bo‘linmasi",
-    subtitle: "1-bosqich",
+    title: "Multiplication and division of degrees",
+    subtitle: "Stage 1",
     kind: "lesson",
     sessionSize: 6,
     xp: 15,
-    questions: [mc("u3_n1_q1", "Darajalar ko‘paytmasini hisoblang (p. 23):", "2^3 \\cdot 2^4 = ?", "2^7", ["2^{12}", "4^7", "4^{12}"], "Asoslar bir xil bo‘lganda daraja ko‘rsatkichlari qo‘shiladi: 2^(3+4) = 2^7."), fb("u3_n1_q2", "Darajalarni ko‘paytirish qoidasini to‘ldiring (p. 23):", "a^m \\cdot a^n = a^{", "m+n", "}", ["m+n", "m-n", "m \\cdot n", "\\frac{m}{n}"], "Asos o‘zgarishsiz qoladi, darajalar qo‘shiladi."), fb("u3_n1_q3", "Darajalar bo‘linmasi formulasini to‘ldiring (p. 23):", "\\frac{a^m}{a^n} = a^{", "m-n", "}\\; (a \\neq 0)", ["m-n", "m+n", "m \\cdot n", "n-m"], "Bo‘lishda surat darajasidan maxraj darajasi ayiriladi."), mc("u3_n1_q4", "Darajalar bo‘linmasini hisoblang (p. 23):", "5^6 \\div 5^2 = ?", "5^4", ["5^3", "5^8", "1^4"], "5^(6-2) = 5^4 = 625."), mc("u3_n1_q5", "SAT Practice (p. 27, ex 1): Ko‘paytmani soddalashtiring:", "(2x^4)(9x^9)", "18x^{13}", ["11x^{14}", "11x^{36}", "18x^{36}"], "2 · 9 = 18 va x^(4+9) = x^13."), mc("u3_n1_q6", "4 asosli daraja shaklida yozing (p. 25, ex 11a):", "4^6 \\cdot 16 = ?", "4^8", ["4^{12}", "4^7", "16^7"], "16 = 4^2 bo‘lgani uchun 4^6 · 4^2 = 4^8."), mc("u3_n1_q7", "3 asosli daraja shaklida yozing (p. 25, ex 11b):", "3^7 \\cdot 27 = ?", "3^{10}", ["3^{21}", "3^9", "9^{10}"], "27 = 3^3 => 3^7 · 3^3 = 3^10."), mc("u3_n1_q8", "5 asosli daraja shaklida yozing (p. 25, ex 11d):", "5^4 \\cdot 125 = ?", "5^7", ["5^{12}", "5^6", "25^4"], "125 = 5^3 => 5^4 · 5^3 = 5^7."), mc("u3_n1_q9", "Bo‘linmani daraja shaklida yozing (p. 25, ex 12b):", "a^{18} : a^6 = ?", "a^{12}", ["a^3", "a^{24}", "a^{-12}"], "a^(18-6) = a^12."), mc("u3_n1_q10", "Qiymatini hisoblang (p. 25, ex 13a):", "4^7 : 4^3 = ?", "256", ["16", "64", "1024"], "4^(7-3) = 4^4 = 256.")]
+    questions: [mc("u3_n1_q1", "Calculate the product of degrees (p. 23):", "2^3 \\cdot 2^4 = ?", "2^7", ["2^{12}", "4^7", "4^{12}"], "Exponents are added when the bases are the same: 2^(3+4) = 2^7."), fb("u3_n1_q2", "Complete the rule for increasing degrees (p. 23):", "a^m \\cdot a^n = a^{", "m+n", "}", ["m+n", "m-n", "m \\cdot n", "\\frac{m}{n}"], "The base remains the same, the levels are added."), fb("u3_n1_q3", "Complete the formula for the division of degrees (p. 23):", "\\frac{a^m}{a^n} = a^{", "m-n", "}\\; (a \\neq 0)", ["m-n", "m+n", "m \\cdot n", "n-m"], "In division, the denominator is subtracted from the numerator."), mc("u3_n1_q4", "Calculate the division of degrees (p. 23):", "5^6 \\div 5^2 = ?", "5^4", ["5^3", "5^8", "1^4"], "5^(6-2) = 5^4 = 625."), mc("u3_n1_q5", "SAT Practice (p. 27, ex 1): Simplify multiplication:", "(2x^4)(9x^9)", "18x^{13}", ["11x^{14}", "11x^{36}", "18x^{36}"], "2 · 9 = 18 va x^(4+9) = x^13."), mc("u3_n1_q6", "Write in the form of a 4-base degree (p. 25, ex 11a):", "4^6 \\cdot 16 = ?", "4^8", ["4^{12}", "4^7", "16^7"], "Since 16 = 4^2, 4^6 · 4^2 = 4^8."), mc("u3_n1_q7", "Write in the form of a 3-base degree (p. 25, ex 11b):", "3^7 \\cdot 27 = ?", "3^{10}", ["3^{21}", "3^9", "9^{10}"], "27 = 3^3 => 3^7 · 3^3 = 3^10."), mc("u3_n1_q8", "Write in 5-base degree form (p. 25, ex 11d):", "5^4 \\cdot 125 = ?", "5^7", ["5^{12}", "5^6", "25^4"], "125 = 5^3 => 5^4 · 5^3 = 5^7."), mc("u3_n1_q9", "Write the division in degree form (p. 25, ex 12b):", "a^{18} : a^6 = ?", "a^{12}", ["a^3", "a^{24}", "a^{-12}"], "a^(18-6) = a^12."), mc("u3_n1_q10", "Calculate the value (p. 25, ex 13a):", "4^7 : 4^3 = ?", "256", ["16", "64", "1024"], "4^(7-3) = 4^4 = 256.")]
   }, {
     id: "3-2",
-    title: "Darajani darajaga ko‘tarish",
-    subtitle: "2-bosqich",
+    title: "Level up",
+    subtitle: "Stage 2",
     kind: "lesson",
     sessionSize: 6,
     xp: 15,
-    questions: [mc("u3_n2_q1", "Darajani darajaga ko‘taring (p. 23):", "(3^2)^4 = ?", "3^8", ["3^6", "3^{16}", "6^4"], "Ko‘rsatkichlar ko‘paytiriladi: 3^(2·4) = 3^8."), mc("u3_n2_q2", "Ko‘paytmaning darajasini hisoblang (p. 23):", "(2 \\cdot 3)^4 = ?", "1296", ["216", "24", "64"], "2^4 · 3^4 = 16 · 81 = 1296."), fb("u3_n2_q3", "Ko‘paytmaning darajasi qoidasini to‘ldiring (p. 23):", "(ab)^n = a^n \\cdot ", "b^n", "", ["b^n", "b", "n", "ab"], "Har bir ko‘paytuvchi n-darajaga ko‘tariladi."), mc("u3_n2_q4", "Darajani darajaga ko‘taring (p. 26, ex 19a):", "(x^4)^3 = ?", "x^{12}", ["x^7", "x^{64}", "3x^4"], "x^(4·3) = x^12."), mc("u3_n2_q5", "Darajaga ko‘taring (p. 26, ex 17):", "(-3x^2)^2 = ?", "9x^4", ["-9x^4", "6x^4", "-6x^4"], "(-3)^2 = 9, (x^2)^2 = x^4."), mc("u3_n2_q6", "Amalni bajaring (p. 26, ex 20a):", "x^4 \\cdot (x^3)^2 = ?", "x^{10}", ["x^9", "x^{24}", "x^{11}"], "x^4 · x^6 = x^10."), mc("u3_n2_q7", "Amalni bajaring (p. 26, ex 20b):", "(a^2)^5 \\cdot (a^3)^2 = ?", "a^{16}", ["a^{12}", "a^{30}", "a^{60}"], "a^10 · a^6 = a^16."), mc("u3_n2_q8", "Amalni bajaring (p. 26, ex 20d):", "(b^4)^2 \\cdot b^3 = ?", "b^{11}", ["b^9", "b^{24}", "b^{14}"], "b^8 · b^3 = b^11."), mc("u3_n2_q9", "Darajaga ko‘taring (p. 26, ex 20c):", "(m^3n^2)^2 = ?", "m^6n^4", ["m^5n^4", "m^9n^4", "2m^3n^2"], "m^(3·2) n^(2·2) = m^6 n^4."), mc("u3_n2_q10", "SAT Practice (p. 28, ex 22): Ifodani yagona daraja shaklida yozing:", "a^3 b^6 = ?", "(ab^2)^3", ["(ab)^9", "(a^2b)^3", "(a^2b^2)^3"], "(ab^2)^3 = a^3 · (b^2)^3 = a^3 b^6.")]
+    questions: [mc("u3_n2_q1", "Level up (p. 23):", "(3^2)^4 = ?", "3^8", ["3^6", "3^{16}", "6^4"], "The exponents are multiplied: 3^(2·4) = 3^8."), mc("u3_n2_q2", "Calculate the degree of multiplication (p. 23):", "(2 \\cdot 3)^4 = ?", "1296", ["216", "24", "64"], "2^4 · 3^4 = 16 · 81 = 1296."), fb("u3_n2_q3", "Complete the rule of the degree of multiplication (p. 23):", "(ab)^n = a^n \\cdot ", "b^n", "", ["b^n", "b", "n", "ab"], "Each multiplier is raised to the nth power."), mc("u3_n2_q4", "Level up (p. 26, ex 19a):", "(x^4)^3 = ?", "x^{12}", ["x^7", "x^{64}", "3x^4"], "x^(4·3) = x^12."), mc("u3_n2_q5", "Level up (p. 26, ex 17):", "(-3x^2)^2 = ?", "9x^4", ["-9x^4", "6x^4", "-6x^4"], "(-3)^2 = 9, (x^2)^2 = x^4."), mc("u3_n2_q6", "Do the deed (p. 26, ex 20a):", "x^4 \\cdot (x^3)^2 = ?", "x^{10}", ["x^9", "x^{24}", "x^{11}"], "x^4 · x^6 = x^10."), mc("u3_n2_q7", "Do the action (p. 26, ex 20b):", "(a^2)^5 \\cdot (a^3)^2 = ?", "a^{16}", ["a^{12}", "a^{30}", "a^{60}"], "a^10 · a^6 = a^16."), mc("u3_n2_q8", "Do the deed (p. 26, ex 20d):", "(b^4)^2 \\cdot b^3 = ?", "b^{11}", ["b^9", "b^{24}", "b^{14}"], "b^8 · b^3 = b^11."), mc("u3_n2_q9", "Level up (p. 26, ex 20c):", "(m^3n^2)^2 = ?", "m^6n^4", ["m^5n^4", "m^9n^4", "2m^3n^2"], "m^(3·2) n^(2·2) = m^6 n^4."), mc("u3_n2_q10", "SAT Practice (p. 28, ex 22): Write the expression in single degree form:", "a^3 b^6 = ?", "(ab^2)^3", ["(ab)^9", "(a^2b)^3", "(a^2b^2)^3"], "(ab^2)^3 = a^3 · (b^2)^3 = a^3 b^6.")]
   }, {
     id: "3-3",
-    title: "Nolinchi, manfiy va kasr darajalar",
-    subtitle: "3-bosqich",
+    title: "Zero, negative and fractional degrees",
+    subtitle: "Stage 3",
     kind: "lesson",
     sessionSize: 7,
     xp: 20,
-    questions: [fb("u3_n3_q1", "Nolinchi daraja xossasini to‘ldiring (p. 23):", "a^0 = ", "1", "\\; (a \\neq 0)", ["0", "1", "a", "-1"], "Noldan farqli har qanday sonning 0-darajasi 1 ga teng."), fb("u3_n3_q2", "Manfiy daraja formulasini to‘ldiring (p. 23):", "a^{-n} = ", "\\frac{1}{a^n}", "\\; (a \\neq 0)", ["\\frac{1}{a^n}", "-a^n", "a^n", "-\\frac{1}{a^n}"], "a^(-n) = 1 / a^n."), fb("u3_n3_q3", "Kasrning manfiy darajasi qoidasini to‘ldiring (p. 23):", "\\left(\\frac{a}{b}\\right)^{-n} = \\left(\\frac{b}{a}\\right)^{", "n", "}", ["n", "-n", "\\frac{1}{n}", "0"], "Surat va maxraj o‘rin almashadi, daraja musbatga o‘tadi."), mc("u3_n3_q4", "Hisoblang (p. 29, ex 37):", "0^3 + (-3)^0 - 2^{-2} = ?", "\\frac{3}{4}", ["-\\frac{1}{4}", "\\frac{5}{4}", "-3"], "0 + 1 - 1/4 = 3/4."), mc("u3_n3_q5", "Ishoraga e'tibor berib hisoblang (p. 24, ex 5a):", "-2^4 + (-3)^2 = ?", "-7", ["25", "-25", "7"], "-16 + 9 = -7."), mc("u3_n3_q6", "SAT Practice (p. 28, ex 10): Kasr darajani soddalashtiring:", "(27x^3)^{2/3}", "9x^2", ["18x^2", "9x^3", "3x^2"], "(3^3 · x^3)^(2/3) = 3^2 x^2 = 9x^2."), mc("u3_n3_q7", "SAT Practice (p. 27, ex 4): Kasrni soddalashtiring:", "\\frac{3a^7b^2c^5}{6a^2b^5c}", "\\frac{a^5c^4}{2b^3}", ["\\frac{a^5b^3}{2c^4}", "\\frac{2a^5c^4}{b^3}", "\\frac{a^9c^6}{2b^7}"], "3/6 = 1/2, a^5, b^(-3), c^4 => a^5c^4 / (2b^3)."), mc("u3_n3_q8", "SAT Practice (p. 28, ex 9): Soddalashtiring:", "\\frac{(4a^{-3}b^2)^3}{16ab^{-4}}", "\\frac{4b^{10}}{a^{10}}", ["\\frac{4a^{10}}{b^{10}}", "\\frac{64b^2}{16a^8}", "\\frac{4b^2}{a^{10}}"], "64a^(-9)b^6 / (16ab^(-4)) = 4 · a^(-10) · b^10."), mc("u3_n3_q9", "Hisoblang (p. 24, ex 5d):", "-7^2 - (-2)^4 = ?", "-65", ["33", "-33", "65"], "-49 - 16 = -65."), mc("u3_n3_q10", "Hisoblang (p. 24, ex 4m+n):", "(8 - 5)^3 + (7 - 10)^4 = ?", "108", ["0", "54", "-54"], "3^3 + (-3)^4 = 27 + 81 = 108.")]
+    questions: [fb("u3_n3_q1", "Complete the property of zero degree (p. 23):", "a^0 = ", "1", "\\; (a \\neq 0)", ["0", "1", "a", "-1"], "The 0th power of any non-zero number is 1."), fb("u3_n3_q2", "Complete the negative degree formula (p. 23):", "a^{-n} = ", "\\frac{1}{a^n}", "\\; (a \\neq 0)", ["\\frac{1}{a^n}", "-a^n", "a^n", "-\\frac{1}{a^n}"], "a^(-n) = 1 / a^n."), fb("u3_n3_q3", "Complete the rule for the negative degree of the fraction (p. 23):", "\\left(\\frac{a}{b}\\right)^{-n} = \\left(\\frac{b}{a}\\right)^{", "n", "}", ["n", "-n", "\\frac{1}{n}", "0"], "The numerator and denominator change places, and the degree becomes positive."), mc("u3_n3_q4", "Calculate (p. 29, ex 37):", "0^3 + (-3)^0 - 2^{-2} = ?", "\\frac{3}{4}", ["-\\frac{1}{4}", "\\frac{5}{4}", "-3"], "0 + 1 - 1/4 = 3/4."), mc("u3_n3_q5", "Pay attention to the sign and calculate (p. 24, ex 5a):", "-2^4 + (-3)^2 = ?", "-7", ["25", "-25", "7"], "-16 + 9 = -7."), mc("u3_n3_q6", "SAT Practice (p. 28, ex 10): Simplify the fraction:", "(27x^3)^{2/3}", "9x^2", ["18x^2", "9x^3", "3x^2"], "(3^3 · x^3)^(2/3) = 3^2 x^2 = 9x^2."), mc("u3_n3_q7", "SAT Practice (p. 27, ex 4): Simplify the fraction:", "\\frac{3a^7b^2c^5}{6a^2b^5c}", "\\frac{a^5c^4}{2b^3}", ["\\frac{a^5b^3}{2c^4}", "\\frac{2a^5c^4}{b^3}", "\\frac{a^9c^6}{2b^7}"], "3/6 = 1/2, a^5, b^(-3), c^4 => a^5c^4 / (2b^3)."), mc("u3_n3_q8", "SAT Practice (p. 28, ex 9): Simplify:", "\\frac{(4a^{-3}b^2)^3}{16ab^{-4}}", "\\frac{4b^{10}}{a^{10}}", ["\\frac{4a^{10}}{b^{10}}", "\\frac{64b^2}{16a^8}", "\\frac{4b^2}{a^{10}}"], "64a^(-9)b^6 / (16ab^(-4)) = 4 · a^(-10) · b^10."), mc("u3_n3_q9", "Calculate (p. 24, ex 5d):", "-7^2 - (-2)^4 = ?", "-65", ["33", "-33", "65"], "-49 - 16 = -65."), mc("u3_n3_q10", "Calculate (p. 24, ex 4m+n):", "(8 - 5)^3 + (7 - 10)^4 = ?", "108", ["0", "54", "-54"], "3^3 + (-3)^4 = 27 + 81 = 108.")]
   }, {
     id: "3-4",
-    title: "Daraja qonunlari & Lug‘at",
-    subtitle: "4-bosqich • Lug‘at",
+    title: "Level Laws & Glossary",
+    subtitle: "Stage 4 • Vocabulary",
     kind: "glossary",
     sessionSize: 6,
     xp: 20,
-    questions: [gl("u3_n4_q1", "Daraja asosiy atamalarini juftlang (p. 27):", [{
+    questions: [gl("u3_n4_q1", "Pair the key terms of the degree (p. 27):", [{
       en: "base",
-      uz: "asos"
+      uz: "base"
     }, {
       en: "exponent",
-      uz: "daraja ko‘rsatkichi"
+      uz: "degree indicator"
     }, {
       en: "product of powers",
-      uz: "darajalar ko‘paytmasi"
+      uz: "product of degrees"
     }, {
       en: "quotient of powers",
-      uz: "darajalar bo‘linmasi"
-    }], "Base — daraja ostidagi son yoki harf."), gl("u3_n4_q2", "Qoidalarni mos tarjimasi bilan juftlang (p. 27):", [{
+      uz: "division of degrees"
+    }], "Base is the number or letter below the level."), gl("u3_n4_q2", "Match the rules with the appropriate translation (p. 27):", [{
       en: "power of a power",
-      uz: "darajaning darajasi"
+      uz: "level of degree"
     }, {
       en: "power of a product",
-      uz: "ko‘paytmaning darajasi"
+      uz: "degree of multiplication"
     }, {
       en: "power of a quotient",
-      uz: "kasrning darajasi"
+      uz: "degree of the fraction"
     }, {
       en: "law of exponents",
-      uz: "darajalar qonunlari"
-    }], "Power of a quotient — kasrning surat va maxrajini darajaga ko‘tarish."), gl("u3_n4_q3", "Maxsus daraja atamalarini juftlang (p. 27):", [{
+      uz: "laws of degrees"
+    }], "Power of a quotient — raising the numerator and denominator of a fraction to a power."), gl("u3_n4_q3", "Match the special degree terms (p. 27):", [{
       en: "negative exponent",
-      uz: "manfiy daraja"
+      uz: "negative exponent"
     }, {
       en: "nonzero base",
-      uz: "nolga teng bo‘lmagan asos"
+      uz: "non-zero base"
     }, {
       en: "reciprocal power",
-      uz: "teskari daraja"
+      uz: "inverse exponent"
     }, {
       en: "fractional exponent",
-      uz: "kasr daraja"
-    }], "Nonzero base — asos 0 dan farqli bo‘lishi sharti."), gl("u3_n4_q4", "Ildiz va daraja terminlarini juftlang (p. 27):", [{
+      uz: "fractional exponent"
+    }], "Nonzero base - the condition that the base is different from 0."), gl("u3_n4_q4", "Match the root and degree terms (p. 27):", [{
       en: "square root",
-      uz: "kvadrat ildiz"
+      uz: "square root"
     }, {
       en: "cube root",
-      uz: "kub ildiz"
+      uz: "cube root"
     }, {
       en: "exponential form",
-      uz: "darajali ko‘rinish"
+      uz: "level view"
     }, {
       en: "nth root",
-      uz: "n-darajali ildiz"
-    }], "Cube root — uchinchi darajali ildiz."), fb("u3_n4_q5", "Kasr daraja va ildiz bog‘lanishi (p. 27):", "a^{m/n} = \\sqrt[n]{a^{", "m", "}}", ["m", "n", "-m", "m+n"], "Maxraj n ildiz darajasi, surat m esa ichki darajadir."), fb("u3_n4_q6", "Darajani darajaga ko‘tarish qoidasi (p. 23):", "(a^m)^n = a^{", "mn", "}", ["mn", "m+n", "m-n", "m^n"], "Ko‘rsatkichlar ko‘paytiriladi."), fb("u3_n4_q7", "Kasrning darajasi formulasini to‘ldiring (p. 23):", "\\left(\\frac{a}{b}\\right)^n = \\frac{a^n}{", "b^n", "}\\; (b \\neq 0)", ["b^n", "b", "nb", "a^n"], "Surat va maxraj alohida n-darajaga ko‘tariladi."), mc("u3_n4_q8", "Taqqoslang (p. 27, ex 23c): Qaysi son katta?", "6^{12} \\quad \\text{va} \\quad 2^{13} \\cdot 3^{11}", "6^{12} > 2^{13} \\cdot 3^{11}", ["6^{12} < 2^{13} \\cdot 3^{11}", "6^{12} = 2^{13} \\cdot 3^{11}", "\\text{Aniqlab bo‘lmaydi}"], "6^12 = 3 · (2^12 · 3^11), ikkinchisi esa 2 · (2^12 · 3^11)."), mc("u3_n4_q9", "Hisoblang (p. 23):", "(-0.7)^0 + 5^0 = ?", "2", ["0", "1", "-0.7"], "Har ikkalasi 1 ga teng: 1 + 1 = 2."), mc("u3_n4_q10", "Kasr darajani hisoblang (p. 27):", "16^{1/4} = ?", "2", ["4", "8", "1"], "2^4 = 16 bo‘lgani uchun 16^(1/4) = 2.")]
+      uz: "root of degree n"
+    }], "Cube root is a tertiary root."), fb("u3_n4_q5", "Decimal level and root connection (p. 27):", "a^{m/n} = \\sqrt[n]{a^{", "m", "}}", ["m", "n", "-m", "m+n"], "The denominator n is the root level and the numerator m is the inner level."), fb("u3_n4_q6", "The rule for leveling up (p. 23):", "(a^m)^n = a^{", "mn", "}", ["mn", "m+n", "m-n", "m^n"], "Indicators are multiplied."), fb("u3_n4_q7", "Complete the formula for the degree of the fraction (p. 23):", "\\left(\\frac{a}{b}\\right)^n = \\frac{a^n}{", "b^n", "}\\; (b \\neq 0)", ["b^n", "b", "nb", "a^n"], "The numerator and denominator are raised to the nth power separately."), mc("u3_n4_q8", "Compare (p. 27, ex 23c): Which number is greater?", "6^{12} \\quad \\text{va} \\quad 2^{13} \\cdot 3^{11}", "6^{12} > 2^{13} \\cdot 3^{11}", ["6^{12} < 2^{13} \\cdot 3^{11}", "6^{12} = 2^{13} \\cdot 3^{11}", "\\text{Undetectable}"], "6^12 = 3 · (2^12 · 3^11), and the other is 2 · (2^12 · 3^11)."), mc("u3_n4_q9", "Calculate (p. 23):", "(-0.7)^0 + 5^0 = ?", "2", ["0", "1", "-0.7"], "Both are equal to 1: 1 + 1 = 2."), mc("u3_n4_q10", "Calculate the fractional degree (p. 27):", "16^{1/4} = ?", "2", ["4", "8", "1"], "Since 2^4 = 16, 16^(1/4) = 2.")]
   }, {
     id: "3-5",
-    title: "Eksponensial tenglamalar & SAT Sprint",
-    subtitle: "5-bosqich • Sprint",
+    title: "Exponential Equations & SAT Sprint",
+    subtitle: "Phase 5 • Sprint",
     kind: "sprint",
     sessionSize: 8,
     xp: 25,
-    questions: [mc("u3_n5_q1", "SAT Practice (p. 28, ex 12): Agar x > 0 bo‘lsa, qiymatni toping:", "x^4 = 4 \\implies x^8 = ?", "16", ["2", "8", "64"], "x^8 = (x^4)^2 = 4^2 = 16."), mc("u3_n5_q2", "SAT Practice (p. 28, ex 11): g(x) funksiya uchun g(5) = 9·g(4) (c > 1) bo‘lsa, c = ?", "c^5 = 9 \\cdot c^4", "9", ["3", "4", "5"], "c^5 / c^4 = 9 => c = 9."), mc("u3_n5_q3", "SAT Practice (p. 28, ex 21): Shartga ko‘ra ko‘paytma qiymatini toping:", "3x + 4y = 16 \\implies 8^x \\cdot 16^y = ?", "2^{16}", ["2^8", "2^{12}", "2^{20}"], "(2^3)^x · (2^4)^y = 2^(3x+4y) = 2^16."), mc("u3_n5_q4", "SAT Practice (p. 29, ex 28): x ni toping:", "9^{x+1} = 27^{x-1}", "5", ["-4", "-2", "1"], "3^(2x+2) = 3^(3x-3) => 2x + 2 = 3x - 3 => x = 5."), mc("u3_n5_q5", "x ni toping (p. 29, ex 29):", "4^2 \\cdot 8^2 = 2^x \\implies x = ?", "10", ["8", "6", "12"], "(2^2)^2 · (2^3)^2 = 2^4 · 2^6 = 2^10."), mc("u3_n5_q6", "Tenglamani yeching (p. 29, ex 33):", "5^{x+1} + 2 \\cdot 5^x = 35", "1", ["2", "3", "4"], "5^x(5 + 2) = 35 => 7 · 5^x = 35 => 5^x = 5 => x = 1."), mc("u3_n5_q7", "Kasrni soddalashtiring (p. 29, ex 34):", "\\frac{3^{x+3}}{3^{x+2}} = ?", "3", ["9", "27", "3^x"], "3^(x+3 - x - 2) = 3^1 = 3."), mc("u3_n5_q8", "SAT Practice (p. 28, ex 18): Berilgan shart asosida kasr qiymatini toping:", "2x - 3y = 7 \\implies \\frac{9^x}{27^y} = ?", "3^7", ["3^3", "9^7", "27^7"], "3^(2x) / 3^(3y) = 3^(2x-3y) = 3^7."), mc("u3_n5_q9", "Harfli darajalar ko‘paytmasi (p. 26, ex 21c):", "a^{2m} \\cdot a^{m-3} = ?", "a^{3m-3}", ["a^{2m-3}", "a^{m+3}", "a^{3m+3}"], "a^(2m + m - 3) = a^(3m - 3)."), mc("u3_n5_q10", "Harfli darajalar bo‘linmasi (p. 26, ex 21h):", "x^{m+5} : x^{m-2} = ?", "x^7", ["x^3", "x^{2m+3}", "x^{-7}"], "x^((m+5)-(m-2)) = x^7.")]
+    questions: [mc("u3_n5_q1", "SAT Practice (p. 28, ex 12): If x > 0, find the value of:", "x^4 = 4 \\implies x^8 = ?", "16", ["2", "8", "64"], "x^8 = (x^4)^2 = 4^2 = 16."), mc("u3_n5_q2", "SAT Practice (p. 28, ex 11): for the function g(x) if g(5) = 9·g(4) (c > 1), then c = ?", "c^5 = 9 \\cdot c^4", "9", ["3", "4", "5"], "c^5 / c^4 = 9 => c = 9."), mc("u3_n5_q3", "SAT Practice (p. 28, ex 21): Find the value of the product given the condition:", "3x + 4y = 16 \\implies 8^x \\cdot 16^y = ?", "2^{16}", ["2^8", "2^{12}", "2^{20}"], "(2^3)^x · (2^4)^y = 2^(3x+4y) = 2^16."), mc("u3_n5_q4", "SAT Practice (p. 29, ex 28): Find x:", "9^{x+1} = 27^{x-1}", "5", ["-4", "-2", "1"], "3^(2x+2) = 3^(3x-3) => 2x + 2 = 3x - 3 => x = 5."), mc("u3_n5_q5", "Find x (p. 29, ex 29):", "4^2 \\cdot 8^2 = 2^x \\implies x = ?", "10", ["8", "6", "12"], "(2^2)^2 · (2^3)^2 = 2^4 · 2^6 = 2^10."), mc("u3_n5_q6", "Solve the equation (p. 29, ex 33):", "5^{x+1} + 2 \\cdot 5^x = 35", "1", ["2", "3", "4"], "5^x(5 + 2) = 35 => 7 · 5^x = 35 => 5^x = 5 => x = 1."), mc("u3_n5_q7", "Simplify the fraction (p. 29, ex 34):", "\\frac{3^{x+3}}{3^{x+2}} = ?", "3", ["9", "27", "3^x"], "3^(x+3 - x - 2) = 3^1 = 3."), mc("u3_n5_q8", "SAT Practice (p. 28, ex 18): Find the value of the fraction based on the given condition:", "2x - 3y = 7 \\implies \\frac{9^x}{27^y} = ?", "3^7", ["3^3", "9^7", "27^7"], "3^(2x) / 3^(3y) = 3^(2x-3y) = 3^7."), mc("u3_n5_q9", "Multiplication of letter degrees (p. 26, ex 21c):", "a^{2m} \\cdot a^{m-3} = ?", "a^{3m-3}", ["a^{2m-3}", "a^{m+3}", "a^{3m+3}"], "a^(2m + m - 3) = a^(3m - 3)."), mc("u3_n5_q10", "Division of letter grades (p. 26, ex 21h):", "x^{m+5} : x^{m-2} = ?", "x^7", ["x^3", "x^{2m+3}", "x^{-7}"], "x^((m+5)-(m-2)) = x^7.")]
   }, {
     id: "3-6",
-    title: "Unit 3 Yakuniy Sinov",
-    subtitle: "6-bosqich • Sinov",
+    title: "Unit 3 Final Test",
+    subtitle: "Step 6 • Testing",
     kind: "chest",
     sessionSize: 8,
     xp: 35,
-    questions: [mc("u3_n6_q1", "SAT Practice (p. 35, ex 27): x ni toping:", "2^x \\cdot 4^{x+1} = 32^2", "\\frac{8}{3}", ["2", "\\frac{10}{3}", "4"], "2^x · 2^(2x+2) = 2^10 => 3x + 2 = 10 => x = 8/3."), mc("u3_n6_q2", "SAT Practice (p. 30, ex 41): Tenglamani yeching:", "(x - 2)^3 = (3x + 4)^3", "-3", ["-2", "-1", "1"], "x - 2 = 3x + 4 => -2x = 6 => x = -3."), mc("u3_n6_q3", "SAT Practice (p. 30, ex 45): Juft darajali tenglama ildizlari:", "x^6 = (2x - 1)^6", "1 \\text{ va } \\frac{1}{3}", ["\\text{Faqat } 1", "-1 \\text{ va } 2", "1 \\text{ va } -\\frac{1}{3}"], "x = 2x - 1 => x = 1; yoki x = -(2x - 1) => 3x = 1 => x = 1/3."), mc("u3_n6_q4", "SAT Practice (p. 30, ex 46): x ni toping:", "x^3 = (9 - 2x)^3", "3", ["9", "-3", "4.5"], "x = 9 - 2x => 3x = 9 => x = 3."), mc("u3_n6_q5", "SAT Practice (p. 30, ex 47): x ni toping:", "27x^3 = (x - 12)^3", "-6", ["3", "9", "12"], "(3x)^3 = (x - 12)^3 => 3x = x - 12 => x = -6."), mc("u3_n6_q6", "SAT Practice (p. 28, ex 13): Berilgan tenglikka ko‘ra qiymatni toping:", "x^5y = 10 \\implies x^{10}y^2 = ?", "100", ["20", "50", "80"], "10^2 = 100."), mc("u3_n6_q7", "SAT Sistema (p. 28, ex 14): Tenglamalar sistemasidan b ni toping:", "3^{a+1} = 27,\\; 4^{a+b} = 64 \\implies b = ?", "1", ["2", "3", "0"], "a + 1 = 3 => a = 2. Keyin 2 + b = 3 => b = 1."), mc("u3_n6_q8", "Tenglamadan musbat ildizni toping (p. 30, ex 48):", "(x^2 + 2)^2 = (x + 8)^2 \\; (x > 0)", "3", ["2", "4", "6"], "x^2 + 2 = x + 8 => x^2 - x - 6 = 0 => (x - 3)(x + 2) = 0 => x = 3."), mc("u3_n6_q9", "Tenglamani yeching (p. 30, ex 42):", "(2x)^5 = 32^2 \\implies x = ?", "2", ["1", "4", "8"], "2^5 x^5 = 2^10 => x^5 = 32 => x = 2."), mc("u3_n6_q10", "Tenglamani yeching (p. 30, ex 49): x > 1 bo‘lsa x = ?", "(x + 1)^2 = (3x - 3)^2 \\; (x > 1)", "2", ["3", "4", "1.5"], "x + 1 = 3x - 3 => 2x = 4 => x = 2.")]
+    questions: [mc("u3_n6_q1", "SAT Practice (p. 35, ex 27): Find x:", "2^x \\cdot 4^{x+1} = 32^2", "\\frac{8}{3}", ["2", "\\frac{10}{3}", "4"], "2^x · 2^(2x+2) = 2^10 => 3x + 2 = 10 => x = 8/3."), mc("u3_n6_q2", "SAT Practice (p. 30, ex 41): Solve the equation:", "(x - 2)^3 = (3x + 4)^3", "-3", ["-2", "-1", "1"], "x - 2 = 3x + 4 => -2x = 6 => x = -3."), mc("u3_n6_q3", "SAT Practice (p. 30, ex 45): Roots of an even-degree equation:", "x^6 = (2x - 1)^6", "1 \\text{ va } \\frac{1}{3}", ["\\text{Only } 1", "-1 \\text{ va } 2", "1 \\text{ va } -\\frac{1}{3}"], "x = 2x - 1 => x = 1; or x = -(2x - 1) => 3x = 1 => x = 1/3."), mc("u3_n6_q4", "SAT Practice (p. 30, ex 46): Find x:", "x^3 = (9 - 2x)^3", "3", ["9", "-3", "4.5"], "x = 9 - 2x => 3x = 9 => x = 3."), mc("u3_n6_q5", "SAT Practice (p. 30, ex 47): Find x:", "27x^3 = (x - 12)^3", "-6", ["3", "9", "12"], "(3x)^3 = (x - 12)^3 => 3x = x - 12 => x = -6."), mc("u3_n6_q6", "SAT Practice (p. 28, ex 13): Find the value of the given equation:", "x^5y = 10 \\implies x^{10}y^2 = ?", "100", ["20", "50", "80"], "10^2 = 100."), mc("u3_n6_q7", "SAT System (p. 28, ex 14): Find b from the system of equations:", "3^{a+1} = 27,\\; 4^{a+b} = 64 \\implies b = ?", "1", ["2", "3", "0"], "a + 1 = 3 => a = 2. Then 2 + b = 3 => b = 1."), mc("u3_n6_q8", "Find the positive root of the equation (p. 30, ex 48):", "(x^2 + 2)^2 = (x + 8)^2 \\; (x > 0)", "3", ["2", "4", "6"], "x^2 + 2 = x + 8 => x^2 - x - 6 = 0 => (x - 3)(x + 2) = 0 => x = 3."), mc("u3_n6_q9", "Solve the equation (p. 30, ex 42):", "(2x)^5 = 32^2 \\implies x = ?", "2", ["1", "4", "8"], "2^5 x^5 = 2^10 => x^5 = 32 => x = 2."), mc("u3_n6_q10", "Solve the equation (p. 30, ex 49): if x > 1 then x = ?", "(x + 1)^2 = (3x - 3)^2 \\; (x > 1)", "2", ["3", "4", "1.5"], "x + 1 = 3x - 3 => 2x = 4 => x = 2.")]
   }]
 };
 
@@ -6721,106 +6721,106 @@ const unit3Data = {
 const unit4Data = {
   id: 4,
   title: "Unit 4: Monomials",
-  titleUz: "Birhadlar va Standart Shakl",
-  desc: "Birhad darajasi, bosh koeffitsiyent, ko‘paytirish va darajaga ko‘tarish (Kitob 31–34 betlar)",
+  titleUz: "Uniforms and Standard Form",
+  desc: "Exponents, primes, multiplication and exponentiation (Book pages 31–34)",
   color: "yellow",
   bannerBg: "bg-gradient-to-r from-[#ffc800] to-[#e6a800]",
   lessons: [{
     id: "4-1",
-    title: "Birhad tushunchasi, koeffitsiyent va daraja",
-    subtitle: "1-bosqich",
+    title: "Birhad concept, coefficient and degree",
+    subtitle: "Stage 1",
     kind: "lesson",
     sessionSize: 6,
     xp: 15,
-    questions: [mc("u4_n1_q1", "Bosh koeffitsiyent (LC) va darajani toping (p. 31):", "-7x^2y^3", "\\text{LC} = -7,\\; \\text{daraja} = 5", ["\\text{LC} = 7,\\; \\text{daraja} = 5", "\\text{LC} = -7,\\; \\text{daraja} = 6", "\\text{LC} = 5,\\; \\text{daraja} = -7"], "Bosh koeffitsiyent -7, daraja esa o‘zgaruvchilar darajalari yig‘indisi: 2 + 3 = 5."), fb("u4_n1_q2", "Birhadning darajasini aniqlang (p. 31):", "\\text{deg}(5x^3y^2z) = 3 + 2 + 1 = ", "6", "", ["5", "6", "11", "3"], "z ning darajasi 1 ga teng, jami: 3 + 2 + 1 = 6."), fb("u4_n1_q3", "O‘xshash birhadlarni qo‘shing (p. 31):", "4x^2y + 7x^2y = ", "11", "x^2y", ["11", "28", "3", "11x"], "4 + 7 = 11."), mc("u4_n1_q4", "O‘xshash birhadlar juftini toping (p. 31):", "\\text{Qaysi hadlar } 3x^2y \\text{ ga o‘xshash?}", "-5x^2y", ["3xy^2", "3x^2", "-5xy"], "O‘zgaruvchilar va ularning darajalari (x^2y) bir xil bo‘lishi kerak."), mc("u4_n1_q5", "Birhad darajasini hisoblang (p. 31):", "3x^2y^3z", "6", ["5", "3", "7"], "2 + 3 + 1 = 6."), mc("u4_n1_q6", "Qaysi ifoda BIRHAD emas? (p. 31):", "\\text{Ta'rif bo‘yicha toping:}", "x^2 + 3y", ["-7x^3y", "0.5a^4", "12"], "Qo‘shish (+) belgisi orqali ikki hadga ajralgani uchun x^2 + 3y ko‘phaddir."), mc("u4_n1_q7", "Koeffitsiyentni toping:", "-abc", "-1", ["0", "1", "-3"], "Harf oldida son yozilmasa, u 1 yoki -1 ga teng bo‘ladi."), mc("u4_n1_q8", "Birhadlar ayirmasini toping (p. 31):", "9m^3n - 14m^3n", "-5m^3n", ["5m^3n", "-5m^6n^2", "23m^3n"], "9 - 14 = -5."), mc("u4_n1_q9", "Ozod son birhadning darajasi nechaga teng?", "25 \\; (= 25x^0)", "0", ["1", "25", "2"], "O‘zgaruvchi qatnashmagan sonning darajasi 0 ga teng."), mc("u4_n1_q10", "Uchta o‘xshash birhadni ixchamlang:", "2a^2b - 7a^2b + 9a^2b", "4a^2b", ["18a^2b", "-4a^2b", "4a^6b^3"], "(2 - 7 + 9)a^2b = 4a^2b.")]
+    questions: [mc("u4_n1_q1", "Find the prime factor (LC) and degree (p. 31):", "-7x^2y^3", "\\text{LC} = -7,\\; \\text{level} = 5", ["\\text{LC} = 7,\\; \\text{level} = 5", "\\text{LC} = -7,\\; \\text{level} = 6", "\\text{LC} = 5,\\; \\text{level} = -7"], "The main coefficient is -7, and the degree is the sum of the degrees of the variables: 2 + 3 = 5."), fb("u4_n1_q2", "Determine the level of Birhad (p. 31):", "\\text{deg}(5x^3y^2z) = 3 + 2 + 1 = ", "6", "", ["5", "6", "11", "3"], "The power of z is 1, total: 3 + 2 + 1 = 6."), fb("u4_n1_q3", "Add similar terms (p. 31):", "4x^2y + 7x^2y = ", "11", "x^2y", ["11", "28", "3", "11x"], "4 + 7 = 11."), mc("u4_n1_q4", "Find a pair of similar terms (p. 31):", "\\text{Which terms are similar to } 3x^2y \\text{?}", "-5x^2y", ["3xy^2", "3x^2", "-5xy"], "The variables and their powers (x^2y) must be the same."), mc("u4_n1_q5", "Calculate the Birhad degree (p. 31):", "3x^2y^3z", "6", ["5", "3", "7"], "2 + 3 + 1 = 6."), mc("u4_n1_q6", "Which expression is NOT UNIQUE? (p. 31):", "\\text{Find by definition:}", "x^2 + 3y", ["-7x^3y", "0.5a^4", "12"], "x^2 + 3y is a polynomial because it is split into two terms by the plus sign (+)."), mc("u4_n1_q7", "Find the coefficient:", "-abc", "-1", ["0", "1", "-3"], "If the letter is not preceded by a number, it is equal to 1 or -1."), mc("u4_n1_q8", "Find the difference of units (p. 31):", "9m^3n - 14m^3n", "-5m^3n", ["5m^3n", "-5m^6n^2", "23m^3n"], "9 - 14 = -5."), mc("u4_n1_q9", "What is the degree of an arbitrary number?", "25 \\; (= 25x^0)", "0", ["1", "25", "2"], "The level of the variable is 0."), mc("u4_n1_q10", "Summarize three similar units:", "2a^2b - 7a^2b + 9a^2b", "4a^2b", ["18a^2b", "-4a^2b", "4a^6b^3"], "(2 - 7 + 9)a^2b = 4a^2b.")]
   }, {
     id: "4-2",
-    title: "Birhadlarni ko‘paytirish",
-    subtitle: "2-bosqich",
+    title: "Breeding of Birds",
+    subtitle: "Stage 2",
     kind: "lesson",
     sessionSize: 6,
     xp: 15,
-    questions: [mc("u4_n2_q1", "Birhadlarni ko‘paytiring (p. 31, ex 1a):", "-6x^2y^3 \\cdot 0.5xy^2", "-3x^3y^5", ["3x^3y^5", "-3x^2y^6", "-12x^3y^5"], "-6 · 0.5 = -3, x^3, y^5."), mc("u4_n2_q2", "Birhadlarni ko‘paytiring (p. 31, ex 2b):", "3a^4b \\cdot (-2ab^2)", "-6a^5b^3", ["-6a^4b^2", "6a^5b^3", "-5a^5b^3"], "3 · (-2) = -6, a^(4+1)=a^5, b^(1+2)=b^3."), mc("u4_n2_q3", "Birhadlarni ko‘paytiring (p. 31, ex 1c):", "-1.2a^3b \\cdot 4ab^2", "-4.8a^4b^3", ["4.8a^4b^3", "-4.8a^3b^2", "-3.6a^4b^3"], "-1.2 · 4 = -4.8, a^4b^3."), mc("u4_n2_q4", "Birhadlarni ko‘paytiring (p. 31, ex 1d):", "0.8x^2z \\cdot (-5xz^3)", "-4x^3z^4", ["4x^3z^4", "-40x^3z^4", "-4x^2z^3"], "0.8 · (-5) = -4, x^3z^4."), mc("u4_n2_q5", "Birhadlarni ko‘paytiring (p. 31, ex 1f):", "2.5p^3q^2 \\cdot (-4pq)", "-10p^4q^3", ["10p^4q^3", "-10p^3q^2", "-1.5p^4q^3"], "2.5 · (-4) = -10, p^4q^3."), fb("u4_n2_q6", "Standart shaklga keltiring (p. 32, ex 4b):", "0.6x^3y \\cdot (-0.5xy^3) = ", "-0.3", "x^4y^4", ["-0.3", "0.3", "-3", "0.1"], "0.6 · (-0.5) = -0.3."), mc("u4_n2_q7", "Birhadlarni ko‘paytiring (p. 31, ex 2f):", "-9x^3y^2 \\cdot (-0.2xy)", "1.8x^4y^3", ["-1.8x^4y^3", "18x^4y^3", "1.8x^3y^2"], "(-9) · (-0.2) = +1.8."), mc("u4_n2_q8", "Birhadlarni ko‘paytiring (p. 31, ex 2h):", "-3m^5 \\cdot 6m^2n", "-18m^7n", ["18m^7n", "-18m^{10}n", "3m^7n"], "-18m^7n."), mc("u4_n2_q9", "Standart shaklga keltiring (p. 32, ex 4a):", "5ab \\cdot 0.7bc \\cdot 40ac", "140a^2b^2c^2", ["14a^2b^2c^2", "140abc", "280a^2b^2c^2"], "5 · 40 · 0.7 = 140, har bir harf 2-darajada."), mc("u4_n2_q10", "Birhadlarni ko‘paytiring (p. 32, ex 4d):", "-a^3b \\cdot 3a^2b^4", "-3a^5b^5", ["3a^5b^5", "-3a^6b^4", "-3ab"], "-3a^5b^5.")]
+    questions: [mc("u4_n2_q1", "Multiply the units (p. 31, ex 1a):", "-6x^2y^3 \\cdot 0.5xy^2", "-3x^3y^5", ["3x^3y^5", "-3x^2y^6", "-12x^3y^5"], "-6 · 0.5 = -3, x^3, y^5."), mc("u4_n2_q2", "Multiply the units (p. 31, ex 2b):", "3a^4b \\cdot (-2ab^2)", "-6a^5b^3", ["-6a^4b^2", "6a^5b^3", "-5a^5b^3"], "3 · (-2) = -6, a^(4+1)=a^5, b^(1+2)=b^3."), mc("u4_n2_q3", "Multiply the units (p. 31, ex 1c):", "-1.2a^3b \\cdot 4ab^2", "-4.8a^4b^3", ["4.8a^4b^3", "-4.8a^3b^2", "-3.6a^4b^3"], "-1.2 · 4 = -4.8, a^4b^3."), mc("u4_n2_q4", "Multiply the units (p. 31, ex 1d):", "0.8x^2z \\cdot (-5xz^3)", "-4x^3z^4", ["4x^3z^4", "-40x^3z^4", "-4x^2z^3"], "0.8 · (-5) = -4, x^3z^4."), mc("u4_n2_q5", "Multiply the units (p. 31, ex 1f):", "2.5p^3q^2 \\cdot (-4pq)", "-10p^4q^3", ["10p^4q^3", "-10p^3q^2", "-1.5p^4q^3"], "2.5 · (-4) = -10, p^4q^3."), fb("u4_n2_q6", "Put in standard form (p. 32, ex 4b):", "0.6x^3y \\cdot (-0.5xy^3) = ", "-0.3", "x^4y^4", ["-0.3", "0.3", "-3", "0.1"], "0.6 · (-0.5) = -0.3."), mc("u4_n2_q7", "Multiply the units (p. 31, ex 2f):", "-9x^3y^2 \\cdot (-0.2xy)", "1.8x^4y^3", ["-1.8x^4y^3", "18x^4y^3", "1.8x^3y^2"], "(-9) · (-0.2) = +1.8."), mc("u4_n2_q8", "Multiply the units (p. 31, ex 2h):", "-3m^5 \\cdot 6m^2n", "-18m^7n", ["18m^7n", "-18m^{10}n", "3m^7n"], "-18m^7n."), mc("u4_n2_q9", "Put in standard form (p. 32, ex 4a):", "5ab \\cdot 0.7bc \\cdot 40ac", "140a^2b^2c^2", ["14a^2b^2c^2", "140abc", "280a^2b^2c^2"], "5 · 40 · 0.7 = 140, each letter on the 2nd level."), mc("u4_n2_q10", "Multiply the units (p. 32, ex 4d):", "-a^3b \\cdot 3a^2b^4", "-3a^5b^5", ["3a^5b^5", "-3a^6b^4", "-3ab"], "-3a^5b^5.")]
   }, {
     id: "4-3",
-    title: "Birhadni darajaga ko‘tarish",
-    subtitle: "3-bosqich",
+    title: "Raising Birhad to a level",
+    subtitle: "Stage 3",
     kind: "lesson",
     sessionSize: 7,
     xp: 20,
-    questions: [mc("u4_n3_q1", "Kubga ko‘taring (p. 33, ex a):", "(-4a^2b)^3", "-64a^6b^3", ["64a^6b^3", "-12a^6b^3", "-64a^5b^4"], "(-4)^3 = -64, a^6b^3."), mc("u4_n3_q2", "Kvadratga ko‘taring (p. 33, ex c):", "(-3m^4n)^2", "9m^8n^2", ["-9m^8n^2", "9m^6n^2", "-6m^8n^2"], "Juft darajada minus yo‘qoladi: 9m^8n^2."), fb("u4_n3_q3", "Koeffitsiyentni toping (p. 33, ex f):", "(-6x^2y^4)^2 = ", "36", "x^4y^8", ["36", "-36", "12", "-12"], "(-6)^2 = 36."), mc("u4_n3_q4", "4-darajaga ko‘taring (p. 33, ex d):", "(5ab^3)^4", "625a^4b^{12}", ["20a^4b^{12}", "625a^4b^7", "125a^4b^{12}"], "5^4 = 625, b^(3·4) = b^12."), mc("u4_n3_q5", "5-darajaga ko‘taring (p. 33, ex g):", "(2p^3q)^5", "32p^{15}q^5", ["10p^{15}q^5", "32p^8q^5", "16p^{15}q^5"], "2^5 = 32, p^(3·5) = p^15, q^5."), mc("u4_n3_q6", "Kubga ko‘taring (p. 33, ex k):", "(-2cd)^3", "-8c^3d^3", ["8c^3d^3", "-6c^3d^3", "-8cd^3"], "(-2)^3 = -8, c^3d^3."), fb("u4_n3_q7", "s ning darajasini toping (p. 33, ex l):", "(9rs^2)^2 = 81r^2s^{", "4", "}", ["2", "4", "6", "8"], "(s^2)^2 = s^4."), mc("u4_n3_q8", "Kubga ko‘taring (p. 33, ex n):", "(-8x^2y^3)^3", "-512x^6y^9", ["512x^6y^9", "-24x^6y^9", "-512x^5y^6"], "(-8)^3 = -512, x^6y^9."), mc("u4_n3_q9", "Soddalashtiring (p. 32, ex 5a):", "(-0.2y)^3 \\cdot 50y^2", "-0.4y^5", ["0.4y^5", "-4y^5", "-0.04y^6"], "-0.008y^3 · 50y^2 = -0.4y^5."), mc("u4_n3_q10", "Soddalashtiring (p. 32, ex 5c):", "(-0.6x^3)^2 \\cdot (-5x^4)", "-1.8x^{10}", ["1.8x^{10}", "-3x^{10}", "-1.8x^{24}"], "0.36x^6 · (-5x^4) = -1.8x^10.")]
+    questions: [mc("u4_n3_q1", "Cube (p. 33, ex a):", "(-4a^2b)^3", "-64a^6b^3", ["64a^6b^3", "-12a^6b^3", "-64a^5b^4"], "(-4)^3 = -64, a^6b^3."), mc("u4_n3_q2", "Square up (p. 33, ex c):", "(-3m^4n)^2", "9m^8n^2", ["-9m^8n^2", "9m^6n^2", "-6m^8n^2"], "Even the minus disappears: 9m^8n^2."), fb("u4_n3_q3", "Find the coefficient (p. 33, ex f):", "(-6x^2y^4)^2 = ", "36", "x^4y^8", ["36", "-36", "12", "-12"], "(-6)^2 = 36."), mc("u4_n3_q4", "Raise to level 4 (p. 33, ex d):", "(5ab^3)^4", "625a^4b^{12}", ["20a^4b^{12}", "625a^4b^7", "125a^4b^{12}"], "5^4 = 625, b^(3·4) = b^12."), mc("u4_n3_q5", "Raise to level 5 (p. 33, ex g):", "(2p^3q)^5", "32p^{15}q^5", ["10p^{15}q^5", "32p^8q^5", "16p^{15}q^5"], "2^5 = 32, p^(3·5) = p^15, q^5."), mc("u4_n3_q6", "Cube (p. 33, ex k):", "(-2cd)^3", "-8c^3d^3", ["8c^3d^3", "-6c^3d^3", "-8cd^3"], "(-2)^3 = -8, c^3d^3."), fb("u4_n3_q7", "Find the degree of s (p. 33, ex l):", "(9rs^2)^2 = 81r^2s^{", "4", "}", ["2", "4", "6", "8"], "(s^2)^2 = s^4."), mc("u4_n3_q8", "Cube (p. 33, ex n):", "(-8x^2y^3)^3", "-512x^6y^9", ["512x^6y^9", "-24x^6y^9", "-512x^5y^6"], "(-8)^3 = -512, x^6y^9."), mc("u4_n3_q9", "Simplify (p. 32, ex 5a):", "(-0.2y)^3 \\cdot 50y^2", "-0.4y^5", ["0.4y^5", "-4y^5", "-0.04y^6"], "-0.008y^3 · 50y^2 = -0.4y^5."), mc("u4_n3_q10", "Simplify (p. 32, ex 5c):", "(-0.6x^3)^2 \\cdot (-5x^4)", "-1.8x^{10}", ["1.8x^{10}", "-3x^{10}", "-1.8x^{24}"], "0.36x^6 · (-5x^4) = -1.8x^10.")]
   }, {
     id: "4-4",
-    title: "Birhad atamalari & Standart shakl",
-    subtitle: "4-bosqich • Lug‘at",
+    title: "Birhad Terms & Standard Form",
+    subtitle: "Stage 4 • Vocabulary",
     kind: "glossary",
     sessionSize: 6,
     xp: 20,
-    questions: [gl("u4_n4_q1", "Birhad atamalarini juftlang (p. 33):", [{
+    questions: [gl("u4_n4_q1", "Pair the common terms (p. 33):", [{
       en: "monomial",
-      uz: "birhad"
+      uz: "monomial"
     }, {
       en: "degree of a term",
-      uz: "had darajasi"
+      uz: "degree of a term"
     }, {
       en: "numerical factor",
-      uz: "sonli ko‘paytuvchi"
+      uz: "numerical multiplier"
     }, {
       en: "literal factor",
-      uz: "harfli ko‘paytuvchi"
-    }], "Numerical factor — koeffitsiyent."), gl("u4_n4_q2", "Birhad xossalarini juftlang (p. 33):", [{
+      uz: "letter multiplier"
+    }], "Numerical factor — coefficient."), gl("u4_n4_q2", "Match the properties of Birhad (p. 33):", [{
       en: "standard form of a monomial",
-      uz: "birhadning standart ko‘rinishi"
+      uz: "the default view of the entity"
     }, {
       en: "like monomials",
-      uz: "o‘xshash birhadlar"
+      uz: "similar entities"
     }, {
       en: "leading coefficient",
-      uz: "bosh koeffitsiyent"
+      uz: "prime factor"
     }, {
       en: "power of variable",
-      uz: "o‘zgaruvchining darajasi"
-    }], "Like monomials — bir xil darajali va bir xil harfli hadlar."), gl("u4_n4_q3", "Birhad turlarini juftlang (p. 33):", [{
+      uz: "level of the variable"
+    }], "Like monomials are terms with the same degree and the same letter."), gl("u4_n4_q3", "Match the Birhad types (p. 33):", [{
       en: "simplest term",
-      uz: "eng sodda had"
+      uz: "simplest term"
     }, {
       en: "negative term",
-      uz: "manfiy had"
+      uz: "negative term"
     }, {
       en: "positive term",
-      uz: "musbat had"
+      uz: "positive term"
     }, {
       en: "product form",
-      uz: "ko‘paytma ko‘rinishi"
-    }], "Product form — ko‘paytma holidagi yozuv."), gl("u4_n4_q4", "Atamalarni bog‘lang (p. 33):", [{
+      uz: "multiplicative form"
+    }], "Product form is a multiplicative entry."), gl("u4_n4_q4", "Match the terms (p. 33):", [{
       en: "coefficient sign",
-      uz: "koeffitsiyent ishorasi"
+      uz: "coefficient sign"
     }, {
       en: "algebraic term",
-      uz: "algebraik had"
+      uz: "algebraic term"
     }, {
       en: "term with variables",
-      uz: "o‘zgaruvchili had"
+      uz: "variable term"
     }, {
       en: "degree of monomial",
-      uz: "birhad darajasi"
-    }], "Algebraic term — bitta had."), fb("u4_n4_q5", "Birhadlarni ko‘paytirish qoidasi (p. 31):", "(ax^m)(bx^n) = (ab)x^{", "m+n", "}", ["m+n", "mn", "m-n", "2m"], "Sonlar ko‘paytiriladi, darajalar qo‘shiladi."), mc("u4_n4_q6", "Standart shaklga keltiring (p. 32, ex 7a):", "(2ab)^2 \\cdot (-3ab)^3", "-108a^5b^5", ["108a^5b^5", "-36a^5b^5", "-108a^6b^6"], "4a^2b^2 · (-27a^3b^3) = -108a^5b^5."), mc("u4_n4_q7", "Standart shaklga keltiring (p. 33, ex w):", "(a^{n+2})^2 = ?", "a^{2n+4}", ["a^{n+4}", "a^{2n+2}", "a^{n^2+4}"], "2(n + 2) = 2n + 4."), mc("u4_n4_q8", "Standart shaklga keltiring (p. 33, ex z):", "(-3x^4y)^3 = ?", "-27x^{12}y^3", ["27x^{12}y^3", "-9x^{12}y^3", "-27x^7y^3"], "(-3)^3 = -27, (x^4)^3 = x^12."), fb("u4_n4_q9", "Daraja yig‘indisi (p. 33, ex x):", "(c^{3n})^3 = c^{", "9n", "}", ["9n", "6n", "3n", "27n"], "3n · 3 = 9n."), mc("u4_n4_q10", "Soddalashtiring (p. 31, ex 2i):", "-8p^2q \\cdot 0.25pq^3", "-2p^3q^4", ["2p^3q^4", "-4p^3q^4", "-2p^2q^3"], "-8 · 0.25 = -2, p^3q^4.")]
+      uz: "unity level"
+    }], "An algebraic term is a term."), fb("u4_n4_q5", "The rule for multiplying units (p. 31):", "(ax^m)(bx^n) = (ab)x^{", "m+n", "}", ["m+n", "mn", "m-n", "2m"], "Numbers are multiplied, degrees are added."), mc("u4_n4_q6", "Put in standard form (p. 32, ex 7a):", "(2ab)^2 \\cdot (-3ab)^3", "-108a^5b^5", ["108a^5b^5", "-36a^5b^5", "-108a^6b^6"], "4a^2b^2 · (-27a^3b^3) = -108a^5b^5."), mc("u4_n4_q7", "Put into standard form (p. 33, ex w):", "(a^{n+2})^2 = ?", "a^{2n+4}", ["a^{n+4}", "a^{2n+2}", "a^{n^2+4}"], "2(n + 2) = 2n + 4."), mc("u4_n4_q8", "Bring to standard form (p. 33, ex z):", "(-3x^4y)^3 = ?", "-27x^{12}y^3", ["27x^{12}y^3", "-9x^{12}y^3", "-27x^7y^3"], "(-3)^3 = -27, (x^4)^3 = x^12."), fb("u4_n4_q9", "Level sum (p. 33, ex x):", "(c^{3n})^3 = c^{", "9n", "}", ["9n", "6n", "3n", "27n"], "3n · 3 = 9n."), mc("u4_n4_q10", "Simplify (p. 31, ex 2i):", "-8p^2q \\cdot 0.25pq^3", "-2p^3q^4", ["2p^3q^4", "-4p^3q^4", "-2p^2q^3"], "-8 · 0.25 = -2, p^3q^4.")]
   }, {
     id: "4-5",
-    title: "Birhadli kasrlar & SAT Amaliyot",
-    subtitle: "5-bosqich • Sprint",
+    title: "Decimals & SAT Practice",
+    subtitle: "Phase 5 • Sprint",
     kind: "sprint",
     sessionSize: 8,
     xp: 25,
-    questions: [mc("u4_n5_q1", "SAT Practice (p. 33, ex 2): Soddalashtiring:", "\\frac{(2a^3b^{-2})^2}{8a^4b^{-1}}", "\\frac{a^2}{2b^3}", ["\\frac{2a^2}{b^3}", "\\frac{a^2b^3}{2}", "\\frac{a^{10}}{2b^5}"], "4a^6b^(-4) / (8a^4b^(-1)) = a^2 / (2b^3)."), mc("u4_n5_q2", "SAT Practice (p. 34, ex 5): Soddalashtiring:", "\\frac{12x^3y}{(3x^{-1}y)^2}", "\\frac{4x^5}{3y}", ["\\frac{4x}{3y}", "\\frac{4x^5y}{3}", "\\frac{3x^5}{4y}"], "12x^3y / (9x^(-2)y^2) = 4x^5 / (3y)."), fb("u4_n5_q3", "Daraja ko‘rsatkichini aniqlang (p. 34, ex 8):", "(x^4)^3 \\cdot x^5 = x^{", "17", "}", ["12", "15", "17", "20"], "x^12 · x^5 = x^17."), mc("u4_n5_q4", "SAT Practice (p. 34, ex 11): Kasrni soddalashtiring:", "\\frac{(9x^2y^3)^2}{3xy^4}", "27x^3y^2", ["27x^3y^6", "81x^3y^2", "27x^4y^2"], "81x^4y^6 / (3xy^4) = 27x^3y^2."), mc("u4_n5_q5", "SAT Practice (p. 34, ex 3): x > 0 uchun k ni toping:", "(x^k)^2 \\cdot (x^5)^3 = x^{21} \\implies k = ?", "3", ["2", "4", "5"], "2k + 15 = 21 => k = 3."), mc("u4_n5_q6", "SAT Practice (p. 34, ex 4): Ko‘paytiring:", "(mn^{-3})^{-2} \\cdot (mn^2)^3", "mn^{12}", ["m^{-1}n^{12}", "m^{-1}n^6", "m^5n^6"], "m^(-2)n^6 · m^3n^6 = mn^12."), mc("u4_n5_q7", "SAT Practice (p. 34, ex 6): x > 0 uchun soddalashtiring:", "(x^7 \\cdot x^3)^{1/2}", "x^5", ["x^2", "x^{10}", "x^{21}"], "(x^10)^(1/2) = x^5."), mc("u4_n5_q8", "SAT Practice (p. 34, ex 16): Agar x > 0 bo‘lsa, x kubining qiymatini toping:", "x^4 = 81,\\; x > 0 \\implies x^3 = ?", "27", ["9", "81", "243"], "x = 3 => 3^3 = 27."), mc("u4_n5_q9", "SAT Practice (p. 34, ex 9): t va s qiymatlarini toping:", "a^2b^{-1} \\cdot a^{-5}b^3 = a^tb^s", "t = -3,\\; s = 2", ["t = 3,\\; s = 2", "t = -7,\\; s = 2", "t = -3,\\; s = -2"], "2 + (-5) = -3, -1 + 3 = 2."), mc("u4_n5_q10", "SAT Practice (p. 34, ex 7): x > 0 va x ≠ 1 bo‘lsa, a = ?", "\\frac{x^{a-6}}{x^2} = x^{11} \\implies a = ?", "19", ["15", "17", "13"], "a - 6 - 2 = 11 => a = 19.")]
+    questions: [mc("u4_n5_q1", "SAT Practice (p. 33, ex 2): Simplify:", "\\frac{(2a^3b^{-2})^2}{8a^4b^{-1}}", "\\frac{a^2}{2b^3}", ["\\frac{2a^2}{b^3}", "\\frac{a^2b^3}{2}", "\\frac{a^{10}}{2b^5}"], "4a^6b^(-4) / (8a^4b^(-1)) = a^2 / (2b^3)."), mc("u4_n5_q2", "SAT Practice (p. 34, ex 5): Simplify:", "\\frac{12x^3y}{(3x^{-1}y)^2}", "\\frac{4x^5}{3y}", ["\\frac{4x}{3y}", "\\frac{4x^5y}{3}", "\\frac{3x^5}{4y}"], "12x^3y / (9x^(-2)y^2) = 4x^5 / (3y)."), fb("u4_n5_q3", "Determine the degree indicator (p. 34, ex 8):", "(x^4)^3 \\cdot x^5 = x^{", "17", "}", ["12", "15", "17", "20"], "x^12 · x^5 = x^17."), mc("u4_n5_q4", "SAT Practice (p. 34, ex 11): Simplify the fraction:", "\\frac{(9x^2y^3)^2}{3xy^4}", "27x^3y^2", ["27x^3y^6", "81x^3y^2", "27x^4y^2"], "81x^4y^6 / (3xy^4) = 27x^3y^2."), mc("u4_n5_q5", "SAT Practice (p. 34, ex 3): Find k for x > 0:", "(x^k)^2 \\cdot (x^5)^3 = x^{21} \\implies k = ?", "3", ["2", "4", "5"], "2k + 15 = 21 => k = 3."), mc("u4_n5_q6", "SAT Practice (p. 34, ex 4): Multiply:", "(mn^{-3})^{-2} \\cdot (mn^2)^3", "mn^{12}", ["m^{-1}n^{12}", "m^{-1}n^6", "m^5n^6"], "m^(-2)n^6 · m^3n^6 = mn^12."), mc("u4_n5_q7", "SAT Practice (p. 34, ex 6): Simplify for x > 0:", "(x^7 \\cdot x^3)^{1/2}", "x^5", ["x^2", "x^{10}", "x^{21}"], "(x^10)^(1/2) = x^5."), mc("u4_n5_q8", "SAT Practice (p. 34, ex 16): If x > 0, find the value of the cube of x:", "x^4 = 81,\\; x > 0 \\implies x^3 = ?", "27", ["9", "81", "243"], "x = 3 => 3^3 = 27."), mc("u4_n5_q9", "SAT Practice (p. 34, ex 9): Find the values ​​of t and s:", "a^2b^{-1} \\cdot a^{-5}b^3 = a^tb^s", "t = -3,\\; s = 2", ["t = 3,\\; s = 2", "t = -7,\\; s = 2", "t = -3,\\; s = -2"], "2 + (-5) = -3, -1 + 3 = 2."), mc("u4_n5_q10", "SAT Practice (p. 34, ex 7): if x > 0 and x ≠ 1, then a = ?", "\\frac{x^{a-6}}{x^2} = x^{11} \\implies a = ?", "19", ["15", "17", "13"], "a - 6 - 2 = 11 => a = 19.")]
   }, {
     id: "4-6",
-    title: "Unit 4 Yakuniy Sinov",
-    subtitle: "6-bosqich • Sinov",
+    title: "Unit 4 Final Test",
+    subtitle: "Step 6 • Testing",
     kind: "chest",
     sessionSize: 8,
     xp: 35,
-    questions: [mc("u4_n6_q1", "Kitob masalasi (p. 32, ex 6): Ko‘lda 80x⁵ ta muz kubi bor. Har kuni (0.4x³)² ta erisa, necha kunda tugaydi?", "\\frac{80x^5}{(0.4x^3)^2} = ?", "\\frac{500}{x}", ["500x", "\\frac{200}{x}", "320x"], "(0.4x^3)^2 = 0.16x^6 => 80x^5 / 0.16x^6 = 500/x."), mc("u4_n6_q2", "Murakkab ko‘paytma (p. 32, ex 5f):", "(-0.4x^5y^6)^3 \\cdot (-1000x^5y^{10})", "64x^{20}y^{28}", ["-64x^{20}y^{28}", "64x^{15}y^{28}", "40x^{20}y^{28}"], "(-0.4)^3 = -0.064; -0.064 · (-1000) = 64. x^(15+5)=x^20, y^(18+10)=y^28."), mc("u4_n6_q3", "Soddalashtiring (p. 32, ex 7b):", "(-0.2xy)^3 \\cdot (-5xy)^2", "-0.2x^5y^5", ["0.2x^5y^5", "-2x^5y^5", "-0.04x^5y^5"], "-0.008x^3y^3 · 25x^2y^2 = -0.2x^5y^5."), mc("u4_n6_q4", "Soddalashtiring (p. 32, ex 7c):", "-(3xy)^2 \\cdot (-3x)^3", "243x^5y^2", ["-243x^5y^2", "81x^5y^2", "-81x^5y^2"], "-(9x^2y^2) · (-27x^3) = +243x^5y^2."), mc("u4_n6_q5", "Soddalashtiring (p. 32, ex 7d):", "(-0.5ac^2)^2 \\cdot (-2a^2c)^4", "4a^{10}c^8", ["-4a^{10}c^8", "2a^{10}c^8", "4a^8c^8"], "0.25a^2c^4 · 16a^8c^4 = 4a^10c^8."), mc("u4_n6_q6", "SAT Practice (p. 34, ex 18): x > 0 uchun t ni toping:", "\\frac{x^{2t} \\cdot x^5}{x^3} = x^{17} \\implies t = ?", "7.5", ["6", "7", "8"], "2t + 5 - 3 = 17 => 2t = 15 => t = 7.5."), mc("u4_n6_q7", "Ko‘paytiring (p. 33, ex 10g):", "12p^2q^3 \\cdot (0.1pq^2)^3", "0.012p^5q^9", ["0.12p^5q^9", "1.2p^5q^9", "0.012p^3q^6"], "12p^2q^3 · 0.001p^3q^6 = 0.012p^5q^9."), mc("u4_n6_q8", "Soddalashtiring (p. 33, ex 10f):", "-0.5x^3y^2 \\cdot (0.2xy^3)^2", "-0.02x^5y^8", ["0.02x^5y^8", "-0.2x^5y^8", "-0.02x^4y^6"], "-0.5x^3y^2 · 0.04x^2y^6 = -0.02x^5y^8."), mc("u4_n6_q9", "Bo‘linmani soddalashtiring (p. 34):", "\\frac{36m^5n^4}{-9m^2n}", "-4m^3n^3", ["4m^3n^3", "-4m^7n^5", "-27m^3n^3"], "36/(-9) = -4, m^(5-2)=m^3, n^(4-1)=n^3."), mc("u4_n6_q10", "Soddalashtiring (p. 32, ex 7e):", "(-3mn^2)^4 \\cdot (-mn)^3", "-81m^7n^{11}", ["81m^7n^{11}", "-27m^7n^{11}", "-81m^7n^9"], "81m^4n^8 · (-m^3n^3) = -81m^7n^11.")]
+    questions: [mc("u4_n6_q1", "Book problem (p. 32, ex 6): There are 80x⁵ ice cubes in the lake. If (0.4x³)² melts every day, how many days will it last?", "\\frac{80x^5}{(0.4x^3)^2} = ?", "\\frac{500}{x}", ["500x", "\\frac{200}{x}", "320x"], "(0.4x^3)^2 = 0.16x^6 => 80x^5 / 0.16x^6 = 500/x."), mc("u4_n6_q2", "Complex multiplication (p. 32, ex 5f):", "(-0.4x^5y^6)^3 \\cdot (-1000x^5y^{10})", "64x^{20}y^{28}", ["-64x^{20}y^{28}", "64x^{15}y^{28}", "40x^{20}y^{28}"], "(-0.4)^3 = -0.064; -0.064 · (-1000) = 64. x^(15+5)=x^20, y^(18+10)=y^28."), mc("u4_n6_q3", "Simplify (p. 32, ex 7b):", "(-0.2xy)^3 \\cdot (-5xy)^2", "-0.2x^5y^5", ["0.2x^5y^5", "-2x^5y^5", "-0.04x^5y^5"], "-0.008x^3y^3 · 25x^2y^2 = -0.2x^5y^5."), mc("u4_n6_q4", "Simplify (p. 32, ex 7c):", "-(3xy)^2 \\cdot (-3x)^3", "243x^5y^2", ["-243x^5y^2", "81x^5y^2", "-81x^5y^2"], "-(9x^2y^2) · (-27x^3) = +243x^5y^2."), mc("u4_n6_q5", "Simplify (p. 32, ex 7d):", "(-0.5ac^2)^2 \\cdot (-2a^2c)^4", "4a^{10}c^8", ["-4a^{10}c^8", "2a^{10}c^8", "4a^8c^8"], "0.25a^2c^4 · 16a^8c^4 = 4a^10c^8."), mc("u4_n6_q6", "SAT Practice (p. 34, ex 18): Find t for x > 0:", "\\frac{x^{2t} \\cdot x^5}{x^3} = x^{17} \\implies t = ?", "7.5", ["6", "7", "8"], "2t + 5 - 3 = 17 => 2t = 15 => t = 7.5."), mc("u4_n6_q7", "Multiply (p. 33, ex 10g):", "12p^2q^3 \\cdot (0.1pq^2)^3", "0.012p^5q^9", ["0.12p^5q^9", "1.2p^5q^9", "0.012p^3q^6"], "12p^2q^3 · 0.001p^3q^6 = 0.012p^5q^9."), mc("u4_n6_q8", "Simplify (p. 33, ex 10f):", "-0.5x^3y^2 \\cdot (0.2xy^3)^2", "-0.02x^5y^8", ["0.02x^5y^8", "-0.2x^5y^8", "-0.02x^4y^6"], "-0.5x^3y^2 · 0.04x^2y^6 = -0.02x^5y^8."), mc("u4_n6_q9", "Simplify division (p. 34):", "\\frac{36m^5n^4}{-9m^2n}", "-4m^3n^3", ["4m^3n^3", "-4m^7n^5", "-27m^3n^3"], "36/(-9) = -4, m^(5-2)=m^3, n^(4-1)=n^3."), mc("u4_n6_q10", "Simplify (p. 32, ex 7e):", "(-3mn^2)^4 \\cdot (-mn)^3", "-81m^7n^{11}", ["81m^7n^{11}", "-27m^7n^{11}", "-81m^7n^9"], "81m^4n^8 · (-m^3n^3) = -81m^7n^11.")]
   }]
 };
 
@@ -6831,94 +6831,94 @@ const unit4Data = {
 const unit5Data = {
   id: 5,
   title: "Unit 5: Adding and Subtracting Polynomials",
-  titleUz: "Ko‘phadlarni Qo‘shish va Ayirish",
-  desc: "O‘xshash hadlarni jamlash, ko‘phadlarni standart shaklda qo‘shish, ayirish va tenglamalar (Kitob 35–38 betlar)",
+  titleUz: "Adding and Subtracting Polynomials",
+  desc: "Summing like terms, adding polynomials in standard form, subtracting, and equations (Book pages 35–38)",
   color: "green",
   bannerBg: "bg-gradient-to-r from-[#2563eb] to-[#1e40af]",
   lessons: [{
     id: "5-1",
-    title: "Ko‘phad va o‘xshash hadlarni jamlash",
-    subtitle: "1-bosqich",
+    title: "Summing polynomials and like terms",
+    subtitle: "Stage 1",
     kind: "lesson",
     sessionSize: 6,
     xp: 15,
-    questions: [mc("u5_n1_q1", "SAT Practice (p. 37, ex 1): O‘xshash hadlarni qo‘shing:", "7x + 5x - 3xy + 9xy", "12x + 6xy", ["12x + 12xy", "2x + 6xy", "12x + xy"], "7x + 5x = 12x va -3xy + 9xy = +6xy."), mc("u5_n1_q2", "SAT Practice (p. 37, ex 2): Soddalashtiring:", "4a^2 + 3a - 2a^2 - 5a", "2a^2 - 2a", ["6a^2 - 2a", "2a^2 + 2a", "-2a"], "(4a^2 - 2a^2) + (3a - 5a) = 2a^2 - 2a."), mc("u5_n1_q3", "SAT Practice (p. 37, ex 3): Soddalashtiring:", "6x^2 - 4x + 3x^2 + 7x", "9x^2 + 3x", ["3x^2 + 3x", "9x^2 - 3x", "6x^2 + 3x"], "9x^2 + 3x."), mc("u5_n1_q4", "SAT Practice (p. 37, ex 5): Soddalashtiring:", "5a^2 - 3a + 2a^2 + 7a", "7a^2 + 4a", ["3a^2 + 4a", "7a^2 - 4a", "5a^2 + 4a"], "7a^2 + 4a."), mc("u5_n1_q5", "SAT Practice (p. 37, ex 9): Soddalashtiring:", "7x^3 - 5x^2 + 2x^3 + 3x^2", "9x^3 - 2x^2", ["5x^3 - 2x^2", "9x^3 + 2x^2", "5x^3 + 2x^2"], "9x^3 - 2x^2."), mc("u5_n1_q6", "O‘xshash hadlarni ixchamlang (p. 36, ex 1d):", "5x^2 - 3x^2 + 6x - 4x + 7", "2x^2 + 2x + 7", ["8x^2 + 2x + 7", "2x^2 + 10x + 7", "2x^2 - 2x + 7"], "(5-3)x^2 + (6-4)x + 7 = 2x^2 + 2x + 7."), mc("u5_n1_q7", "Ixchamlang (p. 36, ex 1e):", "4a^3 + 2a^2 - a^3 + 5a^2 - a", "3a^3 + 7a^2 - a", ["5a^3 + 7a^2 - a", "3a^3 + 3a^2 - a", "3a^3 + 7a^2 + a"], "3a^3 + 7a^2 - a."), mc("u5_n1_q8", "Soddalashtiring (p. 36, ex 1g):", "6a^2b - 3ab^2 + 2a^2b - 5ab^2 + 4", "8a^2b - 8ab^2 + 4", ["8a^2b + 2ab^2 + 4", "4a^2b - 8ab^2 + 4", "4"], "8a^2b - 8ab^2 + 4."), mc("u5_n1_q9", "SAT Practice (p. 37, ex 10):", "4ab - 3a^2 + 6ab - 2a^2", "10ab - 5a^2", ["2ab - 5a^2", "10ab + 5a^2", "2ab + 5a^2"], "10ab - 5a^2."), mc("u5_n1_q10", "SAT Practice (p. 38, ex 19):", "6x^3y - 2x^2y^2 + 4x^3y + 3x^2y^2 - 5x^3y", "5x^3y + x^2y^2", ["5x^3y - x^2y^2", "5x^3y + 5x^2y^2", "5x^3y - 5x^2y^2"], "(6+4-5)x^3y + (-2+3)x^2y^2 = 5x^3y + x^2y^2.")]
+    questions: [mc("u5_n1_q1", "SAT Practice (p. 37, ex 1): Add similar terms:", "7x + 5x - 3xy + 9xy", "12x + 6xy", ["12x + 12xy", "2x + 6xy", "12x + xy"], "7x + 5x = 12x va -3xy + 9xy = +6xy."), mc("u5_n1_q2", "SAT Practice (p. 37, ex 2): Simplify:", "4a^2 + 3a - 2a^2 - 5a", "2a^2 - 2a", ["6a^2 - 2a", "2a^2 + 2a", "-2a"], "(4a^2 - 2a^2) + (3a - 5a) = 2a^2 - 2a."), mc("u5_n1_q3", "SAT Practice (p. 37, ex 3): Simplify:", "6x^2 - 4x + 3x^2 + 7x", "9x^2 + 3x", ["3x^2 + 3x", "9x^2 - 3x", "6x^2 + 3x"], "9x^2 + 3x."), mc("u5_n1_q4", "SAT Practice (p. 37, ex 5): Simplify:", "5a^2 - 3a + 2a^2 + 7a", "7a^2 + 4a", ["3a^2 + 4a", "7a^2 - 4a", "5a^2 + 4a"], "7a^2 + 4a."), mc("u5_n1_q5", "SAT Practice (p. 37, ex 9): Simplify:", "7x^3 - 5x^2 + 2x^3 + 3x^2", "9x^3 - 2x^2", ["5x^3 - 2x^2", "9x^3 + 2x^2", "5x^3 + 2x^2"], "9x^3 - 2x^2."), mc("u5_n1_q6", "Summarize similar terms (p. 36, ex 1d):", "5x^2 - 3x^2 + 6x - 4x + 7", "2x^2 + 2x + 7", ["8x^2 + 2x + 7", "2x^2 + 10x + 7", "2x^2 - 2x + 7"], "(5-3)x^2 + (6-4)x + 7 = 2x^2 + 2x + 7."), mc("u5_n1_q7", "Collapse (p. 36, ex 1e):", "4a^3 + 2a^2 - a^3 + 5a^2 - a", "3a^3 + 7a^2 - a", ["5a^3 + 7a^2 - a", "3a^3 + 3a^2 - a", "3a^3 + 7a^2 + a"], "3a^3 + 7a^2 - a."), mc("u5_n1_q8", "Simplify (p. 36, ex 1g):", "6a^2b - 3ab^2 + 2a^2b - 5ab^2 + 4", "8a^2b - 8ab^2 + 4", ["8a^2b + 2ab^2 + 4", "4a^2b - 8ab^2 + 4", "4"], "8a^2b - 8ab^2 + 4."), mc("u5_n1_q9", "SAT Practice (p. 37, ex 10):", "4ab - 3a^2 + 6ab - 2a^2", "10ab - 5a^2", ["2ab - 5a^2", "10ab + 5a^2", "2ab + 5a^2"], "10ab - 5a^2."), mc("u5_n1_q10", "SAT Practice (p. 38, ex 19):", "6x^3y - 2x^2y^2 + 4x^3y + 3x^2y^2 - 5x^3y", "5x^3y + x^2y^2", ["5x^3y - x^2y^2", "5x^3y + 5x^2y^2", "5x^3y - 5x^2y^2"], "(6+4-5)x^3y + (-2+3)x^2y^2 = 5x^3y + x^2y^2.")]
   }, {
     id: "5-2",
-    title: "Ko‘phadlarni qo‘shish va standart shakl",
-    subtitle: "2-bosqich",
+    title: "Adding polynomials and standard form",
+    subtitle: "Stage 2",
     kind: "lesson",
     sessionSize: 6,
     xp: 15,
-    questions: [fb("u5_n2_q1", "Ko‘phadlar yig‘indisida ishorani qo‘ying (p. 35):", "(3x^3 + 2x^2) + (x^3 - 4x^2) = 4x^3 ", "-", " 2x^2", ["+", "-", "\\times", "\\div"], "2x^2 - 4x^2 = -2x^2."), fb("u5_n2_q2", "Standart shaklga keltiring (p. 36, ex 3a):", "(1 + 3a) + (a^2 - 2a) = a^2 + ", "a", " + 1", ["a", "5a", "-a", "3a"], "Darajasi kamayish tartibida: a^2 + a + 1."), fb("u5_n2_q3", "O‘nlik koeffitsiyentli yig‘indi (p. 36, ex 4b):", "(-0.8b^2 + 7.4b) + (5.6b - 0.2b^2) = ", "-b^2", " + 13b", ["-b^2", "b^2", "-0.6b^2", "-b"], "-0.8b^2 - 0.2b^2 = -b^2."), mc("u5_n2_q4", "Qo‘shishni bajaring (p. 36, ex 5e):", "9a^2b + (-4a^2b + 3b^2) + (2a^2b - 6b^2 + 1)", "7a^2b - 3b^2 + 1", ["7a^2b + 3b^2 + 1", "15a^2b - 3b^2 + 1", "7a^2b - 9b^2 + 1"], "(9 - 4 + 2)a^2b + (3 - 6)b^2 + 1 = 7a^2b - 3b^2 + 1."), fb("u5_n2_q5", "Ko‘phadlar yig‘indisini yakunlang (p. 35):", "(3x^2 - 5x + 1) + (2x^2 + 5x - 4) = 5x^2 ", "-", " 3", ["+", "-", "\\times", "="], "-5x + 5x = 0, 1 - 4 = -3."), mc("u5_n2_q6", "Standart shaklda yozing (p. 36, ex 4c):", "8x^2 + (4.5 - x^2) - (5.4x^2 - 1)", "1.6x^2 + 5.5", ["1.6x^2 + 3.5", "3.6x^2 + 5.5", "12.4x^2 + 5.5"], "(8 - 1 - 5.4)x^2 + (4.5 + 1) = 1.6x^2 + 5.5."), mc("u5_n2_q7", "Standart shaklga keltiring (p. 36, ex 4d):", "(7.3y - y^2 + 4) + 0.5y^2 - (8.7y - 2.4y^2)", "1.9y^2 - 1.4y + 4", ["-2.9y^2 - 1.4y + 4", "1.9y^2 + 16y + 4", "2.9y^2 - 1.4y + 4"], "(-1 + 0.5 + 2.4)y^2 + (7.3 - 8.7)y + 4 = 1.9y^2 - 1.4y + 4."), mc("u5_n2_q8", "Qo‘shing (p. 35 misol):", "(3x^3 + 2x^2 - 5x + 4) + (x^3 - 4x^2 + 3x - 7)", "4x^3 - 2x^2 - 2x - 3", ["4x^3 + 6x^2 - 2x - 3", "2x^3 - 2x^2 - 2x - 3", "4x^3 - 2x^2 + 8x - 3"], "(3+1)x^3 + (2-4)x^2 + (-5+3)x + (4-7) = 4x^3 - 2x^2 - 2x - 3."), mc("u5_n2_q9", "Soddalashtiring (p. 36, ex 5a):", "(a^2 - 0.6a + 1.5) + (0.9a^2 - 1.4a) - (1.8a^2 - 2a)", "0.1a^2 + 1.5", ["-0.1a^2 + 1.5", "0.1a^2 - 4a + 1.5", "3.7a^2 + 1.5"], "(1 + 0.9 - 1.8)a^2 + (-0.6 - 1.4 + 2)a + 1.5 = 0.1a^2 + 1.5."), mc("u5_n2_q10", "Soddalashtiring (p. 37, ex 7):", "(3a^2 + 5a - 2) + (2a^2 - 3a + 4)", "5a^2 + 2a + 2", ["a^2 + 2a + 2", "5a^2 - 2a + 2", "5a^2 + 8a + 2"], "5a^2 + 2a + 2.")]
+    questions: [fb("u5_n2_q1", "Put a sign in the sum of polynomials (p. 35):", "(3x^3 + 2x^2) + (x^3 - 4x^2) = 4x^3 ", "-", " 2x^2", ["+", "-", "\\times", "\\div"], "2x^2 - 4x^2 = -2x^2."), fb("u5_n2_q2", "Put in standard form (p. 36, ex 3a):", "(1 + 3a) + (a^2 - 2a) = a^2 + ", "a", " + 1", ["a", "5a", "-a", "3a"], "In descending order of rank: a^2 + a + 1."), fb("u5_n2_q3", "Sum with decimal coefficients (p. 36, ex 4b):", "(-0.8b^2 + 7.4b) + (5.6b - 0.2b^2) = ", "-b^2", " + 13b", ["-b^2", "b^2", "-0.6b^2", "-b"], "-0.8b^2 - 0.2b^2 = -b^2."), mc("u5_n2_q4", "Do the addition (p. 36, ex 5e):", "9a^2b + (-4a^2b + 3b^2) + (2a^2b - 6b^2 + 1)", "7a^2b - 3b^2 + 1", ["7a^2b + 3b^2 + 1", "15a^2b - 3b^2 + 1", "7a^2b - 9b^2 + 1"], "(9 - 4 + 2)a^2b + (3 - 6)b^2 + 1 = 7a^2b - 3b^2 + 1."), fb("u5_n2_q5", "Complete the sum of polynomials (p. 35):", "(3x^2 - 5x + 1) + (2x^2 + 5x - 4) = 5x^2 ", "-", " 3", ["+", "-", "\\times", "="], "-5x + 5x = 0, 1 - 4 = -3."), mc("u5_n2_q6", "Write in standard form (p. 36, ex 4c):", "8x^2 + (4.5 - x^2) - (5.4x^2 - 1)", "1.6x^2 + 5.5", ["1.6x^2 + 3.5", "3.6x^2 + 5.5", "12.4x^2 + 5.5"], "(8 - 1 - 5.4)x^2 + (4.5 + 1) = 1.6x^2 + 5.5."), mc("u5_n2_q7", "Put in standard form (p. 36, ex 4d):", "(7.3y - y^2 + 4) + 0.5y^2 - (8.7y - 2.4y^2)", "1.9y^2 - 1.4y + 4", ["-2.9y^2 - 1.4y + 4", "1.9y^2 + 16y + 4", "2.9y^2 - 1.4y + 4"], "(-1 + 0.5 + 2.4)y^2 + (7.3 - 8.7)y + 4 = 1.9y^2 - 1.4y + 4."), mc("u5_n2_q8", "Add (p. 35 example):", "(3x^3 + 2x^2 - 5x + 4) + (x^3 - 4x^2 + 3x - 7)", "4x^3 - 2x^2 - 2x - 3", ["4x^3 + 6x^2 - 2x - 3", "2x^3 - 2x^2 - 2x - 3", "4x^3 - 2x^2 + 8x - 3"], "(3+1)x^3 + (2-4)x^2 + (-5+3)x + (4-7) = 4x^3 - 2x^2 - 2x - 3."), mc("u5_n2_q9", "Simplify (p. 36, ex 5a):", "(a^2 - 0.6a + 1.5) + (0.9a^2 - 1.4a) - (1.8a^2 - 2a)", "0.1a^2 + 1.5", ["-0.1a^2 + 1.5", "0.1a^2 - 4a + 1.5", "3.7a^2 + 1.5"], "(1 + 0.9 - 1.8)a^2 + (-0.6 - 1.4 + 2)a + 1.5 = 0.1a^2 + 1.5."), mc("u5_n2_q10", "Simplify (p. 37, ex 7):", "(3a^2 + 5a - 2) + (2a^2 - 3a + 4)", "5a^2 + 2a + 2", ["a^2 + 2a + 2", "5a^2 - 2a + 2", "5a^2 + 8a + 2"], "5a^2 + 2a + 2.")]
   }, {
     id: "5-3",
-    title: "Ko‘phadlarni ayirish amali",
-    subtitle: "3-bosqich",
+    title: "Subtraction of polynomials",
+    subtitle: "Stage 3",
     kind: "lesson",
     sessionSize: 7,
     xp: 20,
-    questions: [mc("u5_n3_q1", "SAT Practice (p. 37, ex 4): Ayirmani bajaring:", "(2x^2 + 3x) - (x^2 - 5x)", "x^2 + 8x", ["3x^2 - 2x", "x^2 - 2x", "3x^2 + 8x"], "2x^2 + 3x - x^2 + 5x = x^2 + 8x."), fb("u5_n3_q2", "Ayirmada koeffitsiyentni toping (p. 35):", "(5x^3 - 3x^2) - (2x^3 + x^2) = 3x^3 - ", "4", "x^2", ["2", "3", "4", "6"], "-3x^2 - x^2 = -4x^2."), mc("u5_n3_q3", "SAT Practice (p. 37, ex 8):", "(x^2 - 3x + 4) - (2x^2 - x - 1)", "-x^2 - 2x + 5", ["x^2 - 2x + 5", "-x^2 + 2x + 5", "x^2 + 2x + 5"], "-x^2 - 2x + 5."), mc("u5_n3_q4", "Ayirmani yozing (p. 36, ex 3c):", "(b^2 - b + 7) - (6b^2 + b + 8)", "-5b^2 - 2b - 1", ["-5b^2 - 1", "7b^2 - 2b - 1", "-5b^2 + 2b - 1"], "-5b^2 - 2b - 1."), mc("u5_n3_q5", "Ayirmani hisoblang (p. 36, ex 3d):", "(8n^3 - 3n^2) - (7 + 8n^3 - 2n^2)", "-n^2 - 7", ["-5n^2 - 7", "-n^2 + 7", "16n^3 - n^2 - 7"], "8n^3 - 8n^3 = 0; -3n^2 + 2n^2 = -n^2; -7."), mc("u5_n3_q6", "SAT Practice (p. 37, ex 11):", "(3x^2 - 2x + 5) - (5x^2 - 7x + 3) + (2x^2 - x)", "4x + 2", ["4x - 2", "10x^2 + 4x + 2", "-4x + 2"], "(3-5+2)x^2 + (-2+7-1)x + (5-3) = 4x + 2."), fb("u5_n3_q7", "Soddalashtiring (p. 36, ex 5f):", "(xy + x^2 + y^2) - (x^2 + y^2 - 3xy) - 2xy = ", "2xy", "", ["2xy", "0", "-2xy", "4xy"], "x^2 va y^2 qisqaradi, xy + 3xy - 2xy = 2xy."), mc("u5_n3_q8", "SAT Practice (p. 38, ex 13):", "(2x^3 + x^2 - 3) - (x^3 - 4x^2 + 2) + (3x^3 - x^2 + 1)", "4x^3 + 4x^2 - 4", ["6x^3 - 2x^2 - 4", "4x^3 - 4x^2 - 4", "6x^3 + 4x^2 - 4"], "4x^3 + 4x^2 - 4."), mc("u5_n3_q9", "SAT Practice (p. 38, ex 16):", "3x^4 - 2x^3 + 5x^2 - (x^4 - 4x^3 + 2x^2) + (2x^4 - x^2)", "4x^4 + 2x^3 + 2x^2", ["6x^4 + 2x^3 + 4x^2", "4x^4 - 2x^3 + 2x^2", "6x^4 - 2x^3 + 4x^2"], "(3-1+2)x^4 + (-2+4)x^3 + (5-2-1)x^2 = 4x^4 + 2x^3 + 2x^2."), mc("u5_n3_q10", "SAT Practice (p. 38, ex 18):", "(x^2 + y^2) - (2xy + x^2 + y^2) + (3xy - x^2)", "xy - x^2", ["0", "-2xy", "x^2"], "x^2+y^2 - 2xy - x^2 - y^2 + 3xy - x^2 = xy - x^2.")]
+    questions: [mc("u5_n3_q1", "SAT Practice (p. 37, ex 4): Subtract:", "(2x^2 + 3x) - (x^2 - 5x)", "x^2 + 8x", ["3x^2 - 2x", "x^2 - 2x", "3x^2 + 8x"], "2x^2 + 3x - x^2 + 5x = x^2 + 8x."), fb("u5_n3_q2", "Find the coefficient in the difference (p. 35):", "(5x^3 - 3x^2) - (2x^3 + x^2) = 3x^3 - ", "4", "x^2", ["2", "3", "4", "6"], "-3x^2 - x^2 = -4x^2."), mc("u5_n3_q3", "SAT Practice (p. 37, ex 8):", "(x^2 - 3x + 4) - (2x^2 - x - 1)", "-x^2 - 2x + 5", ["x^2 - 2x + 5", "-x^2 + 2x + 5", "x^2 + 2x + 5"], "-x^2 - 2x + 5."), mc("u5_n3_q4", "Write the difference (p. 36, ex 3c):", "(b^2 - b + 7) - (6b^2 + b + 8)", "-5b^2 - 2b - 1", ["-5b^2 - 1", "7b^2 - 2b - 1", "-5b^2 + 2b - 1"], "-5b^2 - 2b - 1."), mc("u5_n3_q5", "Calculate the difference (p. 36, ex 3d):", "(8n^3 - 3n^2) - (7 + 8n^3 - 2n^2)", "-n^2 - 7", ["-5n^2 - 7", "-n^2 + 7", "16n^3 - n^2 - 7"], "8n^3 - 8n^3 = 0; -3n^2 + 2n^2 = -n^2; -7."), mc("u5_n3_q6", "SAT Practice (p. 37, ex 11):", "(3x^2 - 2x + 5) - (5x^2 - 7x + 3) + (2x^2 - x)", "4x + 2", ["4x - 2", "10x^2 + 4x + 2", "-4x + 2"], "(3-5+2)x^2 + (-2+7-1)x + (5-3) = 4x + 2."), fb("u5_n3_q7", "Simplify (p. 36, ex 5f):", "(xy + x^2 + y^2) - (x^2 + y^2 - 3xy) - 2xy = ", "2xy", "", ["2xy", "0", "-2xy", "4xy"], "x^2 and y^2 are reduced, xy + 3xy - 2xy = 2xy."), mc("u5_n3_q8", "SAT Practice (p. 38, ex 13):", "(2x^3 + x^2 - 3) - (x^3 - 4x^2 + 2) + (3x^3 - x^2 + 1)", "4x^3 + 4x^2 - 4", ["6x^3 - 2x^2 - 4", "4x^3 - 4x^2 - 4", "6x^3 + 4x^2 - 4"], "4x^3 + 4x^2 - 4."), mc("u5_n3_q9", "SAT Practice (p. 38, ex 16):", "3x^4 - 2x^3 + 5x^2 - (x^4 - 4x^3 + 2x^2) + (2x^4 - x^2)", "4x^4 + 2x^3 + 2x^2", ["6x^4 + 2x^3 + 4x^2", "4x^4 - 2x^3 + 2x^2", "6x^4 - 2x^3 + 4x^2"], "(3-1+2)x^4 + (-2+4)x^3 + (5-2-1)x^2 = 4x^4 + 2x^3 + 2x^2."), mc("u5_n3_q10", "SAT Practice (p. 38, ex 18):", "(x^2 + y^2) - (2xy + x^2 + y^2) + (3xy - x^2)", "xy - x^2", ["0", "-2xy", "x^2"], "x^2+y^2 - 2xy - x^2 - y^2 + 3xy - x^2 = xy - x^2.")]
   }, {
     id: "5-4",
-    title: "Ko‘phad atamalari & Qiymat topish",
-    subtitle: "4-bosqich • Lug‘at",
+    title: "Polynomials & Finding Value",
+    subtitle: "Stage 4 • Vocabulary",
     kind: "glossary",
     sessionSize: 6,
     xp: 20,
-    questions: [gl("u5_n4_q1", "Ko‘phad atamalarini juftlang (p. 37):", [{
+    questions: [gl("u5_n4_q1", "Pair polynomial terms (p. 37):", [{
       en: "polynomial",
-      uz: "ko‘phad"
+      uz: "polynomial"
     }, {
       en: "leading term",
-      uz: "bosh had"
+      uz: "leading term"
     }, {
       en: "polynomial sum",
-      uz: "ko‘phadlar yig‘indisi"
+      uz: "sum of polynomials"
     }, {
       en: "reorder terms",
-      uz: "hadlarni qayta tartiblash"
-    }], "Leading term — eng yuqori darajali had."), gl("u5_n4_q2", "Amallarni tarjimasi bilan juftlang (p. 37):", [{
+      uz: "rearrange the terms"
+    }], "Leading term is the highest term."), gl("u5_n4_q2", "Match the verbs with their translation (p. 37):", [{
       en: "subtract polynomials",
-      uz: "ko‘phadlarni ayirish"
+      uz: "Subtract polynomials"
     }, {
       en: "reduce expression",
-      uz: "ifodani qisqartirish"
+      uz: "shorten the expression"
     }, {
       en: "standard form",
-      uz: "standart ko‘rinish"
+      uz: "standard view"
     }, {
       en: "trinomial",
-      uz: "uchhad"
-    }], "Trinomial — 3 ta haddan iborat ko‘phad."), gl("u5_n4_q3", "Tushunchalarni juftlang (p. 35–37):", [{
+      uz: "trinomial"
+    }], "A trinomial is a polynomial with 3 terms."), gl("u5_n4_q3", "Match the concepts (p. 35–37):", [{
       en: "degree of polynomial",
-      uz: "ko‘phad darajasi"
+      uz: "polynomial level"
     }, {
       en: "descending order",
-      uz: "kamayish tartibi"
+      uz: "descending order"
     }, {
       en: "opposite polynomial",
-      uz: "qarama-qarshi ko‘phad"
+      uz: "opposite polynomial"
     }, {
       en: "collect like terms",
-      uz: "o‘xshash hadlarni jamlash"
-    }], "Descending order — eng katta darajadan boshlab tartiblash."), mc("u5_n4_q4", "Avval soddalashtiring, so‘ng a = -3 dagi qiymatini toping (p. 36, ex 2c):", "6a^3 - a^3 + 4a^3 + a^4 - 8a^3", "54", ["108", "-54", "27"], "a^4 + a^3 = (-3)^4 + (-3)^3 = 81 - 27 = 54."), mc("u5_n4_q5", "Avval soddalashtiring, so‘ng x = -10 dagi qiymatini toping (p. 36, ex 2a):", "5x^6 - 3x^2 + 7 - 2x^6 - 3x^6 + 4x^2", "107", ["-93", "93", "1007"], "x^6 qisqaradi: x^2 + 7 => (-10)^2 + 7 = 107."), mc("u5_n4_q6", "Soddalashtiring (p. 36, ex 2b):", "4a^2b - ab^2 - 3a^2b + ab^2 - ab + 6", "a^2b - ab + 6", ["a^2b - 2ab^2 - ab + 6", "7a^2b - ab + 6", "a^2b + ab + 6"], "a^2b - ab + 6."), mc("u5_n4_q7", "a = -3, b = 2 bo‘lsa qiymatini toping (p. 36, ex 2b davomi):", "a^2b - ab + 6", "30", ["18", "24", "12"], "(-3)^2·(2) - (-3)(2) + 6 = 18 + 6 + 6 = 30."), mc("u5_n4_q8", "x = -2, y = -1 da qiymatini toping (p. 36, ex 2d soddalashgan):", "2x^2y^2 - x^2y + y", "11", ["5", "3", "13"], "2(4)(1) - (4)(-1) + (-1) = 8 + 4 - 1 = 11."), fb("u5_n4_q9", "Ko‘phad darajasini toping:", "\\text{deg}(4x^5 - 2x^3y^4 + 9) = ", "7", "", ["5", "7", "12", "4"], "Ikkinchi had darajasi 3 + 4 = 7 eng kattasidir."), mc("u5_n4_q10", "Soddalashtiring (p. 36, ex 4a):", "5.2a - (4.5a + 4.8a^2)", "-4.8a^2 + 0.7a", ["4.8a^2 + 0.7a", "-4.8a^2 + 9.7a", "-4.1a^2"], "-4.8a^2 + 0.7a.")]
+      uz: "sum similar terms"
+    }], "Descending order is sorting from the highest level."), mc("u5_n4_q4", "First simplify, then find the value at a = -3 (p. 36, ex 2c):", "6a^3 - a^3 + 4a^3 + a^4 - 8a^3", "54", ["108", "-54", "27"], "a^4 + a^3 = (-3)^4 + (-3)^3 = 81 - 27 = 54."), mc("u5_n4_q5", "First simplify, then find the value at x = -10 (p. 36, ex 2a):", "5x^6 - 3x^2 + 7 - 2x^6 - 3x^6 + 4x^2", "107", ["-93", "93", "1007"], "x^6 reduces to: x^2 + 7 => (-10)^2 + 7 = 107."), mc("u5_n4_q6", "Simplify (p. 36, ex 2b):", "4a^2b - ab^2 - 3a^2b + ab^2 - ab + 6", "a^2b - ab + 6", ["a^2b - 2ab^2 - ab + 6", "7a^2b - ab + 6", "a^2b + ab + 6"], "a^2b - ab + 6."), mc("u5_n4_q7", "Find the value if a = -3, b = 2 (p. 36, ex 2b continued):", "a^2b - ab + 6", "30", ["18", "24", "12"], "(-3)^2·(2) - (-3)(2) + 6 = 18 + 6 + 6 = 30."), mc("u5_n4_q8", "Find the value at x = -2, y = -1 (p. 36, ex 2d simplified):", "2x^2y^2 - x^2y + y", "11", ["5", "3", "13"], "2(4)(1) - (4)(-1) + (-1) = 8 + 4 - 1 = 11."), fb("u5_n4_q9", "Find the degree of the polynomial:", "\\text{deg}(4x^5 - 2x^3y^4 + 9) = ", "7", "", ["5", "7", "12", "4"], "The degree of the second term 3 + 4 = 7 is the largest."), mc("u5_n4_q10", "Simplify (p. 36, ex 4a):", "5.2a - (4.5a + 4.8a^2)", "-4.8a^2 + 0.7a", ["4.8a^2 + 0.7a", "-4.8a^2 + 9.7a", "-4.1a^2"], "-4.8a^2 + 0.7a.")]
   }, {
     id: "5-5",
-    title: "Ko‘phadli tenglamalar & SAT Sprint",
-    subtitle: "5-bosqich • Sprint",
+    title: "Polynomial Equations & SAT Sprint",
+    subtitle: "Phase 5 • Sprint",
     kind: "sprint",
     sessionSize: 8,
     xp: 25,
-    questions: [mc("u5_n5_q1", "SAT Practice (p. 38, ex 21): Tenglamani yeching:", "(18 + 4x) + (7x - 29) = 33", "x = 4", ["x = 2", "x = 5", "x = 6"], "11x - 11 = 33 => x = 4."), mc("u5_n5_q2", "SAT Practice (p. 38, ex 22): Tenglamani yeching:", "(25 + 3x) - (2x - 9) = 41", "x = 7", ["x = 5", "x = 6", "x = 8"], "x + 34 = 41 => x = 7."), mc("u5_n5_q3", "Tenglamani yeching (p. 36, ex 6a):", "(23 + 3x) + (8x - 41) = 15", "x = 3", ["x = 2", "x = 5", "x = -3"], "11x - 18 = 15 => 11x = 33 => x = 3."), mc("u5_n5_q4", "Tenglamani yeching (p. 36, ex 6b):", "(19 + 2x) - (5x - 11) = 25", "x = \\frac{5}{3}", ["x = 5", "x = -\\frac{5}{3}", "x = 3"], "30 - 3x = 25 => 3x = 5 => x = 5/3."), mc("u5_n5_q5", "Tenglamani yeching (p. 36, ex 6c):", "(3.2y - 1.8) - (5.2y + 3.4) = -5.8", "y = 0.3", ["y = 3", "y = -0.3", "y = 0.6"], "-2y - 5.2 = -5.8 => -2y = -0.6 => y = 0.3."), mc("u5_n5_q6", "Tenglamani yeching (p. 36, ex 6d):", "1 - (0.5x - 15.8) = 12.8 - 0.7x", "x = -20", ["x = 20", "x = -4", "x = 15"], "16.8 - 0.5x = 12.8 - 0.7x => 0.2x = -4 => x = -20."), mc("u5_n5_q7", "SAT Practice (p. 39, ex 29):", "-7x + (5 + 2x) = 15 - x", "x = -2.5", ["x = -2", "x = -3.5", "x = -2.4"], "-5x + 5 = 15 - x => -4x = 10 => x = -2.5."), mc("u5_n5_q8", "SAT Practice (p. 39, ex 30):", "1.4x - 3 - (2.6x + 4) = 1.8x - 5", "x = -\\frac{2}{3}", ["x = -1", "x = \\frac{2}{3}", "x = -1.5"], "-1.2x - 7 = 1.8x - 5 => -3x = 2 => x = -2/3."), mc("u5_n5_q9", "SAT Practice (p. 38, ex 27):", "9y - 4 - (6 - 3y) = 8", "y = 1.5", ["y = 2", "y = 3", "y = 0.5"], "12y - 10 = 8 => 12y = 18 => y = 1.5."), mc("u5_n5_q10", "SAT Practice (p. 38, ex 28):", "0.8y - 2 - (1.2y + 3) = y - 7", "y = \\frac{10}{7}", ["y = 2", "y = 1", "y = \\frac{7}{10}"], "-0.4y - 5 = y - 7 => 1.4y = 2 => y = 2 / 1.4 = 10/7.")]
+    questions: [mc("u5_n5_q1", "SAT Practice (p. 38, ex 21): Solve the equation:", "(18 + 4x) + (7x - 29) = 33", "x = 4", ["x = 2", "x = 5", "x = 6"], "11x - 11 = 33 => x = 4."), mc("u5_n5_q2", "SAT Practice (p. 38, ex 22): Solve the equation:", "(25 + 3x) - (2x - 9) = 41", "x = 7", ["x = 5", "x = 6", "x = 8"], "x + 34 = 41 => x = 7."), mc("u5_n5_q3", "Solve the equation (p. 36, ex 6a):", "(23 + 3x) + (8x - 41) = 15", "x = 3", ["x = 2", "x = 5", "x = -3"], "11x - 18 = 15 => 11x = 33 => x = 3."), mc("u5_n5_q4", "Solve the equation (p. 36, ex 6b):", "(19 + 2x) - (5x - 11) = 25", "x = \\frac{5}{3}", ["x = 5", "x = -\\frac{5}{3}", "x = 3"], "30 - 3x = 25 => 3x = 5 => x = 5/3."), mc("u5_n5_q5", "Solve the equation (p. 36, ex 6c):", "(3.2y - 1.8) - (5.2y + 3.4) = -5.8", "y = 0.3", ["y = 3", "y = -0.3", "y = 0.6"], "-2y - 5.2 = -5.8 => -2y = -0.6 => y = 0.3."), mc("u5_n5_q6", "Solve the equation (p. 36, ex 6d):", "1 - (0.5x - 15.8) = 12.8 - 0.7x", "x = -20", ["x = 20", "x = -4", "x = 15"], "16.8 - 0.5x = 12.8 - 0.7x => 0.2x = -4 => x = -20."), mc("u5_n5_q7", "SAT Practice (p. 39, ex 29):", "-7x + (5 + 2x) = 15 - x", "x = -2.5", ["x = -2", "x = -3.5", "x = -2.4"], "-5x + 5 = 15 - x => -4x = 10 => x = -2.5."), mc("u5_n5_q8", "SAT Practice (p. 39, ex 30):", "1.4x - 3 - (2.6x + 4) = 1.8x - 5", "x = -\\frac{2}{3}", ["x = -1", "x = \\frac{2}{3}", "x = -1.5"], "-1.2x - 7 = 1.8x - 5 => -3x = 2 => x = -2/3."), mc("u5_n5_q9", "SAT Practice (p. 38, ex 27):", "9y - 4 - (6 - 3y) = 8", "y = 1.5", ["y = 2", "y = 3", "y = 0.5"], "12y - 10 = 8 => 12y = 18 => y = 1.5."), mc("u5_n5_q10", "SAT Practice (p. 38, ex 28):", "0.8y - 2 - (1.2y + 3) = y - 7", "y = \\frac{10}{7}", ["y = 2", "y = 1", "y = \\frac{7}{10}"], "-0.4y - 5 = y - 7 => 1.4y = 2 => y = 2 / 1.4 = 10/7.")]
   }, {
     id: "5-6",
-    title: "Unit 5 Yakuniy Sinov",
-    subtitle: "6-bosqich • Sinov",
+    title: "Unit 5 Final Test",
+    subtitle: "Step 6 • Testing",
     kind: "chest",
     sessionSize: 8,
     xp: 35,
-    questions: [mc("u5_n6_q1", "SAT Practice (p. 38, ex 14):", "7x^2y - 5xy^2 + 3x^2y - 2xy^2 - 4x^2y", "6x^2y - 7xy^2", ["6x^2y - 3xy^2", "10x^2y - 7xy^2", "6x^2y + 7xy^2"], "(7+3-4)x^2y + (-5-2)xy^2 = 6x^2y - 7xy^2."), mc("u5_n6_q2", "SAT Practice (p. 38, ex 17):", "(4a^2b - 3ab^2 + 2) - (2a^2b - 5ab^2 + 1) + (a^2b + ab^2)", "3a^2b + 3ab^2 + 1", ["3a^2b - 3ab^2 + 1", "7a^2b + 3ab^2 + 1", "3a^2b + 3ab^2 + 3"], "(4-2+1)a^2b + (-3+5+1)ab^2 + (2-1) = 3a^2b + 3ab^2 + 1."), mc("u5_n6_q3", "SAT Practice (p. 38, ex 20): Soddalashtiring:", "(2x^2 - 3x + 1) - (x^2 - 5x + 2) - (x^2 + 2x - 3)", "2", ["0", "2x", "-2x"], "x^2: 2-1-1=0; x: -3+5-2=0; ozod had: 1-2+3 = 2!"), mc("u5_n6_q4", "SAT Practice (p. 38, ex 24): y yoki x ni toping:", "2 - (0.4x - 12.6) = 10.8 - 0.6x", "x = -19", ["x = 19", "x = -2", "x = -1.9"], "14.6 - 0.4x = 10.8 - 0.6x => 0.2x = -3.8 => x = -19."), mc("u5_n6_q5", "SAT Practice (p. 38, ex 26):", "3.6y + 1.2 = 5.4y - (0.9y + 0.6) + 0.9", "y = 1", ["y = 2.5", "y = 3", "y = 3.5"], "3.6y + 1.2 = 4.5y + 0.3 => 0.9y = 0.9 => y = 1."), mc("u5_n6_q6", "SAT Practice (p. 38, ex 25):", "5.4 - 1.2y + (3.8y - 1.4) = 2.1y + 0.8", "y = -6.4", ["y = 6.4", "y = -3.2", "y = 3.2"], "4 + 2.6y = 2.1y + 0.8 => 0.5y = -3.2 => y = -6.4."), mc("u5_n6_q7", "Noma'lum P ko‘phadni toping (p. 36):", "P + (x^2 - 3x) = 4x^2 + 2x - 5 \\implies P = ?", "3x^2 + 5x - 5", ["3x^2 - x - 5", "5x^2 - x - 5", "3x^2 + 5x + 5"], "4x^2 - x^2 = 3x^2; 2x - (-3x) = 5x; -5."), mc("u5_n6_q8", "Tenglamani yeching (p. 36, ex 6e):", "3.8 - 1.5y + (4.5y - 0.8) = 2.4y + 3", "y = 0", ["y = 1", "y = 3", "\\text{Yechimi yo‘q}"], "3 + 3y = 2.4y + 3 => 0.6y = 0 => y = 0."), mc("u5_n6_q9", "Tenglamani yeching (p. 36, ex 6f):", "4.2y + 0.8 = 6.2y - (1.1y + 0.8) + 1.2", "y = \\frac{4}{9}", ["y = \\frac{9}{4}", "y = 0.4", "y = 2"], "4.2y + 0.8 = 5.1y + 0.4 => 0.9y = 0.4 => y = 4/9."), mc("u5_n6_q10", "Soddalashtiring (p. 36, ex 5c):", "7xy - 3x^2 - (4xy + 5x^2 + 2) - (xy - 3x^2 - 2)", "2xy - 5x^2", ["2xy - 11x^2", "10xy - 5x^2", "2xy - 5x^2 - 4"], "xy: 7-4-1 = 2xy; x^2: -3-5+3 = -5x^2; -2+2 = 0.")]
+    questions: [mc("u5_n6_q1", "SAT Practice (p. 38, ex 14):", "7x^2y - 5xy^2 + 3x^2y - 2xy^2 - 4x^2y", "6x^2y - 7xy^2", ["6x^2y - 3xy^2", "10x^2y - 7xy^2", "6x^2y + 7xy^2"], "(7+3-4)x^2y + (-5-2)xy^2 = 6x^2y - 7xy^2."), mc("u5_n6_q2", "SAT Practice (p. 38, ex 17):", "(4a^2b - 3ab^2 + 2) - (2a^2b - 5ab^2 + 1) + (a^2b + ab^2)", "3a^2b + 3ab^2 + 1", ["3a^2b - 3ab^2 + 1", "7a^2b + 3ab^2 + 1", "3a^2b + 3ab^2 + 3"], "(4-2+1)a^2b + (-3+5+1)ab^2 + (2-1) = 3a^2b + 3ab^2 + 1."), mc("u5_n6_q3", "SAT Practice (p. 38, ex 20): Simplify:", "(2x^2 - 3x + 1) - (x^2 - 5x + 2) - (x^2 + 2x - 3)", "2", ["0", "2x", "-2x"], "x^2: 2-1-1=0; x: -3+5-2=0; free term: 1-2+3 = 2!"), mc("u5_n6_q4", "SAT Practice (p. 38, ex 24): Find y or x:", "2 - (0.4x - 12.6) = 10.8 - 0.6x", "x = -19", ["x = 19", "x = -2", "x = -1.9"], "14.6 - 0.4x = 10.8 - 0.6x => 0.2x = -3.8 => x = -19."), mc("u5_n6_q5", "SAT Practice (p. 38, ex 26):", "3.6y + 1.2 = 5.4y - (0.9y + 0.6) + 0.9", "y = 1", ["y = 2.5", "y = 3", "y = 3.5"], "3.6y + 1.2 = 4.5y + 0.3 => 0.9y = 0.9 => y = 1."), mc("u5_n6_q6", "SAT Practice (p. 38, ex 25):", "5.4 - 1.2y + (3.8y - 1.4) = 2.1y + 0.8", "y = -6.4", ["y = 6.4", "y = -3.2", "y = 3.2"], "4 + 2.6y = 2.1y + 0.8 => 0.5y = -3.2 => y = -6.4."), mc("u5_n6_q7", "Find the unknown polynomial P (p. 36):", "P + (x^2 - 3x) = 4x^2 + 2x - 5 \\implies P = ?", "3x^2 + 5x - 5", ["3x^2 - x - 5", "5x^2 - x - 5", "3x^2 + 5x + 5"], "4x^2 - x^2 = 3x^2; 2x - (-3x) = 5x; -5."), mc("u5_n6_q8", "Solve the equation (p. 36, ex 6e):", "3.8 - 1.5y + (4.5y - 0.8) = 2.4y + 3", "y = 0", ["y = 1", "y = 3", "\\text{No solution}"], "3 + 3y = 2.4y + 3 => 0.6y = 0 => y = 0."), mc("u5_n6_q9", "Solve the equation (p. 36, ex 6f):", "4.2y + 0.8 = 6.2y - (1.1y + 0.8) + 1.2", "y = \\frac{4}{9}", ["y = \\frac{9}{4}", "y = 0.4", "y = 2"], "4.2y + 0.8 = 5.1y + 0.4 => 0.9y = 0.4 => y = 4/9."), mc("u5_n6_q10", "Simplify (p. 36, ex 5c):", "7xy - 3x^2 - (4xy + 5x^2 + 2) - (xy - 3x^2 - 2)", "2xy - 5x^2", ["2xy - 11x^2", "10xy - 5x^2", "2xy - 5x^2 - 4"], "xy: 7-4-1 = 2xy; x^2: -3-5+3 = -5x^2; -2+2 = 0.")]
   }]
 };
 
@@ -6929,106 +6929,106 @@ const unit5Data = {
 const unit6Data = {
   id: 6,
   title: "Unit 6: Multiplication of Polynomials",
-  titleUz: "Ko‘phadlarni Ko‘paytirish",
-  desc: "Birhadni ko‘phadga, manfiy ishoralarni taqsimlash va ko‘phadni ko‘phadga ko‘paytirish (Kitob 39–52 betlar)",
+  titleUz: "Multiplication of polynomials",
+  desc: "Dividing monomials by polynomials, negative signs, and multiplying polynomials by polynomials (Book pages 39–52)",
   color: "blue",
   bannerBg: "bg-gradient-to-r from-[#1cb0f6] to-[#0b8ad4]",
   lessons: [{
     id: "6-1",
-    title: "Birhadni ko‘phadga ko‘paytirish",
-    subtitle: "1-bosqich",
+    title: "Multiplying a unit by a multiple",
+    subtitle: "Stage 1",
     kind: "lesson",
     sessionSize: 6,
     xp: 15,
-    questions: [mc("u6_n1_q1", "SAT Practice (p. 41, ex 1): Qavsni oching:", "3x(2x^2 - 5x + 4)", "6x^3 - 15x^2 + 12x", ["6x^3 - 15x + 12x", "6x^3 - 5x^2 + 12x", "6x^3 - 15x^2 + 4x"], "3x ni har bir hadga ko‘paytiramiz."), fb("u6_n1_q2", "Ishorani to‘g‘ri qo‘ying (p. 39):", "3(2x^3 - 4x^2 + 5x) = 6x^3 ", "-", " 12x^2 + 15x", ["+", "-", "\\times", "\\div"], "3 · (-4x^2) = -12x^2."), mc("u6_n1_q3", "SAT Practice (p. 41, ex 3): Ko‘paytmani bajaring:", "5y(3y^2 - 2y + 7)", "15y^3 - 10y^2 + 35y", ["15y^3 - 10y + 35y", "15y^3 - 2y^2 + 35y", "15y^2 - 10y^2 + 35y"], "15y^3 - 10y^2 + 35y."), mc("u6_n1_q4", "SAT Practice (p. 42, ex 5): Ko‘paytmani bajaring:", "6m(m^2 - 4m + 2)", "6m^3 - 24m^2 + 12m", ["6m^3 - 4m^2 + 12m", "6m^3 - 24m + 12m", "12m^3 - 24m^2 + 12m"], "6m^3 - 24m^2 + 12m."), fb("u6_n1_q5", "Tushirib qoldirilgan hadni toping (p. 42, ex 7):", "2x^2(3x - 4) = 6x^3 - ", "8x^2", "", ["8x^2", "8x", "4x^2", "6x^2"], "2x^2 · 4 = 8x^2."), mc("u6_n1_q6", "SAT Practice (p. 42, ex 9):", "4a^2(3a - 5)", "12a^3 - 20a^2", ["12a^2 - 20a^2", "12a^3 - 5a^2", "12a^3 - 20a"], "12a^3 - 20a^2."), mc("u6_n1_q7", "SAT Practice (p. 42, ex 10):", "7x(2x^2 - x + 3)", "14x^3 - 7x^2 + 21x", ["14x^3 - x^2 + 21x", "9x^3 - 7x^2 + 10x", "14x^3 - 7x + 21"], "14x^3 - 7x^2 + 21x."), mc("u6_n1_q8", "SAT Practice (p. 42, ex 13):", "3m^2(2m - 7)", "6m^3 - 21m^2", ["6m^2 - 21m^2", "6m^3 - 7m^2", "6m^3 - 21m"], "6m^3 - 21m^2."), mc("u6_n1_q9", "SAT Practice (p. 42, ex 15):", "9x(x^2 - 2x + 5)", "9x^3 - 18x^2 + 45x", ["9x^3 - 2x^2 + 45x", "9x^3 - 18x + 45x", "18x^3 - 18x^2 + 45x"], "9x^3 - 18x^2 + 45x."), mc("u6_n1_q10", "Ko‘paytiring (p. 39, ex 1a):", "2x(x^2 - 7x - 3)", "2x^3 - 14x^2 - 6x", ["2x^3 - 7x^2 - 3", "2x^3 + 14x^2 - 6x", "2x^2 - 14x - 6"], "2x · x^2 - 2x · 7x - 2x · 3 = 2x^3 - 14x^2 - 6x.")]
+    questions: [mc("u6_n1_q1", "SAT Practice (p. 41, ex 1): Open the bracket:", "3x(2x^2 - 5x + 4)", "6x^3 - 15x^2 + 12x", ["6x^3 - 15x + 12x", "6x^3 - 5x^2 + 12x", "6x^3 - 15x^2 + 4x"], "We multiply 3x by each term."), fb("u6_n1_q2", "Put the sign correctly (p. 39):", "3(2x^3 - 4x^2 + 5x) = 6x^3 ", "-", " 12x^2 + 15x", ["+", "-", "\\times", "\\div"], "3 · (-4x^2) = -12x^2."), mc("u6_n1_q3", "SAT Practice (p. 41, ex 3): Do the multiplication:", "5y(3y^2 - 2y + 7)", "15y^3 - 10y^2 + 35y", ["15y^3 - 10y + 35y", "15y^3 - 2y^2 + 35y", "15y^2 - 10y^2 + 35y"], "15y^3 - 10y^2 + 35y."), mc("u6_n1_q4", "SAT Practice (p. 42, ex 5): Do the multiplication:", "6m(m^2 - 4m + 2)", "6m^3 - 24m^2 + 12m", ["6m^3 - 4m^2 + 12m", "6m^3 - 24m + 12m", "12m^3 - 24m^2 + 12m"], "6m^3 - 24m^2 + 12m."), fb("u6_n1_q5", "Find the omitted term (p. 42, ex 7):", "2x^2(3x - 4) = 6x^3 - ", "8x^2", "", ["8x^2", "8x", "4x^2", "6x^2"], "2x^2 · 4 = 8x^2."), mc("u6_n1_q6", "SAT Practice (p. 42, ex 9):", "4a^2(3a - 5)", "12a^3 - 20a^2", ["12a^2 - 20a^2", "12a^3 - 5a^2", "12a^3 - 20a"], "12a^3 - 20a^2."), mc("u6_n1_q7", "SAT Practice (p. 42, ex 10):", "7x(2x^2 - x + 3)", "14x^3 - 7x^2 + 21x", ["14x^3 - x^2 + 21x", "9x^3 - 7x^2 + 10x", "14x^3 - 7x + 21"], "14x^3 - 7x^2 + 21x."), mc("u6_n1_q8", "SAT Practice (p. 42, ex 13):", "3m^2(2m - 7)", "6m^3 - 21m^2", ["6m^2 - 21m^2", "6m^3 - 7m^2", "6m^3 - 21m"], "6m^3 - 21m^2."), mc("u6_n1_q9", "SAT Practice (p. 42, ex 15):", "9x(x^2 - 2x + 5)", "9x^3 - 18x^2 + 45x", ["9x^3 - 2x^2 + 45x", "9x^3 - 18x + 45x", "18x^3 - 18x^2 + 45x"], "9x^3 - 18x^2 + 45x."), mc("u6_n1_q10", "Multiply (p. 39, ex 1a):", "2x(x^2 - 7x - 3)", "2x^3 - 14x^2 - 6x", ["2x^3 - 7x^2 - 3", "2x^3 + 14x^2 - 6x", "2x^2 - 14x - 6"], "2x · x^2 - 2x · 7x - 2x · 3 = 2x^3 - 14x^2 - 6x.")]
   }, {
     id: "6-2",
-    title: "Manfiy birhad va qavslarni ochish",
-    subtitle: "2-bosqich",
+    title: "Opening negative brackets and parentheses",
+    subtitle: "Stage 2",
     kind: "lesson",
     sessionSize: 6,
     xp: 15,
-    questions: [mc("u6_n2_q1", "SAT Practice (p. 41, ex 2): Qavsni oching:", "-2a(4a^2 - 3a + 5)", "-8a^3 + 6a^2 - 10a", ["-8a^3 - 6a^2 + 10a", "8a^3 - 6a^2 + 10a", "-8a^3 + 6a - 10a"], "Manfiy ko‘paytuvchi barcha ishoralarni teskarisiga almashtiradi."), mc("u6_n2_q2", "SAT Practice (p. 41, ex 4):", "-4x(2x^2 + 3x - 1)", "-8x^3 - 12x^2 + 4x", ["-8x^3 + 12x^2 + 4x", "8x^3 - 12x^2 + 4x", "-8x^3 - 12x + 4x"], "-8x^3 - 12x^2 + 4x."), mc("u6_n2_q3", "SAT Practice (p. 42, ex 6):", "-3b(5b^2 - 2b + 4)", "-15b^3 + 6b^2 - 12b", ["-15b^3 - 6b^2 + 12b", "15b^3 + 6b^2 - 12b", "-15b^3 + 6b - 12b"], "-15b^3 + 6b^2 - 12b."), fb("u6_n2_q4", "Bo‘sh joyni to‘ldiring (p. 42, ex 8):", "-5y^2(2y + 3) = -10y^3 - ", "15y^2", "", ["15y^2", "15y", "3y^2", "8y^2"], "-5y^2 · 3 = -15y^2."), mc("u6_n2_q5", "SAT Practice (p. 42, ex 14):", "-4y(5y^2 + y - 2)", "-20y^3 - 4y^2 + 8y", ["-20y^3 + 4y^2 + 8y", "20y^3 - 4y^2 + 8y", "-20y^3 - 4y^2 - 8y"], "-20y^3 - 4y^2 + 8y."), mc("u6_n2_q6", "SAT Practice (p. 42, ex 16):", "-2b(7b^2 - 4b + 1)", "-14b^3 + 8b^2 - 2b", ["-14b^3 - 8b^2 - 2b", "14b^3 + 8b^2 - 2b", "-14b^3 + 8b - 2b"], "-14b^3 + 8b^2 - 2b."), mc("u6_n2_q7", "SAT Practice (p. 43, ex 21):", "-5x^2(2x^2 - 3x + 4)", "-10x^4 + 15x^3 - 20x^2", ["-10x^4 - 15x^3 - 20x^2", "10x^4 + 15x^3 - 20x^2", "-10x^4 + 15x^2 - 20x"], "-10x^4 + 15x^3 - 20x^2."), mc("u6_n2_q8", "O‘nlik koeffitsiyentli ko‘paytma (p. 39, ex 1c):", "-0.5x^2(-2x^2 - 3x + 4)", "x^4 + 1.5x^3 - 2x^2", ["-x^4 + 1.5x^3 - 2x^2", "x^4 - 1.5x^3 + 2x^2", "x^4 + 3x^3 - 2x^2"], "(-0.5)(-2)=1, (-0.5)(-3)=+1.5, (-0.5)(4)=-2."), mc("u6_n2_q9", "Ko‘paytiring (p. 40, ex 3a):", "-3x^2(-x^3 + x - 5)", "3x^5 - 3x^3 + 15x^2", ["-3x^5 - 3x^3 + 15x^2", "3x^5 + 3x^3 - 15x^2", "3x^6 - 3x^3 + 15x^2"], "3x^5 - 3x^3 + 15x^2."), mc("u6_n2_q10", "Soddalashtiring (p. 40, ex 5a):", "14b + 1 - 6(2 - 11b)", "80b - 11", ["-52b - 11", "80b + 13", "80b - 12"], "14b + 1 - 12 + 66b = 80b - 11.")]
+    questions: [mc("u6_n2_q1", "SAT Practice (p. 41, ex 2): Open the bracket:", "-2a(4a^2 - 3a + 5)", "-8a^3 + 6a^2 - 10a", ["-8a^3 - 6a^2 + 10a", "8a^3 - 6a^2 + 10a", "-8a^3 + 6a - 10a"], "A negative multiplier reverses all signs."), mc("u6_n2_q2", "SAT Practice (p. 41, ex 4):", "-4x(2x^2 + 3x - 1)", "-8x^3 - 12x^2 + 4x", ["-8x^3 + 12x^2 + 4x", "8x^3 - 12x^2 + 4x", "-8x^3 - 12x + 4x"], "-8x^3 - 12x^2 + 4x."), mc("u6_n2_q3", "SAT Practice (p. 42, ex 6):", "-3b(5b^2 - 2b + 4)", "-15b^3 + 6b^2 - 12b", ["-15b^3 - 6b^2 + 12b", "15b^3 + 6b^2 - 12b", "-15b^3 + 6b - 12b"], "-15b^3 + 6b^2 - 12b."), fb("u6_n2_q4", "Fill in the blank (p. 42, ex 8):", "-5y^2(2y + 3) = -10y^3 - ", "15y^2", "", ["15y^2", "15y", "3y^2", "8y^2"], "-5y^2 · 3 = -15y^2."), mc("u6_n2_q5", "SAT Practice (p. 42, ex 14):", "-4y(5y^2 + y - 2)", "-20y^3 - 4y^2 + 8y", ["-20y^3 + 4y^2 + 8y", "20y^3 - 4y^2 + 8y", "-20y^3 - 4y^2 - 8y"], "-20y^3 - 4y^2 + 8y."), mc("u6_n2_q6", "SAT Practice (p. 42, ex 16):", "-2b(7b^2 - 4b + 1)", "-14b^3 + 8b^2 - 2b", ["-14b^3 - 8b^2 - 2b", "14b^3 + 8b^2 - 2b", "-14b^3 + 8b - 2b"], "-14b^3 + 8b^2 - 2b."), mc("u6_n2_q7", "SAT Practice (p. 43, ex 21):", "-5x^2(2x^2 - 3x + 4)", "-10x^4 + 15x^3 - 20x^2", ["-10x^4 - 15x^3 - 20x^2", "10x^4 + 15x^3 - 20x^2", "-10x^4 + 15x^2 - 20x"], "-10x^4 + 15x^3 - 20x^2."), mc("u6_n2_q8", "Multiplication with decimal coefficients (p. 39, ex 1c):", "-0.5x^2(-2x^2 - 3x + 4)", "x^4 + 1.5x^3 - 2x^2", ["-x^4 + 1.5x^3 - 2x^2", "x^4 - 1.5x^3 + 2x^2", "x^4 + 3x^3 - 2x^2"], "(-0.5)(-2)=1, (-0.5)(-3)=+1.5, (-0.5)(4)=-2."), mc("u6_n2_q9", "Multiply (p. 40, ex 3a):", "-3x^2(-x^3 + x - 5)", "3x^5 - 3x^3 + 15x^2", ["-3x^5 - 3x^3 + 15x^2", "3x^5 + 3x^3 - 15x^2", "3x^6 - 3x^3 + 15x^2"], "3x^5 - 3x^3 + 15x^2."), mc("u6_n2_q10", "Simplify (p. 40, ex 5a):", "14b + 1 - 6(2 - 11b)", "80b - 11", ["-52b - 11", "80b + 13", "80b - 12"], "14b + 1 - 12 + 66b = 80b - 11.")]
   }, {
     id: "6-3",
-    title: "Ko‘phadni ko‘phadga ko‘paytirish (FOIL)",
-    subtitle: "3-bosqich",
+    title: "Multiplying a Polynomial by a Polynomial (FOIL)",
+    subtitle: "Stage 3",
     kind: "lesson",
     sessionSize: 7,
     xp: 20,
-    questions: [mc("u6_n3_q1", "Ikki ikkihadni ko‘paytiring:", "(x + 3)(x + 5)", "x^2 + 8x + 15", ["x^2 + 15x + 8", "x^2 + 8x + 8", "x^2 + 2x + 15"], "x^2 + 5x + 3x + 15 = x^2 + 8x + 15."), fb("u6_n3_q2", "FOIL qoidasini to‘ldiring (p. 49):", "(a + b)(c + d) = ac + ad + ", "bc", " + bd", ["bc", "ab", "cd", "bd"], "ac + ad + bc + bd."), mc("u6_n3_q3", "Uchhad shaklida yozing (p. 50, ex 9a):", "(x - 2)(5 + x)", "x^2 + 3x - 10", ["x^2 - 3x - 10", "x^2 + 7x - 10", "x^2 + 3x + 10"], "x^2 + 5x - 2x - 10 = x^2 + 3x - 10."), mc("u6_n3_q4", "Ko‘paytmani oching (p. 50, ex 9d):", "(5c + 2)(2c - 1)", "10c^2 - c - 2", ["10c^2 + c - 2", "10c^2 - 9c - 2", "10c^2 - c + 2"], "10c^2 - 5c + 4c - 2 = 10c^2 - c - 2."), mc("u6_n3_q5", "Standart shaklda yozing (p. 50, ex 9f):", "(3n - 2)(1 - 4n)", "-12n^2 + 11n - 2", ["-12n^2 - 5n - 2", "12n^2 + 11n - 2", "-12n^2 + 5n - 2"], "3n - 12n^2 - 2 + 8n = -12n^2 + 11n - 2."), mc("u6_n3_q6", "Ko‘paytiring (p. 50, ex 9c):", "(10 - z)(z - 4)", "-z^2 + 14z - 40", ["z^2 - 14z - 40", "-z^2 + 6z - 40", "-z^2 - 14z + 40"], "10z - 40 - z^2 + 4z = -z^2 + 14z - 40."), mc("u6_n3_q7", "Ko‘paytiring (p. 50, ex 9e):", "(3a + 4)(8 - a)", "-3a^2 + 20a + 32", ["-3a^2 + 28a + 32", "3a^2 - 20a + 32", "-3a^2 - 20a + 32"], "24a - 3a^2 + 32 - 4a = -3a^2 + 20a + 32."), mc("u6_n3_q8", "SAT Practice (p. 51, ex 1): Qaysi ifoda berilganiga teng kuchli?", "(x + 3)(x - 5)", "(x - 1)^2 - 16", ["(x + 1)^2 - 14", "(x - 1)^2 - 12", "(x - 2)^2 - 12"], "x^2 - 2x - 15 = (x^2 - 2x + 1) - 16 = (x - 1)^2 - 16."), mc("u6_n3_q9", "SAT Practice (p. 51, ex 2): Ko‘paytmani toping:", "(2 - 5x)(5x + 2)", "-25x^2 + 4", ["25x^2 - 4", "25x^2 - 10x + 4", "-25x^2 + 10x + 4"], "(2 - 5x)(2 + 5x) = 4 - 25x^2 = -25x^2 + 4."), mc("u6_n3_q10", "Ko‘paytiring (p. 50, ex 9b):", "(y + 7)(y - 11)", "y^2 - 4y - 77", ["y^2 + 4y - 77", "y^2 - 18y - 77", "y^2 - 4y + 77"], "y^2 - 11y + 7y - 77 = y^2 - 4y - 77.")]
+    questions: [mc("u6_n3_q1", "Multiply the two binomials:", "(x + 3)(x + 5)", "x^2 + 8x + 15", ["x^2 + 15x + 8", "x^2 + 8x + 8", "x^2 + 2x + 15"], "x^2 + 5x + 3x + 15 = x^2 + 8x + 15."), fb("u6_n3_q2", "Complete the FOIL rule (p. 49):", "(a + b)(c + d) = ac + ad + ", "bc", " + bd", ["bc", "ab", "cd", "bd"], "ac + ad + bc + bd."), mc("u6_n3_q3", "Write in threes (p. 50, ex 9a):", "(x - 2)(5 + x)", "x^2 + 3x - 10", ["x^2 - 3x - 10", "x^2 + 7x - 10", "x^2 + 3x + 10"], "x^2 + 5x - 2x - 10 = x^2 + 3x - 10."), mc("u6_n3_q4", "Open the multiplication (p. 50, ex 9d):", "(5c + 2)(2c - 1)", "10c^2 - c - 2", ["10c^2 + c - 2", "10c^2 - 9c - 2", "10c^2 - c + 2"], "10c^2 - 5c + 4c - 2 = 10c^2 - c - 2."), mc("u6_n3_q5", "Write in standard form (p. 50, ex 9f):", "(3n - 2)(1 - 4n)", "-12n^2 + 11n - 2", ["-12n^2 - 5n - 2", "12n^2 + 11n - 2", "-12n^2 + 5n - 2"], "3n - 12n^2 - 2 + 8n = -12n^2 + 11n - 2."), mc("u6_n3_q6", "Multiply (p. 50, ex 9c):", "(10 - z)(z - 4)", "-z^2 + 14z - 40", ["z^2 - 14z - 40", "-z^2 + 6z - 40", "-z^2 - 14z + 40"], "10z - 40 - z^2 + 4z = -z^2 + 14z - 40."), mc("u6_n3_q7", "Multiply (p. 50, ex 9e):", "(3a + 4)(8 - a)", "-3a^2 + 20a + 32", ["-3a^2 + 28a + 32", "3a^2 - 20a + 32", "-3a^2 - 20a + 32"], "24a - 3a^2 + 32 - 4a = -3a^2 + 20a + 32."), mc("u6_n3_q8", "SAT Practice (p. 51, ex 1): Which expression is as strong as the one given?", "(x + 3)(x - 5)", "(x - 1)^2 - 16", ["(x + 1)^2 - 14", "(x - 1)^2 - 12", "(x - 2)^2 - 12"], "x^2 - 2x - 15 = (x^2 - 2x + 1) - 16 = (x - 1)^2 - 16."), mc("u6_n3_q9", "SAT Practice (p. 51, ex 2): Find the product:", "(2 - 5x)(5x + 2)", "-25x^2 + 4", ["25x^2 - 4", "25x^2 - 10x + 4", "-25x^2 + 10x + 4"], "(2 - 5x)(2 + 5x) = 4 - 25x^2 = -25x^2 + 4."), mc("u6_n3_q10", "Multiply (p. 50, ex 9b):", "(y + 7)(y - 11)", "y^2 - 4y - 77", ["y^2 + 4y - 77", "y^2 - 18y - 77", "y^2 - 4y + 77"], "y^2 - 11y + 7y - 77 = y^2 - 4y - 77.")]
   }, {
     id: "6-4",
-    title: "Ko‘paytirish atamalari & Maxsus shakllar",
-    subtitle: "4-bosqich • Lug‘at",
+    title: "Multiplication Terms & Special Forms",
+    subtitle: "Stage 4 • Vocabulary",
     kind: "glossary",
     sessionSize: 6,
     xp: 20,
-    questions: [gl("u6_n4_q1", "Ko‘paytirish atamalarini juftlang (p. 41):", [{
+    questions: [gl("u6_n4_q1", "Pair the multiplication terms (p. 41):", [{
       en: "multiplier",
-      uz: "ko‘paytiruvchi"
+      uz: "multiplier"
     }, {
       en: "partial product",
-      uz: "bo‘lakli ko‘paytma"
+      uz: "fractional multiplication"
     }, {
       en: "sign distribution",
-      uz: "ishorani taqsimlash"
+      uz: "signal distribution"
     }, {
       en: "term-by-term multiplication",
-      uz: "hadma-had ko‘paytirish"
-    }], "Multiplier — ko‘phadga ko‘paytirilayotgan had."), gl("u6_n4_q2", "Ikkihad atamalarini juftlang (p. 49–51):", [{
+      uz: "multiply"
+    }], "A multiplier is a term that is multiplied by a number."), gl("u6_n4_q2", "Match the two terms (pp. 49–51):", [{
       en: "expand the brackets",
-      uz: "qavslarni ochish"
+      uz: "expanding brackets"
     }, {
       en: "binomial",
-      uz: "ikkihad"
+      uz: "binomial"
     }, {
       en: "standard order",
-      uz: "standart tartib"
+      uz: "standard procedure"
     }, {
       en: "equivalent form",
-      uz: "teng kuchli ko‘rinish"
-    }], "Expand the brackets — qavslarni hadma-had yoyib chiqish."), gl("u6_n4_q3", "FOIL terminlarini juftlang (p. 51):", [{
+      uz: "equally strong appearance"
+    }], "Expand the brackets."), gl("u6_n4_q3", "Pair the FOIL terms (p. 51):", [{
       en: "outer terms",
-      uz: "tashqi hadlar"
+      uz: "external terms"
     }, {
       en: "inner terms",
-      uz: "ichki hadlar"
+      uz: "internal terms"
     }, {
       en: "double distribution",
-      uz: "ikki martalik taqsimlash"
+      uz: "double distribution"
     }, {
       en: "quadratic expansion",
-      uz: "kvadrat ko‘phadni yoyish"
-    }], "Outer & Inner terms — (a+b)(c+d) dagi ad va bc hadlar."), gl("u6_n4_q4", "Terminlarni bog‘lang (p. 41 & 51):", [{
+      uz: "expanding a quadratic polynomial"
+    }], "Outer & Inner terms — ad and bc terms in (a+b)(c+d)."), gl("u6_n4_q4", "Match the terms (p. 41 & 51):", [{
       en: "single-term multiplier",
-      uz: "birhadli ko‘paytuvchi"
+      uz: "unitary multiplier"
     }, {
       en: "special products",
-      uz: "maxsus ko‘paytmalar"
+      uz: "special multiplications"
     }, {
       en: "resulting polynomial",
-      uz: "hosil bo‘lgan ko‘phad"
+      uz: "formed polynomial"
     }, {
       en: "middle term",
-      uz: "o‘rta had"
-    }], "Special products — qisqa ko‘paytirish qoidalari."), fb("u6_n4_q5", "Ko‘paytmani yakunlang (p. 50, ex 10a):", "(x + y)(x^2 - xy + y^2) = x^3 + ", "y^3", "", ["y^3", "-y^3", "x^2y", "xy^2"], "x^3 - x^2y + xy^2 + x^2y - xy^2 + y^3 = x^3 + y^3."), fb("u6_n4_q6", "Natijani to‘ldiring (p. 49, ex 5c):", "(5x - 2y)(25x^2 + 10xy + 4y^2) = 125x^3 - ", "8y^3", "", ["8y^3", "4y^3", "2y^3", "16y^3"], "(5x)^3 - (2y)^3 = 125x^3 - 8y^3."), mc("u6_n4_q7", "Qavsni oching (p. 49, ex 5i):", "(x - 1)(x^2 + x + 1)", "x^3 - 1", ["x^3 + 1", "x^3 + 2x^2 - 1", "x^3 - 2x - 1"], "x^3 - 1."), mc("u6_n4_q8", "Qavsni oching (p. 49, ex 5j):", "(a - 1)(a^2 + a + 1)", "a^3 - 1", ["a^3 + 1", "a^3 + 2a^2 - 1", "a^3 - a^2 - 1"], "a^3 - 1."), mc("u6_n4_q9", "Isbot (p. 41): Ifoda qiymatini toping:", "a(b + c - bc) - b(c + a - ac) + c(b - a)", "0", ["2ab", "abc", "-2ac"], "ab+ac-abc - bc-ab+abc + bc-ac = 0 (hamma had qisqaradi!)."), mc("u6_n4_q10", "Soddalashtiring (p. 40, ex 5c):", "14(7x - 1) - 7(14x + 1)", "-21", ["-7", "0", "196x - 21"], "98x - 14 - 98x - 7 = -21.")]
+      uz: "middle term"
+    }], "Special products — short multiplication rules."), fb("u6_n4_q5", "Complete the multiplication (p. 50, ex 10a):", "(x + y)(x^2 - xy + y^2) = x^3 + ", "y^3", "", ["y^3", "-y^3", "x^2y", "xy^2"], "x^3 - x^2y + xy^2 + x^2y - xy^2 + y^3 = x^3 + y^3."), fb("u6_n4_q6", "Complete the result (p. 49, ex 5c):", "(5x - 2y)(25x^2 + 10xy + 4y^2) = 125x^3 - ", "8y^3", "", ["8y^3", "4y^3", "2y^3", "16y^3"], "(5x)^3 - (2y)^3 = 125x^3 - 8y^3."), mc("u6_n4_q7", "Open the bracket (p. 49, ex 5i):", "(x - 1)(x^2 + x + 1)", "x^3 - 1", ["x^3 + 1", "x^3 + 2x^2 - 1", "x^3 - 2x - 1"], "x^3 - 1."), mc("u6_n4_q8", "Open the bracket (p. 49, ex 5j):", "(a - 1)(a^2 + a + 1)", "a^3 - 1", ["a^3 + 1", "a^3 + 2a^2 - 1", "a^3 - a^2 - 1"], "a^3 - 1."), mc("u6_n4_q9", "Proof (p. 41): Find the value of the expression:", "a(b + c - bc) - b(c + a - ac) + c(b - a)", "0", ["2ab", "abc", "-2ac"], "ab+ac-abc - bc-ab+abc + bc-ac = 0 (all terms reduce!)."), mc("u6_n4_q10", "Simplify (p. 40, ex 5c):", "14(7x - 1) - 7(14x + 1)", "-21", ["-7", "0", "196x - 21"], "98x - 14 - 98x - 7 = -21.")]
   }, {
     id: "6-5",
-    title: "Murakkab qavslar & SAT Sprint",
-    subtitle: "5-bosqich • Sprint",
+    title: "Advanced Brackets & SAT Sprint",
+    subtitle: "Phase 5 • Sprint",
     kind: "sprint",
     sessionSize: 8,
     xp: 25,
-    questions: [mc("u6_n5_q1", "SAT Practice (p. 43, ex 23):", "-4y(3y^2 - 2y + 5) + 6y^2(y - 1)", "-6y^3 + 2y^2 - 20y", ["-18y^3 + 2y^2 - 20y", "-6y^3 - 2y^2 - 20y", "6y^3 + 2y^2 - 20y"], "-12y^3 + 8y^2 - 20y + 6y^3 - 6y^2 = -6y^3 + 2y^2 - 20y."), mc("u6_n5_q2", "SAT Practice (p. 43, ex 24):", "7m^2(2m - 5) - 3m(4m^2 - m + 6)", "2m^3 - 32m^2 - 18m", ["2m^3 - 38m^2 - 18m", "14m^3 - 35m^2 - 18m", "2m^3 - 32m - 18m"], "14m^3 - 35m^2 - 12m^3 + 3m^2 - 18m = 2m^3 - 32m^2 - 18m."), mc("u6_n5_q3", "Soddalashtiring (p. 49, ex 6a):", "(3b - 2)(5 - 2b) + 6b^2", "19b - 10", ["11b - 10", "-12b^2 + 19b - 10", "19b + 10"], "15b - 6b^2 - 10 + 4b + 6b^2 = 19b - 10."), mc("u6_n5_q4", "Soddalashtiring (p. 49, ex 6b):", "(7y - 4)(2y + 3) - 13y", "14y^2 - 12", ["14y^2 + 13y - 12", "14y^2 - 26y - 12", "14y^2 + 12"], "14y^2 + 21y - 8y - 12 - 13y = 14y^2 - 12."), mc("u6_n5_q5", "Qavslarni oching (p. 49, ex 5g):", "(x + y)^2(x - y)", "x^3 + x^2y - xy^2 - y^3", ["x^3 - y^3", "x^3 - x^2y + xy^2 - y^3", "x^3 + 3x^2y + y^3"], "(x + y)(x^2 - y^2) = x^3 + x^2y - xy^2 - y^3."), mc("u6_n5_q6", "Soddalashtiring (p. 50, ex 12c):", "2x^2 - (x - 2y)(2x + y)", "3xy + 2y^2", ["-3xy - 2y^2", "4x^2 + 3xy + 2y^2", "-5xy + 2y^2"], "2x^2 - (2x^2 - 3xy - 2y^2) = 3xy + 2y^2."), mc("u6_n5_q7", "Soddalashtiring (p. 50, ex 12d):", "(m - 3n)(m + 2n) - m(m - n)", "-6n^2", ["-2mn - 6n^2", "6n^2", "2m^2 - 6n^2"], "(m^2 - mn - 6n^2) - (m^2 - mn) = -6n^2."), mc("u6_n5_q8", "Soddalashtiring (p. 49, ex 6e):", "(a - b)(a + 2) - (a + b)(a - 2)", "4a - 2ab", ["4a + 2ab", "2ab - 4b", "4a - 4b"], "(a^2 + 2a - ab - 2b) - (a^2 - 2a + ab - 2b) = 4a - 2ab."), mc("u6_n5_q9", "SAT Practice (p. 43, ex 22):", "3a(4a^2 - 5a + 7) - 2a^2(a - 6)", "10a^3 - 3a^2 + 21a", ["10a^3 - 27a^2 + 21a", "14a^3 - 3a^2 + 21a", "10a^3 + 3a^2 + 21a"], "12a^3 - 15a^2 + 21a - 2a^3 + 12a^2 = 10a^3 - 3a^2 + 21a."), mc("u6_n5_q10", "SAT Practice (p. 43, ex 25):", "2p(3p^2 - 4p + 1) - 5p(p - 2)", "6p^3 - 13p^2 + 12p", ["6p^3 - 3p^2 - 8p", "6p^3 - 13p^2 - 8p", "6p^3 + 3p^2 + 12p"], "6p^3 - 8p^2 + 2p - 5p^2 + 10p = 6p^3 - 13p^2 + 12p.")]
+    questions: [mc("u6_n5_q1", "SAT Practice (p. 43, ex 23):", "-4y(3y^2 - 2y + 5) + 6y^2(y - 1)", "-6y^3 + 2y^2 - 20y", ["-18y^3 + 2y^2 - 20y", "-6y^3 - 2y^2 - 20y", "6y^3 + 2y^2 - 20y"], "-12y^3 + 8y^2 - 20y + 6y^3 - 6y^2 = -6y^3 + 2y^2 - 20y."), mc("u6_n5_q2", "SAT Practice (p. 43, ex 24):", "7m^2(2m - 5) - 3m(4m^2 - m + 6)", "2m^3 - 32m^2 - 18m", ["2m^3 - 38m^2 - 18m", "14m^3 - 35m^2 - 18m", "2m^3 - 32m - 18m"], "14m^3 - 35m^2 - 12m^3 + 3m^2 - 18m = 2m^3 - 32m^2 - 18m."), mc("u6_n5_q3", "Simplify (p. 49, ex 6a):", "(3b - 2)(5 - 2b) + 6b^2", "19b - 10", ["11b - 10", "-12b^2 + 19b - 10", "19b + 10"], "15b - 6b^2 - 10 + 4b + 6b^2 = 19b - 10."), mc("u6_n5_q4", "Simplify (p. 49, ex 6b):", "(7y - 4)(2y + 3) - 13y", "14y^2 - 12", ["14y^2 + 13y - 12", "14y^2 - 26y - 12", "14y^2 + 12"], "14y^2 + 21y - 8y - 12 - 13y = 14y^2 - 12."), mc("u6_n5_q5", "Open the brackets (p. 49, ex 5g):", "(x + y)^2(x - y)", "x^3 + x^2y - xy^2 - y^3", ["x^3 - y^3", "x^3 - x^2y + xy^2 - y^3", "x^3 + 3x^2y + y^3"], "(x + y)(x^2 - y^2) = x^3 + x^2y - xy^2 - y^3."), mc("u6_n5_q6", "Simplify (p. 50, ex 12c):", "2x^2 - (x - 2y)(2x + y)", "3xy + 2y^2", ["-3xy - 2y^2", "4x^2 + 3xy + 2y^2", "-5xy + 2y^2"], "2x^2 - (2x^2 - 3xy - 2y^2) = 3xy + 2y^2."), mc("u6_n5_q7", "Simplify (p. 50, ex 12d):", "(m - 3n)(m + 2n) - m(m - n)", "-6n^2", ["-2mn - 6n^2", "6n^2", "2m^2 - 6n^2"], "(m^2 - mn - 6n^2) - (m^2 - mn) = -6n^2."), mc("u6_n5_q8", "Simplify (p. 49, ex 6e):", "(a - b)(a + 2) - (a + b)(a - 2)", "4a - 2ab", ["4a + 2ab", "2ab - 4b", "4a - 4b"], "(a^2 + 2a - ab - 2b) - (a^2 - 2a + ab - 2b) = 4a - 2ab."), mc("u6_n5_q9", "SAT Practice (p. 43, ex 22):", "3a(4a^2 - 5a + 7) - 2a^2(a - 6)", "10a^3 - 3a^2 + 21a", ["10a^3 - 27a^2 + 21a", "14a^3 - 3a^2 + 21a", "10a^3 + 3a^2 + 21a"], "12a^3 - 15a^2 + 21a - 2a^3 + 12a^2 = 10a^3 - 3a^2 + 21a."), mc("u6_n5_q10", "SAT Practice (p. 43, ex 25):", "2p(3p^2 - 4p + 1) - 5p(p - 2)", "6p^3 - 13p^2 + 12p", ["6p^3 - 3p^2 - 8p", "6p^3 - 13p^2 - 8p", "6p^3 + 3p^2 + 12p"], "6p^3 - 8p^2 + 2p - 5p^2 + 10p = 6p^3 - 13p^2 + 12p.")]
   }, {
     id: "6-6",
-    title: "Unit 6 Yakuniy Sinov",
-    subtitle: "6-bosqich • Sinov",
+    title: "Unit 6 Final Test",
+    subtitle: "Step 6 • Testing",
     kind: "chest",
     sessionSize: 8,
     xp: 35,
-    questions: [mc("u6_n6_q1", "Standart shaklga keltiring (p. 49, ex d):", "(x + 1)(x + 2)(x + 3)", "x^3 + 6x^2 + 11x + 6", ["x^3 + 6x^2 + 5x + 6", "x^3 + 3x^2 + 6x + 6", "x^3 + 5x^2 + 11x + 6"], "(x^2 + 3x + 2)(x + 3) = x^3 + 6x^2 + 11x + 6."), mc("u6_n6_q2", "Ko‘paytiring (p. 50, ex 11a):", "(x^2 - x - 4)(x - 5)", "x^3 - 6x^2 + x + 20", ["x^3 - 4x^2 + x + 20", "x^3 - 6x^2 - 9x + 20", "x^3 - 6x^2 + x - 20"], "x^3 - 5x^2 - x^2 + 5x - 4x + 20 = x^3 - 6x^2 + x + 20."), mc("u6_n6_q3", "Standart shaklga keltiring (p. 49, ex f):", "(a - 1)(a - 4)(a + 5)", "a^3 - 21a + 20", ["a^3 + 10a^2 - 21a + 20", "a^3 - 21a - 20", "a^3 - 29a + 20"], "(a^2 - 5a + 4)(a + 5) = a^3 - 21a + 20."), mc("u6_n6_q4", "Soddalashtiring (p. 40, ex 6c):", "4x(x - 1) - 2(2x^2 - 1)", "-4x + 2", ["8x^2 - 4x + 2", "-4x - 2", "4x + 2"], "4x^2 - 4x - 4x^2 + 2 = -4x + 2."), mc("u6_n6_q5", "Soddalashtiring (p. 40, ex 6d):", "5a(a^2 - 3a) - 3a(a^2 - 5a)", "2a^3", ["2a^3 - 30a^2", "8a^3 - 30a^2", "2a^3 + 15a^2"], "5a^3 - 15a^2 - 3a^3 + 15a^2 = 2a^3."), mc("u6_n6_q6", "Soddalashtiring (p. 40, ex 6e):", "7b(4c - b) + 4c(c - 7b)", "4c^2 - 7b^2", ["56bc + 4c^2 - 7b^2", "7b^2 - 4c^2", "28bc - 7b^2"], "28bc - 7b^2 + 4c^2 - 28bc = 4c^2 - 7b^2."), mc("u6_n6_q7", "Avval soddalashtiring, so‘ng x = 3 dagi qiymatini toping (p. 40, ex 7a):", "-2x(x^2 - x + 3) + x(2x^2 + x - 5)", "-6", ["6", "0", "-12"], "-2x^3 + 2x^2 - 6x + 2x^3 + x^2 - 5x = 3x^2 - 11x. x = 3 da: 27 - 33 = -6."), mc("u6_n6_q8", "x = -1.5 bo‘lsa ifoda qiymatini toping (p. 40, ex 4a):", "3(2x - 1) + 5(3 - x)", "10.5", ["13.5", "9", "12"], "6x - 3 + 15 - 5x = x + 12 => -1.5 + 12 = 10.5."), mc("u6_n6_q9", "p = 2 bo‘lsa ifoda qiymatini toping (p. 40, ex 4d):", "12(2 - 3p) + 35p - 9(p + 1)", "-5", ["5", "15", "-15"], "24 - 36p + 35p - 9p - 9 = 15 - 10p. p = 2 da: 15 - 20 = -5."), mc("u6_n6_q10", "Ko‘paytmani soddalashtiring (p. 51, ex f):", "(c^4 - c^2 + 1)(c^4 + c^2 + 1)", "c^8 + c^4 + 1", ["c^8 - c^4 + 1", "c^8 + 2c^4 + 1", "c^8 - 1"], "(c^4 + 1)^2 - (c^2)^2 = c^8 + 2c^4 + 1 - c^4 = c^8 + c^4 + 1.")]
+    questions: [mc("u6_n6_q1", "Put in standard form (p. 49, ex d):", "(x + 1)(x + 2)(x + 3)", "x^3 + 6x^2 + 11x + 6", ["x^3 + 6x^2 + 5x + 6", "x^3 + 3x^2 + 6x + 6", "x^3 + 5x^2 + 11x + 6"], "(x^2 + 3x + 2)(x + 3) = x^3 + 6x^2 + 11x + 6."), mc("u6_n6_q2", "Multiply (p. 50, ex 11a):", "(x^2 - x - 4)(x - 5)", "x^3 - 6x^2 + x + 20", ["x^3 - 4x^2 + x + 20", "x^3 - 6x^2 - 9x + 20", "x^3 - 6x^2 + x - 20"], "x^3 - 5x^2 - x^2 + 5x - 4x + 20 = x^3 - 6x^2 + x + 20."), mc("u6_n6_q3", "Put into standard form (p. 49, ex f):", "(a - 1)(a - 4)(a + 5)", "a^3 - 21a + 20", ["a^3 + 10a^2 - 21a + 20", "a^3 - 21a - 20", "a^3 - 29a + 20"], "(a^2 - 5a + 4)(a + 5) = a^3 - 21a + 20."), mc("u6_n6_q4", "Simplify (p. 40, ex 6c):", "4x(x - 1) - 2(2x^2 - 1)", "-4x + 2", ["8x^2 - 4x + 2", "-4x - 2", "4x + 2"], "4x^2 - 4x - 4x^2 + 2 = -4x + 2."), mc("u6_n6_q5", "Simplify (p. 40, ex 6d):", "5a(a^2 - 3a) - 3a(a^2 - 5a)", "2a^3", ["2a^3 - 30a^2", "8a^3 - 30a^2", "2a^3 + 15a^2"], "5a^3 - 15a^2 - 3a^3 + 15a^2 = 2a^3."), mc("u6_n6_q6", "Simplify (p. 40, ex 6e):", "7b(4c - b) + 4c(c - 7b)", "4c^2 - 7b^2", ["56bc + 4c^2 - 7b^2", "7b^2 - 4c^2", "28bc - 7b^2"], "28bc - 7b^2 + 4c^2 - 28bc = 4c^2 - 7b^2."), mc("u6_n6_q7", "First simplify, then find the value at x = 3 (p. 40, ex 7a):", "-2x(x^2 - x + 3) + x(2x^2 + x - 5)", "-6", ["6", "0", "-12"], "-2x^3 + 2x^2 - 6x + 2x^3 + x^2 - 5x = 3x^2 - 11x. x = 3 da: 27 - 33 = -6."), mc("u6_n6_q8", "Find the value of the expression if x = -1.5 (p. 40, ex 4a):", "3(2x - 1) + 5(3 - x)", "10.5", ["13.5", "9", "12"], "6x - 3 + 15 - 5x = x + 12 => -1.5 + 12 = 10.5."), mc("u6_n6_q9", "If p = 2, find the value of the expression (p. 40, ex 4d):", "12(2 - 3p) + 35p - 9(p + 1)", "-5", ["5", "15", "-15"], "24 - 36p + 35p - 9p - 9 = 15 - 10p. p = 2 da: 15 - 20 = -5."), mc("u6_n6_q10", "Simplify the multiplication (p. 51, ex f):", "(c^4 - c^2 + 1)(c^4 + c^2 + 1)", "c^8 + c^4 + 1", ["c^8 - c^4 + 1", "c^8 + 2c^4 + 1", "c^8 - 1"], "(c^4 + 1)^2 - (c^2)^2 = c^8 + 2c^4 + 1 - c^4 = c^8 + c^4 + 1.")]
   }]
 };
 
@@ -7039,122 +7039,122 @@ const unit6Data = {
 const unit7Data = {
   id: 7,
   title: "Unit 7: Factorization & Special Products",
-  titleUz: "Ko‘paytuvchilarga Ajratish & Qisqa Ko‘paytirish",
-  desc: "Umumiy ko‘paytuvchi, guruhlash, kvadrat va kub formulalari, kvadratlar ayirmasi va algebraik kasrlar (Kitob 43–81 betlar)",
+  titleUz: "Multiplication & Short Multiplication",
+  desc: "Common Multiplication, Grouping, Quadratic and Cubic Formulas, Differences of Squares, and Algebraic Fractions (Book pages 43–81)",
   color: "purple",
   bannerBg: "bg-gradient-to-r from-[#ce82ff] to-[#993aff]",
   lessons: [{
     id: "7-1",
-    title: "Umumiy ko‘paytuvchini chiqarish (GCF)",
-    subtitle: "1-bosqich",
+    title: "Common Factor Factor (GCF)",
+    subtitle: "Stage 1",
     kind: "lesson",
     sessionSize: 6,
     xp: 15,
-    questions: [mc("u7_n1_q1", "Umumiy ko‘paytuvchini qavsdan chiqaring (p. 43):", "-6x + 12y", "-6(x - 2y)", ["-6(x + 2y)", "6(x - 2y)", "-6(x - 12y)"], "-6 ni chiqarganda qavs ichidagi +12y had -2y bo‘ladi."), fb("u7_n1_q2", "Umumiy qavsni chiqaring (p. 45):", "8m(a - 3) + n(a - 3) = (a - 3)(", "8m + n", ")", ["8m + n", "8m - n", "8mn", "m + n"], "Ikkala hadda ham (a - 3) umumiy ko‘paytuvchi bor."), mc("u7_n1_q3", "Ifodani ko‘paytuvchilarga ajrating (p. 45, ex g):", "a(b - c) + d(c - b)", "(b - c)(a - d)", ["(b - c)(a + d)", "(c - b)(a + d)", "(b + c)(a - d)"], "(c - b) = -(b - c) => (b - c)(a - d)."), mc("u7_n1_q4", "Isbot masalasi (p. 45, ex 9a): Quyidagi yig‘indi qaysi songa qoldiqsiz bo‘linadi?", "16^5 + 16^4 = 16^4(16 + 1)", "17", ["15", "19", "21"], "16^4 · 17 bo‘lgani uchun 17 ga qoldiqsiz bo‘linadi."), mc("u7_n1_q5", "SAT Practice (p. 71, ex 35): To‘liq ajrating:", "15a^2b - 20ab^2", "5ab(3a - 4b)", ["5a(3ab - 4b^2)", "15ab(a - 4b)", "5ab(3a + 4b)"], "EKUB(15, 20) = 5, umumiy harflar ab."), mc("u7_n1_q6", "SAT Practice (p. 46, ex 1): (x - 3)(x + 3) = a bo‘lsa, (2x - 6)(x + 3) = ?", "(2x - 6)(x + 3) = ?", "2a", ["3a", "4a", "6a"], "2x - 6 = 2(x - 3) => 2(x - 3)(x + 3) = 2a."), mc("u7_n1_q7", "SAT Practice (p. 46, ex 2): Ko‘paytuvchilarga ajrating:", "42xy^2 + 63xy^3", "21xy^2(2 + 3y)", ["21xy(2y + 3y)", "7xy^2(6 + 9y)", "21x^2y^2(2 + 3y)"], "21xy^2 umumiy ko‘paytuvchi."), mc("u7_n1_q8", "SAT Practice (p. 46, ex 4): Ko‘paytuvchilarga ajrating:", "12x^2y - 18xy^2z", "6xy(2x - 3yz)", ["6x^2y(2x - 3yz)", "6xy^2(2x - 3yz)", "3xy(4x - 6yz)"], "6xy umumiy ko‘paytuvchini chiqaramiz: 6xy(2x - 3yz)."), mc("u7_n1_q9", "Isbot masalasi (p. 45, ex 9b): Quyidagi ayirma qaysi songa bo‘linadi?", "38^9 - 38^8 = 38^8(38 - 1)", "37", ["39", "35", "41"], "38^8 · 37 soni 37 ga bo‘linadi."), mc("u7_n1_q10", "Isbot masalasi (p. 45, ex 10a): Quyidagi ifoda qaysi songa bo‘linadi?", "7^8 - 7^7 + 7^6 = 7^6(7^2 - 7 + 1)", "43", ["41", "49", "55"], "49 - 7 + 1 = 43.")]
+    questions: [mc("u7_n1_q1", "Remove the common multiplier from the parentheses (p. 43):", "-6x + 12y", "-6(x - 2y)", ["-6(x + 2y)", "6(x - 2y)", "-6(x - 12y)"], "When you subtract -6, +12y in parentheses is -2y."), fb("u7_n1_q2", "Remove the common parenthesis (p. 45):", "8m(a - 3) + n(a - 3) = (a - 3)(", "8m + n", ")", ["8m + n", "8m - n", "8mn", "m + n"], "Both terms have a common factor (a - 3)."), mc("u7_n1_q3", "Divide the expression into multipliers (p. 45, ex g):", "a(b - c) + d(c - b)", "(b - c)(a - d)", ["(b - c)(a + d)", "(c - b)(a + d)", "(b + c)(a - d)"], "(c - b) = -(b - c) => (b - c)(a - d)."), mc("u7_n1_q4", "Proof problem (p. 45, ex 9a): By what number is the following sum divisible without a remainder?", "16^5 + 16^4 = 16^4(16 + 1)", "17", ["15", "19", "21"], "Since 16^4 · 17, it is divisible by 17 without a remainder."), mc("u7_n1_q5", "SAT Practice (p. 71, ex 35): Break down completely:", "15a^2b - 20ab^2", "5ab(3a - 4b)", ["5a(3ab - 4b^2)", "15ab(a - 4b)", "5ab(3a + 4b)"], "ECUB(15, 20) = 5, common letters ab."), mc("u7_n1_q6", "SAT Practice (p. 46, ex 1): If (x - 3)(x + 3) = a, then (2x - 6)(x + 3) = ?", "(2x - 6)(x + 3) = ?", "2a", ["3a", "4a", "6a"], "2x - 6 = 2(x - 3) => 2(x - 3)(x + 3) = 2a."), mc("u7_n1_q7", "SAT Practice (p. 46, ex 2): Factor out:", "42xy^2 + 63xy^3", "21xy^2(2 + 3y)", ["21xy(2y + 3y)", "7xy^2(6 + 9y)", "21x^2y^2(2 + 3y)"], "21xy^2 is a common factor."), mc("u7_n1_q8", "SAT Practice (p. 46, ex 4): Multiply:", "12x^2y - 18xy^2z", "6xy(2x - 3yz)", ["6x^2y(2x - 3yz)", "6xy^2(2x - 3yz)", "3xy(4x - 6yz)"], "We subtract the common factor 6xy: 6xy(2x - 3yz)."), mc("u7_n1_q9", "Proof problem (p. 45, ex 9b): By what number is the following difference divisible?", "38^9 - 38^8 = 38^8(38 - 1)", "37", ["39", "35", "41"], "38^8 · 37 is divisible by 37."), mc("u7_n1_q10", "Proof problem (p. 45, ex 10a): By what number is the following expression divisible?", "7^8 - 7^7 + 7^6 = 7^6(7^2 - 7 + 1)", "43", ["41", "49", "55"], "49 - 7 + 1 = 43.")]
   }, {
     id: "7-2",
-    title: "Guruhlash usuli (Grouping Method)",
-    subtitle: "2-bosqich",
+    title: "Grouping Method (Grouping Method)",
+    subtitle: "Stage 2",
     kind: "lesson",
     sessionSize: 7,
     xp: 20,
-    questions: [mc("u7_n2_q1", "Guruhlash usuli bilan ajrating (p. 77, ex 5):", "4xy + 12y - 4x - 12", "4(x + 3)(y - 1)", ["4(x - 3)(y + 1)", "(x + 3)(4y + 4)", "4(x + 3)(y + 1)"], "4y(x + 3) - 4(x + 3) = 4(x + 3)(y - 1)."), mc("u7_n2_q2", "SAT Practice (p. 70, ex 32): Uchhadni ajrating:", "6x^2 + 17x + 12", "(3x + 4)(2x + 3)", ["(6x + 3)(x + 4)", "(3x - 4)(2x - 3)", "(x + 3)(6x + 4)"], "6x^2 + 9x + 8x + 12 = (3x + 4)(2x + 3)."), mc("u7_n2_q3", "SAT Practice (p. 46, ex 6): To‘liq ajrating:", "5a^2b - 10abc + 5bc^2", "5b(a - c)^2", ["5b(a - b)^2", "5c(a - b)^2", "5a(b - c)^2"], "5b(a^2 - 2ac + c^2) = 5b(a - c)^2."), fb("u7_n2_q4", "Tenglamani ajratib yeching (p. 45):", "x^2 + 12x = 0 \\implies x(", "x + 12", ") = 0", ["x + 12", "x - 12", "12x", "x + 6"], "x(x + 12) = 0."), mc("u7_n2_q5", "Guruhlang (p. 77, ex 13):", "x^2 - 2xc + c^2 - d^2", "(x - c - d)(x - c + d)", ["(x + c - d)(x + c + d)", "(x - c - d)^2", "(x - d)(x + d) - 2xc"], "(x - c)^2 - d^2 = (x - c - d)(x - c + d)."), mc("u7_n2_q6", "Guruhlang (p. 77, ex 14):", "c^2 + 2c + 1 - a^2", "(c + 1 - a)(c + 1 + a)", ["(c - 1 - a)(c - 1 + a)", "(c + 1)^2 + a^2", "(c + a)(c - a) + 2c"], "(c + 1)^2 - a^2 = (c + 1 - a)(c + 1 + a)."), mc("u7_n2_q7", "Guruhlang (p. 77, ex 19):", "b^2 - c^2 - 8b + 16", "(b - 4 - c)(b - 4 + c)", ["(b + 4 - c)(b + 4 + c)", "(b - c - 4)^2", "(b - 8)(b + 2) - c^2"], "(b - 4)^2 - c^2 = (b - 4 - c)(b - 4 + c)."), mc("u7_n2_q8", "SAT Practice (p. 46, ex 8): Ajrating:", "1 + 2x - x(1 + 2x)", "(1 + 2x)(1 - x)", ["(1 - 2x)^2", "-x(1 + 2x)", "x(1 - 2x)"], "(1 + 2x) ni qavsdan chiqaramiz: (1 + 2x)(1 - x)."), mc("u7_n2_q9", "SAT Practice (p. 46, ex 9): Guruhlash orqali ajrating:", "mn - 5n - m + 5", "(m - 5)(n - 1)", ["(m + 5)(n - 1)", "(m - 5)(n + 1)", "(m + 5)(n + 1)"], "n(m - 5) - 1(m - 5) = (m - 5)(n - 1)."), mc("u7_n2_q10", "Tenglamaning barcha ildizlarini toping (p. 77, eq a):", "x^3 - x = 0", "-1,\\; 0,\\; 1", ["0,\\; 1", "-1,\\; 1", "\\text{Faqat } 0"], "x(x - 1)(x + 1) = 0.")]
+    questions: [mc("u7_n2_q1", "Divide by grouping method (p. 77, ex 5):", "4xy + 12y - 4x - 12", "4(x + 3)(y - 1)", ["4(x - 3)(y + 1)", "(x + 3)(4y + 4)", "4(x + 3)(y + 1)"], "4y(x + 3) - 4(x + 3) = 4(x + 3)(y - 1)."), mc("u7_n2_q2", "SAT Practice (p. 70, ex 32): Separate the three:", "6x^2 + 17x + 12", "(3x + 4)(2x + 3)", ["(6x + 3)(x + 4)", "(3x - 4)(2x - 3)", "(x + 3)(6x + 4)"], "6x^2 + 9x + 8x + 12 = (3x + 4)(2x + 3)."), mc("u7_n2_q3", "SAT Practice (p. 46, ex 6): Break down completely:", "5a^2b - 10abc + 5bc^2", "5b(a - c)^2", ["5b(a - b)^2", "5c(a - b)^2", "5a(b - c)^2"], "5b(a^2 - 2ac + c^2) = 5b(a - c)^2."), fb("u7_n2_q4", "Solve the equation separately (p. 45):", "x^2 + 12x = 0 \\implies x(", "x + 12", ") = 0", ["x + 12", "x - 12", "12x", "x + 6"], "x(x + 12) = 0."), mc("u7_n2_q5", "Group (p. 77, ex 13):", "x^2 - 2xc + c^2 - d^2", "(x - c - d)(x - c + d)", ["(x + c - d)(x + c + d)", "(x - c - d)^2", "(x - d)(x + d) - 2xc"], "(x - c)^2 - d^2 = (x - c - d)(x - c + d)."), mc("u7_n2_q6", "Group (p. 77, ex 14):", "c^2 + 2c + 1 - a^2", "(c + 1 - a)(c + 1 + a)", ["(c - 1 - a)(c - 1 + a)", "(c + 1)^2 + a^2", "(c + a)(c - a) + 2c"], "(c + 1)^2 - a^2 = (c + 1 - a)(c + 1 + a)."), mc("u7_n2_q7", "Group (p. 77, ex 19):", "b^2 - c^2 - 8b + 16", "(b - 4 - c)(b - 4 + c)", ["(b + 4 - c)(b + 4 + c)", "(b - c - 4)^2", "(b - 8)(b + 2) - c^2"], "(b - 4)^2 - c^2 = (b - 4 - c)(b - 4 + c)."), mc("u7_n2_q8", "SAT Practice (p. 46, ex 8): Distinguish:", "1 + 2x - x(1 + 2x)", "(1 + 2x)(1 - x)", ["(1 - 2x)^2", "-x(1 + 2x)", "x(1 - 2x)"], "We remove (1 + 2x) from the bracket: (1 + 2x)(1 - x)."), mc("u7_n2_q9", "SAT Practice (p. 46, ex 9): Sort by grouping:", "mn - 5n - m + 5", "(m - 5)(n - 1)", ["(m + 5)(n - 1)", "(m - 5)(n + 1)", "(m + 5)(n + 1)"], "n(m - 5) - 1(m - 5) = (m - 5)(n - 1)."), mc("u7_n2_q10", "Find all the roots of the equation (p. 77, eq a):", "x^3 - x = 0", "-1,\\; 0,\\; 1", ["0,\\; 1", "-1,\\; 1", "\\text{Only } 0"], "x(x - 1)(x + 1) = 0.")]
   }, {
     id: "7-3",
-    title: "Ikkihadning kvadrati: (a ± b)²",
-    subtitle: "3-bosqich",
+    title: "The square of the doublet: (a ± b)²",
+    subtitle: "Stage 3",
     kind: "lesson",
     sessionSize: 7,
     xp: 20,
-    questions: [fb("u7_n3_q1", "Ayirma kvadrati formulasini to‘ldiring (p. 53):", "(a - b)^2 = a^2 ", "-", " 2ab + b^2", ["+", "-", "\\times", "\\div"], "(a - b)^2 = a^2 - 2ab + b^2."), mc("u7_n3_q2", "Ko‘phad shaklida yozing (p. 53):", "(3x - 5)^2", "9x^2 - 30x + 25", ["9x^2 - 15x + 25", "9x^2 + 30x + 25", "9x^2 - 25"], "(3x)^2 - 2(3x)(5) + 25 = 9x^2 - 30x + 25."), mc("u7_n3_q3", "Yoying (p. 53, ex 1a):", "(a + 13)^2", "a^2 + 26a + 169", ["a^2 + 13a + 169", "a^2 + 26a + 26", "a^2 + 169"], "a^2 + 26a + 169."), mc("u7_n3_q4", "Ko‘phad shaklida yozing (p. 53):", "(2x + 3)^2", "4x^2 + 12x + 9", ["4x^2 + 6x + 9", "2x^2 + 12x + 9", "4x^2 + 9"], "(2x)^2 + 2(2x)(3) + 9 = 4x^2 + 12x + 9."), mc("u7_n3_q5", "Yoying (p. 53, ex 1b):", "(x + 9)^2", "x^2 + 18x + 81", ["x^2 + 9x + 81", "x^2 + 18x + 18", "x^2 + 81"], "x^2 + 18x + 81."), mc("u7_n3_q6", "Ko‘phadga aylantiring (p. 54, ex a):", "(-x + 5)^2", "x^2 - 10x + 25", ["-x^2 - 10x + 25", "x^2 + 10x + 25", "-x^2 + 25"], "(5 - x)^2 = x^2 - 10x + 25."), fb("u7_n3_q7", "To‘liq kvadrat bo‘lishi uchun bo‘sh hadni toping (p. 57, ex 24e):", "b^2 + 20b + ", "100", " = (b + 10)^2", ["10", "20", "100", "400"], "10^2 = 100."), fb("u7_n3_q8", "Bo‘sh joyni to‘ldiring (p. 57, ex 23a):", "(", "a", " + 2b)^2 = a^2 + 4ab + 4b^2", ["a", "2a", "a^2", "4a"], "Birinchi had a bo‘ladi."), mc("u7_n3_q9", "Soddalashtiring (p. 54, ex 7b):", "(2a + 6b)^2 - 24ab", "4a^2 + 36b^2", ["4a^2 - 24ab + 36b^2", "4a^2 + 6b^2", "(2a + 6b)^2"], "(4a^2 + 24ab + 36b^2) - 24ab = 4a^2 + 36b^2."), mc("u7_n3_q10", "SAT Practice (p. 70, ex 28): To‘liq kvadratga ajrating:", "4m^2 + 20mn + 25n^2", "(2m + 5n)^2", ["(4m + 5n)^2", "(2m - 5n)^2", "(m + 5n)^2"], "(2m + 5n)^2.")]
+    questions: [fb("u7_n3_q1", "Complete the difference square formula (p. 53):", "(a - b)^2 = a^2 ", "-", " 2ab + b^2", ["+", "-", "\\times", "\\div"], "(a - b)^2 = a^2 - 2ab + b^2."), mc("u7_n3_q2", "Write in plural form (p. 53):", "(3x - 5)^2", "9x^2 - 30x + 25", ["9x^2 - 15x + 25", "9x^2 + 30x + 25", "9x^2 - 25"], "(3x)^2 - 2(3x)(5) + 25 = 9x^2 - 30x + 25."), mc("u7_n3_q3", "Spread (p. 53, ex 1a):", "(a + 13)^2", "a^2 + 26a + 169", ["a^2 + 13a + 169", "a^2 + 26a + 26", "a^2 + 169"], "a^2 + 26a + 169."), mc("u7_n3_q4", "Write in plural form (p. 53):", "(2x + 3)^2", "4x^2 + 12x + 9", ["4x^2 + 6x + 9", "2x^2 + 12x + 9", "4x^2 + 9"], "(2x)^2 + 2(2x)(3) + 9 = 4x^2 + 12x + 9."), mc("u7_n3_q5", "Spread (p. 53, ex 1b):", "(x + 9)^2", "x^2 + 18x + 81", ["x^2 + 9x + 81", "x^2 + 18x + 18", "x^2 + 81"], "x^2 + 18x + 81."), mc("u7_n3_q6", "Convert to polynomial (p. 54, ex a):", "(-x + 5)^2", "x^2 - 10x + 25", ["-x^2 - 10x + 25", "x^2 + 10x + 25", "-x^2 + 25"], "(5 - x)^2 = x^2 - 10x + 25."), fb("u7_n3_q7", "Find the empty term to be a perfect square (p. 57, ex 24e):", "b^2 + 20b + ", "100", " = (b + 10)^2", ["10", "20", "100", "400"], "10^2 = 100."), fb("u7_n3_q8", "Fill in the blank (p. 57, ex 23a):", "(", "a", " + 2b)^2 = a^2 + 4ab + 4b^2", ["a", "2a", "a^2", "4a"], "The first term is a."), mc("u7_n3_q9", "Simplify (p. 54, ex 7b):", "(2a + 6b)^2 - 24ab", "4a^2 + 36b^2", ["4a^2 - 24ab + 36b^2", "4a^2 + 6b^2", "(2a + 6b)^2"], "(4a^2 + 24ab + 36b^2) - 24ab = 4a^2 + 36b^2."), mc("u7_n3_q10", "SAT Practice (p. 70, ex 28): Complete the square:", "4m^2 + 20mn + 25n^2", "(2m + 5n)^2", ["(4m + 5n)^2", "(2m - 5n)^2", "(m + 5n)^2"], "(2m + 5n)^2.")]
   }, {
     id: "7-4",
-    title: "Kvadratlar ayirmasi: a² - b²",
-    subtitle: "4-bosqich",
+    title: "Difference of squares: a² - b²",
+    subtitle: "Step 4",
     kind: "lesson",
     sessionSize: 7,
     xp: 20,
-    questions: [fb("u7_n4_q1", "Kvadratlar ayirmasi formulasini to‘ldiring (p. 63):", "a^2 - b^2 = (a - b)(", "a + b", ")", ["a + b", "a - b", "a^2 + b^2", "2ab"], "(a - b)(a + b)."), mc("u7_n4_q2", "Ajrating (p. 63):", "9x^2 - 16", "(3x - 4)(3x + 4)", ["(3x - 4)^2", "(9x - 4)(x + 4)", "(3x - 8)(3x + 2)"], "(3x)^2 - 4^2 = (3x - 4)(3x + 4)."), mc("u7_n4_q3", "Formula bilan hisoblang (p. 68, ex 27):", "53^2 - 27^2 = ?", "2080", ["1040", "2600", "2000"], "(53 - 27)(53 + 27) = 26 · 80 = 2080."), mc("u7_n4_q4", "SAT Practice (p. 69, ex 1):", "(x + y)(x - y)(x^2 + y^2)", "x^4 - y^4", ["x^4 - 2x^2y^2 + y^4", "x^4 + 2x^2y^2 + y^4", "x^4 + y^4"], "(x^2 - y^2)(x^2 + y^2) = x^4 - y^4."), mc("u7_n4_q5", "SAT Practice (p. 71, ex 34): To‘liq ajrating:", "2x^2 - 18", "2(x - 3)(x + 3)", ["(2x - 18)(x + 1)", "(x - 9)(2x + 2)", "2(x - 9)(x + 9)"], "2(x^2 - 9) = 2(x - 3)(x + 3)."), mc("u7_n4_q6", "Ajrating (p. 63):", "25m^2 - 9n^2", "(5m - 3n)(5m + 3n)", ["(5m - 3n)^2", "(25m - 9n)(m + n)", "(5m + 9n)(5m - n)"], "(5m - 3n)(5m + 3n)."), mc("u7_n4_q7", "Ajrating (p. 63):", "16a^2 - 49", "(4a - 7)(4a + 7)", ["(4a - 7)^2", "(16a - 7)(a + 7)", "(8a - 7)(2a + 7)"], "(4a - 7)(4a + 7)."), mc("u7_n4_q8", "Ko‘phad shaklida yozing (p. 64, ex a):", "(x^2 - 5)(x^2 + 5)", "x^4 - 25", ["x^4 + 25", "x^2 - 25", "x^4 - 10x^2 + 25"], "(x^2)^2 - 5^2 = x^4 - 25."), fb("u7_n4_q9", "Bo‘sh birhadni qo‘ying (p. 65, ex e):", "(", "11a^5", " - b^4)(11a^5 + b^4) = 121a^{10} - b^8", ["11a^5", "11a^2", "121a^5", "11a^{10}"], "(11a^5)^2 = 121a^10."), mc("u7_n4_q10", "SAT Practice (p. 70, ex 14): To‘liq ajrating:", "18x^2 - 2", "2(3x - 1)(3x + 1)", ["2(9x^2 - 1)", "2(3x - 1)^2", "6(3x^2 - 1)"], "2(9x^2 - 1) = 2(3x - 1)(3x + 1).")]
+    questions: [fb("u7_n4_q1", "Complete the formula for the difference of squares (p. 63):", "a^2 - b^2 = (a - b)(", "a + b", ")", ["a + b", "a - b", "a^2 + b^2", "2ab"], "(a - b)(a + b)."), mc("u7_n4_q2", "Separate (p. 63):", "9x^2 - 16", "(3x - 4)(3x + 4)", ["(3x - 4)^2", "(9x - 4)(x + 4)", "(3x - 8)(3x + 2)"], "(3x)^2 - 4^2 = (3x - 4)(3x + 4)."), mc("u7_n4_q3", "Calculate with the formula (p. 68, ex 27):", "53^2 - 27^2 = ?", "2080", ["1040", "2600", "2000"], "(53 - 27)(53 + 27) = 26 · 80 = 2080."), mc("u7_n4_q4", "SAT Practice (p. 69, ex 1):", "(x + y)(x - y)(x^2 + y^2)", "x^4 - y^4", ["x^4 - 2x^2y^2 + y^4", "x^4 + 2x^2y^2 + y^4", "x^4 + y^4"], "(x^2 - y^2)(x^2 + y^2) = x^4 - y^4."), mc("u7_n4_q5", "SAT Practice (p. 71, ex 34): Break down completely:", "2x^2 - 18", "2(x - 3)(x + 3)", ["(2x - 18)(x + 1)", "(x - 9)(2x + 2)", "2(x - 9)(x + 9)"], "2(x^2 - 9) = 2(x - 3)(x + 3)."), mc("u7_n4_q6", "Separate (p. 63):", "25m^2 - 9n^2", "(5m - 3n)(5m + 3n)", ["(5m - 3n)^2", "(25m - 9n)(m + n)", "(5m + 9n)(5m - n)"], "(5m - 3n)(5m + 3n)."), mc("u7_n4_q7", "Separate (p. 63):", "16a^2 - 49", "(4a - 7)(4a + 7)", ["(4a - 7)^2", "(16a - 7)(a + 7)", "(8a - 7)(2a + 7)"], "(4a - 7)(4a + 7)."), mc("u7_n4_q8", "Write in the plural form (p. 64, ex a):", "(x^2 - 5)(x^2 + 5)", "x^4 - 25", ["x^4 + 25", "x^2 - 25", "x^4 - 10x^2 + 25"], "(x^2)^2 - 5^2 = x^4 - 25."), fb("u7_n4_q9", "Fill in the empty sentence (p. 65, ex e):", "(", "11a^5", " - b^4)(11a^5 + b^4) = 121a^{10} - b^8", ["11a^5", "11a^2", "121a^5", "11a^{10}"], "(11a^5)^2 = 121a^10."), mc("u7_n4_q10", "SAT Practice (p. 70, ex 14): Break down completely:", "18x^2 - 2", "2(3x - 1)(3x + 1)", ["2(9x^2 - 1)", "2(3x - 1)^2", "6(3x^2 - 1)"], "2(9x^2 - 1) = 2(3x - 1)(3x + 1).")]
   }, {
     id: "7-5",
-    title: "Yig‘indi va ayirmaning kubi: (a ± b)³",
-    subtitle: "5-bosqich",
+    title: "The cube of the sum and difference: (a ± b)³",
+    subtitle: "Step 5",
     kind: "lesson",
     sessionSize: 6,
     xp: 20,
-    questions: [fb("u7_n5_q1", "Yig‘indining kubi formulasini to‘ldiring (p. 59):", "(a + b)^3 = a^3 + ", "3a^2b", " + 3ab^2 + b^3", ["3a^2b", "2ab", "a^2b", "3ab"], "(a + b)^3 = a^3 + 3a^2b + 3ab^2 + b^3."), fb("u7_n5_q2", "Ayirmaning kubi formulasini to‘ldiring (p. 59):", "(a - b)^3 = a^3 - 3a^2b + ", "3ab^2", " - b^3", ["3ab^2", "-3ab^2", "ab^2", "3a^2b"], "Uchinchi had +3ab^2."), mc("u7_n5_q3", "Ayirmaning kubini yoying (p. 59):", "(2x - 3)^3", "8x^3 - 36x^2 + 54x - 27", ["8x^3 - 12x^2 + 18x - 27", "8x^3 + 36x^2 + 54x + 27", "8x^3 - 27"], "8x^3 - 36x^2 + 54x - 27."), mc("u7_n5_q4", "Yig‘indining kubini yoying (p. 59):", "(2x + 3)^3", "8x^3 + 36x^2 + 54x + 27", ["8x^3 + 12x^2 + 18x + 27", "8x^3 + 27", "8x^3 + 18x^2 + 54x + 27"], "8x^3 + 36x^2 + 54x + 27."), mc("u7_n5_q5", "Ikkihad kubi ko‘rinishida yozing (p. 60, ex b):", "a^3 - 12a^2 + 48a - 64", "(a - 4)^3", ["(a + 4)^3", "(a - 8)^3", "(a - 4)^2(a + 4)"], "a^3 - 3·a^2·4 + 3·a·16 - 64 = (a - 4)^3."), mc("u7_n5_q6", "SAT Practice (p. 61, ex 1): a - b ni toping:", "a^3 - 3a^2b + 3ab^2 - b^3 = 8 \\implies a - b = ?", "2", ["1", "3", "4"], "(a - b)^3 = 8 => a - b = 2."), mc("u7_n5_q7", "SAT Practice (p. 61, ex 2): x ni toping:", "x^3 - 6x^2 + 12x - 8 = 27 \\implies x = ?", "5", ["3", "4", "6"], "(x - 2)^3 = 27 => x - 2 = 3 => x = 5."), mc("u7_n5_q8", "SAT Practice (p. 61, ex 3): x ni toping:", "8x^3 + 12x^2 + 6x + 1 = 125 \\implies x = ?", "2", ["3", "4", "5"], "(2x + 1)^3 = 125 => 2x + 1 = 5 => x = 2."), mc("u7_n5_q9", "SAT Practice (p. 61, ex 7): x - 3y ni toping:", "x^3 - 9x^2y + 27xy^2 - 27y^3 = 8", "2", ["1", "3", "4"], "(x - 3y)^3 = 8 => x - 3y = 2."), mc("u7_n5_q10", "SAT Practice (p. 62, ex 13): Yig‘indining kubini hisoblang:", "a + b = -2 \\implies (a + b)^3 = ?", "-8", ["4", "0", "-4"], "(-2)^3 = -8.")]
+    questions: [fb("u7_n5_q1", "Complete the formula for the cube of the sum (p. 59):", "(a + b)^3 = a^3 + ", "3a^2b", " + 3ab^2 + b^3", ["3a^2b", "2ab", "a^2b", "3ab"], "(a + b)^3 = a^3 + 3a^2b + 3ab^2 + b^3."), fb("u7_n5_q2", "Complete the formula for the cube of the difference (p. 59):", "(a - b)^3 = a^3 - 3a^2b + ", "3ab^2", " - b^3", ["3ab^2", "-3ab^2", "ab^2", "3a^2b"], "The third term is +3ab^2."), mc("u7_n5_q3", "Spread the cube of the difference (p. 59):", "(2x - 3)^3", "8x^3 - 36x^2 + 54x - 27", ["8x^3 - 12x^2 + 18x - 27", "8x^3 + 36x^2 + 54x + 27", "8x^3 - 27"], "8x^3 - 36x^2 + 54x - 27."), mc("u7_n5_q4", "Spread the cube of the sum (p. 59):", "(2x + 3)^3", "8x^3 + 36x^2 + 54x + 27", ["8x^3 + 12x^2 + 18x + 27", "8x^3 + 27", "8x^3 + 18x^2 + 54x + 27"], "8x^3 + 36x^2 + 54x + 27."), mc("u7_n5_q5", "Write in the form of a double cube (p. 60, ex b):", "a^3 - 12a^2 + 48a - 64", "(a - 4)^3", ["(a + 4)^3", "(a - 8)^3", "(a - 4)^2(a + 4)"], "a^3 - 3·a^2·4 + 3·a·16 - 64 = (a - 4)^3."), mc("u7_n5_q6", "SAT Practice (p. 61, ex 1): Find a - b:", "a^3 - 3a^2b + 3ab^2 - b^3 = 8 \\implies a - b = ?", "2", ["1", "3", "4"], "(a - b)^3 = 8 => a - b = 2."), mc("u7_n5_q7", "SAT Practice (p. 61, ex 2): Find x:", "x^3 - 6x^2 + 12x - 8 = 27 \\implies x = ?", "5", ["3", "4", "6"], "(x - 2)^3 = 27 => x - 2 = 3 => x = 5."), mc("u7_n5_q8", "SAT Practice (p. 61, ex 3): Find x:", "8x^3 + 12x^2 + 6x + 1 = 125 \\implies x = ?", "2", ["3", "4", "5"], "(2x + 1)^3 = 125 => 2x + 1 = 5 => x = 2."), mc("u7_n5_q9", "SAT Practice (p. 61, ex 7): Find x - 3y:", "x^3 - 9x^2y + 27xy^2 - 27y^3 = 8", "2", ["1", "3", "4"], "(x - 3y)^3 = 8 => x - 3y = 2."), mc("u7_n5_q10", "SAT Practice (p. 62, ex 13): Calculate the cube of the sum of:", "a + b = -2 \\implies (a + b)^3 = ?", "-8", ["4", "0", "-4"], "(-2)^3 = -8.")]
   }, {
     id: "7-6",
-    title: "Kublar yig‘indisi va ayirmasi: a³ ± b³",
-    subtitle: "6-bosqich",
+    title: "Sum and difference of cubes: a³ ± b³",
+    subtitle: "Step 6",
     kind: "lesson",
     sessionSize: 7,
     xp: 25,
-    questions: [fb("u7_n6_q1", "Kublar yig‘indisi formulasidagi ishorani qo‘ying (p. 73):", "a^3 + b^3 = (a + b)(a^2 ", "-", " ab + b^2)", ["+", "-", "\\times", "\\div"], "O‘rta hadda minus (-ab) keladi."), mc("u7_n6_q2", "SAT Practice (p. 73, ex 1): Kublar ayirmasini ajrating:", "a^3 - (2b)^3", "(a - 2b)(a^2 + 2ab + 4b^2)", ["(a + 2b)(a^2 - 2ab + 4b^2)", "(a - 2b)(a^2 - 2ab + 4b^2)", "(a + 2b)(a^2 + 2ab + 4b^2)"], "(a - 2b)(a^2 + 2ab + 4b^2)."), mc("u7_n6_q3", "SAT Practice (p. 73, ex 2): Ajrating:", "27x^3 + y^3", "(3x + y)(9x^2 - 3xy + y^2)", ["(3x - y)(9x^2 + 3xy + y^2)", "(3x + y)(9x^2 + 3xy + y^2)", "(x + y)(27x^2 - 3xy + y^2)"], "(3x + y)(9x^2 - 3xy + y^2)."), mc("u7_n6_q4", "SAT Practice (p. 78, ex 8): Ajrating:", "a^3 + 27", "(a + 3)(a^2 - 3a + 9)", ["(a + 3)(a^2 + 3a + 9)", "(a - 3)(a^2 + 3a + 9)", "(a - 3)(a^2 - 3a + 9)"], "(a + 3)(a^2 - 3a + 9)."), mc("u7_n6_q5", "SAT Practice (p. 73, ex 6): y ni toping:", "(x - 2y)(x^2 + 2xy + 4y^2) = 152,\\; x = 6", "2", ["1", "3", "4"], "6^3 - 8y^3 = 152 => 216 - 8y^3 = 152 => 8y^3 = 64 => y = 2."), mc("u7_n6_q6", "SAT Practice (p. 78, ex 11):", "a^3 + b^3 = 35,\\; a + b = 5 \\implies a^2 - ab + b^2 = ?", "7", ["5", "9", "11"], "35 / 5 = 7."), mc("u7_n6_q7", "SAT Practice (p. 79, ex 23):", "u + v = 4,\\; u^2 - uv + v^2 = 7 \\implies u^3 + v^3 = ?", "28", ["16", "20", "36"], "4 · 7 = 28."), mc("u7_n6_q8", "SAT Practice (p. 79, ex 26): Kublar yig‘indisini toping:", "a + b = 8,\\; ab = 7 \\implies a^3 + b^3 = ?", "344", ["400", "456", "512"], "8^3 - 3·7·8 = 512 - 168 = 344."), mc("u7_n6_q9", "SAT Practice (p. 79, ex 29): Kublar ayirmasini toping:", "p - q = 4,\\; p^2 + pq + q^2 = 21 \\implies p^3 - q^3 = ?", "84", ["64", "72", "96"], "4 · 21 = 84."), mc("u7_n6_q10", "SAT Practice (p. 70, ex 30): Ajrating:", "8a^3 + 27b^3", "(2a + 3b)(4a^2 - 6ab + 9b^2)", ["(2a - 3b)(4a^2 + 6ab + 9b^2)", "(2a + 3b)^3", "(8a + 27b)(a^2 + b^2)"], "(2a + 3b)(4a^2 - 6ab + 9b^2).")]
+    questions: [fb("u7_n6_q1", "Put the hint in the formula for the sum of cubes (p. 73):", "a^3 + b^3 = (a + b)(a^2 ", "-", " ab + b^2)", ["+", "-", "\\times", "\\div"], "Minus (-ab) comes in the middle."), mc("u7_n6_q2", "SAT Practice (p. 73, ex 1): Divide the difference of cubes:", "a^3 - (2b)^3", "(a - 2b)(a^2 + 2ab + 4b^2)", ["(a + 2b)(a^2 - 2ab + 4b^2)", "(a - 2b)(a^2 - 2ab + 4b^2)", "(a + 2b)(a^2 + 2ab + 4b^2)"], "(a - 2b)(a^2 + 2ab + 4b^2)."), mc("u7_n6_q3", "SAT Practice (p. 73, ex 2): Distinguish:", "27x^3 + y^3", "(3x + y)(9x^2 - 3xy + y^2)", ["(3x - y)(9x^2 + 3xy + y^2)", "(3x + y)(9x^2 + 3xy + y^2)", "(x + y)(27x^2 - 3xy + y^2)"], "(3x + y)(9x^2 - 3xy + y^2)."), mc("u7_n6_q4", "SAT Practice (p. 78, ex 8): Distinguish:", "a^3 + 27", "(a + 3)(a^2 - 3a + 9)", ["(a + 3)(a^2 + 3a + 9)", "(a - 3)(a^2 + 3a + 9)", "(a - 3)(a^2 - 3a + 9)"], "(a + 3)(a^2 - 3a + 9)."), mc("u7_n6_q5", "SAT Practice (p. 73, ex 6): Find y:", "(x - 2y)(x^2 + 2xy + 4y^2) = 152,\\; x = 6", "2", ["1", "3", "4"], "6^3 - 8y^3 = 152 => 216 - 8y^3 = 152 => 8y^3 = 64 => y = 2."), mc("u7_n6_q6", "SAT Practice (p. 78, ex 11):", "a^3 + b^3 = 35,\\; a + b = 5 \\implies a^2 - ab + b^2 = ?", "7", ["5", "9", "11"], "35 / 5 = 7."), mc("u7_n6_q7", "SAT Practice (p. 79, ex 23):", "u + v = 4,\\; u^2 - uv + v^2 = 7 \\implies u^3 + v^3 = ?", "28", ["16", "20", "36"], "4 · 7 = 28."), mc("u7_n6_q8", "SAT Practice (p. 79, ex 26): Find the sum of the cubes:", "a + b = 8,\\; ab = 7 \\implies a^3 + b^3 = ?", "344", ["400", "456", "512"], "8^3 - 3·7·8 = 512 - 168 = 344."), mc("u7_n6_q9", "SAT Practice (p. 79, ex 29): Find the difference of cubes:", "p - q = 4,\\; p^2 + pq + q^2 = 21 \\implies p^3 - q^3 = ?", "84", ["64", "72", "96"], "4 · 21 = 84."), mc("u7_n6_q10", "SAT Practice (p. 70, ex 30): Distinguish:", "8a^3 + 27b^3", "(2a + 3b)(4a^2 - 6ab + 9b^2)", ["(2a - 3b)(4a^2 + 6ab + 9b^2)", "(2a + 3b)^3", "(8a + 27b)(a^2 + b^2)"], "(2a + 3b)(4a^2 - 6ab + 9b^2).")]
   }, {
     id: "7-7",
-    title: "Algebraik kasrlar & Unit 7 Lug‘ati",
-    subtitle: "7-bosqich • Kasr & Lug‘at",
+    title: "Algebraic Fractions & Unit 7 Vocabulary",
+    subtitle: "Level 7 • Fractions & Vocabulary",
     kind: "glossary",
     sessionSize: 7,
     xp: 25,
-    questions: [gl("u7_n7_q1", "Ajratish va kasr atamalarini juftlang (p. 73 & 77):", [{
+    questions: [gl("u7_n7_q1", "Match the subtraction and fraction terms (p. 73 & 77):", [{
       en: "factorization",
-      uz: "ko‘paytuvchilarga ajratish"
+      uz: "division into multipliers"
     }, {
       en: "grouping",
-      uz: "guruhlash"
+      uz: "grouping"
     }, {
       en: "cancel",
-      uz: "qisqartirish"
+      uz: "simplify"
     }, {
       en: "lowest terms",
-      uz: "eng sodda ko‘rinish"
-    }], "Cancel — kasr surat va maxrajidagi bir xil ko‘paytuvchini qisqartirish."), gl("u7_n7_q2", "Kvadrat ayniyat atamalarini juftlang (p. 57):", [{
+      uz: "the simplest view"
+    }], "Cancel - reduce the same multiplier in the numerator and denominator of a fraction."), gl("u7_n7_q2", "Pair the quadratic terms (p. 57):", [{
       en: "algebraic identity",
-      uz: "algebraik ayniyat"
+      uz: "algebraic expression"
     }, {
       en: "square of sum",
-      uz: "yig‘indining kvadrati"
+      uz: "the square of the sum"
     }, {
       en: "square of difference",
-      uz: "ayirmaning kvadrati"
+      uz: "the square of the difference"
     }, {
       en: "double product term",
-      uz: "ikkilangan ko‘paytma hadi"
-    }], "Algebraic identity — aynan tenglik."), gl("u7_n7_q3", "Kvadratlar ayirmasi terminlarini juftlang (p. 69):", [{
+      uz: "double multiplication verb"
+    }], "Algebraic identity is equality."), gl("u7_n7_q3", "Pair the terms of the difference of squares (p. 69):", [{
       en: "conjugate binomials",
-      uz: "qo‘shma ikkihadlar"
+      uz: "joint pairs"
     }, {
       en: "difference identity",
-      uz: "ayirma ayniyati"
+      uz: "difference clause"
     }, {
       en: "perfect square term",
-      uz: "to‘liq kvadrat had"
+      uz: "full square term"
     }, {
       en: "two-square difference",
-      uz: "ikki kvadrat ayirmasi"
-    }], "Conjugate binomials — (a - b) va (a + b)."), gl("u7_n7_q4", "Kub formulalari terminlarini juftlang (p. 61 & 73):", [{
+      uz: "the difference of two squares"
+    }], "Conjugate binomials — (a - b) va (a + b)."), gl("u7_n7_q4", "Pair the terms of the cubic formula (p. 61 & 73):", [{
       en: "binomial cube",
-      uz: "ikkihad kubi"
+      uz: "double cube"
     }, {
       en: "cube expansion",
-      uz: "kubni yoyish"
+      uz: "spreading the cube"
     }, {
       en: "alternating signs",
-      uz: "almashib keluvchi ishoralar"
+      uz: "alternating signs"
     }, {
       en: "sum of cubes",
-      uz: "kublar yig‘indisi"
-    }], "Alternating signs — (a-b)^3 dagi +, -, +, - ishoralar."), mc("u7_n7_q5", "Algebraik kasrni qisqartiring (p. 81):", "\\frac{12x^2 - 30xy}{30x^2 - 12xy}", "\\frac{2x - 5y}{5x - 2y}", ["\\frac{5x - 2y}{2x - 5y}", "1", "-1"], "Surat va maxrajdan 6x chiqib qisqaradi."), mc("u7_n7_q6", "SAT Practice (p. 69, ex 6): Kasrni qisqartiring (x ≠ ±2):", "\\frac{x^2 + 5x + 6}{x^2 - 4}", "\\frac{x + 3}{x - 2}", ["\\frac{x + 3}{x + 2}", "\\frac{x - 3}{x - 2}", "\\frac{x + 2}{x - 2}"], "((x+2)(x+3)) / ((x-2)(x+2)) = (x+3)/(x-2)."), mc("u7_n7_q7", "SAT Practice (p. 78, ex 10): Kasrni qisqartiring:", "\\frac{27a^3 + b^3}{3a + b}", "9a^2 - 3ab + b^2", ["9a^2 + 3ab + b^2", "9a^2 + b^2", "9a^2 - 6ab + b^2"], "Kublar yig‘indisidan 3a + b qisqaradi."), mc("u7_n7_q8", "SAT Practice (p. 61, ex 6): Kasrni soddalashtiring:", "\\frac{x^3 + 9x^2 + 27x + 27}{x^2 + 6x + 9}", "x + 3", ["x + 1", "x + 2", "x + 4"], "(x + 3)^3 / (x + 3)^2 = x + 3."), mc("u7_n7_q9", "SAT Practice (p. 61, ex 4): Kasrni soddalashtiring:", "\\frac{x^3 + 3x^2 + 3x + 1}{x^2 + 2x + 1}", "x + 1", ["x", "x + 2", "x^2 + 1"], "(x + 1)^3 / (x + 1)^2 = x + 1."), mc("u7_n7_q10", "Kasrni qisqartiring (p. 81, ex 6):", "\\frac{a^3 - 27}{a - 3}", "a^2 + 3a + 9", ["a^2 - 3a + 9", "a^2 + 6a + 9", "a + 3"], "(a - 3)(a^2 + 3a + 9) / (a - 3) = a^2 + 3a + 9.")]
+      uz: "sum of cubes"
+    }], "Alternating signs — +, -, +, - signs in (a-b)^3."), mc("u7_n7_q5", "Reduce the algebraic fraction (p. 81):", "\\frac{12x^2 - 30xy}{30x^2 - 12xy}", "\\frac{2x - 5y}{5x - 2y}", ["\\frac{5x - 2y}{2x - 5y}", "1", "-1"], "It is reduced by 6x from the numerator and denominator."), mc("u7_n7_q6", "SAT Practice (p. 69, ex 6): Reduce the fraction (x ≠ ±2):", "\\frac{x^2 + 5x + 6}{x^2 - 4}", "\\frac{x + 3}{x - 2}", ["\\frac{x + 3}{x + 2}", "\\frac{x - 3}{x - 2}", "\\frac{x + 2}{x - 2}"], "((x+2)(x+3)) / ((x-2)(x+2)) = (x+3)/(x-2)."), mc("u7_n7_q7", "SAT Practice (p. 78, ex 10): Reduce the fraction:", "\\frac{27a^3 + b^3}{3a + b}", "9a^2 - 3ab + b^2", ["9a^2 + 3ab + b^2", "9a^2 + b^2", "9a^2 - 6ab + b^2"], "3a + b is reduced from the sum of cubes."), mc("u7_n7_q8", "SAT Practice (p. 61, ex 6): Simplify the fraction:", "\\frac{x^3 + 9x^2 + 27x + 27}{x^2 + 6x + 9}", "x + 3", ["x + 1", "x + 2", "x + 4"], "(x + 3)^3 / (x + 3)^2 = x + 3."), mc("u7_n7_q9", "SAT Practice (p. 61, ex 4): Simplify the fraction:", "\\frac{x^3 + 3x^2 + 3x + 1}{x^2 + 2x + 1}", "x + 1", ["x", "x + 2", "x^2 + 1"], "(x + 1)^3 / (x + 1)^2 = x + 1."), mc("u7_n7_q10", "Reduce the fraction (p. 81, ex 6):", "\\frac{a^3 - 27}{a - 3}", "a^2 + 3a + 9", ["a^2 - 3a + 9", "a^2 + 6a + 9", "a + 3"], "(a - 3)(a^2 + 3a + 9) / (a - 3) = a^2 + 3a + 9.")]
   }, {
     id: "7-8",
-    title: "Unit 7 Katta Yakuniy Sinov",
-    subtitle: "8-bosqich • Katta Sinov",
+    title: "Unit 7 Grand Final Test",
+    subtitle: "Stage 8 • Big Test",
     kind: "chest",
     sessionSize: 8,
     xp: 50,
-    questions: [mc("u7_n8_q1", "SAT Practice (p. 69, ex 8): x, y musbat butun sonlar bo‘lsa x = ?", "x^2 - y^2 = 19,\\; x,y \\in \\mathbb{Z}^+ \\implies x = ?", "10", ["9", "11", "19"], "(x-y)(x+y) = 1 · 19 => x + y = 19, x - y = 1 => x = 10."), mc("u7_n8_q2", "SAT Practice (p. 58, ex 25): ab ni toping:", "(a + b)^2 = 25,\\; a^2 + b^2 = 13 \\implies ab = ?", "6", ["3", "12", "18"], "13 + 2ab = 25 => 2ab = 12 => ab = 6."), mc("u7_n8_q3", "SAT Practice (p. 58, ex 4): Yagona yechimli tenglama:", "\\text{Qaysi tenglama yagona haqiqiy yechimga ega?}", "x^2 - 6x + 9 = 0", ["x^2 - 5x + 6 = 0", "x^2 + 2x - 1 = 0", "x^2 + 3x - 9 = 0"], "(x - 3)^2 = 0 => yagona ildiz x = 3."), mc("u7_n8_q4", "SAT Practice (p. 70, ex 17): To‘liq ajrating:", "4x^3 - 49x", "x(2x - 7)(2x + 7)", ["x(4x^2 - 49)", "x(2x - 7)^2", "(4x - 7)(x^2 + 7)"], "x(4x^2 - 49) = x(2x - 7)(2x + 7)."), mc("u7_n8_q5", "SAT Practice (p. 70, ex 18): To‘liq ajrating:", "5x^3 - 80x", "5x(x - 4)(x + 4)", ["5x(x^2 - 16)", "5x(x - 4)^2", "x(5x^2 - 80)"], "5x(x^2 - 16) = 5x(x - 4)(x + 4)."), mc("u7_n8_q6", "SAT Practice (p. 70, ex 31): Kublar ayirmasini ajrating:", "27x^3 - 125y^3", "(3x - 5y)(9x^2 + 15xy + 25y^2)", ["(3x + 5y)(9x^2 - 15xy + 25y^2)", "(27x - 125y)(x^2 + y^2)", "(3x - 5y)^3"], "(3x)^3 - (5y)^3 = (3x - 5y)(9x^2 + 15xy + 25y^2)."), mc("u7_n8_q7", "SAT Practice (p. 69, ex 2): Soddalashtiring:", "2(a + b)^2 - 2(a - b)^2", "8ab", ["8(a + b)", "16(a + b)", "16ab"], "2(4ab) = 8ab."), mc("u7_n8_q8", "SAT Masala (p. 58, ex 19): xy ni toping:", "(x + y)^2 = 49,\\; (x - y)^2 = 9 \\implies xy = ?", "10", ["20", "40", "5"], "4xy = 49 - 9 = 40 => xy = 10."), mc("u7_n8_q9", "SAT Practice (p. 74, ex 11): Berilgan shartlarga ko‘ra kublar ayirmasini toping:", "a > b,\\; a^2 + b^2 = 8,\\; ab = 2 \\implies a^3 - b^3 = ?", "20", ["12", "16", "24"], "(a - b)^2 = 8 - 2(2) = 4 => a - b = 2. Shunda a^3 - b^3 = 2(8 + 2) = 20."), mc("u7_n8_q10", "SAT Practice (p. 69, ex 7): Qaysi ifodaga teng?", "(2a + 1)^2 - (a - 1)^2", "3a(a + 2)", ["a^2 + 2a", "3a(a - 2)", "2a^2 + 3a"], "(a + 2)(3a) = 3a(a + 2).")]
+    questions: [mc("u7_n8_q1", "SAT Practice (p. 69, ex 8): if x, y are positive integers, then x = ?", "x^2 - y^2 = 19,\\; x,y \\in \\mathbb{Z}^+ \\implies x = ?", "10", ["9", "11", "19"], "(x-y)(x+y) = 1 · 19 => x + y = 19, x - y = 1 => x = 10."), mc("u7_n8_q2", "SAT Practice (p. 58, ex 25): find ab:", "(a + b)^2 = 25,\\; a^2 + b^2 = 13 \\implies ab = ?", "6", ["3", "12", "18"], "13 + 2ab = 25 => 2ab = 12 => ab = 6."), mc("u7_n8_q3", "SAT Practice (p. 58, ex 4): An equation with a single solution:", "\\text{Which equation has the only real solution?}", "x^2 - 6x + 9 = 0", ["x^2 - 5x + 6 = 0", "x^2 + 2x - 1 = 0", "x^2 + 3x - 9 = 0"], "(x - 3)^2 = 0 => unique root x = 3."), mc("u7_n8_q4", "SAT Practice (p. 70, ex 17): Break down completely:", "4x^3 - 49x", "x(2x - 7)(2x + 7)", ["x(4x^2 - 49)", "x(2x - 7)^2", "(4x - 7)(x^2 + 7)"], "x(4x^2 - 49) = x(2x - 7)(2x + 7)."), mc("u7_n8_q5", "SAT Practice (p. 70, ex 18): Break down completely:", "5x^3 - 80x", "5x(x - 4)(x + 4)", ["5x(x^2 - 16)", "5x(x - 4)^2", "x(5x^2 - 80)"], "5x(x^2 - 16) = 5x(x - 4)(x + 4)."), mc("u7_n8_q6", "SAT Practice (p. 70, ex 31): Divide the difference of cubes:", "27x^3 - 125y^3", "(3x - 5y)(9x^2 + 15xy + 25y^2)", ["(3x + 5y)(9x^2 - 15xy + 25y^2)", "(27x - 125y)(x^2 + y^2)", "(3x - 5y)^3"], "(3x)^3 - (5y)^3 = (3x - 5y)(9x^2 + 15xy + 25y^2)."), mc("u7_n8_q7", "SAT Practice (p. 69, ex 2): Simplify:", "2(a + b)^2 - 2(a - b)^2", "8ab", ["8(a + b)", "16(a + b)", "16ab"], "2(4ab) = 8ab."), mc("u7_n8_q8", "SAT Problem (p. 58, ex 19): Find xy:", "(x + y)^2 = 49,\\; (x - y)^2 = 9 \\implies xy = ?", "10", ["20", "40", "5"], "4xy = 49 - 9 = 40 => xy = 10."), mc("u7_n8_q9", "SAT Practice (p. 74, ex 11): Find the difference of cubes given the conditions:", "a > b,\\; a^2 + b^2 = 8,\\; ab = 2 \\implies a^3 - b^3 = ?", "20", ["12", "16", "24"], "(a - b)^2 = 8 - 2(2) = 4 => a - b = 2. Then a^3 - b^3 = 2(8 + 2) = 20."), mc("u7_n8_q10", "SAT Practice (p. 69, ex 7): Which expression is equivalent to?", "(2a + 1)^2 - (a - 1)^2", "3a(a + 2)", ["a^2 + 2a", "3a(a - 2)", "2a^2 + 3a"], "(a + 2)(3a) = 3a(a + 2).")]
   }]
 };
 
@@ -7200,40 +7200,40 @@ const mcPlain = (id, question, math, correctText, distractors, explanation) => (
 const VIDEO_DARSLIK_ITEMS = [{
   id: 'vid-linear-1',
   category: 'darslik',
-  badge: 'SAT Math Asoslari',
+  badge: "SAT Math Basics",
   title: 'Linear Equations and Inequalities: SAT Math Foundations',
-  titleUz: 'Chiziqli tenglamalar, tengsizliklar va algebraik o‘zgaruvchilar',
-  durationLabel: 'Video Darslik #1',
+  titleUz: "Linear equations, inequalities and algebraic variables",
+  durationLabel: "Video Tutorial #1",
   youtubeId: 'S_ChsDFgtaw',
   youtubeUrl: 'https://www.youtube.com/watch?v=S_ChsDFgtaw',
   embedUrl: 'https://www.youtube.com/embed/S_ChsDFgtaw?rel=0',
-  description: 'SAT Math / Algebra asoslari — chiziqli tenglamalarni yechish, chiziqli tengsizliklarda manfiy songa bo‘lganda ishora o‘zgarishi, algebraik o‘zgaruvchini ajratish va yechimlar sonini aniqlash (Linear Equations & Inequalities).',
+  description: "SAT Math / Algebra Basics - solving linear equations, changing the sign of linear inequalities to a negative number, separating algebraic variables and determining the number of solutions (Linear Equations & Inequalities).",
   keyNotes: [{
-    title: 'Chiziqli tenglama (ax + b = c)',
+    title: "Linear equation (ax + b = c)",
     tex: '3(2x - 4) = 18 \\implies 6x - 12 = 18 \\implies x = 5',
-    note: 'Avval qavslarni oching, o‘xshash hadlarni yig‘ing va noma’lumni bir tomonga ajrating.'
+    note: "First open the parentheses, add the like terms and separate the unknown."
   }, {
-    title: 'Tengsizlikda manfiy son qoidasi',
+    title: "Negative number rule in inequality",
     tex: '-3x \\le 12 \\implies x \\ge -4',
-    note: 'Manfiy songa ko‘paytirganda yoki bo‘lganda tengsizlik belgisi teskarisiga aylanadi!'
+    note: "When multiplying by a negative number, the inequality sign is reversed!"
   }, {
-    title: 'O‘zgaruvchini ajratish (Isolating)',
+    title: "Isolate a variable",
     tex: 'P = 2l + 2w \\implies w = \\frac{P - 2l}{2}',
-    note: 'SAT’da ko‘p uchraydi: formuladan bitta harfni boshqalari orqali ifodalang.'
+    note: "Common on the SAT: Represent one letter of the formula in terms of the others."
   }, {
-    title: 'Yechimlar soni (0, 1 yoki cheksiz)',
-    tex: 'ax + b = ax + c \\;(b \\ne c) \\implies \\text{Yechim yo‘q}',
-    note: 'Ikki tomonda x koeffitsiyentlari teng, lekin ozod hadlar har xil bo‘lsa yechim bo‘lmaydi.'
+    title: "Number of solutions (0, 1 or infinite)",
+    tex: "ax + b = ax + c \\;(b \\ne c) \\implies \\text{No solution}",
+    note: "There is no solution if the coefficients of x are equal on both sides, but the free terms are different."
   }],
   lesson: {
     id: 'vid-linear-1',
-    title: 'Darslik Testi: Chiziqli tenglama va tengsizliklar',
-    subtitle: 'Video darslik testi',
+    title: "Textbook Test: Linear Equations and Inequalities",
+    subtitle: "Video tutorial test",
     kind: 'lesson',
     sessionSize: 7,
     xp: 25,
     gemsEarned: 15,
-    questions: [mc('vid_lin_q1', 'Chiziqli tenglamadan x ning qiymatini toping:', '3(2x - 4) + 5 = 4x + 11', 'x = 9', ['x = 7', 'x = 6', 'x = 11'], 'Qavsni ochamiz: 6x - 12 + 5 = 4x + 11 => 6x - 7 = 4x + 11 => 2x = 18 => x = 9.'), mc('vid_lin_q2', 'Agar 4x - 7 = 13 bo‘lsa, 8x - 3 ifodaning qiymati nechaga teng?', '4x - 7 = 13 \\implies 8x - 3 = ?', '37', ['33', '40', '27'], '4x = 20 bo‘lgani uchun 8x = 2·(4x) = 40. Shunda 8x - 3 = 40 - 3 = 37.'), mc('vid_lin_q3', 'Tengsizlikni yeching (ishora qoidasiga e’tibor bering!):', '-4x + 9 \\le 25', 'x \\ge -4', ['x \\le -4', 'x \\ge 4', 'x \\le -8'], '-4x <= 16. Ikkala tomonni -4 ga bo‘lganda belgi <= dan >= ga o‘zgaradi: x >= -4.'), mc('vid_lin_q4', 'Kasrli chiziqli tenglamani yeching:', '\\frac{2x - 1}{3} = \\frac{x + 5}{2}', 'x = 17', ['x = 13', 'x = 11', 'x = 19'], 'Krest-ko‘paytma: 2(2x - 1) = 3(x + 5) => 4x - 2 = 3x + 15 => x = 17.'), mc('vid_lin_q5', 'Trapetsiya yuzasi formulasidan b_1 o‘zgaruvchisini ajratib yozing:', 'A = \\frac{1}{2}(b_1 + b_2)h', 'b_1 = \\frac{2A}{h} - b_2', ['b_1 = \\frac{A}{2h} - b_2', 'b_1 = \\frac{2A - b_2}{h}', 'b_1 = 2Ah - b_2'], 'Avval 2 ga ko‘paytiramiz: 2A = (b_1 + b_2)h. So‘ng h ga bo‘lamiz: 2A/h = b_1 + b_2, demak b_1 = 2A/h - b_2.'), mc('vid_lin_q6', 'Quyidagi tenglama yechimga ega bo‘lmasligi (no solution) uchun k nechaga teng bo‘lishi kerak?', '5x + 8 = kx + 3', 'k = 5', ['k = 3', 'k = -5', 'k = 0'], 'Yechim bo‘lmasligi uchun x oldidagi koeffitsiyentlar teng (k = 5), ozod hadlar har xil (8 != 3) bo‘lishi kerak.'), mc('vid_lin_q7', 'Tenglama cheksiz ko‘p yechimga ega bo‘lsa, a + b yig‘indisini toping:', 'a(x + 2) + 3 = 6x + b', '21', ['15', '18', '9'], 'ax + (2a + 3) = 6x + b. Cheksiz ko‘p yechim uchun a = 6 va b = 2(6) + 3 = 15. Demak a + b = 6 + 15 = 21.'), mc('vid_lin_q8', 'Taksi chiqish narxi $4 va har kilometr uchun $2.5 oladi. $29 byudjet bilan ko‘pi bilan necha km (x) yurish mumkin?', '2.5x + 4 \\le 29', 'x \\le 10', ['x \\le 12', 'x \\le 9', 'x \\ge 10'], '2.5x <= 25 => x <= 10 km.'), fb('vid_lin_q9', 'Tezlik formulasidan vaqt (t) ni ajratib yozishni yakunlang:', 'v = v_0 + at \\implies t = ', '\\frac{v - v_0}{a}', '', ['\\frac{v - v_0}{a}', '\\frac{v + v_0}{a}', 'a(v - v_0)', '\\frac{v}{a} - v_0'], 'v - v_0 = at => t = (v - v_0) / a.')]
+    questions: [mc('vid_lin_q1', "Find the value of x from the linear equation:", '3(2x - 4) + 5 = 4x + 11', 'x = 9', ['x = 7', 'x = 6', 'x = 11'], "We open the bracket: 6x - 12 + 5 = 4x + 11 => 6x - 7 = 4x + 11 => 2x = 18 => x = 9."), mc('vid_lin_q2', "If 4x - 7 = 13, what is the value of the expression 8x - 3?", '4x - 7 = 13 \\implies 8x - 3 = ?', '37', ['33', '40', '27'], "Since 4x = 20, 8x = 2·(4x) = 40. Then 8x - 3 = 40 - 3 = 37."), mc('vid_lin_q3', "Solve the inequality (note the sign rule!):", '-4x + 9 \\le 25', 'x \\ge -4', ['x \\le -4', 'x \\ge 4', 'x \\le -8'], "-4x <= 16. Dividing both sides by -4 changes the sign from <= to >=: x >= -4."), mc('vid_lin_q4', "Solve the linear equation with fractions:", '\\frac{2x - 1}{3} = \\frac{x + 5}{2}', 'x = 17', ['x = 13', 'x = 11', 'x = 19'], "Cross-product: 2(2x - 1) = 3(x + 5) => 4x - 2 = 3x + 15 => x = 17."), mc('vid_lin_q5', "Separate the variable b_1 from the trapezoidal surface formula:", 'A = \\frac{1}{2}(b_1 + b_2)h', 'b_1 = \\frac{2A}{h} - b_2', ['b_1 = \\frac{A}{2h} - b_2', 'b_1 = \\frac{2A - b_2}{h}', 'b_1 = 2Ah - b_2'], "First we multiply by 2: 2A = (b_1 + b_2)h. Then we divide by h: 2A/h = b_1 + b_2, so b_1 = 2A/h - b_2."), mc('vid_lin_q6', "How much should k be for the following equation to have no solution?", '5x + 8 = kx + 3', 'k = 5', ['k = 3', 'k = -5', 'k = 0'], "In order for there to be no solution, the coefficients in front of x must be equal (k = 5), and the free terms must be different (8 != 3)."), mc('vid_lin_q7', "If the equation has infinitely many solutions, find the sum of a + b:", 'a(x + 2) + 3 = 6x + b', '21', ['15', '18', '9'], "ax + (2a + 3) = 6x + b. For an infinitely many solution, a = 6 and b = 2(6) + 3 = 15. So a + b = 6 + 15 = 21."), mc('vid_lin_q8', "Taxi fares are $4 and charge $2.5 per kilometer. How many km (x) can you walk on a budget of $29?", '2.5x + 4 \\le 29', 'x \\le 10', ['x \\le 12', 'x \\le 9', 'x \\ge 10'], '2.5x <= 25 => x <= 10 km.'), fb('vid_lin_q9', "Complete the writing by extracting time (t) from the velocity formula:", 'v = v_0 + at \\implies t = ', '\\frac{v - v_0}{a}', '', ['\\frac{v - v_0}{a}', '\\frac{v + v_0}{a}', 'a(v - v_0)', '\\frac{v}{a} - v_0'], 'v - v_0 = at => t = (v - v_0) / a.')]
   }
 }];
 const DESMOS_TUTORIAL_ITEMS = [{
@@ -7241,40 +7241,40 @@ const DESMOS_TUTORIAL_ITEMS = [{
   category: 'desmos',
   badge: 'Digital SAT Desmos #1',
   title: 'Digital SAT Math — Desmos Lesson #1: Solve any Equation!',
-  titleUz: 'Desmos grafik kalkulyatori yordamida har qanday tenglamani yechish',
+  titleUz: "Solve any equation using the Desmos graphing calculator",
   durationLabel: 'Desmos Tutorial #1',
   youtubeId: 'TFmt1VwZte8',
   youtubeUrl: 'https://www.youtube.com/watch?v=TFmt1VwZte8',
   embedUrl: 'https://www.youtube.com/embed/TFmt1VwZte8?rel=0',
   desmosCalculatorUrl: 'https://www.desmos.com/testing/cb-digital-sat/graphing',
-  description: 'Digital SAT Math imtihonida Desmos grafik kalkulyatori yordamida har qanday tenglamani (x ni) grafiklar kesishish nuqtalari orqali tez va xatosiz yechish usuli haqida.',
+  description: "The Digital SAT Math exam is about a quick and error-free way to solve any equation (x) using the graphing calculator Desmos.",
   keyNotes: [{
-    title: '1-Oltin qoida: Ikki qatorli kesishish usuli',
+    title: "1-Golden rule: Two-line intersection method",
     tex: 'f(x) = g(x) \\implies \\begin{cases} y = f(x) \\\\ y = g(x) \\end{cases}',
-    note: 'Tenglamaning chap tomonini y = ..., o‘ng tomonini y = ... qilib yozing. Kesishgan nuqtaning x-koordinatasi = javob!'
+    note: "Write the left side of the equation as y = ... and the right side as y = .... x-coordinate of the point of intersection = answer!"
   }, {
-    title: '2-Oltin qoida: Har qanday harfni x ga almashtiring',
+    title: "2nd Golden Rule: Replace any letter with x",
     tex: '3t + 5 = 17 \\longrightarrow y = 3x + 5, \\; y = 17',
-    note: 'Agar tenglamada t, p, k yoki n bo‘lsa, Desmos slayd-bar so‘ramasligi uchun harfni x deb kiriting.'
+    note: "If the equation contains t, p, k, or n, enter the letter as x so that Desmos does not prompt for a slide bar."
   }, {
-    title: '3-Oltin qoida: Murakkab tenglamalar ham bir soniyada',
-    tex: '\\frac{x + 2}{x - 1} = 4 \\implies x_{\\text{kesishish}} = 2',
-    note: 'Kvadrat, ildizli, modul va kasrli tenglamalarni qo‘lda yechib vaqt yo‘qotmasdan Desmos’da kesishish nuqtasini bosing.'
+    title: "3-Golden Rule: Even complex equations in a second",
+    tex: "\\frac{x + 2}{x - 1} = 4 \\implies x_{\\text{intercept}} = 2",
+    note: "Click the intersection point in Desmos without wasting time solving quadratic, root, modular, and fractional equations by hand."
   }],
   lesson: {
     id: 'desmos-1',
-    title: 'Desmos Testi: Grafik Kesishish Orqali Yechish',
-    subtitle: 'Desmos amaliyot testi',
+    title: "Desmos Test: Solving by Graph Intersection",
+    subtitle: "Desmos practice test",
     kind: 'lesson',
     sessionSize: 7,
     xp: 25,
     gemsEarned: 15,
-    questions: [mc('desmos_q1', 'Desmos’da 5x - 3 = 2x + 9 tenglamani kesishish nuqtasi orqali yechish uchun qaysi ikkita tenglamani kiritish kerak?', '5x - 3 = 2x + 9', 'y = 5x - 3 \\text{ va } y = 2x + 9', ['y = 5x - 3 \\text{ va } x = 2y + 9', 'y = 7x + 6 \\text{ va } y = 0', 'x = 5 - 3 \\text{ va } x = 2 + 9'], 'Chap tomon uchun y = 5x - 3, o‘ng tomon uchun y = 2x + 9 chiziladi; kesishish nuqtasidagi x qiymat javob bo‘ladi.'), mc('desmos_q2', 'Desmos’da y = 3x - 4 va y = x + 6 grafiklari (5, 11) nuqtada kesishdi. 3x - 4 = x + 6 tenglamaning yechimi nechaga teng?', '\\text{Kesishish nuqtasi: } (5,\\; 11)', 'x = 5', ['x = 11', 'x = 16', 'x = 6'], 'Kesishish nuqtasi (x, y) = (5, 11) da birinchi son (x = 5) tenglama yechimi, ikkinchi son (y = 11) esa ikkala tomonning qiymati!'), mc('desmos_q3', 'SAT testida 2(4p - 1) = 3p + 8 tenglama berilgan. Desmos grafikni xatosiz chizishi uchun nima deb kiritasiz?', '2(4p - 1) = 3p + 8', 'y = 2(4x - 1) \\text{ va } y = 3x + 8', ['y = 2(4p - 1) \\text{ va } p = 8', 'p = 2(4x - 1)', 'y = 8p - 2'], 'Desmos grafik chizish uchun asosiy o‘zgaruvchi sifatida x ni tushunadi; p o‘rniga x yozish kerak.'), mc('desmos_q4', 'x^2 - 4x = 5 tenglama uchun Desmos’da y = x^2 - 4x va y = 5 chizilganda (-1, 5) va (5, 5) kesishish nuqtalari chiqdi. Tenglamaning musbat yechimi (x > 0) nechaga teng?', 'x^2 - 4x = 5, \\quad x > 0', '5', ['-1', '0', '4'], 'Ikkita kesishish nuqtasidan x-koordinatasi musbat bo‘lgani x = 5.'), mcPlain('desmos_q5', 'Desmos’da tenglama ikki tomonining grafiklari (masalan, y = 3x + 7 va y = 3x - 2) parallel bo‘lib, umuman kesishmasa, bu nimani bildiradi?', 'y = 3x + 7 \\quad \\text{va} \\quad y = 3x - 2', 'Tenglamaning yechimi yo‘q (0 ta yechim)', ['Cheksiz ko‘p yechim bor', 'Yechim x = 0 ga teng', 'Desmos noto‘g‘ri hisobladi'], 'Grafiklarning kesishish nuqtasi bo‘lmasa, haqiqiy sonlarda yechim ham bo‘lmaydi.'), mc('desmos_q6', 'Desmos kesishish usuli bilan \\frac{12}{x - 1} = 3 tenglamaning yechimini toping (y = \\frac{12}{x-1} va y = 3 kesishishi):', '\\frac{12}{x - 1} = 3', 'x = 5', ['x = 3', 'x = 4', 'x = 1'], '12 / (x - 1) = 3 => x - 1 = 4 => x = 5. Grafiklar (5, 3) nuqtada kesishadi.'), mcPlain('desmos_q7', 'Desmos’da y = |2x - 6| va y = 4 grafiklari chizilganda nechta nuqtada kesishadi va x yechimlarining yig‘indisi necha?', '|2x - 6| = 4', '2 ta nuqtada (x = 1 va x = 5), yig‘indi = 6', ['1 ta nuqtada (x = 5), yig‘indi = 5', '2 ta nuqtada (x = -1 va x = 5), yig‘indi = 4', 'Kesishmaydi (0 ta yechim)'], '2x - 6 = 4 => x = 5 va 2x - 6 = -4 => x = 1. Ikkita nuqtada kesishadi, 1 + 5 = 6.'), mcPlain('desmos_q8', '\\sqrt{x + 7} = x - 5 tenglamasi uchun Desmos’da y = \\sqrt{x+7} va y = x - 5 chizilsa, nechta kesishish nuqtasi ko‘rinadi (begona ildiz avtomatik chiqib ketadimi)?', '\\sqrt{x + 7} = x - 5', 'Ha, faqat 1 ta kesishish nuqtasi (x = 9)', ['2 ta kesishish nuqtasi (x = 2 va x = 9)', 'Kesishish nuqtasi yo‘q', '3 ta kesishish nuqtasi'], 'Desmos kvadratga ko‘tarishdagi xatodan (x = 2 begona ildizdan) qochadi — haqiqiy grafik faqat (9, 4) nuqtada kesishadi!'), fb('desmos_q9', 'y = f(x) va y = g(x) grafiklari (a, b) nuqtada kesishsa, f(x) = g(x) tenglamaning yechimi:', 'x = ', 'a', '', ['a', 'b', 'a + b', '0'], 'Kesishish nuqtasi (a, b) ning birinchi koordinatasi (x = a) tenglamaning yechimidir!')]
+    questions: [mc('desmos_q1', "Which two equations must be entered to solve the equation 5x - 3 = 2x + 9 through the intersection point in Desmos?", '5x - 3 = 2x + 9', 'y = 5x - 3 \\text{ va } y = 2x + 9', ['y = 5x - 3 \\text{ va } x = 2y + 9', 'y = 7x + 6 \\text{ va } y = 0', 'x = 5 - 3 \\text{ va } x = 2 + 9'], "Draw y = 5x - 3 for the left side, y = 2x + 9 for the right side; the x value at the intersection is the answer."), mc('desmos_q2', "In Desmos, the graphs of y = 3x - 4 and y = x + 6 intersect at the point (5, 11). What is the solution of the equation 3x - 4 = x + 6?", "\\text{Intersection point: } (5,\\; 11)", 'x = 5', ['x = 11', 'x = 16', 'x = 6'], "At the point of intersection (x, y) = (5, 11), the first number (x = 5) is the solution of the equation, and the second number (y = 11) is the value of both sides!"), mc('desmos_q3', "The SAT test gives the equation 2(4p - 1) = 3p + 8. What do you enter to make Desmos draw the graph without error?", '2(4p - 1) = 3p + 8', 'y = 2(4x - 1) \\text{ va } y = 3x + 8', ['y = 2(4p - 1) \\text{ va } p = 8', 'p = 2(4x - 1)', 'y = 8p - 2'], "Desmos understands x as the key variable for graphing; x should be written instead of p."), mc('desmos_q4', "When drawing y = x^2 - 4x and y = 5 in Desmos for the equation x^2 - 4x = 5, the intersection points (-1, 5) and (5, 5) were obtained. What is the positive solution of the equation (x > 0)?", 'x^2 - 4x = 5, \\quad x > 0', '5', ['-1', '0', '4'], "The positive x-coordinate from the two intersection points is x = 5."), mcPlain('desmos_q5', "In Desmos, what does it mean when the graphs of two sides of an equation (for example, y = 3x + 7 and y = 3x - 2) are parallel and do not intersect at all?", 'y = 3x + 7 \\quad \\text{va} \\quad y = 3x - 2', "The equation has no solution (0 solutions)", ["There are an infinite number of solutions", "The solution is x = 0", "Desmos miscalculated"], "If the graphs do not intersect, there will be no solution in real numbers."), mc('desmos_q6', "Find the solution of the equation \\frac{12}{x - 1} = 3 by the Desmos intersection method (the intersection of y = \\frac{12}{x-1} and y = 3):", '\\frac{12}{x - 1} = 3', 'x = 5', ['x = 3', 'x = 4', 'x = 1'], "12 / (x - 1) = 3 => x - 1 = 4 => x = 5. The graphs intersect at the point (5, 3)."), mcPlain('desmos_q7', "In Desmos, y = |2x - 6| and y = 4 graphs intersect at how many points and what is the sum of the solutions of x?", '|2x - 6| = 4', "At 2 points (x = 1 and x = 5), sum = 6", ["At 1 point (x = 5), sum = 5", "At 2 points (x = -1 and x = 5), sum = 4", "Does not intersect (0 solutions)"], "2x - 6 = 4 => x = 5 and 2x - 6 = -4 => x = 1. They intersect in two points, 1 + 5 = 6."), mcPlain('desmos_q8', "For the equation \\sqrt{x + 7} = x - 5, if y = \\sqrt{x+7} and y = x - 5 are plotted in Desmos, how many points of intersection will be visible (will extraneous roots be automatically removed)?", '\\sqrt{x + 7} = x - 5', "Yes, only 1 point of intersection (x = 9)", ["2 points of intersection (x = 2 and x = 9)", "There is no intersection point", "3 intersection points"], "Desmos avoids the squaring error (x = 2 extraneous roots) — the actual graph only intersects at (9, 4)!"), fb('desmos_q9', "If the graphs of y = f(x) and y = g(x) intersect at the point (a, b), the solution of the equation f(x) = g(x):", 'x = ', 'a', '', ['a', 'b', 'a + b', '0'], "The first coordinate of the point of intersection (a, b) (x = a) is the solution of the equation!")]
   }
 }];
 const ALL_VIDEO_QUIZ_UNITS = [{
   id: 'video_darslik',
-  title: 'Video Darsliklar',
+  title: "Video Tutorials",
   lessons: VIDEO_DARSLIK_ITEMS.map(item => item.lesson)
 }, {
   id: 'video_desmos',
@@ -7418,7 +7418,7 @@ function HeartCounter({
   return /*#__PURE__*/React.createElement("div", {
     onClick: onRefill,
     className: `flex items-center gap-1.5 font-black text-red-500 cursor-pointer px-2 py-1 rounded-xl transition ${hearts < 5 ? 'bg-red-50 hover:bg-red-100' : ''}`,
-    title: hearts < 5 ? "Jon to'ldirish uchun bosing!" : "Jonlar to'liq"
+    title: hearts < 5 ? "Click to recharge!" : "Hearts full"
   }, /*#__PURE__*/React.createElement("span", {
     className: "text-2xl"
   }, "❤️"), /*#__PURE__*/React.createElement("span", {
@@ -7432,7 +7432,7 @@ function StreakFlame({
 }) {
   return /*#__PURE__*/React.createElement("div", {
     className: "flex items-center gap-1.5 font-black text-orange-500",
-    title: "Kunlik streak"
+    title: "Daily streak"
   }, /*#__PURE__*/React.createElement("span", {
     className: "text-2xl animate-bounce"
   }, "🔥"), /*#__PURE__*/React.createElement("span", {
@@ -7478,7 +7478,7 @@ function TheoryModal({
     className: "min-w-0"
   }, /*#__PURE__*/React.createElement("p", {
     className: "text-[10px] font-black uppercase tracking-widest text-[#1cb0f6]"
-  }, "📘 Nazariya • testdan oldin"), /*#__PURE__*/React.createElement("h2", {
+  }, "📘 Theory • before the test"), /*#__PURE__*/React.createElement("h2", {
     className: "text-sm sm:text-base font-black text-gray-800 truncate"
   }, lesson?.title))), /*#__PURE__*/React.createElement("div", {
     className: "flex-1 overflow-y-auto overscroll-contain"
@@ -7504,9 +7504,9 @@ function TheoryModal({
     className: "bg-[#eef9ff] border-2 border-[#b9e6fe] rounded-3xl p-4"
   }, /*#__PURE__*/React.createElement("p", {
     className: "text-sm font-black text-[#0b7fb3]"
-  }, "📝 Tayyormisiz? Keyingi qadam — test."), /*#__PURE__*/React.createElement("p", {
+  }, "📝 Are you ready? The next step is testing."), /*#__PURE__*/React.createElement("p", {
     className: "text-xs font-bold text-gray-600 mt-1 leading-relaxed"
-  }, "Xato javob bersangiz ham dars to‘xtamaydi: to‘g‘ri javob ko‘rsatiladi va siz davom etasiz.")))), /*#__PURE__*/React.createElement("div", {
+  }, "Even if you answer incorrectly, the lesson will not stop: the correct answer will be displayed and you will continue.")))), /*#__PURE__*/React.createElement("div", {
     className: "bg-white border-t-2 border-[#e5e5e5] p-4 shrink-0"
   }, /*#__PURE__*/React.createElement("div", {
     className: "max-w-2xl mx-auto flex flex-col sm:flex-row gap-2"
@@ -7515,11 +7515,11 @@ function TheoryModal({
     size: "lg",
     className: "flex-1",
     onClick: handleAck
-  }, "✅ Tushundim — testga o‘tish"), /*#__PURE__*/React.createElement(Button3D, {
+  }, "✅ I understand - go to the test"), /*#__PURE__*/React.createElement(Button3D, {
     variant: "white",
     size: "lg",
     onClick: onClose
-  }, "← Xaritaga qaytish"))));
+  }, "← Back to the map"))));
 }
 
 // ==========================================
@@ -7763,16 +7763,16 @@ function TrophyBadgePill({
 const AVATARS = ['🦊', '🦁', '🦉', '🐼', '🐨', '🐯', '🚀', '⭐'];
 const FEATURES = [{
   icon: '🗺️',
-  title: '45 dars va xarita',
-  text: 'Har dars 7 savol, tushuntirish va nazariya bilan.'
+  title: "45 lessons and maps",
+  text: "Each lesson with 7 questions, explanation and theory."
 }, {
   icon: '🏫',
-  title: 'Maktab rejimi',
-  text: 'Kunlik baho, GPA va fan reytingi bir joyda.'
+  title: "School mode",
+  text: "Daily grade, GPA and subject ranking in one place."
 }, {
   icon: '📅',
-  title: 'Chorak test',
-  text: 'Unit 1–6 misollaridan 50 savollik aralash sinov.'
+  title: "Quarter test",
+  text: "A 50-question mixed test from Unit 1–6."
 }];
 function AuthScreen({
   onAuthenticated
@@ -7810,24 +7810,24 @@ function AuthScreen({
     setInfoMsg('');
     const cleanEmail = email.trim();
     if (!cleanEmail || !cleanEmail.includes('@') || !cleanEmail.includes('.')) {
-      setErrorMsg("To‘g‘ri Gmail/email manzilini kiriting.");
+      setErrorMsg("Please enter a valid Gmail/email address.");
       return;
     }
     if (mode === 'register') {
       if (name.trim().length < 2) {
-        setErrorMsg("Ism kamida 2 ta harfdan iborat bo‘lishi kerak.");
+        setErrorMsg("The name must contain at least 2 letters.");
         return;
       }
       if (password.length < 6) {
-        setErrorMsg("Parol kamida 6 ta belgidan iborat bo‘lishi kerak.");
+        setErrorMsg("Password must be at least 6 characters long.");
         return;
       }
       if (password !== confirmPassword) {
-        setErrorMsg("Parollar mos kelmadi! Ikkala maydonga bir xil parol kiriting.");
+        setErrorMsg("Passwords do not match! Enter the same password in both fields.");
         return;
       }
     } else if (!password) {
-      setErrorMsg("Parolni kiriting.");
+      setErrorMsg("Enter the password.");
       return;
     }
     inFlightRef.current = true;
@@ -7841,7 +7841,7 @@ function AuthScreen({
           avatar
         });
         if (res.needsEmailConfirmation) {
-          setInfoMsg(`Ro‘yxatdan o‘tish muvaffaqiyatli! ${res.email} pochtangizdagi tasdiqlash havolasini bosing yoki quyida «Mehmon sifatida kirish»ni tanlang.`);
+          setInfoMsg(`Registration is successful! ${res.email} click the confirmation link in your email or select "Log in as a guest" below.`);
           setMode('login');
           setPassword('');
           setConfirmPassword('');
@@ -7856,7 +7856,7 @@ function AuthScreen({
         onAuthenticated(profile);
       }
     } catch (err) {
-      setErrorMsg(err?.message || "Tizimga kirishda xatolik yuz berdi.");
+      setErrorMsg(err?.message || "Login failed.");
     } finally {
       inFlightRef.current = false;
       setSubmitting(false);
@@ -7877,13 +7877,13 @@ function AuthScreen({
     className: "text-3xl font-black tracking-tight text-gray-900 leading-none"
   }, "DuoMath"), /*#__PURE__*/React.createElement("p", {
     className: "text-[11px] font-black uppercase tracking-[0.18em] text-[#2563eb] mt-1"
-  }, "O‘yin kabi o‘qish"))), /*#__PURE__*/React.createElement("h2", {
+  }, "Study like a game"))), /*#__PURE__*/React.createElement("h2", {
     className: "text-4xl font-black leading-tight text-gray-900"
-  }, "Matematikani ", /*#__PURE__*/React.createElement("span", {
+  }, "Math ", /*#__PURE__*/React.createElement("span", {
     className: "text-[#1cb0f6]"
-  }, "kundalik"), " odatga aylantiring."), /*#__PURE__*/React.createElement("p", {
+  }, "diary"), " make it a habit."), /*#__PURE__*/React.createElement("p", {
     className: "mt-3 text-sm font-bold text-gray-500 max-w-md"
-  }, "Darslar, testlar, chorak imtihon va maktab baholari — bitta ilovada. Har to‘g‘ri javob uchun XP va olmos oling."), /*#__PURE__*/React.createElement("div", {
+  }, "Lessons, tests, quarterly exams and school grades - all in one app. Get XP and Diamonds for every correct answer."), /*#__PURE__*/React.createElement("div", {
     className: "mt-7 space-y-3"
   }, FEATURES.map(item => /*#__PURE__*/React.createElement("div", {
     key: item.title,
@@ -7904,27 +7904,27 @@ function AuthScreen({
     className: "text-2xl font-black tracking-tight text-gray-900"
   }, "DuoMath"), /*#__PURE__*/React.createElement("p", {
     className: "text-xs font-bold text-gray-400 mt-1"
-  }, "Matematika • Testlar • Maktab baholari")), /*#__PURE__*/React.createElement("div", {
+  }, "Math • Tests • School grades")), /*#__PURE__*/React.createElement("div", {
     className: "hidden lg:block mb-5"
   }, /*#__PURE__*/React.createElement("h3", {
     className: "text-xl font-black text-gray-900"
-  }, "Xush kelibsiz!"), /*#__PURE__*/React.createElement("p", {
+  }, "Welcome!"), /*#__PURE__*/React.createElement("p", {
     className: "text-xs font-bold text-gray-400 mt-1"
-  }, "Davom etish uchun kiring yoki akkaunt yarating.")), /*#__PURE__*/React.createElement("span", {
+  }, "Sign in or create an account to continue.")), /*#__PURE__*/React.createElement("span", {
     className: `inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-black border mb-5 ${isCloud ? 'bg-blue-50 text-blue-700 border-blue-200' : 'bg-amber-50 text-amber-700 border-amber-200'}`
-  }, /*#__PURE__*/React.createElement("span", null, isCloud ? '☁️' : '📴'), /*#__PURE__*/React.createElement("span", null, isCloud ? 'Bulutli baza ulangan' : 'Bulut yo‘q — mehmon rejimi ishlaydi')), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("span", null, isCloud ? '☁️' : '📴'), /*#__PURE__*/React.createElement("span", null, isCloud ? "Cloud base is connected" : "No cloud - guest mode works")), /*#__PURE__*/React.createElement("div", {
     className: "grid grid-cols-2 gap-1.5 p-1.5 bg-gray-100 rounded-2xl mb-5"
   }, /*#__PURE__*/React.createElement("button", {
     type: "button",
     disabled: submitting,
     onClick: () => switchMode('login'),
     className: `py-2.5 rounded-xl font-black text-sm transition disabled:opacity-60 ${mode === 'login' ? 'bg-white text-[#1cb0f6] shadow-sm' : 'text-gray-500 hover:text-gray-700'}`
-  }, "Kirish"), /*#__PURE__*/React.createElement("button", {
+  }, "Log in"), /*#__PURE__*/React.createElement("button", {
     type: "button",
     disabled: submitting,
     onClick: () => switchMode('register'),
     className: `py-2.5 rounded-xl font-black text-sm transition disabled:opacity-60 ${mode === 'register' ? 'bg-white text-[#2563eb] shadow-sm' : 'text-gray-500 hover:text-gray-700'}`
-  }, "Ro‘yxatdan o‘tish")), errorMsg && /*#__PURE__*/React.createElement("div", {
+  }, "Sign up")), errorMsg && /*#__PURE__*/React.createElement("div", {
     className: "mb-4 p-3.5 rounded-2xl bg-[#ffdfe0] border-2 border-[#ffb8b8] text-[#cc2929] text-sm font-bold flex items-start gap-2"
   }, /*#__PURE__*/React.createElement("span", null, "⚠️"), /*#__PURE__*/React.createElement("span", null, errorMsg)), infoMsg && /*#__PURE__*/React.createElement("div", {
     className: "mb-4 p-3.5 rounded-2xl bg-[#ddf4ff] border-2 border-[#84d8ff] text-[#1876a8] text-sm font-bold flex items-start gap-2"
@@ -7934,16 +7934,16 @@ function AuthScreen({
     className: "space-y-3.5"
   }, mode === 'register' && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
     className: "block text-[11px] font-black uppercase text-gray-500 mb-1.5 tracking-wider"
-  }, "Ismingiz"), /*#__PURE__*/React.createElement("input", {
+  }, "Your name"), /*#__PURE__*/React.createElement("input", {
     type: "text",
     required: true,
     value: name,
     onChange: e => setName(e.target.value),
-    placeholder: "Masalan: Shohjahon",
+    placeholder: "For example: Shahjahan",
     className: inputClass
   })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
     className: "block text-[11px] font-black uppercase text-gray-500 mb-1.5 tracking-wider"
-  }, "Avatar tanlang"), /*#__PURE__*/React.createElement("div", {
+  }, "Choose an avatar"), /*#__PURE__*/React.createElement("div", {
     className: "grid grid-cols-8 gap-1.5"
   }, AVATARS.map(av => /*#__PURE__*/React.createElement("button", {
     type: "button",
@@ -7952,7 +7952,7 @@ function AuthScreen({
     className: `text-xl py-1.5 rounded-xl border-2 transition ${avatar === av ? 'border-[#ffc800] bg-amber-50 scale-105' : 'border-gray-100 hover:bg-gray-50'}`
   }, av))))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
     className: "block text-[11px] font-black uppercase text-gray-500 mb-1.5 tracking-wider"
-  }, "Gmail manzil"), /*#__PURE__*/React.createElement("input", {
+  }, "Gmail address"), /*#__PURE__*/React.createElement("input", {
     type: "email",
     required: true,
     autoComplete: "email",
@@ -7964,27 +7964,27 @@ function AuthScreen({
     className: "flex justify-between items-center mb-1.5"
   }, /*#__PURE__*/React.createElement("label", {
     className: "text-[11px] font-black uppercase text-gray-500 tracking-wider"
-  }, "Parol"), /*#__PURE__*/React.createElement("button", {
+  }, "Password"), /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: () => setShowPassword(s => !s),
     className: "text-[11px] font-black text-[#1cb0f6] hover:underline"
-  }, showPassword ? "Yashirish" : "Ko‘rsatish")), /*#__PURE__*/React.createElement("input", {
+  }, showPassword ? "Hide" : "Show")), /*#__PURE__*/React.createElement("input", {
     type: showPassword ? 'text' : 'password',
     required: true,
     autoComplete: mode === 'register' ? 'new-password' : 'current-password',
     value: password,
     onChange: e => setPassword(e.target.value),
-    placeholder: "Kamida 6 ta belgi",
+    placeholder: "At least 6 characters",
     className: inputClass
   })), mode === 'register' && /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
     className: "block text-[11px] font-black uppercase text-gray-500 mb-1.5 tracking-wider"
-  }, "Parolni qayta kiriting"), /*#__PURE__*/React.createElement("input", {
+  }, "Re-enter the password"), /*#__PURE__*/React.createElement("input", {
     type: showPassword ? 'text' : 'password',
     required: true,
     autoComplete: "new-password",
     value: confirmPassword,
     onChange: e => setConfirmPassword(e.target.value),
-    placeholder: "Parolni takrorlang",
+    placeholder: "Repeat the password",
     className: `${inputClass} ${confirmPassword && confirmPassword !== password ? 'border-[#ff4b4b] bg-red-50/40' : 'focus:border-[#2563eb]'}`
   })), /*#__PURE__*/React.createElement("div", {
     className: "pt-1"
@@ -7994,7 +7994,7 @@ function AuthScreen({
     size: "lg",
     className: "w-full",
     disabled: submitting
-  }, submitting ? 'Yuklanmoqda...' : mode === 'register' ? 'Akkaunt yaratish' : 'Tizimga kirish'))), /*#__PURE__*/React.createElement("div", {
+  }, submitting ? "Loading..." : mode === 'register' ? "Create an account" : "Log in"))), /*#__PURE__*/React.createElement("div", {
     className: "mt-5 pt-5 border-t-2 border-dashed border-gray-200"
   }, /*#__PURE__*/React.createElement(Button3D, {
     variant: "white",
@@ -8002,9 +8002,9 @@ function AuthScreen({
     onClick: handleGuest,
     className: "w-full",
     disabled: submitting
-  }, "🚀 Mehmon sifatida kirish"), /*#__PURE__*/React.createElement("p", {
+  }, "🚀 Login as a guest"), /*#__PURE__*/React.createElement("p", {
     className: "text-[11px] font-bold text-gray-400 text-center mt-2.5 leading-relaxed"
-  }, "Parol kerak emas. Natijalar shu brauzerda saqlanadi.")))));
+  }, "No password required. The results are saved in this browser.")))));
 }
 
 // ==========================================
@@ -8022,7 +8022,7 @@ function MultipleChoiceExercise({
     className: "space-y-6"
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
     className: "text-xs uppercase tracking-widest font-black text-[#1cb0f6]"
-  }, question.mathPlain ? "To‘g‘ri javobni tanlang" : "SAT Multiple Choice"), /*#__PURE__*/React.createElement("h3", {
+  }, question.mathPlain ? "Choose the correct answer" : "SAT Multiple Choice"), /*#__PURE__*/React.createElement("h3", {
     className: "text-2xl font-black text-gray-800 mt-1"
   }, question.promptEn || question.question), question.promptEn && question.promptEn !== question.question && /*#__PURE__*/React.createElement("p", {
     className: "text-sm font-bold text-gray-400 mt-1"
@@ -8079,7 +8079,7 @@ function FormulaBuilderExercise({
     className: "space-y-6"
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
     className: "text-xs uppercase tracking-widest font-black text-[#2563eb]"
-  }, "Formulani To‘ldiring"), /*#__PURE__*/React.createElement("h3", {
+  }, "Fill in the formula"), /*#__PURE__*/React.createElement("h3", {
     className: "text-2xl font-black text-gray-800 mt-1"
   }, question.promptEn || question.question), question.promptEn && question.promptEn !== question.question && /*#__PURE__*/React.createElement("p", {
     className: "text-sm font-bold text-gray-400 mt-1"
@@ -8088,14 +8088,14 @@ function FormulaBuilderExercise({
       if (answerStatus === null && selectedOption) onSelectOption(null);
     },
     className: `p-6 bg-gray-50 rounded-2xl border-2 flex flex-col items-center justify-center gap-2 transition ${selectedOption && answerStatus === null ? "border-[#84d8ff] bg-[#f7fcff] cursor-pointer" : "border-gray-200"}`,
-    title: selectedOption && answerStatus === null ? "Tozalash uchun bosing" : ""
+    title: selectedOption && answerStatus === null ? "Click to clear" : ""
   }, /*#__PURE__*/React.createElement(SafeMath, {
     tex: combinedFormula,
     inline: false,
     className: "text-2xl text-gray-800 font-extrabold"
   }), answerStatus === null && /*#__PURE__*/React.createElement("span", {
     className: "text-[11px] font-bold text-gray-400"
-  }, selectedOption ? "Boshqa variant tanlash yoki bo‘shatish uchun formula ustiga bosing" : "Pastdagi tugmalardan □ o‘rniga mos ifodani tanlang")), /*#__PURE__*/React.createElement("div", {
+  }, selectedOption ? "Click on the formula to select or clear another option" : "Choose the appropriate expression instead of □ from the buttons below")), /*#__PURE__*/React.createElement("div", {
     className: "flex justify-center gap-3 pt-2 flex-wrap"
   }, question.tokens.map((token, idx) => /*#__PURE__*/React.createElement("button", {
     key: idx,
@@ -8186,7 +8186,7 @@ function GlossaryMatchExercise({
     className: "text-xs uppercase tracking-widest font-black text-[#ce82ff]"
   }, "Glossary Matching"), /*#__PURE__*/React.createElement("h3", {
     className: "text-2xl font-black text-gray-800 mt-1"
-  }, question.promptEn || question.question || "Atamalarni o‘zbekcha tarjimasi bilan juftlang:"), question.promptEn && question.promptEn !== question.question && /*#__PURE__*/React.createElement("p", {
+  }, question.promptEn || question.question || "Match each term with its meaning:"), question.promptEn && question.promptEn !== question.question && /*#__PURE__*/React.createElement("p", {
     className: "text-sm font-bold text-gray-400 mt-1"
   }, question.question)), mismatchHint && /*#__PURE__*/React.createElement("div", {
     className: "p-3.5 rounded-2xl bg-[#fff0f0] border-2 border-[#ffb8b8] text-sm font-bold text-[#cc2929] flex items-start gap-2.5"
@@ -8194,9 +8194,9 @@ function GlossaryMatchExercise({
     className: "text-lg leading-none"
   }, "💡"), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("p", {
     className: "font-black"
-  }, "Mos kelmadi — Review ro‘yxatiga qo‘shildi!"), /*#__PURE__*/React.createElement("p", {
+  }, "Did not match - added to the Review list!"), /*#__PURE__*/React.createElement("p", {
     className: "text-xs text-gray-700 mt-0.5"
-  }, "To‘g‘ri tarjima: ", /*#__PURE__*/React.createElement("span", {
+  }, "Correct answer: ", /*#__PURE__*/React.createElement("span", {
     className: "font-black text-gray-900"
   }, mismatchHint.en), " =", " ", /*#__PURE__*/React.createElement("span", {
     className: "font-black text-[#2563eb]"
@@ -8239,13 +8239,13 @@ function WrongExplanationCard({
     className: "text-xl leading-none"
   }, "💡"), /*#__PURE__*/React.createElement("h4", {
     className: "font-black text-sm sm:text-base uppercase tracking-wider text-[#b37400]"
-  }, en ? 'Explanation and correct solution' : 'Misol Tushuntirishi va To‘g‘ri Yechim')), isMC && /*#__PURE__*/React.createElement("div", {
+  }, en ? 'Explanation and correct solution' : "Example Explanation and Correct Solution")), isMC && /*#__PURE__*/React.createElement("div", {
     className: "space-y-2 text-sm"
   }, question.math && /*#__PURE__*/React.createElement("div", {
     className: "p-2.5 bg-white rounded-xl border border-amber-200 flex items-center gap-2 flex-wrap"
   }, /*#__PURE__*/React.createElement("span", {
     className: "text-xs font-black text-gray-500 uppercase"
-  }, en ? 'Given:' : 'Berilgan:'), /*#__PURE__*/React.createElement(SafeMath, {
+  }, en ? 'Given:' : "Given:"), /*#__PURE__*/React.createElement(SafeMath, {
     tex: question.math,
     className: "text-blue-700 font-extrabold"
   })), /*#__PURE__*/React.createElement("div", {
@@ -8254,7 +8254,7 @@ function WrongExplanationCard({
     className: "p-2.5 bg-[#fff0f0] border border-[#ffb8b8] rounded-xl"
   }, /*#__PURE__*/React.createElement("span", {
     className: "block text-[11px] font-black uppercase text-[#cc2929]"
-  }, en ? 'Your answer:' : 'Sizning javobingiz:'), /*#__PURE__*/React.createElement("div", {
+  }, en ? 'Your answer:' : "Your answer:"), /*#__PURE__*/React.createElement("div", {
     className: "font-bold text-[#cc2929] mt-0.5"
   }, pickedOpt.isPlainText ? pickedOpt.text : /*#__PURE__*/React.createElement(SafeMath, {
     tex: pickedOpt.text
@@ -8262,7 +8262,7 @@ function WrongExplanationCard({
     className: "p-2.5 bg-[#eff6ff] border border-[#93c5fd] rounded-xl"
   }, /*#__PURE__*/React.createElement("span", {
     className: "block text-[11px] font-black uppercase text-[#1d4ed8]"
-  }, en ? 'Correct answer:' : 'To‘g‘ri javob:'), /*#__PURE__*/React.createElement("div", {
+  }, en ? 'Correct answer:' : "Correct answer:"), /*#__PURE__*/React.createElement("div", {
     className: "font-bold text-[#1d4ed8] mt-0.5"
   }, correctOpt.isPlainText ? correctOpt.text : /*#__PURE__*/React.createElement(SafeMath, {
     tex: correctOpt.text
@@ -8270,13 +8270,13 @@ function WrongExplanationCard({
     className: "space-y-2"
   }, selectedOption && /*#__PURE__*/React.createElement("p", {
     className: "text-xs font-bold text-[#cc2929]"
-  }, en ? 'You picked:' : 'Siz tanladingiz:', " ", /*#__PURE__*/React.createElement(SafeMath, {
+  }, en ? 'You picked:' : "You have chosen:", " ", /*#__PURE__*/React.createElement(SafeMath, {
     tex: selectedOption
   })), /*#__PURE__*/React.createElement("div", {
     className: "p-3 bg-[#eff6ff] border border-[#93c5fd] rounded-xl flex flex-col items-center"
   }, /*#__PURE__*/React.createElement("span", {
     className: "text-[11px] font-black uppercase text-[#1d4ed8] self-start mb-1"
-  }, en ? 'Complete formula:' : 'To‘liq to‘g‘ri formula:'), /*#__PURE__*/React.createElement(SafeMath, {
+  }, en ? 'Complete formula:' : "The exact formula is:"), /*#__PURE__*/React.createElement(SafeMath, {
     tex: completedFormula,
     inline: false,
     className: "text-lg font-extrabold text-[#1d4ed8]"
@@ -8291,7 +8291,7 @@ function WrongExplanationCard({
     className: "p-3 bg-white rounded-xl border border-amber-200"
   }, /*#__PURE__*/React.createElement("span", {
     className: "block text-[11px] font-black uppercase text-[#b37400] mb-0.5"
-  }, en ? 'Step-by-step explanation:' : 'Qadam-baqadam izoh:'), /*#__PURE__*/React.createElement("p", {
+  }, en ? 'Step-by-step explanation:' : "Step by step explanation:"), /*#__PURE__*/React.createElement("p", {
     className: "text-sm font-bold text-gray-700 leading-relaxed"
   }, question.explanation)));
 }
@@ -8361,19 +8361,19 @@ function LessonModal({
     };
     const onVisibilityChange = () => {
       if (document.visibilityState === 'hidden') {
-        triggerKick("Boshqa tabga yoki boshqa ilovaga o‘tdingiz");
+        triggerKick("You've switched to another tab or app");
       }
     };
     const onWindowBlur = () => {
       if (blurTimer) clearTimeout(blurTimer);
       blurTimer = setTimeout(() => {
         if (!document.hasFocus() || document.visibilityState === 'hidden') {
-          triggerKick("Imtihon oynasidan chiqib ketdingiz");
+          triggerKick("You left the exam window");
         }
       }, 150);
     };
     const onPageHide = () => {
-      triggerKick("Sahifadan chiqib ketdingiz");
+      triggerKick("You have left the page");
     };
     document.addEventListener('visibilitychange', onVisibilityChange);
     window.addEventListener('blur', onWindowBlur);
@@ -8605,35 +8605,35 @@ function LessonModal({
       className: "w-20 h-20 rounded-2xl bg-amber-100 border-4 border-amber-300 text-4xl flex items-center justify-center mb-5 shadow-sm"
     }, "🛡️"), /*#__PURE__*/React.createElement("span", {
       className: "text-xs font-black uppercase tracking-widest bg-red-100 text-[#cc2929] px-3 py-1 rounded-full mb-3"
-    }, "Qat’iy Nazorat • Anti-Cheat Faol"), /*#__PURE__*/React.createElement("h2", {
+    }, "Strict Control • Anti-Cheat Active"), /*#__PURE__*/React.createElement("h2", {
       className: "text-2xl sm:text-3xl font-black text-gray-800 mb-2"
     }, lesson.title), /*#__PURE__*/React.createElement("p", {
       className: "text-sm font-bold text-gray-500 max-w-md mb-5"
-    }, "Haftalik 5 soatlik imtihon qoidalari bilan tanishing — boshlangandan so‘ng saytdan chiqish taqiqlanadi:"), /*#__PURE__*/React.createElement("div", {
+    }, "Familiarize yourself with the rules of the weekly 5-hour exam - it is forbidden to leave the site after it starts:"), /*#__PURE__*/React.createElement("div", {
       className: "w-full max-w-md bg-red-50 border-2 border-red-200 rounded-2xl p-4 text-left space-y-2.5 mb-6 text-xs sm:text-sm font-bold text-gray-700"
     }, /*#__PURE__*/React.createElement("p", {
       className: "flex items-start gap-2"
     }, /*#__PURE__*/React.createElement("span", {
       className: "shrink-0"
-    }, "🚫"), /*#__PURE__*/React.createElement("span", null, "Boshqa tabga o‘tsangiz, brauzerni minimallashtirsangiz yoki ChatGPT / Telegram / Kalkulyator kabi ilovaga chiqsangiz — ", /*#__PURE__*/React.createElement("strong", null, "testdan darhol chiqarilasiz!"))), /*#__PURE__*/React.createElement("p", {
+    }, "🚫"), /*#__PURE__*/React.createElement("span", null, "If you switch to another tab, minimize the browser or go to an application like ChatGPT / Telegram / Calculator — ", /*#__PURE__*/React.createElement("strong", null, "you will be removed from the test immediately!"))), /*#__PURE__*/React.createElement("p", {
       className: "flex items-start gap-2"
     }, /*#__PURE__*/React.createElement("span", {
       className: "shrink-0"
-    }, "🔒"), /*#__PURE__*/React.createElement("span", null, "Chiqarib yuborilgan taqdirda ushbu haftalik 5 soatlik urinishingiz yopiladi va qayta kira olmaysiz.")), /*#__PURE__*/React.createElement("p", {
+    }, "🔒"), /*#__PURE__*/React.createElement("span", null, "In case of expulsion, your 5-hour attempt for this week will be closed and you will not be able to re-enter.")), /*#__PURE__*/React.createElement("p", {
       className: "flex items-start gap-2"
     }, /*#__PURE__*/React.createElement("span", {
       className: "shrink-0"
-    }, "📝"), /*#__PURE__*/React.createElement("span", null, "Jami ", initialTotal, " ta qiyin savol. Tayyor bo‘lsangiz boshlang!"))), /*#__PURE__*/React.createElement("div", {
+    }, "📝"), /*#__PURE__*/React.createElement("span", null, "Jami ", initialTotal, " a difficult question. Get started when you're ready!"))), /*#__PURE__*/React.createElement("div", {
       className: "w-full max-w-sm space-y-3"
     }, /*#__PURE__*/React.createElement(Button3D, {
       variant: "green",
       size: "lg",
       onClick: () => setAntiCheatArmed(true)
-    }, "🛡️ Tushundim — Imtihonni Boshlash"), /*#__PURE__*/React.createElement(Button3D, {
+    }, "🛡️ Got it - Start Exam"), /*#__PURE__*/React.createElement(Button3D, {
       variant: "outline",
       size: "lg",
       onClick: onClose
-    }, "← Orqaga qaytish")));
+    }, "← Go back")));
   }
 
   // Anti-Cheat Expelled / Disqualified Screen
@@ -8644,23 +8644,23 @@ function LessonModal({
       className: "w-24 h-24 rounded-full bg-[#ffdfe0] border-4 border-[#ff4b4b] text-5xl flex items-center justify-center mb-5 shadow-md animate-bounce"
     }, "🚨"), /*#__PURE__*/React.createElement("span", {
       className: "text-xs font-black uppercase tracking-widest bg-[#ff4b4b] text-white px-3 py-1 rounded-full mb-3"
-    }, "Anti-Cheating • Test To‘xtatildi"), /*#__PURE__*/React.createElement("h2", {
+    }, "Anti-Cheating • Test Stopped"), /*#__PURE__*/React.createElement("h2", {
       className: "text-3xl font-black text-[#cc2929] mb-2"
-    }, "Imtihondan Chiqarildingiz!"), /*#__PURE__*/React.createElement("p", {
+    }, "You failed the exam!"), /*#__PURE__*/React.createElement("p", {
       className: "text-gray-600 font-bold max-w-md mb-5"
-    }, "Sabab: ", /*#__PURE__*/React.createElement("span", {
+    }, "Reason: ", /*#__PURE__*/React.createElement("span", {
       className: "text-gray-900 font-black"
-    }, kickedOut.reason), ". Imtihon vaqtida saytdan chiqish taqiqlanganligi sababli bu haftalik urinishingiz bekor qilindi."), /*#__PURE__*/React.createElement("div", {
+    }, kickedOut.reason), ". Your attempt for this week has been canceled because you are not allowed to leave the site during the exam."), /*#__PURE__*/React.createElement("div", {
       className: "bg-gray-50 border-2 border-gray-200 rounded-2xl px-6 py-4 mb-6 flex items-center gap-6"
     }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
       className: "block text-[10px] font-black uppercase text-gray-400"
-    }, "Ishlangan"), /*#__PURE__*/React.createElement("span", {
+    }, "Solved"), /*#__PURE__*/React.createElement("span", {
       className: "text-2xl font-black text-gray-700"
     }, kickedOut.answeredCount, " / ", initialTotal)), /*#__PURE__*/React.createElement("div", {
       className: "h-8 w-0.5 bg-gray-200"
     }), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
       className: "block text-[10px] font-black uppercase text-gray-400"
-    }, "Olingan XP"), /*#__PURE__*/React.createElement("span", {
+    }, "Earned XP"), /*#__PURE__*/React.createElement("span", {
       className: "text-2xl font-black text-[#ff4b4b]"
     }, "0 XP"))), /*#__PURE__*/React.createElement("div", {
       className: "w-full max-w-sm"
@@ -8668,7 +8668,7 @@ function LessonModal({
       variant: "red",
       size: "lg",
       onClick: onClose
-    }, "🗺️ Asosiy sahifaga qaytish")));
+    }, "🗺️ Back to main page")));
   }
 
   // Immediate stop when hearts reach 0 mid-lesson (not applied in Review or Gate/Jump exams)
@@ -8679,13 +8679,13 @@ function LessonModal({
       className: "w-24 h-24 rounded-full bg-[#ffdfe0] border-4 border-[#ffb8b8] text-5xl flex items-center justify-center mb-5 shadow-sm"
     }, "💔"), /*#__PURE__*/React.createElement("h2", {
       className: "text-3xl font-black text-[#ff4b4b] mb-2"
-    }, "Jonlaringiz tugadi!"), /*#__PURE__*/React.createElement("p", {
+    }, "Your lives are gone!"), /*#__PURE__*/React.createElement("p", {
       className: "text-gray-600 font-bold max-w-md mb-5"
-    }, "Darsni davom ettirish uchun jonlarni tiklang yoki o‘quv xaritasiga qaytib qoidalar bilan tanishing."), answerStatus === "wrong" && currentQ?.explanation && /*#__PURE__*/React.createElement("div", {
+    }, "Recover souls to continue the lesson or go back to the lesson map to read the rules."), answerStatus === "wrong" && currentQ?.explanation && /*#__PURE__*/React.createElement("div", {
       className: "max-w-md w-full bg-[#fff5f5] border-2 border-[#ffc9c9] rounded-2xl p-4 mb-6 text-left"
     }, /*#__PURE__*/React.createElement("p", {
       className: "text-xs font-black uppercase tracking-wider text-[#e03131] mb-1"
-    }, "So‘nggi xato izohi:"), /*#__PURE__*/React.createElement("p", {
+    }, "Last error comment:"), /*#__PURE__*/React.createElement("p", {
       className: "text-sm font-bold text-gray-700"
     }, currentQ.explanation)), /*#__PURE__*/React.createElement("div", {
       className: "w-full max-w-sm space-y-3"
@@ -8693,11 +8693,11 @@ function LessonModal({
       variant: "green",
       size: "lg",
       onClick: handleRefillAndContinue
-    }, "❤️ Jonlarni bepul tiklash (5 ❤️)"), /*#__PURE__*/React.createElement(Button3D, {
+    }, "❤️ Recover souls for free (5 ❤️)"), /*#__PURE__*/React.createElement(Button3D, {
       variant: "outline",
       size: "lg",
       onClick: onClose
-    }, "🗺️ Darsdan chiqish")));
+    }, "🗺️ Leaving the class")));
   }
 
   // Exam Failed Screen (Strict 10/10 Jump Test or 80%+ Gate Exam)
@@ -8709,21 +8709,21 @@ function LessonModal({
       className: "w-24 h-24 rounded-full bg-[#ffdfe0] border-4 border-[#ffb8b8] text-5xl flex items-center justify-center mb-5 shadow-sm"
     }, isJumpFail ? "⚡" : "🛡️"), /*#__PURE__*/React.createElement("span", {
       className: "text-xs font-black uppercase tracking-widest bg-[#ffdfe0] text-[#cc2929] px-3 py-1 rounded-full mb-3"
-    }, isJumpFail ? "10/10 Sakrash Sharti Bajarilmadi" : "Yakuniy Sinovdan O‘tilmadi"), /*#__PURE__*/React.createElement("h2", {
+    }, isJumpFail ? "10/10 Jump Condition Failed" : "Final Exam Failed"), /*#__PURE__*/React.createElement("h2", {
       className: "text-3xl font-black text-gray-800 mb-2"
-    }, isJumpFail ? "Xato ketdi — sakrash to‘xtatildi!" : "Biroz kamlik qildi!"), /*#__PURE__*/React.createElement("p", {
+    }, isJumpFail ? "Error - jump aborted!" : "It was a little short!"), /*#__PURE__*/React.createElement("p", {
       className: "text-gray-600 font-bold max-w-md mb-6"
-    }, isJumpFail ? `Sakrash imtihonida keyingi bo‘limni ochish uchun 10 ta savolning barchasini (10/10 — 0 xato) to‘g‘ri yechish shart. Siz ${examFailed.correct} ta to‘g‘ri javobdan keyin xato qildingiz.` : `Keyingi bo‘limni ochish uchun kamida ${examFailed.required}/${examFailed.total} to‘g‘ri javob kerak. Sizning natijangiz: ${examFailed.correct}/${examFailed.total}. Avvalgi darslarni takrorlab yana urinib ko‘ring!`), /*#__PURE__*/React.createElement("div", {
+    }, isJumpFail ? `All 10 questions (10/10 — 0 mistakes) must be answered correctly to unlock the next section in the jumping test. You ${examFailed.correct} You made a mistake after one correct answer.` : `At least to open the next section ${examFailed.required}/${examFailed.total} correct answer is required. Your result: ${examFailed.correct}/${examFailed.total}. Review the earlier lessons and try again!`), /*#__PURE__*/React.createElement("div", {
       className: "bg-gray-50 border-2 border-gray-200 rounded-2xl px-6 py-4 mb-6 flex items-center gap-6"
     }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
       className: "block text-[10px] font-black uppercase text-gray-400"
-    }, "Sizning natija"), /*#__PURE__*/React.createElement("span", {
+    }, "Your result"), /*#__PURE__*/React.createElement("span", {
       className: "text-2xl font-black text-[#ff4b4b]"
     }, examFailed.correct, " / ", examFailed.total)), /*#__PURE__*/React.createElement("div", {
       className: "h-8 w-0.5 bg-gray-200"
     }), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
       className: "block text-[10px] font-black uppercase text-gray-400"
-    }, "Talab qilinadi"), /*#__PURE__*/React.createElement("span", {
+    }, "Required"), /*#__PURE__*/React.createElement("span", {
       className: "text-2xl font-black text-[#2563eb]"
     }, examFailed.required, " / ", examFailed.total))), /*#__PURE__*/React.createElement("div", {
       className: "w-full max-w-sm space-y-3"
@@ -8731,11 +8731,11 @@ function LessonModal({
       variant: "blue",
       size: "lg",
       onClick: onPlayAnotherRound
-    }, "🔄 Yangi 10 savol bilan qayta urinish"), /*#__PURE__*/React.createElement(Button3D, {
+    }, "🔄 Retry with 10 new questions"), /*#__PURE__*/React.createElement(Button3D, {
       variant: "outline",
       size: "lg",
       onClick: onClose
-    }, "🗺️ Darslarga qaytish")));
+    }, "🗺️ Back to lessons")));
   }
 
   // Victory Complete Screen
@@ -8749,11 +8749,11 @@ function LessonModal({
       className: "w-24 h-24 rounded-full bg-[#ffc800] text-white text-5xl flex items-center justify-center mb-6 shadow-[0_6px_0_#e6a800]"
     }, unlockedNewWorld ? "🔥" : "🏆"), /*#__PURE__*/React.createElement("h2", {
       className: "text-3xl font-black text-[#2563eb] mb-2"
-    }, unlockedNewWorld ? "Tabriklaymiz! Yangi Bo‘lim Ochildi!" : isReviewMode ? "Review Yakunlandi!" : enTest ? "Test finished!" : "Dars Yakunlandi!"), /*#__PURE__*/React.createElement("p", {
+    }, unlockedNewWorld ? "Congratulations! New Section Opened!" : isReviewMode ? "Review Completed!" : enTest ? "Test finished!" : "Lesson Completed!"), /*#__PURE__*/React.createElement("p", {
       className: "text-gray-500 font-bold mb-2"
-    }, unlockedNewWorld ? "Siz sinovdan muvaffaqiyatli o‘tdingiz! Endi «Chuqur Algebra & SAT Pro» bo‘limi siz uchun to‘liq ochiq." : isReviewMode ? `Ajoyib! Siz ${initialTotal} ta xato savolni qayta ishlab tozaladingiz.` : enTest ? `You answered ${initialTotal} questions in «${lesson.title}».` : `Siz ${lesson.title} darsidagi ${initialTotal} ta mashqni bajardingiz!`), poolSize > initialTotal && /*#__PURE__*/React.createElement("p", {
+    }, unlockedNewWorld ? "You have passed the test! The Deep Algebra & SAT Pro section is now fully open to you." : isReviewMode ? `Great! You ${initialTotal} You have reworked the wrong question.` : enTest ? `You answered ${initialTotal} questions in «${lesson.title}».` : `You ${lesson.title} in class ${initialTotal} you did the exercise!`), poolSize > initialTotal && /*#__PURE__*/React.createElement("p", {
       className: "text-xs font-extrabold text-[#1cb0f6] bg-blue-50 px-3 py-1 rounded-full mb-5"
-    }, "Mavzu hovuzida ", poolSize, " ta savol bor — keyingisida yangilari tushadi!"), /*#__PURE__*/React.createElement("div", {
+    }, "In the topic pool ", poolSize, " there is a question - the next one will have new ones!"), /*#__PURE__*/React.createElement("div", {
       className: "grid grid-cols-3 gap-3 mb-5 w-full max-w-md"
     }, /*#__PURE__*/React.createElement("div", {
       className: "bg-amber-50 border-2 border-amber-200 p-3.5 rounded-2xl"
@@ -8765,13 +8765,13 @@ function LessonModal({
       className: "bg-sky-50 border-2 border-sky-200 p-3.5 rounded-2xl"
     }, /*#__PURE__*/React.createElement("span", {
       className: "text-[11px] uppercase font-black text-[#1cb0f6]"
-    }, enTest ? 'Gems' : 'Olmos'), /*#__PURE__*/React.createElement("p", {
+    }, enTest ? 'Gems' : "Diamonds"), /*#__PURE__*/React.createElement("p", {
       className: "text-xl sm:text-2xl font-black text-[#1cb0f6]"
     }, "+", gemsEarned, " 💎")), /*#__PURE__*/React.createElement("div", {
       className: "bg-blue-50 border-2 border-blue-200 p-3.5 rounded-2xl"
     }, /*#__PURE__*/React.createElement("span", {
       className: "text-[11px] uppercase font-black text-blue-500"
-    }, enTest ? 'Accuracy' : 'Aniqlik'), /*#__PURE__*/React.createElement("p", {
+    }, enTest ? 'Accuracy' : "Accuracy"), /*#__PURE__*/React.createElement("p", {
       className: "text-xl sm:text-2xl font-black text-blue-600"
     }, accuracy, "%"))), raceOutcome && raceOutcome.totalCount > 1 && /*#__PURE__*/React.createElement("div", {
       className: `w-full max-w-md mb-6 p-4 rounded-2xl border-2 text-left space-y-1.5 ${raceOutcome.overtaken?.length > 0 ? 'bg-[#eff6ff] border-[#93c5fd]' : 'bg-[#eef9ff] border-[#84d8ff]'}`
@@ -8779,37 +8779,37 @@ function LessonModal({
       className: "flex items-center justify-between gap-2"
     }, /*#__PURE__*/React.createElement("span", {
       className: "text-[11px] font-black uppercase tracking-wider text-gray-500"
-    }, "🏁 Haftalik Liga Poygasi"), /*#__PURE__*/React.createElement("span", {
+    }, "🏁 Weekly League Race"), /*#__PURE__*/React.createElement("span", {
       className: "text-xs font-black px-2 py-0.5 rounded-full bg-white border border-gray-200 text-gray-700"
-    }, "#", raceOutcome.newRank, "-o‘rin")), raceOutcome.overtaken && raceOutcome.overtaken.length > 0 ? /*#__PURE__*/React.createElement("p", {
+    }, "#", raceOutcome.newRank, "-place")), raceOutcome.overtaken && raceOutcome.overtaken.length > 0 ? /*#__PURE__*/React.createElement("p", {
       className: "text-sm font-black text-[#1d4ed8]"
-    }, "🚀 Qoyil! Siz ", raceOutcome.overtaken.slice(0, 2).map(u => `${u.avatar} ${u.name}`).join(', '), raceOutcome.overtaken.length > 2 ? ` va yana ${raceOutcome.overtaken.length - 2} kishi` : '', "dan o‘zib ketib,", ' ', raceOutcome.newRank, "-o‘ringa ko‘tarildingiz!") : raceOutcome.newRank === 1 ? /*#__PURE__*/React.createElement("p", {
+    }, "🚀 Love it! You ", raceOutcome.overtaken.slice(0, 2).map(u => `${u.avatar} ${u.name}`).join(', '), raceOutcome.overtaken.length > 2 ? ` and again ${raceOutcome.overtaken.length - 2} people` : '', "overtaking", ' ', raceOutcome.newRank, "- you have been promoted!") : raceOutcome.newRank === 1 ? /*#__PURE__*/React.createElement("p", {
       className: "text-sm font-black text-[#1d4ed8]"
-    }, "👑 Siz 1-o‘rindasiz!", raceOutcome.secondPlace ? ` ${raceOutcome.secondPlace.avatar} ${raceOutcome.secondPlace.name} dan +${raceOutcome.secondPlace.xpLead} XP oldindasiz!` : '') : /*#__PURE__*/React.createElement("p", {
+    }, "👑 You are number 1!", raceOutcome.secondPlace ? ` ${raceOutcome.secondPlace.avatar} ${raceOutcome.secondPlace.name} dan +${raceOutcome.secondPlace.xpLead} XP ahead!` : '') : /*#__PURE__*/React.createElement("p", {
       className: "text-sm font-black text-[#0369a1]"
-    }, "📊 Siz hozir ", raceOutcome.newRank, "-o‘rindasiz — poygada faol oldinga intilyapsiz!"), raceOutcome.nextTarget && /*#__PURE__*/React.createElement("p", {
+    }, "📊 You are now ", raceOutcome.newRank, "- you are in place - you are actively moving forward in the race!"), raceOutcome.nextTarget && /*#__PURE__*/React.createElement("p", {
       className: "text-xs font-bold text-gray-600"
-    }, "🎯 Keyingi o‘rin (", raceOutcome.nextTarget.rank, "-o‘rin — ", raceOutcome.nextTarget.avatar, ' ', raceOutcome.nextTarget.name, ") uchun yana", ' ', /*#__PURE__*/React.createElement("span", {
+    }, "🎯 Next place (", raceOutcome.nextTarget.rank, "- place - ", raceOutcome.nextTarget.avatar, ' ', raceOutcome.nextTarget.name, ") again for", ' ', /*#__PURE__*/React.createElement("span", {
       className: "font-black text-[#1cb0f6]"
-    }, raceOutcome.nextTarget.xpNeeded, " XP"), " kerak!"), onOpenLeaderboard && /*#__PURE__*/React.createElement("button", {
+    }, raceOutcome.nextTarget.xpNeeded, " XP"), " must!"), onOpenLeaderboard && /*#__PURE__*/React.createElement("button", {
       type: "button",
       onClick: onOpenLeaderboard,
       className: "text-xs font-black text-[#1cb0f6] hover:underline pt-0.5 inline-block"
-    }, "🏆 Umumiy reytingni ko‘rish →")), /*#__PURE__*/React.createElement("div", {
+    }, "🏆 View overall rating →")), /*#__PURE__*/React.createElement("div", {
       className: "w-full max-w-sm space-y-3"
     }, unlockedNewWorld && onOpenWorld2 && /*#__PURE__*/React.createElement(Button3D, {
       variant: "green",
       size: "lg",
       onClick: onOpenWorld2
-    }, "🔥 «Chuqur Algebra & SAT Pro» ga O‘tish"), !unlockedNewWorld && onPlayAnotherRound && /*#__PURE__*/React.createElement(Button3D, {
+    }, "🔥 Jump to Deep Algebra & SAT Pro"), !unlockedNewWorld && onPlayAnotherRound && /*#__PURE__*/React.createElement(Button3D, {
       variant: "blue",
       size: "lg",
       onClick: onPlayAnotherRound
-    }, "🔄 Yana ", initialTotal, " ta yangi savol"), /*#__PURE__*/React.createElement(Button3D, {
+    }, "🔄 More ", initialTotal, " a new question"), /*#__PURE__*/React.createElement(Button3D, {
       variant: unlockedNewWorld ? "outline" : "green",
       size: "lg",
       onClick: onClose
-    }, enTest ? 'Continue' : 'Davom Etish')));
+    }, enTest ? 'Continue' : "Continue")));
   }
   return /*#__PURE__*/React.createElement("div", {
     className: "fixed inset-0 bg-white z-50 flex flex-col justify-between"
@@ -8819,7 +8819,7 @@ function LessonModal({
     onClick: () => {
       if (isAntiCheat) {
         setShowInDomExitConfirm(true);
-      } else if (confirm(enTest ? "Leave the test? Your current result will not be saved." : "Darsdan chiqmoqchimisiz? Joriy natijalar saqlanmaydi.")) {
+      } else if (confirm(enTest ? "Leave the test? Your current result will not be saved." : "Do you want to leave class? Current results are not saved.")) {
         onClose();
       }
     },
@@ -8832,45 +8832,45 @@ function LessonModal({
     className: "text-3xl"
   }, "⚠️"), /*#__PURE__*/React.createElement("h3", {
     className: "text-lg font-black text-gray-800"
-  }, "Imtihondan chiqmoqchimisiz?"), /*#__PURE__*/React.createElement("p", {
+  }, "Do you want to leave the exam?"), /*#__PURE__*/React.createElement("p", {
     className: "text-xs font-bold text-gray-500"
-  }, "Diqqat! Imtihon boshlangandan keyin tark etsangiz, bu haftalik urinishingiz bekor qilinadi va qayta kira olmaysiz!"), /*#__PURE__*/React.createElement("div", {
+  }, "Attention! If you leave after the exam has started, your attempt for this week will be canceled and you will not be able to re-enter!"), /*#__PURE__*/React.createElement("div", {
     className: "flex gap-2"
   }, /*#__PURE__*/React.createElement(Button3D, {
     variant: "outline",
     size: "sm",
     onClick: () => setShowInDomExitConfirm(false),
     className: "flex-1"
-  }, "Davom etish"), /*#__PURE__*/React.createElement(Button3D, {
+  }, "Continue"), /*#__PURE__*/React.createElement(Button3D, {
     variant: "red",
     size: "sm",
     onClick: () => {
       onAntiCheatKick?.(lesson.id, {
-        reason: "Imtihondan muddatidan oldin chiqib ketdingiz",
+        reason: "You left the exam early",
         answeredCount: statsRef.current.total,
         correctCount: statsRef.current.correct
       });
       onClose();
     },
     className: "flex-1"
-  }, "Ha, chiqish")))), /*#__PURE__*/React.createElement(ProgressBar, {
+  }, "Yes, exit")))), /*#__PURE__*/React.createElement(ProgressBar, {
     percent: progressPercent
   }), /*#__PURE__*/React.createElement("span", {
     className: "text-xs font-black text-gray-400 whitespace-nowrap"
   }, Math.min(initialTotal, solvedCount + 1), " / ", initialTotal), isAntiCheat && /*#__PURE__*/React.createElement("span", {
     className: "hidden sm:inline-block text-[10px] font-black px-2 py-1 rounded-xl bg-red-50 text-[#cc2929] border border-red-200 whitespace-nowrap",
-    title: "Sayt/oynadan chiqsangiz imtihon bekor qilinadi"
+    title: "Exiting the site/window will cancel the exam"
   }, "🛡️ Anti-Cheat"), isReviewMode ? /*#__PURE__*/React.createElement("span", {
     className: "text-xs font-black px-2.5 py-1 rounded-xl bg-[#ffdfe0] text-[#cc2929] border border-[#ffb8b8] whitespace-nowrap"
   }, "🔁 Review") : isExamMode ? /*#__PURE__*/React.createElement("span", {
     className: `text-xs font-black px-2.5 py-1 rounded-xl border whitespace-nowrap ${isJumpStrict ? 'bg-purple-50 text-purple-700 border-purple-200' : 'bg-amber-50 text-amber-700 border-amber-300'}`
-  }, isJumpStrict ? '⚡ 10/10 Shart' : '🏆 Sinov: ≥8/10') : /*#__PURE__*/React.createElement("div", {
+  }, isJumpStrict ? "⚡ 10/10 Condition" : "🏆 Test: ≥8/10") : /*#__PURE__*/React.createElement("div", {
     className: "flex items-center gap-1 font-black text-red-500 text-lg"
   }, /*#__PURE__*/React.createElement("span", null, "❤️"), /*#__PURE__*/React.createElement("span", null, hearts))), /*#__PURE__*/React.createElement("div", {
     className: "max-w-2xl w-full mx-auto px-4 py-6 flex-1 flex flex-col justify-center overflow-y-auto"
   }, currentQ?.isRetry && /*#__PURE__*/React.createElement("div", {
     className: "mb-4 inline-flex items-center gap-2 self-start bg-amber-50 border-2 border-amber-200 text-amber-700 px-3 py-1 rounded-xl text-xs font-black uppercase tracking-wider"
-  }, /*#__PURE__*/React.createElement("span", null, "🔁"), /*#__PURE__*/React.createElement("span", null, "Xatolar ustida ishlash — qayta mashq")), currentQ?.type === EXERCISE_TYPES.SAT_MC && /*#__PURE__*/React.createElement(MultipleChoiceExercise, {
+  }, /*#__PURE__*/React.createElement("span", null, "🔁"), /*#__PURE__*/React.createElement("span", null, "Working on mistakes is rehearsing")), currentQ?.type === EXERCISE_TYPES.SAT_MC && /*#__PURE__*/React.createElement(MultipleChoiceExercise, {
     key: `${currentQ.id}-${stepCount}`,
     question: currentQ,
     selectedOption: selectedOption,
@@ -8913,7 +8913,7 @@ function LessonModal({
     className: "w-10 h-10 rounded-full bg-white text-[#2563eb] flex items-center justify-center text-2xl font-black shadow-sm shrink-0"
   }, "✓"), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("p", {
     className: "font-black text-xl text-[#2563eb]"
-  }, enTest ? 'Correct!' : 'Ajoyib! To‘g‘ri javob!'), currentQ?.explanation && /*#__PURE__*/React.createElement("p", {
+  }, enTest ? 'Correct!' : "Great! Correct answer!"), currentQ?.explanation && /*#__PURE__*/React.createElement("p", {
     className: "text-xs font-bold text-gray-600 mt-0.5"
   }, currentQ.explanation))), answerStatus === "wrong" && /*#__PURE__*/React.createElement("div", {
     className: "flex items-center gap-3"
@@ -8921,7 +8921,7 @@ function LessonModal({
     className: "w-10 h-10 rounded-full bg-white text-[#ff4b4b] flex items-center justify-center text-2xl font-black shadow-sm shrink-0"
   }, "✕"), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("p", {
     className: "font-black text-xl text-[#ff4b4b]"
-  }, isJumpStrict ? "Xato ketdi! Sakrash testi uchun 10/10 shart." : isExamMode ? "Xato javob! Keyingi imtihon savoliga o‘tamiz." : enTest ? "Wrong answer. The question comes back at the end." : "Xato javob! Dars oxirida qayta chiqadi."), currentQ?.explanation && /*#__PURE__*/React.createElement("p", {
+  }, isJumpStrict ? "Error gone! 10/10 for the jump test." : isExamMode ? "Wrong answer! Let's move on to the next exam question." : enTest ? "Wrong answer. The question comes back at the end." : "Wrong answer! It comes out again at the end of the lesson."), currentQ?.explanation && /*#__PURE__*/React.createElement("p", {
     className: "text-xs font-bold text-gray-700 mt-0.5"
   }, currentQ.explanation)))), answerStatus === null ? /*#__PURE__*/React.createElement(Button3D, {
     variant: "green",
@@ -8929,12 +8929,12 @@ function LessonModal({
     disabled: isCheckDisabled,
     onClick: handleCheck,
     className: "ml-auto shrink-0"
-  }, enTest ? 'Check' : 'Tekshirish') : /*#__PURE__*/React.createElement(Button3D, {
+  }, enTest ? 'Check' : "Check") : /*#__PURE__*/React.createElement(Button3D, {
     variant: answerStatus === "correct" ? "green" : "red",
     size: "md",
     onClick: handleContinue,
     className: "ml-auto shrink-0"
-  }, isJumpStrict && answerStatus === "wrong" ? enTest ? "See result" : "Natijani ko‘rish" : enTest ? "Continue" : "Davom Etish"))));
+  }, isJumpStrict && answerStatus === "wrong" ? enTest ? "See result" : "View the result" : enTest ? "Continue" : "Continue"))));
 }
 
 // ==========================================
@@ -8988,11 +8988,11 @@ function VideoTutorialView({
     className: "space-y-1.5"
   }, /*#__PURE__*/React.createElement("span", {
     className: "inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-black uppercase tracking-wider"
-  }, isDesmos ? '📈 Digital SAT Desmos Bo‘limi' : '🎬 Matematika Video Darsliklar'), /*#__PURE__*/React.createElement("h2", {
+  }, isDesmos ? "📈 Digital SAT Desmos Department" : "🎬 Mathematics Video Tutorials"), /*#__PURE__*/React.createElement("h2", {
     className: "text-2xl sm:text-3xl font-black"
-  }, isDesmos ? 'Desmos Grafik Kalkulyatori' : 'SAT Math Video Darsliklar'), /*#__PURE__*/React.createElement("p", {
+  }, isDesmos ? "Desmos Graphing Calculator" : "SAT Math Video Tutorials"), /*#__PURE__*/React.createElement("p", {
     className: "text-xs sm:text-sm font-bold text-white/90 max-w-2xl"
-  }, isDesmos ? 'Digital SAT Math imtihonida Desmos yordamida tenglamalarni grafik kesishish nuqtalari orqali soniyalarda yechishni o‘rganing va test bilan mustahkamlang.' : 'Har bir mavzuning video darsligini tomosha qiling, asosiy qoidalarni ko‘rib chiqing va darhol mavzuga oid SAT testini yechib XP & olmos yig‘ing.')), /*#__PURE__*/React.createElement("div", {
+  }, isDesmos ? "Learn how to solve equations by graphing intersection points in seconds with Desmos and reinforce with a test on the Digital SAT Math exam." : "Watch a video tutorial for each topic, review the basic rules, and earn XP & Diamonds by solving the subject-specific SAT right away.")), /*#__PURE__*/React.createElement("div", {
     className: "text-4xl sm:text-5xl opacity-90 shrink-0"
   }, isDesmos ? '🧮' : '🎥'))), items.map(item => {
     const isDone = completedLessons.includes(item.lesson.id);
@@ -9010,7 +9010,7 @@ function VideoTutorialView({
       className: `px-2.5 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider ${isDesmos ? 'bg-[#ddf4ff] text-[#1899d6]' : 'bg-[#dbeafe] text-[#1d4ed8]'}`
     }, item.badge), isDone && /*#__PURE__*/React.createElement("span", {
       className: "px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 text-[11px] font-black"
-    }, "✅ Test topshirilgan")), /*#__PURE__*/React.createElement("h3", {
+    }, "✅ Test passed")), /*#__PURE__*/React.createElement("h3", {
       className: "text-lg sm:text-xl font-black text-gray-800"
     }, item.titleUz), /*#__PURE__*/React.createElement("p", {
       className: "text-xs font-extrabold text-gray-400"
@@ -9027,7 +9027,7 @@ function VideoTutorialView({
       src: item.embedUrl,
       title: item.title,
       className: "absolute inset-0 w-full h-full border-0",
-      allow: "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share",
+      allow: "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web share",
       allowFullScreen: true,
       loading: "lazy"
     }))), /*#__PURE__*/React.createElement("div", {
@@ -9037,16 +9037,16 @@ function VideoTutorialView({
       target: "_blank",
       rel: "noopener noreferrer",
       className: "text-xs font-black text-[#1cb0f6] hover:underline flex items-center gap-1.5"
-    }, /*#__PURE__*/React.createElement("span", null, "▶️"), /*#__PURE__*/React.createElement("span", null, "YouTube’da to‘liq ekranda ochish")), item.desmosCalculatorUrl && /*#__PURE__*/React.createElement("a", {
+    }, /*#__PURE__*/React.createElement("span", null, "▶️"), /*#__PURE__*/React.createElement("span", null, "Open in full screen on YouTube")), item.desmosCalculatorUrl && /*#__PURE__*/React.createElement("a", {
       href: item.desmosCalculatorUrl,
       target: "_blank",
       rel: "noopener noreferrer",
       className: "px-3 py-1.5 rounded-xl bg-[#ddf4ff] text-[#1899d6] border border-[#84d8ff] text-xs font-black hover:bg-[#cbeeff] transition flex items-center gap-1.5"
-    }, /*#__PURE__*/React.createElement("span", null, "🧮"), /*#__PURE__*/React.createElement("span", null, "Rasmiy Digital SAT Desmos Kalkulyatorini Ochish"))), Array.isArray(item.keyNotes) && item.keyNotes.length > 0 && /*#__PURE__*/React.createElement("div", {
+    }, /*#__PURE__*/React.createElement("span", null, "🧮"), /*#__PURE__*/React.createElement("span", null, "Open the Official Digital SAT Desmos Calculator"))), Array.isArray(item.keyNotes) && item.keyNotes.length > 0 && /*#__PURE__*/React.createElement("div", {
       className: "p-5 sm:p-6 space-y-3 border-b border-gray-100"
     }, /*#__PURE__*/React.createElement("h4", {
       className: "text-xs font-black uppercase tracking-wider text-gray-400"
-    }, "📌 Videodagi Asosiy Qoidalar"), /*#__PURE__*/React.createElement("div", {
+    }, "📌 Basic Rules in the video"), /*#__PURE__*/React.createElement("div", {
       className: "grid grid-cols-1 md:grid-cols-2 gap-3"
     }, item.keyNotes.map((k, idx) => /*#__PURE__*/React.createElement("div", {
       key: idx,
@@ -9066,20 +9066,20 @@ function VideoTutorialView({
       className: "space-y-1"
     }, /*#__PURE__*/React.createElement("p", {
       className: "text-sm font-black text-gray-800"
-    }, isWatched ? '🎯 Endi video bo‘yicha testni yeching!' : '1-qadam: Videoni ko‘rib bo‘lgach, pastdagi tugmani belgilang'), /*#__PURE__*/React.createElement("p", {
+    }, isWatched ? "🎯 Solve the video test now!" : "Step 1: After watching the video, tick the button below"), /*#__PURE__*/React.createElement("p", {
       className: "text-xs font-bold text-gray-500"
-    }, item.lesson.sessionSize, " ta amaliy SAT savol • +", item.lesson.xp, " XP • +", item.lesson.gemsEarned, " 💎")), /*#__PURE__*/React.createElement("div", {
+    }, item.lesson.sessionSize, " ta practice SAT question • +", item.lesson.xp, " XP • +", item.lesson.gemsEarned, " 💎")), /*#__PURE__*/React.createElement("div", {
       className: "flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5"
     }, !isDone && /*#__PURE__*/React.createElement("button", {
       type: "button",
       onClick: () => toggleWatched(item.id),
       className: `px-4 py-3 rounded-2xl border-2 font-black text-xs sm:text-sm transition flex items-center justify-center gap-2 ${isWatched ? 'bg-[#eff6ff] border-[#2563eb] text-[#1d4ed8]' : 'bg-white border-gray-300 text-gray-700 hover:bg-gray-50'}`
-    }, /*#__PURE__*/React.createElement("span", null, isWatched ? '✅' : '⬜'), /*#__PURE__*/React.createElement("span", null, isWatched ? 'Video ko‘rildi' : 'Videoni ko‘rib bo‘ldim')), /*#__PURE__*/React.createElement(Button3D, {
+    }, /*#__PURE__*/React.createElement("span", null, isWatched ? '✅' : '⬜'), /*#__PURE__*/React.createElement("span", null, isWatched ? "The video has been viewed" : "I finished watching the video")), /*#__PURE__*/React.createElement(Button3D, {
       variant: isDesmos ? 'blue' : 'green',
       size: "md",
       disabled: !isWatched,
       onClick: () => onStartQuiz(item.lesson)
-    }, isDone ? '🔁 Testni qayta yechish' : isWatched ? '📝 Testni boshlash' : '🔒 Avval videoni ko‘ring'))));
+    }, isDone ? "🔁 Resolve the test" : isWatched ? "📝 Start the test" : "🔒 Watch the video first"))));
   }));
 }
 
@@ -9102,28 +9102,28 @@ function TrophiesView({
   const progressPct = nextTrophy ? Math.min(100, Math.max(4, Math.round((gems - prevThreshold) / Math.max(1, nextTrophy.requiredGems - prevThreshold) * 100))) : 100;
   const tierTabs = [{
     key: 'ALL',
-    label: `Barchasi (${TROPHIES_CATALOG.length})`
+    label: `All (${TROPHIES_CATALOG.length})`
   }, {
     key: 'mis',
     label: 'Mis'
   }, {
     key: 'bronza',
-    label: 'Bronza'
+    label: "Bronze"
   }, {
     key: 'kumush',
-    label: 'Kumush'
+    label: "Silver"
   }, {
     key: 'oltin',
-    label: 'Oltin'
+    label: "Gold"
   }, {
     key: 'yoqut',
-    label: 'Yoqut'
+    label: "Ruby"
   }, {
     key: 'zumrad',
-    label: 'Zumrad'
+    label: "Emerald"
   }, {
     key: 'olmos_afsona',
-    label: 'Olmos & Afsona'
+    label: "Diamond & Legend"
   }];
   const filteredTrophies = TROPHIES_CATALOG.filter(t => {
     if (tierFilter === 'ALL') return true;
@@ -9139,9 +9139,9 @@ function TrophiesView({
     try {
       await onChangeAvatar(av);
       sound.playPop();
-      setAvatarMsg(`✨ Avatar ${av} ga o‘zgartirildi!`);
+      setAvatarMsg(`✨ Avatar ${av} changed to !`);
     } catch (err) {
-      setAvatarMsg(err?.message || 'Avatarni o‘zgartirib bo‘lmadi.');
+      setAvatarMsg(err?.message || "Avatar could not be changed.");
     } finally {
       setSavingAvatar(null);
     }
@@ -9166,19 +9166,19 @@ function TrophiesView({
     className: "flex items-center gap-2 flex-wrap"
   }, /*#__PURE__*/React.createElement("h2", {
     className: "text-2xl sm:text-3xl font-black text-gray-800"
-  }, "Kuboklar Yo‘li"), currentTrophy && /*#__PURE__*/React.createElement(TrophyBadgePill, {
+  }, "Path of Cups"), currentTrophy && /*#__PURE__*/React.createElement(TrophyBadgePill, {
     gems: gems
   })), /*#__PURE__*/React.createElement("p", {
     className: "text-xs sm:text-sm font-bold text-gray-600 mt-1"
-  }, currentTrophy ? `Sizning joriy unvoningiz: ${currentTrophy.name} (${unlockedCount} / ${TROPHIES_CATALOG.length} pog‘ona)` : `Hozircha 0 / ${TROPHIES_CATALOG.length} pog‘ona — 60 💎 ga yetishingiz bilan Oddiy Mis kubogi avtomatik beriladi!`), /*#__PURE__*/React.createElement("p", {
+  }, currentTrophy ? `Your current title: ${currentTrophy.name} (${unlockedCount} / ${TROPHIES_CATALOG.length} step)` : `0 for now / ${TROPHIES_CATALOG.length} rank — when you reach 60 💎, the Normal Copper Cup will be automatically awarded!`), /*#__PURE__*/React.createElement("p", {
     className: "text-[11px] font-bold text-gray-400 mt-0.5"
-  }, "Olmoslaringiz sarflanmaydi: har bir belgilangan miqdorga yetganingizda kubogingiz avtomatik 1 pog‘ona ko‘tariladi!"))), /*#__PURE__*/React.createElement("div", {
+  }, "Your diamonds are not expendable: every time you reach a certain amount, your trophy will automatically increase by 1 level!"))), /*#__PURE__*/React.createElement("div", {
     className: "bg-white border-2 border-[#7dd3fc] rounded-2xl px-4 py-2.5 flex items-center gap-2.5 shadow-sm"
   }, /*#__PURE__*/React.createElement("span", {
     className: "text-2xl"
   }, "💎"), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
     className: "block text-[10px] font-black uppercase text-gray-400 tracking-wider"
-  }, "Yig‘ilgan Olmos"), /*#__PURE__*/React.createElement("span", {
+  }, "Collected Diamonds"), /*#__PURE__*/React.createElement("span", {
     className: "text-xl font-black text-[#1cb0f6]"
   }, gems.toLocaleString())))), nextTrophy ? /*#__PURE__*/React.createElement("div", {
     className: "bg-white/95 rounded-2xl p-3.5 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
@@ -9193,9 +9193,9 @@ function TrophiesView({
     className: "min-w-0"
   }, /*#__PURE__*/React.createElement("p", {
     className: "text-xs font-black text-gray-800 truncate"
-  }, "Keyingi pog‘ona (", nextTrophy.rankIndex, "/25): ", nextTrophy.name, " — ", nextTrophy.requiredGems.toLocaleString(), " 💎"), /*#__PURE__*/React.createElement("p", {
+  }, "Next level (", nextTrophy.rankIndex, "/25): ", nextTrophy.name, " — ", nextTrophy.requiredGems.toLocaleString(), " 💎"), /*#__PURE__*/React.createElement("p", {
     className: "text-[11px] font-bold text-amber-700"
-  }, "Yana ", (nextTrophy.requiredGems - gems).toLocaleString(), " 💎 yig‘sangiz avtomatik ko‘tarilasiz!"))), /*#__PURE__*/React.createElement("div", {
+  }, "More ", (nextTrophy.requiredGems - gems).toLocaleString(), " Collect 💎 and you will automatically level up!"))), /*#__PURE__*/React.createElement("div", {
     className: "w-full sm:w-52 bg-gray-200 h-3.5 rounded-full overflow-hidden shrink-0"
   }, /*#__PURE__*/React.createElement("div", {
     className: "bg-gradient-to-r from-[#2563eb] to-[#1cb0f6] h-full rounded-full transition-all duration-300",
@@ -9204,13 +9204,13 @@ function TrophiesView({
     }
   }))) : /*#__PURE__*/React.createElement("div", {
     className: "bg-amber-50 rounded-2xl p-3 border border-amber-300 text-xs font-black text-amber-800 text-center"
-  }, "👑 Qoyil! Siz barcha ", TROPHIES_CATALOG.length, " ta oliy kubok pog‘onasining eng cho‘qqisiga chiqdingiz!")), /*#__PURE__*/React.createElement("div", {
+  }, "👑 Love it! All of you ", TROPHIES_CATALOG.length, " You have reached the top of the highest trophy!")), /*#__PURE__*/React.createElement("div", {
     className: "bg-white rounded-3xl border-2 border-gray-200 p-4 sm:p-5 space-y-3 shadow-sm"
   }, /*#__PURE__*/React.createElement("div", {
     className: "flex flex-wrap items-center justify-between gap-2"
   }, /*#__PURE__*/React.createElement("h3", {
     className: "text-xs font-black uppercase tracking-wider text-gray-500"
-  }, "🎭 Profil Avataringiz (Bepul almashtiring)"), avatarMsg && /*#__PURE__*/React.createElement("span", {
+  }, "🎭 Your Profile Avatar (Change for Free)"), avatarMsg && /*#__PURE__*/React.createElement("span", {
     className: "text-xs font-black text-[#2563eb]"
   }, avatarMsg)), /*#__PURE__*/React.createElement("div", {
     className: "flex flex-wrap gap-2"
@@ -9244,13 +9244,13 @@ function TrophiesView({
       className: "flex items-start justify-between gap-2 mb-3"
     }, /*#__PURE__*/React.createElement("span", {
       className: `text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full border ${tier.badgeBg}`
-    }, trophy.rankIndex, "-pog‘ona • ", tier.label), isCurrent ? /*#__PURE__*/React.createElement("span", {
+    }, trophy.rankIndex, "-step • ", tier.label), isCurrent ? /*#__PURE__*/React.createElement("span", {
       className: "text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-[#2563eb] text-white"
-    }, "👑 Joriy daraja") : isUnlocked ? /*#__PURE__*/React.createElement("span", {
+    }, "👑 Current rank") : isUnlocked ? /*#__PURE__*/React.createElement("span", {
       className: "text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-blue-600 text-white"
-    }, "✓ Ochilgan") : /*#__PURE__*/React.createElement("span", {
+    }, "✓ Opened") : /*#__PURE__*/React.createElement("span", {
       className: "text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-gray-100 text-gray-500"
-    }, "🔒 Qulfda")), /*#__PURE__*/React.createElement("div", {
+    }, "🔒 Locked")), /*#__PURE__*/React.createElement("div", {
       className: "flex items-center gap-3"
     }, /*#__PURE__*/React.createElement("div", {
       className: "w-16 h-16 rounded-2xl bg-white border-2 border-gray-100 flex items-center justify-center shrink-0 shadow-inner"
@@ -9271,7 +9271,7 @@ function TrophiesView({
       className: "flex items-center justify-between text-xs font-black"
     }, /*#__PURE__*/React.createElement("span", {
       className: isUnlocked ? 'text-[#1d4ed8]' : 'text-[#1cb0f6]'
-    }, "💎 ", trophy.requiredGems.toLocaleString(), " olmosda ochiladi"), /*#__PURE__*/React.createElement("span", {
+    }, "💎 ", trophy.requiredGems.toLocaleString(), " opens in diamond"), /*#__PURE__*/React.createElement("span", {
       className: "text-gray-400"
     }, pct, "%")), /*#__PURE__*/React.createElement("div", {
       className: "w-full h-2 bg-gray-200 rounded-full overflow-hidden"
@@ -9327,11 +9327,11 @@ function RewardClaimModal({
     className: "w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-[#ffd43b] to-[#f59f00] text-white text-5xl flex items-center justify-center shadow-[0_6px_0_#d97706]"
   }, "🏆"), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
     className: "inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 font-black text-xs uppercase tracking-wider mb-2"
-  }, "Tabriklaymiz, Chempion!"), /*#__PURE__*/React.createElement("h2", {
+  }, "Congratulations, Champion!"), /*#__PURE__*/React.createElement("h2", {
     className: "text-2xl sm:text-3xl font-black text-gray-800"
-  }, "Musobaqa Sovrini Keldi!"), /*#__PURE__*/React.createElement("p", {
+  }, "The prize of the competition has arrived!"), /*#__PURE__*/React.createElement("p", {
     className: "text-xs sm:text-sm font-bold text-gray-500 mt-1"
-  }, "Quyidagi mukofotlar hisobingizga muvaffaqiyatli qo‘shildi:")), /*#__PURE__*/React.createElement("div", {
+  }, "The following rewards have been successfully added to your account:")), /*#__PURE__*/React.createElement("div", {
     className: "space-y-2.5 text-left"
   }, rewards.map((r, idx) => {
     const isMonthly = r.periodType === 'monthly';
@@ -9347,9 +9347,9 @@ function RewardClaimModal({
       className: "min-w-0"
     }, /*#__PURE__*/React.createElement("p", {
       className: "font-black text-sm text-gray-800 truncate"
-    }, isMonthly ? '👑 Oylik Musobaqa' : '⚡ Haftalik Liga', " • ", r.rank, "-o‘rin"), /*#__PURE__*/React.createElement("p", {
+    }, isMonthly ? "👑 Monthly Competition" : "⚡ Weekly League", " • ", r.rank, "-place"), /*#__PURE__*/React.createElement("p", {
       className: "text-[11px] font-bold text-gray-500"
-    }, "Davr: ", r.periodKey, " • ", r.scoreXp || 0, " XP bilan"))), /*#__PURE__*/React.createElement("div", {
+    }, "Period: ", r.periodKey, " • ", r.scoreXp || 0, " with XP"))), /*#__PURE__*/React.createElement("div", {
       className: "text-right shrink-0 font-black text-base"
     }, Number(r.gems || 0) > 0 && /*#__PURE__*/React.createElement("span", {
       className: "text-[#1cb0f6] block"
@@ -9358,16 +9358,16 @@ function RewardClaimModal({
     }, "+", r.hearts, " ❤️")));
   })), /*#__PURE__*/React.createElement("div", {
     className: "bg-gray-50 rounded-2xl p-3 border border-gray-200 text-xs font-black text-gray-600"
-  }, "Jami qo‘shildi:", ' ', totalGems > 0 && /*#__PURE__*/React.createElement("span", {
+  }, "Total added:", ' ', totalGems > 0 && /*#__PURE__*/React.createElement("span", {
     className: "text-[#1cb0f6]"
-  }, "+", totalGems, " 💎 Olmos"), totalGems > 0 && totalHearts > 0 && ' va ', totalHearts > 0 && /*#__PURE__*/React.createElement("span", {
+  }, "+", totalGems, " 💎 Diamond"), totalGems > 0 && totalHearts > 0 && ' va ', totalHearts > 0 && /*#__PURE__*/React.createElement("span", {
     className: "text-[#ff4b4b]"
-  }, "+", totalHearts, " ❤️ Yurakcha"), ' — Olmoslaringiz kubok darajangizni avtomatik ko‘taradi!'), /*#__PURE__*/React.createElement(Button3D, {
+  }, "+", totalHearts, " ❤️ Heart"), " — Your diamonds automatically raise your trophy level!"), /*#__PURE__*/React.createElement(Button3D, {
     variant: "green",
     size: "lg",
     disabled: claiming,
     onClick: handleClose
-  }, claiming ? 'Tasdiqlanmoqda...' : '🎉 Ajoyib! Qabul qildim')));
+  }, claiming ? "Confirming..." : "🎉 Awesome! I accepted")));
 }
 
 // ==========================================
@@ -9445,11 +9445,11 @@ function SchoolView({
   const openLesson = subjectId => {
     const link = getSubjectLink(subjectName(subjectId));
     if (!link) {
-      alert('Bu fan uchun darslik hali qo‘shilmagan. Tez orada qo‘shiladi.');
+      alert("No textbook has been added for this subject yet. Will be added soon.");
       return;
     }
     if (!link.hasLessons) {
-      alert('Bu fan uchun darslik tez orada qo‘shiladi. Hozir testini yechishingiz mumkin.');
+      alert("A textbook for this subject will be added soon. You can solve the test now.");
       return;
     }
     onStartLesson(link.topicId);
@@ -9457,7 +9457,7 @@ function SchoolView({
   const openTest = subjectId => {
     const link = getSubjectLink(subjectName(subjectId));
     if (!link) {
-      alert('Bu fan uchun test hali qo‘shilmagan. Tez orada qo‘shiladi.');
+      alert("Test for this subject has not been added yet. Will be added soon.");
       return;
     }
     onOpenTopic(link.topicId, 'tests');
@@ -9468,39 +9468,39 @@ function SchoolView({
     className: "space-y-1"
   }, /*#__PURE__*/React.createElement("h1", {
     className: "text-2xl sm:text-3xl font-black text-gray-800"
-  }, "🏫 Maktab rejimi"), /*#__PURE__*/React.createElement("p", {
+  }, "🏫 School mode"), /*#__PURE__*/React.createElement("p", {
     className: "text-xs sm:text-sm font-bold text-gray-500"
-  }, "Har kuni bahongizni kiriting. GPA va qaysi fan sust yoki kuchli ekanini sayt o‘zi hisoblaydi.")), /*#__PURE__*/React.createElement("section", {
+  }, "Enter your grade each day. The site calculates GPA and which subject is weak or strong.")), /*#__PURE__*/React.createElement("section", {
     className: "grid grid-cols-1 sm:grid-cols-3 gap-3"
   }, /*#__PURE__*/React.createElement("div", {
     className: "bg-white border-2 border-gray-200 rounded-2xl p-4"
   }, /*#__PURE__*/React.createElement("p", {
     className: "text-[10px] font-black uppercase tracking-wider text-gray-400"
-  }, "Bu oy GPA"), /*#__PURE__*/React.createElement("p", {
+  }, "GPA this month"), /*#__PURE__*/React.createElement("p", {
     className: `text-3xl font-black ${gpaTone(monthGpa)}`
   }, gpaText(monthGpa)), /*#__PURE__*/React.createElement("p", {
     className: "text-[11px] font-bold text-gray-400"
-  }, monthGpa ? '5.00 shkalada' : 'Hali baho yo‘q')), /*#__PURE__*/React.createElement("div", {
+  }, monthGpa ? "5.00 on a scale" : "No rating yet")), /*#__PURE__*/React.createElement("div", {
     className: "bg-white border-2 border-gray-200 rounded-2xl p-4"
   }, /*#__PURE__*/React.createElement("p", {
     className: "text-[10px] font-black uppercase tracking-wider text-gray-400"
-  }, "Chorak GPA"), /*#__PURE__*/React.createElement("p", {
+  }, "Quarterly GPA"), /*#__PURE__*/React.createElement("p", {
     className: `text-3xl font-black ${gpaTone(quarterGpa)}`
   }, gpaText(quarterGpa)), /*#__PURE__*/React.createElement("p", {
     className: "text-[11px] font-bold text-gray-400"
-  }, quarterGpa ? '5.00 shkalada' : 'Hali baho yo‘q')), /*#__PURE__*/React.createElement("div", {
+  }, quarterGpa ? "5.00 on a scale" : "No rating yet")), /*#__PURE__*/React.createElement("div", {
     className: "bg-white border-2 border-gray-200 rounded-2xl p-4"
   }, /*#__PURE__*/React.createElement("p", {
     className: "text-[10px] font-black uppercase tracking-wider text-gray-400"
-  }, "Baho kiritildi"), /*#__PURE__*/React.createElement("p", {
+  }, "A rating has been entered"), /*#__PURE__*/React.createElement("p", {
     className: "text-3xl font-black text-gray-800"
   }, data.grades.length), /*#__PURE__*/React.createElement("p", {
     className: "text-[11px] font-bold text-gray-400"
-  }, "jami baho"))), /*#__PURE__*/React.createElement("section", {
+  }, "total score"))), /*#__PURE__*/React.createElement("section", {
     className: "bg-white border-2 border-gray-200 rounded-2xl p-4 space-y-3"
   }, /*#__PURE__*/React.createElement("h2", {
     className: "text-sm font-black text-gray-800"
-  }, "📅 Baho kiritish"), /*#__PURE__*/React.createElement("div", {
+  }, "📅 Enter rating"), /*#__PURE__*/React.createElement("div", {
     className: "grid grid-cols-1 sm:grid-cols-2 gap-2"
   }, /*#__PURE__*/React.createElement("label", {
     className: "text-[11px] font-black uppercase tracking-wider text-gray-400"
@@ -9522,7 +9522,7 @@ function SchoolView({
     className: "flex items-center gap-2 flex-wrap"
   }, /*#__PURE__*/React.createElement("span", {
     className: "text-[11px] font-black uppercase tracking-wider text-gray-400"
-  }, "Baho:"), GRADES.map(value => /*#__PURE__*/React.createElement("button", {
+  }, "Grade:"), GRADES.map(value => /*#__PURE__*/React.createElement("button", {
     key: value,
     type: "button",
     onClick: () => saveGrade(value),
@@ -9532,7 +9532,7 @@ function SchoolView({
     className: "space-y-1.5"
   }, /*#__PURE__*/React.createElement("p", {
     className: "text-[11px] font-black uppercase tracking-wider text-gray-400"
-  }, gradeDate, " kuni kiritilgan baholar"), todayGrades.map(g => /*#__PURE__*/React.createElement("div", {
+  }, gradeDate, " grades entered on"), todayGrades.map(g => /*#__PURE__*/React.createElement("div", {
     key: g.id,
     className: "flex items-center justify-between gap-2 bg-gray-50 border-2 border-gray-200 rounded-xl px-3 py-2"
   }, /*#__PURE__*/React.createElement("span", {
@@ -9547,13 +9547,13 @@ function SchoolView({
     className: "flex flex-wrap items-center justify-between gap-2"
   }, /*#__PURE__*/React.createElement("h2", {
     className: "text-sm font-black text-gray-800"
-  }, "📊 Fan reytingi (chorak)"), weakest && /*#__PURE__*/React.createElement("span", {
+  }, "📊 Science rating (quarter)"), weakest && /*#__PURE__*/React.createElement("span", {
     className: "text-[10px] font-black px-2 py-0.5 rounded-full bg-red-100 text-[#cc2929] border border-red-300"
-  }, "⚠️ Sust: ", weakest.name), strongest && weakest && strongest.id !== weakest.id && /*#__PURE__*/React.createElement("span", {
+  }, "⚠️ Slow: ", weakest.name), strongest && weakest && strongest.id !== weakest.id && /*#__PURE__*/React.createElement("span", {
     className: "text-[10px] font-black px-2 py-0.5 rounded-full bg-blue-100 text-[#1d4ed8] border border-blue-300"
-  }, "💪 Kuchli: ", strongest.name)), stats.length === 0 ? /*#__PURE__*/React.createElement("p", {
+  }, "💪 Strong: ", strongest.name)), stats.length === 0 ? /*#__PURE__*/React.createElement("p", {
     className: "text-xs font-bold text-gray-400"
-  }, "Hali baho yo‘q. Yuqorida birinchi bahoni kiriting.") : /*#__PURE__*/React.createElement("div", {
+  }, "No rating yet. Enter the first estimate above.") : /*#__PURE__*/React.createElement("div", {
     className: "space-y-2"
   }, stats.map((row, index) => /*#__PURE__*/React.createElement("div", {
     key: row.id,
@@ -9575,7 +9575,7 @@ function SchoolView({
     className: "bg-white border-2 border-gray-200 rounded-2xl p-4 space-y-3"
   }, /*#__PURE__*/React.createElement("h2", {
     className: "text-sm font-black text-gray-800"
-  }, "📚 Uy ishlari"), /*#__PURE__*/React.createElement("div", {
+  }, "📚 Housework"), /*#__PURE__*/React.createElement("div", {
     className: "grid grid-cols-1 sm:grid-cols-3 gap-2"
   }, /*#__PURE__*/React.createElement("select", {
     value: hwSubject,
@@ -9588,7 +9588,7 @@ function SchoolView({
     type: "text",
     value: hwTitle,
     onChange: e => setHwTitle(e.target.value),
-    placeholder: "Vazifa: masalan 2-bob, 15-mashq",
+    placeholder: "Task: for example, Chapter 2, Exercise 15",
     className: "px-3 py-2 rounded-xl border-2 border-gray-200 font-bold text-sm text-gray-700 bg-white"
   }), /*#__PURE__*/React.createElement("div", {
     className: "flex gap-2"
@@ -9603,7 +9603,7 @@ function SchoolView({
     className: "px-3 py-2 rounded-xl font-black text-white bg-[#2563eb] shadow-[0_4px_0_#1d4ed8] active:translate-y-1 active:shadow-none"
   }, "➕"))), pendingHomework.length === 0 && doneHomework.length === 0 && /*#__PURE__*/React.createElement("p", {
     className: "text-xs font-bold text-gray-400"
-  }, "Hali vazifa yo‘q."), /*#__PURE__*/React.createElement("div", {
+  }, "There is no task yet."), /*#__PURE__*/React.createElement("div", {
     className: "space-y-2"
   }, pendingHomework.map(h => /*#__PURE__*/React.createElement("div", {
     key: h.id,
@@ -9616,7 +9616,7 @@ function SchoolView({
     className: "text-xs font-black text-gray-800"
   }, h.title), /*#__PURE__*/React.createElement("p", {
     className: "text-[11px] font-bold text-gray-400"
-  }, subjectName(h.subjectId), " • muddat: ", h.due)), /*#__PURE__*/React.createElement("button", {
+  }, subjectName(h.subjectId), " • term: ", h.due)), /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: () => update(SchoolService.removeHomework(data, h.id)),
     className: "text-xs font-black text-red-500 hover:bg-red-50 px-2 py-1 rounded-lg shrink-0"
@@ -9626,7 +9626,7 @@ function SchoolView({
     type: "button",
     onClick: () => openLesson(h.subjectId),
     className: "px-3 py-1.5 rounded-xl font-black text-[11px] text-white bg-[#1cb0f6] shadow-[0_3px_0_#1899d6] active:translate-y-1 active:shadow-none"
-  }, "📖 O‘rganish"), /*#__PURE__*/React.createElement("button", {
+  }, "📖 Learning"), /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: () => openTest(h.subjectId),
     className: "px-3 py-1.5 rounded-xl font-black text-[11px] text-white bg-[#2563eb] shadow-[0_3px_0_#1d4ed8] active:translate-y-1 active:shadow-none"
@@ -9634,11 +9634,11 @@ function SchoolView({
     type: "button",
     onClick: () => update(SchoolService.toggleHomework(data, h.id)),
     className: "px-3 py-1.5 rounded-xl font-black text-[11px] text-gray-600 border-2 border-gray-200"
-  }, "✅ Bajarildi"))))), doneHomework.length > 0 && /*#__PURE__*/React.createElement("div", {
+  }, "✅ Completed"))))), doneHomework.length > 0 && /*#__PURE__*/React.createElement("div", {
     className: "space-y-1.5"
   }, /*#__PURE__*/React.createElement("p", {
     className: "text-[11px] font-black uppercase tracking-wider text-gray-400"
-  }, "Bajarilgan"), doneHomework.map(h => /*#__PURE__*/React.createElement("div", {
+  }, "Completed"), doneHomework.map(h => /*#__PURE__*/React.createElement("div", {
     key: h.id,
     className: "flex items-center justify-between gap-2 bg-gray-50 border-2 border-gray-200 rounded-xl px-3 py-2"
   }, /*#__PURE__*/React.createElement("span", {
@@ -9647,13 +9647,13 @@ function SchoolView({
     type: "button",
     onClick: () => update(SchoolService.toggleHomework(data, h.id)),
     className: "text-[11px] font-black text-[#1899d6]"
-  }, "Qaytarish"))))), /*#__PURE__*/React.createElement("section", {
+  }, "Reset"))))), /*#__PURE__*/React.createElement("section", {
     className: "bg-white border-2 border-gray-200 rounded-2xl p-4 space-y-3"
   }, /*#__PURE__*/React.createElement("h2", {
     className: "text-sm font-black text-gray-800"
-  }, "🧩 Fanlar"), /*#__PURE__*/React.createElement("p", {
+  }, "🧩 Sciences"), /*#__PURE__*/React.createElement("p", {
     className: "text-[11px] font-bold text-gray-400"
-  }, "Fan qo‘shish va o‘chirish. O‘chirilgan fanning eski baholari saqlanadi."), /*#__PURE__*/React.createElement("div", {
+  }, "Add and remove fans. The old grades of the deleted subject are kept."), /*#__PURE__*/React.createElement("div", {
     className: "flex gap-2"
   }, /*#__PURE__*/React.createElement("input", {
     type: "text",
@@ -9662,7 +9662,7 @@ function SchoolView({
     onKeyDown: e => {
       if (e.key === 'Enter') submitSubject();
     },
-    placeholder: "Yangi fan nomi",
+    placeholder: "New science name",
     className: "flex-1 px-3 py-2 rounded-xl border-2 border-gray-200 font-bold text-sm text-gray-700 bg-white"
   }), /*#__PURE__*/React.createElement("button", {
     type: "button",
@@ -9677,7 +9677,7 @@ function SchoolView({
     type: "button",
     onClick: () => update(SchoolService.removeSubject(data, s.id)),
     className: "text-red-500",
-    title: "Fan o‘chirish"
+    title: "Fan off"
   }, "✖"))))));
 }
 
@@ -9745,13 +9745,13 @@ function SettingsView({
     className: "space-y-1"
   }, /*#__PURE__*/React.createElement("h1", {
     className: "text-2xl sm:text-3xl font-black text-gray-800"
-  }, "⚙️ Sozlamalar"), /*#__PURE__*/React.createElement("p", {
+  }, "⚙️ Settings"), /*#__PURE__*/React.createElement("p", {
     className: "text-xs sm:text-sm font-bold text-gray-500"
-  }, "Til, ko‘rinish, ovoz va akkaunt shu yerda.")), /*#__PURE__*/React.createElement("section", {
+  }, "Language, appearance, sound and account are here.")), /*#__PURE__*/React.createElement("section", {
     className: "bg-white border-2 border-gray-200 rounded-2xl px-4 py-1"
   }, /*#__PURE__*/React.createElement(SettingRow, {
-    title: "Savol tili",
-    note: "Test va darsdagi topshiriq tili (EN / UZ)"
+    title: "Question language",
+    note: "Language of tests and assignments in class (EN / UZ)"
   }, /*#__PURE__*/React.createElement("div", {
     className: "flex gap-1.5"
   }, /*#__PURE__*/React.createElement(Choice, {
@@ -9761,8 +9761,8 @@ function SettingsView({
     active: vocabLang === 'uz',
     onClick: () => onChangeVocabLang('uz')
   }, "🇺🇿 UZ"))), /*#__PURE__*/React.createElement(SettingRow, {
-    title: "Test oynasi tili",
-    note: "Test savollari va tugmalari tili"
+    title: "Test window language",
+    note: "Language of test questions and buttons"
   }, /*#__PURE__*/React.createElement("div", {
     className: "flex gap-1.5"
   }, /*#__PURE__*/React.createElement(Choice, {
@@ -9772,37 +9772,37 @@ function SettingsView({
     active: testLang === 'uz',
     onClick: () => onChangeTestLang('uz')
   }, "UZB"))), /*#__PURE__*/React.createElement(SettingRow, {
-    title: "Ko‘rinish",
-    note: "Yorug‘ yoki tungi rejim"
+    title: "Appearance",
+    note: "Light or night mode"
   }, /*#__PURE__*/React.createElement("div", {
     className: "flex gap-1.5"
   }, /*#__PURE__*/React.createElement(Choice, {
     active: theme !== 'dark',
     onClick: () => onChangeTheme('light')
-  }, "☀️ Yorug‘"), /*#__PURE__*/React.createElement(Choice, {
+  }, "☀️ Light"), /*#__PURE__*/React.createElement(Choice, {
     active: theme === 'dark',
     onClick: () => onChangeTheme('dark')
-  }, "🌙 Tungi"))), /*#__PURE__*/React.createElement(SettingRow, {
-    title: "Ovoz",
-    note: "To‘g‘ri va xato javob tovushlari"
+  }, "🌙 Night"))), /*#__PURE__*/React.createElement(SettingRow, {
+    title: "Sound",
+    note: "Correct and incorrect response sounds"
   }, /*#__PURE__*/React.createElement(Choice, {
     active: !!soundOn,
     onClick: onToggleSound
-  }, soundOn ? '🔊 Yoniq' : '🔇 O‘chiq'))), /*#__PURE__*/React.createElement("section", {
+  }, soundOn ? "🔊 On" : "🔇 Off"))), /*#__PURE__*/React.createElement("section", {
     className: "bg-white border-2 border-gray-200 rounded-2xl p-4 space-y-3"
   }, /*#__PURE__*/React.createElement("h2", {
     className: "text-sm font-black text-gray-800"
-  }, "🏫 Maktab rejimi"), /*#__PURE__*/React.createElement("p", {
+  }, "🏫 School mode"), /*#__PURE__*/React.createElement("p", {
     className: "text-[11px] font-bold text-gray-400"
-  }, "Kunlik baholar, GPA, fan reytingi va uy ishlari shu rejimda."), /*#__PURE__*/React.createElement("button", {
+  }, "Daily grades, GPA, subject rating and homework are in this mode."), /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: onOpenSchool,
     className: "px-4 py-2.5 rounded-xl font-black text-[11px] uppercase tracking-wider text-white bg-[#2563eb] shadow-[0_4px_0_#1d4ed8] active:translate-y-1 active:shadow-none"
-  }, "🏫 Maktab rejimini ochish")), /*#__PURE__*/React.createElement("section", {
+  }, "🏫 Open school mode")), /*#__PURE__*/React.createElement("section", {
     className: "bg-white border-2 border-gray-200 rounded-2xl p-4 space-y-3"
   }, /*#__PURE__*/React.createElement("h2", {
     className: "text-sm font-black text-gray-800"
-  }, "👤 Akkaunt"), /*#__PURE__*/React.createElement("div", {
+  }, "👤 Account"), /*#__PURE__*/React.createElement("div", {
     className: "space-y-2"
   }, /*#__PURE__*/React.createElement("label", {
     className: "block text-[11px] font-black uppercase tracking-wider text-gray-400"
@@ -9829,7 +9829,7 @@ function SettingsView({
     type: "button",
     onClick: onLogout,
     className: "w-full px-4 py-2.5 rounded-xl font-black text-[11px] uppercase tracking-wider text-red-500 border-2 border-red-200 hover:bg-red-50"
-  }, "🚪 Akkauntdan chiqish")));
+  }, "🚪 Sign out of the account")));
 }
 
 // ==========================================
@@ -9874,8 +9874,8 @@ function SubjectTopicBar({
   if (!subject) return null;
   const topic = (subject.topics || []).find(t => t.id === activeTopic) || null;
   // «Tez orada» nomli yagona o'rin egallovchi mavzu ro'yxatda ikki marta chiqmasin
-  const realTopics = (subject.topics || []).filter(t => t.available || t.name !== 'Tez orada');
-  const comingSoonNote = realTopics.length === 0 ? ((subject.topics || [])[0] || {}).subtitle || 'Tez orada' : null;
+  const realTopics = (subject.topics || []).filter(t => t.available || t.name !== "Coming soon");
+  const comingSoonNote = realTopics.length === 0 ? ((subject.topics || [])[0] || {}).subtitle || "Coming soon" : null;
   const rowClass = isOpen => `w-full flex items-center justify-between gap-2 px-3 py-2 rounded-2xl border-2 bg-white text-left transition ${isOpen ? 'border-[#1cb0f6] bg-[#f2fbff]' : 'border-gray-200 hover:bg-gray-50'}`;
   return /*#__PURE__*/React.createElement("div", {
     className: `space-y-2 ${className}`
@@ -9888,7 +9888,7 @@ function SubjectTopicBar({
     className: "min-w-0"
   }, /*#__PURE__*/React.createElement("span", {
     className: "block text-[10px] font-black uppercase tracking-widest text-gray-400"
-  }, "Fan"), /*#__PURE__*/React.createElement("span", {
+  }, "Subject"), /*#__PURE__*/React.createElement("span", {
     className: "flex items-center gap-1.5 text-[13px] font-black text-gray-800"
   }, /*#__PURE__*/React.createElement("span", {
     className: "text-sm leading-none"
@@ -9924,9 +9924,9 @@ function SubjectTopicBar({
     className: "min-w-0"
   }, /*#__PURE__*/React.createElement("span", {
     className: "block text-[10px] font-black uppercase tracking-widest text-gray-400"
-  }, "Mavzu"), /*#__PURE__*/React.createElement("span", {
+  }, "Topic"), /*#__PURE__*/React.createElement("span", {
     className: "block text-[13px] font-black text-gray-800 truncate"
-  }, topic ? topic.name : 'Tanlang')), /*#__PURE__*/React.createElement("span", {
+  }, topic ? topic.name : "Choose")), /*#__PURE__*/React.createElement("span", {
     className: `text-[10px] text-gray-400 transition-transform ${open === 'mavzu' ? 'rotate-180' : ''}`
   }, "▼")), open === 'mavzu' && /*#__PURE__*/React.createElement("div", {
     className: "mt-1 p-1 rounded-2xl border-2 border-gray-200 bg-white shadow-sm space-y-1 max-h-[168px] overflow-y-auto overscroll-contain"
@@ -9947,7 +9947,7 @@ function SubjectTopicBar({
       className: `block text-[12px] font-black truncate ${isActive ? 'text-[#1899d6]' : t.available ? 'text-gray-700' : 'text-gray-400'}`
     }, t.name), /*#__PURE__*/React.createElement("span", {
       className: "block text-[10px] font-bold text-gray-400 truncate"
-    }, t.available ? t.subtitle : 'Tez orada'));
+    }, t.available ? t.subtitle : "Coming soon"));
   }))));
 }
 
@@ -10024,7 +10024,7 @@ function LearningPathView({
     className: `text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full ${world2Unlocked ? 'bg-[#7c3aed] text-white' : 'bg-gray-300 text-gray-700'}`
   }, WORLD2_INFO.badge), /*#__PURE__*/React.createElement("span", {
     className: `text-xs font-black ${world2Unlocked ? 'text-purple-700' : 'text-amber-700'}`
-  }, world2Unlocked ? `🔓 ${world2Stats.doneCount} / ${world2Stats.totalCount}` : '🔒 Yopiq')), /*#__PURE__*/React.createElement("h3", {
+  }, world2Unlocked ? `🔓 ${world2Stats.doneCount} / ${world2Stats.totalCount}` : "🔒 Closed")), /*#__PURE__*/React.createElement("h3", {
     className: "font-black text-base text-gray-800 mt-2"
   }, world2Unlocked ? '🔥' : '🔒', " ", WORLD2_INFO.title), /*#__PURE__*/React.createElement("p", {
     className: "text-[11px] font-bold text-gray-500 mt-0.5"
@@ -10038,7 +10038,7 @@ function LearningPathView({
     className: `text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full text-white ${activeWeeklyWindow.isOpen ? 'bg-[#2563eb]' : 'bg-gradient-to-r from-[#1cb0f6] to-[#2563eb]'}`
   }, PRO30_INFO.badge), /*#__PURE__*/React.createElement("span", {
     className: `text-[11px] font-black ${activeWeeklyWindow.isOpen ? 'text-[#1d4ed8]' : 'text-[#1d4ed8]'}`
-  }, activeWeeklyWindow.isOpen ? `🟢 OCHIQ • ${activeWeeklyWindow.closesInText}` : `⏳ ${activeWeeklyWindow.opensInText}`)), /*#__PURE__*/React.createElement("h3", {
+  }, activeWeeklyWindow.isOpen ? `🟢 OPEN • ${activeWeeklyWindow.closesInText}` : `⏳ ${activeWeeklyWindow.opensInText}`)), /*#__PURE__*/React.createElement("h3", {
     className: "font-black text-base text-gray-800 mt-2"
   }, activeWeeklyWindow.isOpen ? '🏆' : '⏳', " ", PRO30_INFO.title), /*#__PURE__*/React.createElement("p", {
     className: "text-[11px] font-bold text-gray-500 mt-0.5"
@@ -10046,9 +10046,9 @@ function LearningPathView({
     className: "sm:col-span-3 px-3.5 py-2 rounded-xl border border-dashed border-gray-300 bg-gray-50/70 flex items-center justify-between gap-2 text-[11px] font-bold text-gray-500"
   }, /*#__PURE__*/React.createElement("span", {
     className: "flex items-center gap-1.5"
-  }, /*#__PURE__*/React.createElement("span", null, "🌌"), /*#__PURE__*/React.createElement("span", null, "Keyingi SAT va maktab fanlari (Registon, Fizika, Kimyo, English...) muntazam qo‘shilib boradi")), /*#__PURE__*/React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("span", null, "🌌"), /*#__PURE__*/React.createElement("span", null, "Next SAT and school subjects (Registration, Physics, Chemistry, English...) are added regularly")), /*#__PURE__*/React.createElement("span", {
     className: "shrink-0 text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-gray-200 text-gray-500"
-  }, "Tez kunda"))), isWorld2View && !world2Unlocked && /*#__PURE__*/React.createElement("div", {
+  }, "Coming soon"))), isWorld2View && !world2Unlocked && /*#__PURE__*/React.createElement("div", {
     className: "bg-gradient-to-br from-purple-50 via-white to-amber-50 border-2 border-purple-200 rounded-3xl p-6 sm:p-8 shadow-md space-y-6"
   }, /*#__PURE__*/React.createElement("div", {
     className: "flex flex-col sm:flex-row sm:items-center gap-4"
@@ -10056,11 +10056,11 @@ function LearningPathView({
     className: "w-16 h-16 rounded-2xl bg-purple-100 border-2 border-purple-300 flex items-center justify-center text-4xl shrink-0"
   }, "🔒"), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
     className: "inline-block text-[10px] font-black uppercase tracking-widest bg-purple-600 text-white px-2.5 py-0.5 rounded-full mb-1"
-  }, "Keyingi Daraja • ", WORLD2_INFO.title), /*#__PURE__*/React.createElement("h2", {
+  }, "Next Level • ", WORLD2_INFO.title), /*#__PURE__*/React.createElement("h2", {
     className: "text-2xl sm:text-3xl font-black text-gray-800"
-  }, "«", WORLD2_INFO.title, "» Bo‘limini Ochish Uchun Sinovdan O‘ting!"), /*#__PURE__*/React.createElement("p", {
+  }, "«", WORLD2_INFO.title, "» Take the Test to Open the Section!"), /*#__PURE__*/React.createElement("p", {
     className: "text-xs sm:text-sm font-bold text-gray-600 mt-1"
-  }, "Bu bo‘limda sizni chuqurlashtirilgan 5 ta Unit (30 dars, 300 ta test) kutmoqda. Uni ochishning 2 ta yo‘li bor:"))), /*#__PURE__*/React.createElement("div", {
+  }, "In this section, 5 in-depth units (30 lessons, 300 tests) await you. There are 2 ways to open it:"))), /*#__PURE__*/React.createElement("div", {
     className: "grid grid-cols-1 sm:grid-cols-2 gap-3 bg-white/80 rounded-2xl p-4 border border-purple-100"
   }, WORLD2_INFO.unitsPreview.map((title, i) => /*#__PURE__*/React.createElement("div", {
     key: i,
@@ -10073,15 +10073,15 @@ function LearningPathView({
     className: "bg-white rounded-2xl border-2 border-[#93c5fd] p-5 flex flex-col justify-between space-y-4"
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
     className: "text-[11px] font-black uppercase text-[#1d4ed8] tracking-wider"
-  }, "1-yo‘l • Bosqichma-bosqich"), /*#__PURE__*/React.createElement("h3", {
+  }, "1st way • Step by step"), /*#__PURE__*/React.createElement("h3", {
     className: "font-black text-lg text-gray-800 mt-1"
-  }, "45 ta dars + Yakuniy Sinov"), /*#__PURE__*/React.createElement("p", {
+  }, "45 lessons + Final Exam"), /*#__PURE__*/React.createElement("p", {
     className: "text-xs font-bold text-gray-500 mt-1"
-  }, "«", WORLD1_INFO.title, "» dagi barcha 45 ta darsni tugatib, yakuniy imtihondan kamida 8/10 oling (o‘ta olmasangiz qayta topshirish mumkin)."), /*#__PURE__*/React.createElement("div", {
+  }, "«", WORLD1_INFO.title, "» complete all 45 lessons and get at least 8/10 on the final exam (you can retake if you don't pass)."), /*#__PURE__*/React.createElement("div", {
     className: "mt-3"
   }, /*#__PURE__*/React.createElement("div", {
     className: "flex justify-between text-[11px] font-black text-gray-500 mb-1"
-  }, /*#__PURE__*/React.createElement("span", null, WORLD1_INFO.title, " jarayoni"), /*#__PURE__*/React.createElement("span", null, world1Stats.doneCount, " / ", world1Stats.totalCount)), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("span", null, WORLD1_INFO.title, " process"), /*#__PURE__*/React.createElement("span", null, world1Stats.doneCount, " / ", world1Stats.totalCount)), /*#__PURE__*/React.createElement("div", {
     className: "w-full h-2.5 bg-gray-100 rounded-full overflow-hidden"
   }, /*#__PURE__*/React.createElement("div", {
     className: "h-full bg-[#2563eb] rounded-full transition-all",
@@ -10092,33 +10092,33 @@ function LearningPathView({
     type: "button",
     onClick: onStartGateExam,
     className: "w-full py-3 px-4 rounded-2xl bg-[#2563eb] hover:bg-[#3b82f6] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-[0_4px_0_#1d4ed8] active:translate-y-1 active:shadow-none transition"
-  }, "🏆 Yakuniy Sinovni Topshirish (8/10)") : /*#__PURE__*/React.createElement("button", {
+  }, "🏆 Take Final Exam (8/10)") : /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: () => onSelectWorld(1),
     className: "w-full py-3 px-4 rounded-2xl bg-blue-50 hover:bg-blue-100 text-[#1d4ed8] border-2 border-[#93c5fd] font-black text-xs sm:text-sm transition"
-  }, "🗺️ ", WORLD1_INFO.title, " ga qaytish (", world1Stats.remainingCount, " dars qoldi)")), /*#__PURE__*/React.createElement("div", {
+  }, "🗺️ ", WORLD1_INFO.title, " return to (", world1Stats.remainingCount, " lesson left)")), /*#__PURE__*/React.createElement("div", {
     className: "bg-white rounded-2xl border-2 border-purple-300 p-5 flex flex-col justify-between space-y-4"
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
     className: "text-[11px] font-black uppercase text-purple-700 tracking-wider"
-  }, "2-yo‘l • Tezkor Sakrash"), /*#__PURE__*/React.createElement("h3", {
+  }, "Way 2 • Quick Jump"), /*#__PURE__*/React.createElement("h3", {
     className: "font-black text-lg text-gray-800 mt-1"
-  }, "⚡ 10/10 Test Bilan Sakrash"), /*#__PURE__*/React.createElement("p", {
+  }, "⚡ 10/10 Jump With Test"), /*#__PURE__*/React.createElement("p", {
     className: "text-xs font-bold text-gray-500 mt-1"
-  }, "Agar «", WORLD1_INFO.title, "» mavzularini allaqachon yaxshi bilsangiz, 7 ta Unitdan aralash 10 ta savol yeching.", ' ', /*#__PURE__*/React.createElement("span", {
+  }, "Agar «", WORLD1_INFO.title, "If you already know the topics well, solve 10 mixed questions from 7 units.", ' ', /*#__PURE__*/React.createElement("span", {
     className: "text-purple-700 font-black"
-  }, "Qat’iy shart: 10/10 (0 ta xato)!"))), onStartJumpExam && /*#__PURE__*/React.createElement("button", {
+  }, "Definitely: 10/10 (0 bugs)!"))), onStartJumpExam && /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: onStartJumpExam,
     className: "w-full py-3 px-4 rounded-2xl bg-[#7c3aed] hover:bg-[#6d28d9] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-[0_4px_0_#5b21b6] active:translate-y-1 active:shadow-none transition"
-  }, "⚡ Hozir 10/10 Sakrash Testi")))), isWorld2View && world2Unlocked && world2Loading && /*#__PURE__*/React.createElement("div", {
+  }, "⚡ Now 10/10 Jump Test")))), isWorld2View && world2Unlocked && world2Loading && /*#__PURE__*/React.createElement("div", {
     className: "bg-white border-2 border-purple-200 rounded-3xl p-10 text-center space-y-3 shadow-sm"
   }, /*#__PURE__*/React.createElement("div", {
     className: "w-12 h-12 mx-auto rounded-2xl bg-[#7c3aed] text-white font-black text-2xl flex items-center justify-center animate-bounce"
   }, "🔥"), /*#__PURE__*/React.createElement("p", {
     className: "font-black text-lg text-gray-800"
-  }, WORLD2_INFO.title, " (300 ta masala) yuklanmoqda..."), /*#__PURE__*/React.createElement("p", {
+  }, WORLD2_INFO.title, " (300 issues) Loading..."), /*#__PURE__*/React.createElement("p", {
     className: "text-xs font-bold text-gray-400"
-  }, "Alohida fayl faqat siz kirganingizda yuklanadi — bu sayt tezligini saqlab qoladi!")), isWorld2View && world2Unlocked && !world2Loading && world2Error && /*#__PURE__*/React.createElement("div", {
+  }, "A separate file is loaded only when you log in — this keeps the site up to speed!")), isWorld2View && world2Unlocked && !world2Loading && world2Error && /*#__PURE__*/React.createElement("div", {
     className: "bg-[#ffdfe0] border-2 border-[#ffb8b8] rounded-3xl p-6 text-center space-y-3"
   }, /*#__PURE__*/React.createElement("p", {
     className: "font-black text-[#cc2929]"
@@ -10126,7 +10126,7 @@ function LearningPathView({
     type: "button",
     onClick: () => onSelectWorld && onSelectWorld(2, true),
     className: "px-5 py-2.5 rounded-2xl bg-[#ff4b4b] text-white font-black text-xs uppercase tracking-wider"
-  }, "🔄 Qayta yuklash")), isPro30View && !activeWeeklyWindow.isOpen && /*#__PURE__*/React.createElement("div", {
+  }, "🔄 Reload")), isPro30View && !activeWeeklyWindow.isOpen && /*#__PURE__*/React.createElement("div", {
     className: "bg-gradient-to-br from-[#eff6ff] via-white to-[#e0f2fe] border-2 border-[#93c5fd] rounded-3xl p-6 sm:p-8 shadow-md space-y-6"
   }, /*#__PURE__*/React.createElement("div", {
     className: "flex flex-col sm:flex-row sm:items-center gap-4"
@@ -10134,43 +10134,43 @@ function LearningPathView({
     className: "w-16 h-16 rounded-2xl bg-[#dbeafe] border-2 border-[#93c5fd] flex items-center justify-center text-4xl shrink-0"
   }, "⏳"), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
     className: "inline-block text-[10px] font-black uppercase tracking-widest bg-gradient-to-r from-[#2563eb] to-[#1d4ed8] text-white px-2.5 py-0.5 rounded-full mb-1"
-  }, "1 Haftalik Sikl • 5 Soatlik Katta Imtihon"), /*#__PURE__*/React.createElement("h2", {
+  }, "1-Week Cycle • 5-Hour Senior Exam"), /*#__PURE__*/React.createElement("h2", {
     className: "text-2xl sm:text-3xl font-black text-gray-800"
-  }, "Haftalik 30 Savollik Imtihon Hali Ochilmadi!"), /*#__PURE__*/React.createElement("p", {
+  }, "Weekly 30 Question Exam Not Open Yet!"), /*#__PURE__*/React.createElement("p", {
     className: "text-xs sm:text-sm font-bold text-gray-600 mt-1"
-  }, "Haftalik reyting sikli yakuniga yetganda imtihon atigi ", /*#__PURE__*/React.createElement("strong", null, "5 soatga"), " ochiladi — barcha o‘quvchilar bir vaqtda kuch sinashadi."))), /*#__PURE__*/React.createElement("div", {
+  }, "Exam only when the weekly rating cycle is over ", /*#__PURE__*/React.createElement("strong", null, "for 5 hours"), " opens - all students try their best at the same time."))), /*#__PURE__*/React.createElement("div", {
     className: "bg-white rounded-2xl border-2 border-[#bfdbfe] p-5 flex flex-col sm:flex-row items-center justify-between gap-4"
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
     className: "text-[11px] font-black uppercase tracking-wider text-gray-400 block"
-  }, "Imtihon ochilishiga qoldi:"), /*#__PURE__*/React.createElement("span", {
+  }, "Exam opening:"), /*#__PURE__*/React.createElement("span", {
     className: "text-2xl sm:text-3xl font-black text-[#2563eb]"
   }, "⏳ ", activeWeeklyWindow.opensInText)), /*#__PURE__*/React.createElement("div", {
     className: "text-left sm:text-right"
   }, /*#__PURE__*/React.createElement("span", {
     className: "text-[11px] font-black uppercase tracking-wider text-gray-400 block"
-  }, "Ochilish vaqti (Toshkent UTC+5)"), /*#__PURE__*/React.createElement("span", {
+  }, "Opening time (Tashkent UTC+5)"), /*#__PURE__*/React.createElement("span", {
     className: "text-xs sm:text-sm font-black text-gray-800"
   }, "🗓️ ", activeWeeklyWindow.windowLabel))), /*#__PURE__*/React.createElement("div", {
     className: "bg-red-50 border-2 border-red-200 rounded-2xl p-4 space-y-1.5"
   }, /*#__PURE__*/React.createElement("h3", {
     className: "text-sm font-black text-[#cc2929] flex items-center gap-2"
-  }, /*#__PURE__*/React.createElement("span", null, "🛡️"), /*#__PURE__*/React.createElement("span", null, "Qat’iy Anti-Cheating Qoidasi (Esda tuting!)")), /*#__PURE__*/React.createElement("p", {
+  }, /*#__PURE__*/React.createElement("span", null, "🛡️"), /*#__PURE__*/React.createElement("span", null, "Strict Anti-Cheating Rule (Remember!)")), /*#__PURE__*/React.createElement("p", {
     className: "text-xs font-bold text-gray-700 leading-relaxed"
-  }, "Imtihon ochilgach testni boshlaganingizdan keyin ", /*#__PURE__*/React.createElement("strong", null, "sayt ichidan chiqib ketsangiz"), " (boshqa tab ochish, Google/ChatGPT ga o‘tish, Telegram yoki boshqa ilovani ochish), tizim sizni ", /*#__PURE__*/React.createElement("strong", null, "darhol testdan chiqarib yuboradi"), " va bu haftalik imkoniyatingiz bekor qilinadi!")), /*#__PURE__*/React.createElement("div", {
+  }, "After you start the test when the exam opens ", /*#__PURE__*/React.createElement("strong", null, "if you leave the site"), " (opening another tab, switching to Google/ChatGPT, opening Telegram or another application), the system ", /*#__PURE__*/React.createElement("strong", null, "immediately excludes from the test"), " and your chance for this week is cancelled!")), /*#__PURE__*/React.createElement("div", {
     className: "flex flex-wrap gap-3"
   }, /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: () => onSelectWorld(1),
     className: "px-6 py-3 rounded-2xl bg-[#2563eb] hover:bg-[#3b82f6] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-[0_4px_0_#1d4ed8] active:translate-y-1 active:shadow-none transition"
-  }, "🌱 Ungacha Algebra Asoslarida Tayyorlanish"))), isPro30View && activeWeeklyWindow.isOpen && pro30Loading && /*#__PURE__*/React.createElement("div", {
+  }, "🌱 Until then, Preparation in the Basics of Algebra"))), isPro30View && activeWeeklyWindow.isOpen && pro30Loading && /*#__PURE__*/React.createElement("div", {
     className: "bg-white border-2 border-[#bfdbfe] rounded-3xl p-10 text-center space-y-3 shadow-sm"
   }, /*#__PURE__*/React.createElement("div", {
     className: "w-12 h-12 mx-auto rounded-2xl bg-[#2563eb] text-white font-black text-2xl flex items-center justify-center animate-bounce"
   }, "🏆"), /*#__PURE__*/React.createElement("p", {
     className: "font-black text-lg text-gray-800"
-  }, PRO30_INFO.title, " yuklanmoqda..."), /*#__PURE__*/React.createElement("p", {
+  }, PRO30_INFO.title, " loading..."), /*#__PURE__*/React.createElement("p", {
     className: "text-xs font-bold text-gray-400"
-  }, "30 ta qiyin SAT/Kitob masalasi tayyorlanmoqda!")), isPro30View && activeWeeklyWindow.isOpen && !pro30Loading && pro30Error && /*#__PURE__*/React.createElement("div", {
+  }, "30 Challenging SAT/Book Questions Coming Up!")), isPro30View && activeWeeklyWindow.isOpen && !pro30Loading && pro30Error && /*#__PURE__*/React.createElement("div", {
     className: "bg-[#ffdfe0] border-2 border-[#ffb8b8] rounded-3xl p-6 text-center space-y-3"
   }, /*#__PURE__*/React.createElement("p", {
     className: "font-black text-[#cc2929]"
@@ -10178,7 +10178,7 @@ function LearningPathView({
     type: "button",
     onClick: () => onSelectWorld && onSelectWorld(3),
     className: "px-5 py-2.5 rounded-2xl bg-[#ff4b4b] text-white font-black text-xs uppercase tracking-wider"
-  }, "🔄 Qayta yuklash")), (!isWorld2View && !isPro30View || isWorld2View && world2Unlocked && !world2Loading && !world2Error || isPro30View && activeWeeklyWindow.isOpen && !pro30Loading && !pro30Error) && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+  }, "🔄 Reload")), (!isWorld2View && !isPro30View || isWorld2View && world2Unlocked && !world2Loading && !world2Error || isPro30View && activeWeeklyWindow.isOpen && !pro30Loading && !pro30Error) && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
     className: `border-2 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 ${isPro30View ? 'bg-blue-50 border-blue-300' : 'bg-gray-50 border-gray-200'}`
   }, /*#__PURE__*/React.createElement("div", {
     className: "flex items-center gap-3"
@@ -10186,9 +10186,9 @@ function LearningPathView({
     className: "text-2xl"
   }, isPro30View ? '🟢' : isWorld2View ? '🔥' : '🧭'), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("p", {
     className: `text-xs font-black uppercase tracking-wider ${isPro30View ? 'text-[#1d4ed8]' : 'text-gray-500'}`
-  }, isPro30View ? `IMTIHON OCHIQ! Yopilishiga: ${activeWeeklyWindow.closesInText} qoldi` : `${isWorld2View ? WORLD2_INFO.title : courseLabel}: ${doneCount} / ${totalNodes} bosqich tugallandi`), /*#__PURE__*/React.createElement("p", {
+  }, isPro30View ? `THE EXAMINATION IS OPEN! To close: ${activeWeeklyWindow.closesInText} left` : `${isWorld2View ? WORLD2_INFO.title : courseLabel}: ${doneCount} / ${totalNodes} phase is complete`), /*#__PURE__*/React.createElement("p", {
     className: "text-[11px] font-bold text-gray-500"
-  }, isPro30View ? '🛡️ Anti-Cheat faol: sayt/oynadan chiqsangiz testdan darhol chiqarilasiz!' : 'Darslar bosqichma-bosqich ochiladi • Har tugmada mavzudan random savollar tushadi')))), units.map((unit, uIdx) => {
+  }, isPro30View ? "🛡️ Anti-Cheat is active: if you leave the site/window, you will be immediately removed from the test!" : "Lessons are opened step by step • Random questions from the topic will appear on each button")))), units.map((unit, uIdx) => {
     const theme = UNIT_NODE_THEMES[unit.color] || UNIT_NODE_THEMES.green;
     const unitCompletedCount = unit.lessons.filter(l => completedLessons.includes(l.id)).length;
     const firstIncompleteUnlockedIdx = unit.lessons.findIndex(l => {
@@ -10211,7 +10211,7 @@ function LearningPathView({
       className: "uppercase text-xs font-black tracking-widest opacity-85"
     }, unit.title), /*#__PURE__*/React.createElement("span", {
       className: "bg-white/20 px-2.5 py-0.5 rounded-full text-[11px] font-black"
-    }, unitCompletedCount, " / ", unit.lessons.length, " bosqich")), /*#__PURE__*/React.createElement("h2", {
+    }, unitCompletedCount, " / ", unit.lessons.length, " stage")), /*#__PURE__*/React.createElement("h2", {
       className: "text-xl sm:text-2xl font-black mt-1"
     }, unit.titleUz), /*#__PURE__*/React.createElement("p", {
       className: "text-xs sm:text-sm font-semibold opacity-90 mt-1 max-w-lg"
@@ -10236,7 +10236,7 @@ function LearningPathView({
         className: `flex flex-col items-center relative ${offsetClasses}`
       }, isCurrent && /*#__PURE__*/React.createElement("div", {
         className: `absolute -top-9 bg-white border-2 border-gray-200 px-3 py-1 rounded-xl shadow-md text-[11px] font-black uppercase tracking-wider animate-bounce z-10 ${isChest ? "text-[#e6a800]" : theme.badgeText}`
-      }, "BOSHLASH"), /*#__PURE__*/React.createElement("button", {
+      }, "START"), /*#__PURE__*/React.createElement("button", {
         disabled: !isUnlocked,
         onClick: () => onStartLesson(lesson),
         className: `w-[74px] h-[74px] sm:w-20 sm:h-20 rounded-full flex flex-col items-center justify-center font-black transition-transform active:translate-y-1.5 active:shadow-none ${nodeStyle} ${isCurrent ? "pulse-node" : ""}`
@@ -10244,11 +10244,11 @@ function LearningPathView({
         className: "text-2xl leading-none"
       }, icon), /*#__PURE__*/React.createElement("span", {
         className: "text-[10px] uppercase tracking-wider font-extrabold mt-1"
-      }, isKickedThisWeek ? "Chetlatilgan" : isDoneThisWeek ? "Topshirildi" : isUnlocked ? `+${lesson.xp} XP` : lesson.id)), /*#__PURE__*/React.createElement("span", {
+      }, isKickedThisWeek ? "Kicked" : isDoneThisWeek ? "Submitted" : isUnlocked ? `+${lesson.xp} XP` : lesson.id)), /*#__PURE__*/React.createElement("span", {
         className: "text-xs font-extrabold text-gray-700 mt-2 text-center max-w-[175px] leading-snug"
       }, lesson.title), /*#__PURE__*/React.createElement("span", {
         className: "text-[10px] font-bold text-gray-400 mt-0.5"
-      }, lesson.kind === "theory" ? lesson.subtitle : `${lesson.subtitle} • ${sessionCount} / ${lesson.questions?.length || 0} savol`));
+      }, lesson.kind === "theory" ? lesson.subtitle : `${lesson.subtitle} • ${sessionCount} / ${lesson.questions?.length || 0} question`));
     })));
   }), activeWorld === 1 && onSelectWorld && !hideWorlds && /*#__PURE__*/React.createElement("div", {
     className: "bg-gradient-to-br from-purple-50 via-white to-amber-50 border-2 border-purple-300 rounded-3xl p-6 text-center space-y-4 shadow-sm"
@@ -10256,30 +10256,30 @@ function LearningPathView({
     className: "text-4xl"
   }, world2Unlocked ? '🔥' : '🏰'), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h3", {
     className: "text-xl sm:text-2xl font-black text-gray-800"
-  }, world2Unlocked ? `«${WORLD2_INFO.title}» Bo‘limi Ochiq!` : `Keyingi Daraja → ${WORLD2_INFO.title}`), /*#__PURE__*/React.createElement("p", {
+  }, world2Unlocked ? `«${WORLD2_INFO.title}» section is open!` : `Next Level → ${WORLD2_INFO.title}`), /*#__PURE__*/React.createElement("p", {
     className: "text-xs sm:text-sm font-bold text-gray-500 max-w-lg mx-auto mt-1"
-  }, world2Unlocked ? `Siz «${WORLD2_INFO.title}» bo‘limini ochgansiz — kublar, kvadratlar ayirmasi va kasrlar bo‘yicha 300 ta testga o‘ting!` : world1Stats.allLessonsDone ? `Barcha 45 ta dars tugadi! Endi Yakuniy Sinovdan kamida 8/10 olib «${WORLD2_INFO.title}» bo‘limini oching!` : `Barcha 45 ta darsni tugating (yana ${world1Stats.remainingCount} ta qoldi) yoki mavzularni bilsangiz 10/10 Sakrash Testi bilan keyingi bo‘limga o‘ting!`)), /*#__PURE__*/React.createElement("div", {
+  }, world2Unlocked ? `You «${WORLD2_INFO.title}» section - go to 300 tests on cubes, difference of squares and fractions!` : world1Stats.allLessonsDone ? `All 45 lessons completed! Now get at least 8/10 on the Final Exam «${WORLD2_INFO.title}Open the section!` : `Complete all 45 lessons (again ${world1Stats.remainingCount} or if you know the topics, go to the next section with the 10/10 Jump Test!`)), /*#__PURE__*/React.createElement("div", {
     className: "flex flex-wrap items-center justify-center gap-3"
   }, world2Unlocked ? /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: () => onSelectWorld(2),
     className: "px-6 py-3 rounded-2xl bg-[#7c3aed] hover:bg-[#6d28d9] text-white font-black text-sm uppercase tracking-wider shadow-[0_4px_0_#5b21b6] active:translate-y-1 active:shadow-none transition"
-  }, "🔥 «", WORLD2_INFO.title, "» ga O‘tish") : /*#__PURE__*/React.createElement(React.Fragment, null, world1Stats.allLessonsDone && onStartGateExam && /*#__PURE__*/React.createElement("button", {
+  }, "🔥 «", WORLD2_INFO.title, "Go to »") : /*#__PURE__*/React.createElement(React.Fragment, null, world1Stats.allLessonsDone && onStartGateExam && /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: onStartGateExam,
     className: "px-5 py-3 rounded-2xl bg-[#2563eb] hover:bg-[#3b82f6] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-[0_4px_0_#1d4ed8] active:translate-y-1 active:shadow-none transition"
-  }, "🏆 Yakuniy Sinov (8/10)"), onStartJumpExam && /*#__PURE__*/React.createElement("button", {
+  }, "🏆 Final Test (8/10)"), onStartJumpExam && /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: onStartJumpExam,
     className: "px-5 py-3 rounded-2xl bg-[#7c3aed] hover:bg-[#6d28d9] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-[0_4px_0_#5b21b6] active:translate-y-1 active:shadow-none transition"
-  }, "⚡ 10/10 Test Bilan Sakrash"))))));
+  }, "⚡ 10/10 Jump With Test"))))));
 }
 
 // 2. Math Glossary & Reference View (dynamically gathers all glossary pairs across loaded Worlds)
 function GlossaryView({
   units = [],
   onStartQuiz,
-  heading = "Matematik Lug‘at"
+  heading = "Math Vocabulary"
 }) {
   const [search, setSearch] = useState("");
   // Bo‘sh ro‘yxat = barcha mavzular. Bir yoki bir nechta mavzu tanlash mumkin.
@@ -10319,24 +10319,24 @@ function GlossaryView({
     className: "text-3xl font-black text-gray-800"
   }, heading), /*#__PURE__*/React.createElement("p", {
     className: "text-gray-500 font-semibold"
-  }, "Kitobdagi ", units.length, " ta bo‘lim bo‘yicha ", glossaryItems.length, " ta termin")), /*#__PURE__*/React.createElement("span", {
+  }, "In the book ", units.length, " by department ", glossaryItems.length, " the term")), /*#__PURE__*/React.createElement("span", {
     className: "text-4xl"
   }, "📖")), onStartQuiz && /*#__PURE__*/React.createElement("div", {
     className: "p-5 rounded-2xl bg-gradient-to-r from-[#ddf4ff] to-[#eff6ff] border-2 border-[#84d8ff] flex flex-col sm:flex-row sm:items-center gap-4 sm:justify-between"
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h3", {
     className: "font-black text-lg text-gray-800"
-  }, "Lug‘at testi"), /*#__PURE__*/React.createElement("p", {
+  }, "Vocabulary test"), /*#__PURE__*/React.createElement("p", {
     className: "text-xs sm:text-sm font-bold text-gray-500 mt-0.5"
-  }, selectedUnits.length === 0 ? `Barcha mavzulardan (${selectedItems.length} ta so‘z)` : `Tanlangan: ${selectedUnits.join(', ')} (${selectedItems.length} ta so‘z)`, ' • ', "10 ta savol • har bir to‘g‘ri javob uchun +2 XP"), /*#__PURE__*/React.createElement("p", {
+  }, selectedUnits.length === 0 ? `From all topics (${selectedItems.length} word)` : `Selected: ${selectedUnits.join(', ')} (${selectedItems.length} word)`, ' • ', "10 questions • +2 XP for each correct answer"), /*#__PURE__*/React.createElement("p", {
     className: "text-[11px] font-bold text-gray-400 mt-1"
-  }, "Avval pastdagi mavzuni tanlang, keyin test faqat shu mavzudan tuziladi.")), /*#__PURE__*/React.createElement("button", {
+  }, "First select the topic below, then the test will be made only from this topic.")), /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: () => onStartQuiz(selectedUnits),
     disabled: selectedItems.length < 4,
     className: "shrink-0 px-5 py-3 rounded-2xl bg-[#2563eb] hover:bg-[#3b82f6] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-[0_4px_0_#1d4ed8] active:translate-y-1 active:shadow-none transition disabled:opacity-50 disabled:cursor-not-allowed"
-  }, "📝 Testni boshlash")), /*#__PURE__*/React.createElement("input", {
+  }, "📝 Start the test")), /*#__PURE__*/React.createElement("input", {
     type: "text",
-    placeholder: "Atama qidirish (masalan: balance method, monomial)...",
+    placeholder: "Search terms (eg: balance method, monomial)...",
     value: search,
     onChange: e => setSearch(e.target.value),
     className: "w-full px-5 py-3 rounded-2xl border-2 border-gray-200 font-bold text-sm focus:border-[#1cb0f6] outline-none shadow-sm"
@@ -10352,7 +10352,7 @@ function GlossaryView({
       setSelectedUnits(prev => prev.includes(tab) ? prev.filter(x => x !== tab) : [...prev, tab]);
     },
     className: `px-3 py-1.5 rounded-xl text-xs font-black transition border-2 ${(tab === "ALL" ? selectedUnits.length === 0 : selectedUnits.includes(tab)) ? "bg-[#ddf4ff] border-[#84d8ff] text-[#1899d6]" : "bg-white border-gray-200 text-gray-500 hover:bg-gray-50"}`
-  }, tab === "ALL" ? "Barchasi" : tab))), /*#__PURE__*/React.createElement("div", {
+  }, tab === "ALL" ? "All" : tab))), /*#__PURE__*/React.createElement("div", {
     className: "grid grid-cols-1 md:grid-cols-2 gap-4 pt-2"
   }, filtered.map((item, idx) => /*#__PURE__*/React.createElement("div", {
     key: idx,
@@ -10401,43 +10401,43 @@ function LeaderboardView({
     className: "text-5xl"
   }, "🏆"), /*#__PURE__*/React.createElement("h2", {
     className: "text-3xl font-black text-gray-800"
-  }, "Sinfdoshlar va Musobaqa"), /*#__PURE__*/React.createElement("p", {
+  }, "Classmates and Competition"), /*#__PURE__*/React.createElement("p", {
     className: "text-gray-500 font-semibold text-sm"
-  }, "Haqiqiy sinfdoshlar va jonli sun’iy raqiblar bilan poyga — dars ishlab o‘zib keting va kubogingizni ko‘taring!"), /*#__PURE__*/React.createElement("div", {
+  }, "Race with real classmates and live artificial opponents - beat the class and win the trophy!"), /*#__PURE__*/React.createElement("div", {
     className: "flex items-center justify-center gap-2 pt-1 flex-wrap"
   }, onRefresh && /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: onRefresh,
     disabled: loading,
     className: "px-4 py-1.5 rounded-xl bg-white border-2 border-gray-200 hover:bg-gray-50 text-xs font-black text-[#1cb0f6] shadow-sm transition disabled:opacity-50"
-  }, loading ? "Yangilanmoqda..." : "🔄 Reytingni yangilash"), onOpenTrophies && /*#__PURE__*/React.createElement("button", {
+  }, loading ? "Updating..." : "🔄 Rating update"), onOpenTrophies && /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: onOpenTrophies,
     className: "px-4 py-1.5 rounded-xl bg-amber-50 border-2 border-amber-300 hover:bg-amber-100 text-xs font-black text-amber-700 shadow-sm transition"
-  }, "🏅 Kuboklar Yo‘li (25 daraja)"), onChangeRivalSettings && /*#__PURE__*/React.createElement("button", {
+  }, "🏅 Path of Trophies (25 levels)"), onChangeRivalSettings && /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: () => setShowRivalConfig(prev => !prev),
     className: `px-4 py-1.5 rounded-xl border-2 text-xs font-black shadow-sm transition ${rivalsEnabled ? 'bg-blue-50 border-blue-300 text-blue-700 hover:bg-blue-100' : 'bg-gray-50 border-gray-200 text-gray-500 hover:bg-gray-100'}`
-  }, "⚙️ Raqiblar: ", rivalsEnabled ? `${activePace.label}` : 'O‘chirilgan'))), showRivalConfig && onChangeRivalSettings && /*#__PURE__*/React.createElement("div", {
+  }, "⚙️ Opponents: ", rivalsEnabled ? `${activePace.label}` : "Off"))), showRivalConfig && onChangeRivalSettings && /*#__PURE__*/React.createElement("div", {
     className: "bg-white rounded-3xl border-2 border-blue-200 p-4 sm:p-5 space-y-3 shadow-sm animate-fade-in"
   }, /*#__PURE__*/React.createElement("div", {
     className: "flex items-center justify-between gap-3 flex-wrap"
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h3", {
     className: "font-black text-sm sm:text-base text-gray-800 flex items-center gap-2"
-  }, /*#__PURE__*/React.createElement("span", null, "🤖"), /*#__PURE__*/React.createElement("span", null, "Sun’iy Raqiblar Poygasi Sozlamalari")), /*#__PURE__*/React.createElement("p", {
+  }, /*#__PURE__*/React.createElement("span", null, "🤖"), /*#__PURE__*/React.createElement("span", null, "Artificial Opponents Race Settings")), /*#__PURE__*/React.createElement("p", {
     className: "text-xs font-bold text-gray-500 mt-0.5"
-  }, "Raqiblar xuddi siz kabi 5 ta ❤️ yurak limiti bilan kun davomida bosqichma-bosqich ishlaydi (haqiqiy bazaga yozilmaydi).")), /*#__PURE__*/React.createElement("button", {
+  }, "Opponents will be phased throughout the day with a 5 ❤️ heart limit just like you (not posted to real base).")), /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: () => onChangeRivalSettings({
       ...rivalSettings,
       enabled: !rivalsEnabled
     }),
     className: `px-3.5 py-2 rounded-xl font-black text-xs transition border-2 ${rivalsEnabled ? 'bg-[#2563eb] text-white border-[#1d4ed8]' : 'bg-gray-100 text-gray-600 border-gray-300'}`
-  }, rivalsEnabled ? '✓ Yoqilgan' : '✕ O‘chirilgan')), rivalsEnabled && /*#__PURE__*/React.createElement("div", {
+  }, rivalsEnabled ? "✓ Enabled" : "✕ Off")), rivalsEnabled && /*#__PURE__*/React.createElement("div", {
     className: "space-y-2 pt-1 border-t border-gray-100"
   }, /*#__PURE__*/React.createElement("p", {
     className: "text-[11px] font-black uppercase tracking-wider text-gray-400"
-  }, "Raqiblar tezligi / qiyinlik darajasi:"), /*#__PURE__*/React.createElement("div", {
+  }, "Opponents speed/difficulty level:"), /*#__PURE__*/React.createElement("div", {
     className: "grid grid-cols-1 sm:grid-cols-3 gap-2"
   }, Object.values(PACE_OPTIONS).map(opt => {
     const selected = activePace.key === opt.key;
@@ -10461,25 +10461,25 @@ function LeaderboardView({
     type: "button",
     onClick: () => setLeagueTab('weekly'),
     className: `py-2.5 px-2 rounded-xl font-black text-xs sm:text-sm transition ${leagueTab === 'weekly' ? 'bg-white text-[#1cb0f6] shadow-sm' : 'text-gray-500 hover:text-gray-800'}`
-  }, "⚡ Haftalik Liga"), /*#__PURE__*/React.createElement("button", {
+  }, "⚡ Weekly League"), /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: () => setLeagueTab('monthly'),
     className: `py-2.5 px-2 rounded-xl font-black text-xs sm:text-sm transition ${leagueTab === 'monthly' ? 'bg-white text-amber-600 shadow-sm' : 'text-gray-500 hover:text-gray-800'}`
-  }, "👑 Oylik Musobaqa"), /*#__PURE__*/React.createElement("button", {
+  }, "👑 Monthly Competition"), /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: () => setLeagueTab('alltime'),
     className: `py-2.5 px-2 rounded-xl font-black text-xs sm:text-sm transition ${leagueTab === 'alltime' ? 'bg-white text-[#2563eb] shadow-sm' : 'text-gray-500 hover:text-gray-800'}`
-  }, "🏅 Barcha Vaqt")), activePrizes && /*#__PURE__*/React.createElement("div", {
+  }, "🏅 All Time")), activePrizes && /*#__PURE__*/React.createElement("div", {
     className: `rounded-3xl border-2 p-4 sm:p-5 space-y-3 shadow-sm ${leagueTab === 'monthly' ? 'bg-gradient-to-br from-amber-50 via-white to-yellow-50 border-amber-300' : 'bg-gradient-to-br from-sky-50 via-white to-indigo-50 border-sky-200'}`
   }, /*#__PURE__*/React.createElement("div", {
     className: "flex flex-wrap items-center justify-between gap-2"
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h3", {
     className: `font-black text-base sm:text-lg ${leagueTab === 'monthly' ? 'text-amber-800' : 'text-sky-900'}`
-  }, leagueTab === 'monthly' ? '👑 Oylik Katta Musobaqa Sovrinlari' : '⚡ Haftalik Liga Sovrinlari'), /*#__PURE__*/React.createElement("p", {
+  }, leagueTab === 'monthly' ? "👑 Monthly Big Contest Prizes" : "⚡ Weekly League Prizes"), /*#__PURE__*/React.createElement("p", {
     className: "text-xs font-bold text-gray-500"
-  }, leagueTab === 'monthly' ? 'Har oyning 1-sanasida Top-5 g‘oliblar avtomatik taqdirlanadi!' : 'Har dushanba 00:00 da Top-5 g‘oliblarga sovrin tushadi!')), /*#__PURE__*/React.createElement("span", {
+  }, leagueTab === 'monthly' ? "Top-5 winners will be awarded automatically on the 1st of every month!" : "Prizes will be awarded to Top-5 winners every Monday at 00:00!")), /*#__PURE__*/React.createElement("span", {
     className: "px-3 py-1 rounded-xl bg-white border border-gray-200 text-xs font-black text-gray-700 shadow-xs"
-  }, "⏳ Tugashiga: ", leagueTab === 'monthly' ? countdowns.monthlyRemaining : countdowns.weeklyRemaining)), /*#__PURE__*/React.createElement("div", {
+  }, "⏳ To end: ", leagueTab === 'monthly' ? countdowns.monthlyRemaining : countdowns.weeklyRemaining)), /*#__PURE__*/React.createElement("div", {
     className: "grid grid-cols-2 sm:grid-cols-5 gap-2"
   }, activePrizes.map(p => /*#__PURE__*/React.createElement("div", {
     key: p.rank,
@@ -10488,7 +10488,7 @@ function LeaderboardView({
     className: "text-lg block leading-none mb-1"
   }, p.medal), /*#__PURE__*/React.createElement("span", {
     className: "block text-[10px] font-black uppercase text-gray-400"
-  }, p.rank, "-o‘rin"), /*#__PURE__*/React.createElement("span", {
+  }, p.rank, "-place"), /*#__PURE__*/React.createElement("span", {
     className: `block text-xs font-black mt-0.5 ${p.hearts > 0 ? 'text-[#ff4b4b]' : 'text-[#1cb0f6]'}`
   }, p.label))))), error && /*#__PURE__*/React.createElement("div", {
     className: "p-4 rounded-2xl bg-[#ffdfe0] border-2 border-[#ffb8b8] text-[#cc2929] text-sm font-bold text-center"
@@ -10502,21 +10502,21 @@ function LeaderboardView({
     className: "text-2xl"
   }, raceInsight.myRank === 1 ? '👑' : '🏁'), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("p", {
     className: "font-black text-sm sm:text-base text-gray-800"
-  }, "Siz hozir ", raceInsight.myRank, "-o‘rindasiz", ' ', /*#__PURE__*/React.createElement("span", {
+  }, "You are now ", raceInsight.myRank, "- you are in place", ' ', /*#__PURE__*/React.createElement("span", {
     className: "text-xs font-extrabold text-gray-400"
-  }, "(", raceInsight.totalCount, " ishtirokchi ichida)")), raceInsight.aboveEntry ? /*#__PURE__*/React.createElement("p", {
+  }, "(", raceInsight.totalCount, " within participant)")), raceInsight.aboveEntry ? /*#__PURE__*/React.createElement("p", {
     className: "text-xs sm:text-sm font-bold text-[#0369a1]"
-  }, "🎯 Keyingi o‘ringa (", raceInsight.aboveRank, "-o‘rin —", ' ', /*#__PURE__*/React.createElement("span", {
+  }, "🎯 To next place (", raceInsight.aboveRank, "- place -", ' ', /*#__PURE__*/React.createElement("span", {
     className: "font-black"
-  }, raceInsight.aboveEntry.avatar, " ", raceInsight.aboveEntry.name), ") chiqish uchun yana", ' ', /*#__PURE__*/React.createElement("span", {
+  }, raceInsight.aboveEntry.avatar, " ", raceInsight.aboveEntry.name), ") again to exit", ' ', /*#__PURE__*/React.createElement("span", {
     className: "font-black text-[#1cb0f6]"
-  }, raceInsight.xpToOvertake, " XP"), " kerak (~", Math.max(1, Math.ceil(raceInsight.xpToOvertake / 15)), " ta dars)!") : raceInsight.belowEntry ? /*#__PURE__*/React.createElement("p", {
+  }, raceInsight.xpToOvertake, " XP"), " need (~", Math.max(1, Math.ceil(raceInsight.xpToOvertake / 15)), " lesson)!") : raceInsight.belowEntry ? /*#__PURE__*/React.createElement("p", {
     className: "text-xs sm:text-sm font-bold text-[#1d4ed8]"
-  }, "🔥 Peshqadamlik sizda! Eng yaqin raqib", ' ', /*#__PURE__*/React.createElement("span", {
+  }, "🔥 You have the lead! Closest competitor", ' ', /*#__PURE__*/React.createElement("span", {
     className: "font-black"
   }, raceInsight.belowEntry.avatar, " ", raceInsight.belowEntry.name), " dan", ' ', /*#__PURE__*/React.createElement("span", {
     className: "font-black"
-  }, "+", raceInsight.xpLeadOverBelow, " XP"), " oldindasiz!") : null)), raceInsight.myRank === 1 && rivalsEnabled && activePace.key !== 'hard' && onChangeRivalSettings && /*#__PURE__*/React.createElement("button", {
+  }, "+", raceInsight.xpLeadOverBelow, " XP"), " you are ahead!") : null)), raceInsight.myRank === 1 && rivalsEnabled && activePace.key !== 'hard' && onChangeRivalSettings && /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: () => onChangeRivalSettings({
       ...rivalSettings,
@@ -10524,7 +10524,7 @@ function LeaderboardView({
       pace: 'hard'
     }),
     className: "px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 border border-amber-300 text-xs font-black text-amber-800 transition shrink-0"
-  }, "🔥 Qiyin tempga o‘tish")), raceInsight.aboveEntry && /*#__PURE__*/React.createElement("div", {
+  }, "🔥 Switch to a difficult tempo")), raceInsight.aboveEntry && /*#__PURE__*/React.createElement("div", {
     className: "space-y-1"
   }, /*#__PURE__*/React.createElement("div", {
     className: "w-full bg-gray-200 h-2.5 rounded-full overflow-hidden"
@@ -10535,11 +10535,11 @@ function LeaderboardView({
     }
   })), /*#__PURE__*/React.createElement("div", {
     className: "flex justify-between text-[10px] font-black text-gray-400"
-  }, /*#__PURE__*/React.createElement("span", null, "Siz: ", raceInsight.myXp, " XP"), /*#__PURE__*/React.createElement("span", null, raceInsight.aboveEntry.name, ": ", raceInsight.aboveXp, " XP")))), loading && sortedEntries.length === 0 ? /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("span", null, "You: ", raceInsight.myXp, " XP"), /*#__PURE__*/React.createElement("span", null, raceInsight.aboveEntry.name, ": ", raceInsight.aboveXp, " XP")))), loading && sortedEntries.length === 0 ? /*#__PURE__*/React.createElement("div", {
     className: "bg-white rounded-3xl border-2 border-gray-100 p-8 text-center text-gray-400 font-bold"
-  }, "Sinfdoshlar ro‘yxati yuklanmoqda...") : sortedEntries.length === 0 ? /*#__PURE__*/React.createElement("div", {
+  }, "Loading list of classmates...") : sortedEntries.length === 0 ? /*#__PURE__*/React.createElement("div", {
     className: "bg-white rounded-3xl border-2 border-gray-100 p-8 text-center text-gray-400 font-bold"
-  }, "Hozircha reytingda o‘quvchilar yo‘q. Dars ishlab birinchi o‘rinni egallang!") : /*#__PURE__*/React.createElement("div", {
+  }, "There are no students in the rating yet. Take the first place by studying!") : /*#__PURE__*/React.createElement("div", {
     className: "bg-white rounded-3xl border-2 border-gray-100 overflow-hidden divide-y-2 divide-gray-100 shadow-sm"
   }, sortedEntries.map((user, idx) => {
     const isMe = user.id === currentUserId;
@@ -10560,16 +10560,16 @@ function LeaderboardView({
       className: "font-black text-gray-800 truncate"
     }, user.name), isMe && /*#__PURE__*/React.createElement("span", {
       className: "text-[10px] font-black uppercase bg-[#1cb0f6] text-white px-2 py-0.5 rounded-full"
-    }, "Siz"), user.isRival && /*#__PURE__*/React.createElement("span", {
+    }, "You"), user.isRival && /*#__PURE__*/React.createElement("span", {
       className: `text-[10px] font-black px-2 py-0.5 rounded-full ${user.isActiveNow ? 'bg-blue-100 text-blue-700' : 'bg-gray-100 text-gray-500'}`,
-      title: user.title || "Sun'iy raqib"
-    }, user.isActiveNow ? '🟢 Darsda' : '🤖 Raqib'), user.activeTrophy && /*#__PURE__*/React.createElement(TrophyBadgePill, {
+      title: user.title || "Artificial opponent"
+    }, user.isActiveNow ? "🟢 In class" : "🤖 Rival"), user.activeTrophy && /*#__PURE__*/React.createElement(TrophyBadgePill, {
       trophyId: user.activeTrophy,
       gems: user.gems,
       compact: true
     })), /*#__PURE__*/React.createElement("p", {
       className: "text-xs font-bold text-gray-400 mt-0.5"
-    }, user.streak || 1, " kunlik streak 🔥 • ", user.completedCount || 0, " dars •", ' ', user.isRival ? /*#__PURE__*/React.createElement(React.Fragment, null, "❤️ ", user.heartsLeft ?? 5, "/5", user.todayXp > 0 ? ` • Bugun +${user.todayXp} XP` : user.heartsLeft === 0 ? ' • Bugun yuragi tugadi' : user.restedToday ? ' • Bugun dam oldi' : '') : /*#__PURE__*/React.createElement(React.Fragment, null, "💎 ", user.gems ?? 50))), /*#__PURE__*/React.createElement("div", {
+    }, user.streak || 1, " daily streak 🔥 • ", user.completedCount || 0, " lesson •", ' ', user.isRival ? /*#__PURE__*/React.createElement(React.Fragment, null, "❤️ ", user.heartsLeft ?? 5, "/5", user.todayXp > 0 ? ` • Today +${user.todayXp} XP` : user.heartsLeft === 0 ? " • Today his heart is gone" : user.restedToday ? " • He rested today" : '') : /*#__PURE__*/React.createElement(React.Fragment, null, "💎 ", user.gems ?? 50))), /*#__PURE__*/React.createElement("div", {
       className: "text-right shrink-0"
     }, /*#__PURE__*/React.createElement("span", {
       className: `font-black whitespace-nowrap block ${leagueTab === 'monthly' ? 'text-amber-600' : leagueTab === 'alltime' ? 'text-[#2563eb]' : 'text-[#1cb0f6]'}`
@@ -10580,7 +10580,7 @@ function LeaderboardView({
     className: "bg-white rounded-3xl border-2 border-gray-200 p-5 space-y-3 shadow-sm"
   }, /*#__PURE__*/React.createElement("h3", {
     className: "text-sm font-black uppercase tracking-wider text-gray-500"
-  }, "🏅 O‘tgan Musobaqalar G‘oliblari"), /*#__PURE__*/React.createElement("div", {
+  }, "🏅 Winners of past competitions"), /*#__PURE__*/React.createElement("div", {
     className: "space-y-2"
   }, winnersHistory.slice(0, 10).map((w, i) => /*#__PURE__*/React.createElement("div", {
     key: w.id || i,
@@ -10597,7 +10597,7 @@ function LeaderboardView({
     className: "font-black text-gray-800 truncate"
   }, w.winner_name), /*#__PURE__*/React.createElement("p", {
     className: "text-[11px] font-bold text-gray-400"
-  }, w.period_type === 'monthly' ? '👑 Oylik' : '⚡ Haftalik', " (", w.period_key, ") • ", w.score_xp, " XP"))), /*#__PURE__*/React.createElement("span", {
+  }, w.period_type === 'monthly' ? "👑 Monthly" : "⚡ Weekly", " (", w.period_key, ") • ", w.score_xp, " XP"))), /*#__PURE__*/React.createElement("span", {
     className: `font-black whitespace-nowrap ${w.reward_hearts > 0 ? 'text-[#ff4b4b]' : 'text-[#1cb0f6]'}`
   }, w.reward_gems > 0 ? `+${w.reward_gems} 💎` : `+${w.reward_hearts} ❤️`))))));
 }
@@ -10625,35 +10625,35 @@ function ReviewView({
     className: "text-4xl leading-none"
   }, "🚨"), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
     className: "inline-block text-[11px] font-black uppercase tracking-widest bg-[#ff4b4b] text-white px-2.5 py-0.5 rounded-full mb-1"
-  }, "Qizil Signal • Yechilmagan Xatolar"), /*#__PURE__*/React.createElement("h2", {
+  }, "Red Alert • Unresolved Errors"), /*#__PURE__*/React.createElement("h2", {
     className: "text-2xl sm:text-3xl font-black text-[#cc2929]"
-  }, "Review: ", count, " ta xato kutmoqda!"), /*#__PURE__*/React.createElement("p", {
+  }, "Review: ", count, " error waiting!"), /*#__PURE__*/React.createElement("p", {
     className: "text-sm font-bold text-[#991b1b] mt-1"
-  }, count >= 10 ? "⛔ 10+ xato yig‘ilib qoldi! Yangi darslarga o‘tishdan oldin Review testini yechib xatolarni kamaytiring." : "Lug‘at yoki misollardan qilingan har bir xato shu yerda turadi. Barcha xatolar (0 tagacha) to‘g‘ri yechilmaguncha qizil signal o‘chmaydi!")))), /*#__PURE__*/React.createElement("div", {
+  }, count >= 10 ? "⛔ 10+ bugs have accumulated! Reduce mistakes by solving the Review test before moving on to new lessons." : "Any mistakes made from vocabulary or examples are listed here. The red signal will not go off until all errors (up to 0) are solved correctly!")))), /*#__PURE__*/React.createElement("div", {
     className: "bg-white/90 rounded-2xl p-3 border-2 border-[#ffb8b8] flex flex-wrap items-center justify-between gap-3"
   }, /*#__PURE__*/React.createElement("div", {
     className: "text-xs font-black text-[#b91c1c]"
-  }, "🎯 Navbatdagi Review mashqi: ", reviewGoalTarget, " ta savol (xato qilsangiz yana qayta tushadi)"), /*#__PURE__*/React.createElement("button", {
+  }, "🎯 Next Review exercise: ", reviewGoalTarget, " question (if you make a mistake, it will come back again)"), /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: onStartReview,
     className: "px-5 py-3 rounded-2xl bg-[#ff4b4b] hover:bg-[#ff6161] text-white font-black text-sm uppercase tracking-wider shadow-[0_4px_0_#cc2929] active:translate-y-1 active:shadow-none transition"
-  }, "🚨 Review Testni Boshlash (", reviewGoalTarget, ")"))) : /*#__PURE__*/React.createElement("div", {
+  }, "🚨 Start Review Test (", reviewGoalTarget, ")"))) : /*#__PURE__*/React.createElement("div", {
     className: "p-8 rounded-3xl bg-[#eff6ff] border-2 border-[#93c5fd] text-center space-y-4 shadow-sm"
   }, /*#__PURE__*/React.createElement("div", {
     className: "w-16 h-16 mx-auto rounded-full bg-[#2563eb] text-white text-3xl flex items-center justify-center shadow-[0_4px_0_#1d4ed8]"
   }, "✓"), /*#__PURE__*/React.createElement("h2", {
     className: "text-2xl sm:text-3xl font-black text-[#1d4ed8]"
-  }, "Review Toza! (0 ta xato)"), /*#__PURE__*/React.createElement("p", {
+  }, "Review Clean! (0 errors)"), /*#__PURE__*/React.createElement("p", {
     className: "text-sm font-bold text-gray-600 max-w-md mx-auto"
-  }, "Sizda hozircha yechilmagan xato savollar yo‘q. Darslarda yoki lug‘at mashqlarida xato qilsangiz, ular avtomatik shu yerga tushadi."), onGoToLearn && /*#__PURE__*/React.createElement("button", {
+  }, "You have no unsolved wrong questions yet. If you make mistakes in lessons or vocabulary exercises, they will automatically go here."), onGoToLearn && /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: onGoToLearn,
     className: "px-6 py-3 rounded-2xl bg-[#2563eb] hover:bg-[#3b82f6] text-white font-black text-sm uppercase tracking-wider shadow-[0_4px_0_#1d4ed8] active:translate-y-1 active:shadow-none transition"
-  }, "🗺️ O‘quv Xaritasiga Qaytish")), hasMistakes && /*#__PURE__*/React.createElement("div", {
+  }, "🗺️ Return to Study Map")), hasMistakes && /*#__PURE__*/React.createElement("div", {
     className: "space-y-3"
   }, /*#__PURE__*/React.createElement("h3", {
     className: "text-sm font-black uppercase tracking-wider text-gray-500 px-1"
-  }, "Xato qilingan mavzular va savollar (", count, ")"), mistakesBank.map(item => {
+  }, "Wrong topics and questions (", count, ")"), mistakesBank.map(item => {
     const isGlossary = item.type === 'glossary_term' || item.type === 'glossary_match';
     const found = !isGlossary && typeof LessonService !== 'undefined' ? LessonService.findQuestionById(units, item.questionId) : null;
     const qObj = found?.question;
@@ -10669,21 +10669,21 @@ function ReviewView({
       className: "flex items-center gap-2 flex-wrap"
     }, /*#__PURE__*/React.createElement("span", {
       className: `text-[11px] font-black px-2 py-0.5 rounded-lg ${isGlossary ? "bg-purple-50 text-[#a559d9] border border-purple-200" : "bg-red-50 text-[#cc2929] border border-red-200"}`
-    }, isGlossary ? "📖 Lug‘at" : "📐 Misol"), item.lessonId && /*#__PURE__*/React.createElement("span", {
+    }, isGlossary ? "📖 Dictionary" : "📐 Example"), item.lessonId && /*#__PURE__*/React.createElement("span", {
       className: "text-[11px] font-extrabold text-gray-400"
-    }, "Dars: ", item.lessonId), /*#__PURE__*/React.createElement("span", {
+    }, "Lesson: ", item.lessonId), /*#__PURE__*/React.createElement("span", {
       className: "text-[11px] font-black text-[#ff4b4b]"
-    }, "• ", item.count || 1, " marta xato")), /*#__PURE__*/React.createElement("p", {
+    }, "• ", item.count || 1, " times wrong")), /*#__PURE__*/React.createElement("p", {
       className: "font-extrabold text-gray-800 text-sm sm:text-base"
-    }, item.question || qObj?.question || "Takrorlash savoli")), /*#__PURE__*/React.createElement("button", {
+    }, item.question || qObj?.question || "Review question")), /*#__PURE__*/React.createElement("button", {
       type: "button",
       onClick: () => setExpandedId(isOpen ? null : item.questionId),
       className: "shrink-0 px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-xs font-black text-[#b37400] transition"
-    }, isOpen ? "Yopish" : "💡 Tushuntirish")), isOpen && /*#__PURE__*/React.createElement("div", {
+    }, isOpen ? "Yopish" : "💡 Explanation")), isOpen && /*#__PURE__*/React.createElement("div", {
       className: "p-3.5 rounded-xl bg-[#fff8e6] border border-[#ffd43b] text-xs sm:text-sm space-y-1.5"
     }, item.missedPair ? /*#__PURE__*/React.createElement("p", {
       className: "font-bold text-gray-800"
-    }, "To‘g‘ri tarjima: ", /*#__PURE__*/React.createElement("span", {
+    }, "Correct answer: ", /*#__PURE__*/React.createElement("span", {
       className: "font-black"
     }, item.missedPair.en), " —", " ", /*#__PURE__*/React.createElement("span", {
       className: "font-black text-[#1d4ed8]"
@@ -10694,17 +10694,17 @@ function ReviewView({
       className: "text-blue-700 font-extrabold"
     })), qObj.options && /*#__PURE__*/React.createElement("p", {
       className: "font-bold text-[#1d4ed8]"
-    }, "To‘g‘ri javob:", " ", /*#__PURE__*/React.createElement(SafeMath, {
+    }, "Correct answer:", " ", /*#__PURE__*/React.createElement(SafeMath, {
       tex: (qObj.options.find(o => o.correct) || {}).text || ""
     })), qObj.formulaSlotCorrect && /*#__PURE__*/React.createElement("p", {
       className: "font-bold text-[#1d4ed8]"
-    }, "To‘g‘ri formula:", " ", /*#__PURE__*/React.createElement(SafeMath, {
+    }, "Correct formula:", " ", /*#__PURE__*/React.createElement(SafeMath, {
       tex: `${qObj.formulaPrefix || ""}${qObj.formulaSlotCorrect}${qObj.formulaSuffix || ""}`
     })), qObj.explanation && /*#__PURE__*/React.createElement("p", {
       className: "font-bold text-gray-700"
     }, qObj.explanation)) : /*#__PURE__*/React.createElement("p", {
       className: "font-bold text-gray-600"
-    }, "Review testni boshlab ushbu savolni qayta ishlang.")));
+    }, "Work through this question by starting the Review test.")));
   })));
 }
 
@@ -10733,7 +10733,7 @@ function TestStartCard({
   badgeTone = 'sky',
   onStart,
   disabled = false,
-  startLabel = 'Boshlash',
+  startLabel = "Start",
   tone = 'green'
 }) {
   const badgeColor = badgeTone === 'amber' ? 'bg-amber-100 text-amber-700 border border-amber-300' : badgeTone === 'green' ? 'bg-blue-100 text-[#1d4ed8] border border-blue-300' : 'bg-sky-100 text-[#1899d6] border border-sky-300';
@@ -10771,11 +10771,11 @@ function TestSetGrid({
     className: "font-black text-sm text-gray-800"
   }, set.title), /*#__PURE__*/React.createElement("p", {
     className: "text-[11px] font-bold text-gray-500 mt-0.5"
-  }, set.subtitle || `${set.count} savol`)), /*#__PURE__*/React.createElement(TestStartButton, {
+  }, set.subtitle || `${set.count} question`)), /*#__PURE__*/React.createElement(TestStartButton, {
     onClick: set.onStart,
     disabled: disabled,
     tone: tone
-  }, "▶️ Boshlash"))));
+  }, "▶️ Start"))));
 }
 function PracticeList({
   items = []
@@ -10791,10 +10791,10 @@ function PracticeList({
     className: "font-black text-sm text-gray-800"
   }, item.label), /*#__PURE__*/React.createElement("p", {
     className: "text-[11px] font-bold text-gray-500"
-  }, item.count, " marta xato • ", item.section === 'geometry' ? 'Geometriya' : 'Algebra', " • 25 ta yangi misol")), /*#__PURE__*/React.createElement(TestStartButton, {
+  }, item.count, " times error • ", item.section === 'geometry' ? "Geometry" : 'Algebra', " • 25 new examples")), /*#__PURE__*/React.createElement(TestStartButton, {
     tone: "blue",
     onClick: item.onStart
-  }, "🔁 25 ta mashq"))));
+  }, "🔁 25 exercises"))));
 }
 
 // «Chorak test» sahifasi: maktab chorak imtihoniga tayyorgarlik.
@@ -10806,18 +10806,18 @@ function QuarterTestView({
   const TOTAL = 50;
   const ready = poolCount >= TOTAL && !!onStart;
   const dateText = result?.completedAt ? new Date(result.completedAt).toLocaleDateString('uz-UZ') : '';
-  const advice = !result ? 'Hali topshirmadingiz. Birinchi urinishni qiling.' : result.accuracy >= 90 ? 'Ajoyib! Imtihonga tayyorsiz.' : result.accuracy >= 70 ? 'Yaxshi. Yana bir marta urinib, 90% dan oshiring.' : 'Xatolarni Review bo‘limida qayta ishlang va yana sinab ko‘ring.';
+  const advice = !result ? "You have not submitted yet. Make the first attempt." : result.accuracy >= 90 ? "Great! You are ready for the exam." : result.accuracy >= 70 ? "Good. Try again and increase above 90%." : "Please process the errors in Review and try again.";
   return /*#__PURE__*/React.createElement("div", {
     className: "space-y-5 pb-16"
   }, /*#__PURE__*/React.createElement("header", {
     className: "space-y-1.5"
   }, /*#__PURE__*/React.createElement("span", {
     className: "inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest bg-[#dbeafe] text-[#1d4ed8] border-2 border-[#93c5fd] px-2.5 py-1 rounded-full"
-  }, "🏆 Chorak imtihoni"), /*#__PURE__*/React.createElement("h1", {
+  }, "🏆 Quarterly exam"), /*#__PURE__*/React.createElement("h1", {
     className: "text-2xl sm:text-3xl font-black text-gray-900"
-  }, "📅 Chorak test"), /*#__PURE__*/React.createElement("p", {
+  }, "📅 Quarter test"), /*#__PURE__*/React.createElement("p", {
     className: "text-xs sm:text-sm font-bold text-gray-500"
-  }, "Chorak imtihoniga qattiq tayyorgarlik. Savollar Unit 1–6 kitob misollaridan olinadi.")), /*#__PURE__*/React.createElement("section", {
+  }, "Hard preparation for the quarter exam. Questions are taken from Unit 1–6 book examples.")), /*#__PURE__*/React.createElement("section", {
     className: "relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#2563eb] via-[#1d4ed8] to-[#1e40af] text-white p-5 sm:p-8 space-y-5 shadow-[0_16px_40px_-20px_rgba(37,99,235,0.8)]"
   }, /*#__PURE__*/React.createElement("div", {
     className: "pointer-events-none absolute -right-16 -top-16 w-56 h-56 rounded-full bg-white/10"
@@ -10827,27 +10827,27 @@ function QuarterTestView({
     className: "relative space-y-4"
   }, /*#__PURE__*/React.createElement("div", {
     className: "flex flex-wrap gap-2"
-  }, [`${TOTAL} savol`, 'Unit 1–6', 'Aralash', 'Xatolar tahlili'].map(chip => /*#__PURE__*/React.createElement("span", {
+  }, [`${TOTAL} question`, 'Unit 1–6', "Mixed", "Error analysis"].map(chip => /*#__PURE__*/React.createElement("span", {
     key: chip,
     className: "text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/15 border border-white/25 text-white"
   }, chip))), /*#__PURE__*/React.createElement("div", {
     className: "space-y-1.5"
   }, /*#__PURE__*/React.createElement("h2", {
     className: "text-xl sm:text-3xl font-black leading-tight"
-  }, "Testga tayyormisiz?"), /*#__PURE__*/React.createElement("p", {
+  }, "Are you ready for the test?"), /*#__PURE__*/React.createElement("p", {
     className: "text-sm sm:text-base font-bold text-blue-100 max-w-xl"
-  }, "50 ta misol ketma-ket keladi. Xato javob ham tushuntiriladi, test to‘xtamaydi.")), /*#__PURE__*/React.createElement("button", {
+  }, "50 examples follow in a row. The wrong answer is also explained, the test does not stop.")), /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: onStart,
     disabled: !ready,
     className: "w-full sm:w-auto px-7 py-4 rounded-2xl bg-white hover:bg-[#eff6ff] text-[#1d4ed8] font-black text-base sm:text-lg uppercase tracking-wider shadow-[0_6px_0_#93c5fd] active:translate-y-1 active:shadow-none transition disabled:bg-white/40 disabled:text-white/70 disabled:shadow-none disabled:cursor-not-allowed"
-  }, "🚀 Testni boshlaymizmi?"), /*#__PURE__*/React.createElement("p", {
+  }, "🚀 Shall we start the test?"), /*#__PURE__*/React.createElement("p", {
     className: "text-[11px] font-bold text-blue-200"
-  }, "Hozir bazada ", poolCount, " ta misol bor. Har urinishda 50 tasi tasodifiy tanlanadi."))), /*#__PURE__*/React.createElement("section", {
+  }, "Now at the base ", poolCount, " there is an example. 50 are randomly selected in each trial."))), /*#__PURE__*/React.createElement("section", {
     className: "bg-white border-2 border-[#dbeafe] rounded-3xl p-5 space-y-2 shadow-sm"
   }, /*#__PURE__*/React.createElement("h2", {
     className: "text-xs font-black uppercase tracking-wider text-gray-500"
-  }, "📊 Oxirgi natijangiz"), result ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+  }, "📊 Your last result"), result ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
     className: "flex items-end gap-3"
   }, /*#__PURE__*/React.createElement("p", {
     className: "text-4xl font-black text-[#2563eb]"
@@ -10863,9 +10863,9 @@ function QuarterTestView({
     className: "bg-gradient-to-br from-[#f8fbff] to-white border-2 border-[#dbeafe] rounded-3xl p-5 space-y-3 shadow-sm"
   }, /*#__PURE__*/React.createElement("h2", {
     className: "text-xs font-black uppercase tracking-wider text-gray-500"
-  }, "📚 Qanday tayyorlanamiz"), /*#__PURE__*/React.createElement("ol", {
+  }, "📚 How do we prepare?"), /*#__PURE__*/React.createElement("ol", {
     className: "space-y-2 text-xs sm:text-sm font-bold text-gray-600 list-decimal pl-5"
-  }, /*#__PURE__*/React.createElement("li", null, "O‘quv xaritasida Unit 1–6 mavzularini birma-bir takrorlang."), /*#__PURE__*/React.createElement("li", null, "Chorak testni yeching: 50 ta aralash misol."), /*#__PURE__*/React.createElement("li", null, "Xato qilgan savollaringizni Review bo‘limida qayta ishlang."), /*#__PURE__*/React.createElement("li", null, "Natija 90% dan oshguncha yana urinib ko‘ring."))));
+  }, /*#__PURE__*/React.createElement("li", null, "Review Unit 1–6 topics one by one on the study map."), /*#__PURE__*/React.createElement("li", null, "Solve the quarter test: 50 mixed examples."), /*#__PURE__*/React.createElement("li", null, "Rework your mistakes in the Review section."), /*#__PURE__*/React.createElement("li", null, "Try again until the result is above 90%."))));
 }
 
 // `mode="page"` — to‘liq «Testga tayyorgarlik» sahifasi.
@@ -10878,7 +10878,7 @@ function TestCenterView({
   const isPage = mode === 'page';
   // Har mavzu sahifasida faqat shu mavzuning testi. Test hali bo‘lmasa — «Tez orada».
   const topicSection = tests.section || null;
-  const topicName = tests.topicName || 'Bu mavzu';
+  const topicName = tests.topicName || "This is the topic";
   const {
     weekly,
     weeklies,
@@ -10897,12 +10897,12 @@ function TestCenterView({
     className: "flex items-center gap-1"
   }, /*#__PURE__*/React.createElement("span", {
     className: "text-[10px] font-black uppercase tracking-wider text-gray-400 mr-1"
-  }, "Test tili"), ['uz', 'en'].map(code => /*#__PURE__*/React.createElement("button", {
+  }, "Test language"), ['uz', 'en'].map(code => /*#__PURE__*/React.createElement("button", {
     key: code,
     type: "button",
     onClick: () => onSetTestLang(code),
     className: `text-[10px] font-black px-2 py-1 rounded-lg border-2 transition ${testLang === code ? 'bg-[#1cb0f6] text-white border-[#1cb0f6]' : 'bg-white text-gray-500 border-gray-200 hover:border-gray-300'}`
-  }, code === 'uz' ? '🇺🇿 UZB' : '🇬🇧 ENG'))) : null;
+  }, code === 'uz' ? "🇺🇿" : '🇬🇧 ENG'))) : null;
 
   // Algebra va geometriya testlari alohida bloklarda ko‘rsatiladi.
   const weeklyList = weeklies || (weekly ? [{
@@ -10914,10 +10914,10 @@ function TestCenterView({
     title: `🗓️ ${item.title}`,
     subtitle: item.subtitle,
     note: item.note,
-    badge: item.result ? `${item.result.correct}/${item.result.total}` : 'YANGI VARIANT',
+    badge: item.result ? `${item.result.correct}/${item.result.total}` : "NEW OPTION",
     badgeTone: "green",
     onStart: item.onStart,
-    startLabel: "🚀 Boshlash (50 savol)"
+    startLabel: "🚀 Start (50 questions)"
   }));
   const algebraSets = optionalSets.filter(set => set.section !== 'geometry');
   const geometrySets = optionalSets.filter(set => set.section === 'geometry');
@@ -10927,20 +10927,20 @@ function TestCenterView({
     title: `📅 ${quarter.title}`,
     subtitle: quarter.subtitle,
     note: quarter.note,
-    badge: "YANGI",
+    badge: "NEW",
     badgeTone: "green",
     onStart: quarter.onOpen,
     disabled: !quarter.onOpen,
-    startLabel: "▶️ Ochish"
+    startLabel: "▶️ Opening"
   });
   const completedCard = completed && /*#__PURE__*/React.createElement(TestStartCard, {
     title: `🎓 ${completed.title}`,
     subtitle: completed.subtitle,
     note: completed.note,
-    badge: completed.count > 0 ? `${completed.count} savol` : 'BO‘SH',
+    badge: completed.count > 0 ? `${completed.count} question` : "EMPTY",
     onStart: completed.onStart,
     disabled: !completed.count || !completed.onStart,
-    startLabel: completed.count ? `▶️ Boshlash (${Math.min(50, completed.count)} savol)` : '🔒 Avval dars tugating',
+    startLabel: completed.count ? `▶️ Start (${Math.min(50, completed.count)} question)` : "🔒 Finish the lesson first",
     tone: "blue"
   });
 
@@ -10950,15 +10950,15 @@ function TestCenterView({
       className: "rounded-3xl border-2 border-[#84d8ff] bg-gradient-to-br from-[#eef9ff] via-white to-[#eff6ff] p-5 sm:p-6 space-y-4 shadow-sm"
     }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
       className: "inline-block text-[10px] font-black uppercase tracking-widest bg-[#1cb0f6] text-white px-2.5 py-0.5 rounded-full mb-2"
-    }, "🇬🇧 Ingliz tili"), /*#__PURE__*/React.createElement("h2", {
+    }, "🇬🇧 English"), /*#__PURE__*/React.createElement("h2", {
       className: "text-lg sm:text-2xl font-black text-gray-800"
-    }, "Ingliz tili testlari"), /*#__PURE__*/React.createElement("p", {
+    }, "English tests"), /*#__PURE__*/React.createElement("p", {
       className: "text-[11px] sm:text-sm font-bold text-gray-500 mt-1"
-    }, "Har bo‘lim uchun alohida test. Test oynasi va savollar ingliz tilida."), testLangSwitch), (tests.unitTests || []).length > 0 && /*#__PURE__*/React.createElement("div", {
+    }, "A separate test for each section. The test window and questions are in English."), testLangSwitch), (tests.unitTests || []).length > 0 && /*#__PURE__*/React.createElement("div", {
       className: "space-y-2"
     }, /*#__PURE__*/React.createElement("h3", {
       className: "text-xs font-black uppercase tracking-wider text-gray-500 px-1"
-    }, "Bo‘lim testlari — har biri 10 savol"), /*#__PURE__*/React.createElement(TestSetGrid, {
+    }, "Section tests - 10 questions each"), /*#__PURE__*/React.createElement(TestSetGrid, {
       sets: tests.unitTests
     })), completedCard);
   }
@@ -10969,28 +10969,28 @@ function TestCenterView({
       className: "flex flex-wrap items-start justify-between gap-3"
     }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
       className: "inline-block text-[10px] font-black uppercase tracking-widest bg-[#1cb0f6] text-white px-2.5 py-0.5 rounded-full mb-2"
-    }, "📝 Testlar"), /*#__PURE__*/React.createElement("h2", {
+    }, "📝 Tests"), /*#__PURE__*/React.createElement("h2", {
       className: "text-lg sm:text-2xl font-black text-gray-800"
-    }, "Haftalik test va qo‘shimcha mashqlar"), /*#__PURE__*/React.createElement("p", {
+    }, "Weekly test and additional exercises"), /*#__PURE__*/React.createElement("p", {
       className: "text-[11px] sm:text-sm font-bold text-gray-500 mt-1"
-    }, "Majburiy emas. Har kirda yangi savollar. Xato qilsangiz — o‘sha mavzu bo‘yicha mashq."), testLangSwitch), onOpenPrep && /*#__PURE__*/React.createElement(TestStartButton, {
+    }, "Not mandatory. New questions every time. If you make a mistake, practice on that topic."), testLangSwitch), onOpenPrep && /*#__PURE__*/React.createElement(TestStartButton, {
       tone: "blue",
       onClick: onOpenPrep
-    }, "📝 Testga tayyorgarlik (500)")), /*#__PURE__*/React.createElement("div", {
+    }, "📝 Test preparation (500)")), /*#__PURE__*/React.createElement("div", {
       className: "space-y-3"
     }, /*#__PURE__*/React.createElement("h3", {
       className: "text-xs font-black uppercase tracking-wider text-gray-500 px-1"
-    }, "📐 Algebra testlari"), /*#__PURE__*/React.createElement("div", {
+    }, "📐 Algebra tests"), /*#__PURE__*/React.createElement("div", {
       className: "grid grid-cols-1 sm:grid-cols-2 gap-3"
     }, weeklyCards('algebra')), /*#__PURE__*/React.createElement("h3", {
       className: "text-xs font-black uppercase tracking-wider text-gray-500 px-1"
-    }, "📏 Geometriya testlari"), /*#__PURE__*/React.createElement("div", {
+    }, "📏 Geometry tests"), /*#__PURE__*/React.createElement("div", {
       className: "grid grid-cols-1 sm:grid-cols-2 gap-3"
     }, weeklyCards('geometry')), completedCard), practice.length > 0 && /*#__PURE__*/React.createElement("div", {
       className: "space-y-2"
     }, /*#__PURE__*/React.createElement("h3", {
       className: "text-xs font-black uppercase tracking-wider text-gray-500 px-1"
-    }, "⚠️ Xato qilgan mavzularingiz — 25 tadan mashq"), /*#__PURE__*/React.createElement(PracticeList, {
+    }, "⚠️ Topics you made a mistake - 25 exercises"), /*#__PURE__*/React.createElement(PracticeList, {
       items: practice
     })), /*#__PURE__*/React.createElement("div", {
       className: "space-y-2"
@@ -10998,9 +10998,9 @@ function TestCenterView({
       className: "flex flex-wrap items-center justify-between gap-2 px-1"
     }, /*#__PURE__*/React.createElement("h3", {
       className: "text-xs font-black uppercase tracking-wider text-gray-500"
-    }, "📐 Qo‘shimcha algebra to‘plamlari (3 × 50)"), /*#__PURE__*/React.createElement("span", {
+    }, "📐 Additional algebra sets (3 × 50)"), /*#__PURE__*/React.createElement("span", {
       className: "text-[10px] font-black px-2 py-0.5 rounded-full bg-gray-100 text-gray-500"
-    }, "MAJBURIY EMAS")), /*#__PURE__*/React.createElement(TestSetGrid, {
+    }, "NOT MANDATORY")), /*#__PURE__*/React.createElement(TestSetGrid, {
       sets: algebraSets
     })), /*#__PURE__*/React.createElement("div", {
       className: "space-y-2"
@@ -11008,9 +11008,9 @@ function TestCenterView({
       className: "flex flex-wrap items-center justify-between gap-2 px-1"
     }, /*#__PURE__*/React.createElement("h3", {
       className: "text-xs font-black uppercase tracking-wider text-gray-500"
-    }, "📏 Qo‘shimcha geometriya to‘plamlari (3 × 50)"), /*#__PURE__*/React.createElement("span", {
+    }, "📏 Additional geometry sets (3 × 50)"), /*#__PURE__*/React.createElement("span", {
       className: "text-[10px] font-black px-2 py-0.5 rounded-full bg-gray-100 text-gray-500"
-    }, "MAJBURIY EMAS")), /*#__PURE__*/React.createElement(TestSetGrid, {
+    }, "NOT MANDATORY")), /*#__PURE__*/React.createElement(TestSetGrid, {
       sets: geometrySets
     })));
   }
@@ -11023,15 +11023,15 @@ function TestCenterView({
       className: "flex flex-wrap items-center justify-between gap-2"
     }, /*#__PURE__*/React.createElement("h1", {
       className: "text-2xl sm:text-3xl font-black text-gray-800"
-    }, "📝 Testlar"), testLangSwitch), /*#__PURE__*/React.createElement("div", {
+    }, "📝 Tests"), testLangSwitch), /*#__PURE__*/React.createElement("div", {
       className: "bg-white border-2 border-gray-200 rounded-2xl p-5 space-y-2"
     }, /*#__PURE__*/React.createElement("span", {
       className: "inline-block text-[10px] font-black uppercase tracking-widest bg-amber-100 text-amber-700 border border-amber-300 px-2.5 py-0.5 rounded-full"
-    }, "⏳ Tez orada"), /*#__PURE__*/React.createElement("h2", {
+    }, "⏳ Coming soon"), /*#__PURE__*/React.createElement("h2", {
       className: "text-lg sm:text-xl font-black text-gray-800"
-    }, topicName, " testi"), /*#__PURE__*/React.createElement("p", {
+    }, topicName, " test"), /*#__PURE__*/React.createElement("p", {
       className: "text-[11px] sm:text-sm font-bold text-gray-500"
-    }, "Bu mavzu uchun test hali qo‘shilmagan. Kitob qo‘shilganda test ham shu sahifada chiqadi.")));
+    }, "No test has been added for this topic yet. When the book is added, the test will appear on this page.")));
   }
   return /*#__PURE__*/React.createElement("div", {
     className: "space-y-7 pb-16"
@@ -11041,13 +11041,13 @@ function TestCenterView({
     className: "flex flex-wrap items-center justify-between gap-2"
   }, /*#__PURE__*/React.createElement("h1", {
     className: "text-2xl sm:text-3xl font-black text-gray-800"
-  }, "📝 Testlar"), testLangSwitch), /*#__PURE__*/React.createElement("p", {
+  }, "📝 Tests"), testLangSwitch), /*#__PURE__*/React.createElement("p", {
     className: "text-xs sm:text-sm font-bold text-gray-500"
-  }, topicName, " — faqat shu mavzuning testi.")), /*#__PURE__*/React.createElement("section", {
+  }, topicName, " — only a test of this topic.")), /*#__PURE__*/React.createElement("section", {
     className: "space-y-3"
   }, /*#__PURE__*/React.createElement("h2", {
     className: "text-xs font-black uppercase tracking-wider text-gray-500 px-1"
-  }, topicSection === 'geometry' ? '📏 Geometriya testi — 50 savol' : '📐 Algebra testi — 50 savol'), /*#__PURE__*/React.createElement("div", {
+  }, topicSection === 'geometry' ? "📏 Geometry test - 50 questions" : "📐 Algebra test — 50 questions"), /*#__PURE__*/React.createElement("div", {
     className: "grid grid-cols-1 sm:grid-cols-2 gap-3"
   }, weeklyCards(topicSection)), /*#__PURE__*/React.createElement(TestSetGrid, {
     sets: topicSection === 'geometry' ? geometryPrep : algebraPrep
@@ -11057,13 +11057,13 @@ function TestCenterView({
     className: "space-y-2"
   }, /*#__PURE__*/React.createElement("h2", {
     className: "text-xs font-black uppercase tracking-wider text-gray-500 px-1"
-  }, "Boshqa testlar"), /*#__PURE__*/React.createElement("div", {
+  }, "Other tests"), /*#__PURE__*/React.createElement("div", {
     className: "grid grid-cols-1 sm:grid-cols-3 gap-3"
   }, completedCard, quarterCard)), practice.length > 0 && /*#__PURE__*/React.createElement("section", {
     className: "space-y-2"
   }, /*#__PURE__*/React.createElement("h2", {
     className: "text-xs font-black uppercase tracking-wider text-gray-500 px-1"
-  }, "⚠️ Xato qilgan mavzularingiz — 25 tadan mashq"), /*#__PURE__*/React.createElement(PracticeList, {
+  }, "⚠️ Topics you made a mistake - 25 exercises"), /*#__PURE__*/React.createElement(PracticeList, {
     items: practice
   })));
 }
@@ -11216,7 +11216,7 @@ function App() {
       setWorld2Units(units);
       return units;
     } catch (err) {
-      setWorld2Error(err?.message || "Yangi bo‘lim yuklanmadi.");
+      setWorld2Error(err?.message || "A new section could not be loaded.");
       return [];
     } finally {
       setWorld2Loading(false);
@@ -11236,7 +11236,7 @@ function App() {
       setPro30Units(units);
       return units;
     } catch (err) {
-      setPro30Error(err?.message || "Pro testlar yuklanmadi.");
+      setPro30Error(err?.message || "Pro tests were not loaded.");
       return [];
     } finally {
       setPro30Loading(false);
@@ -11274,7 +11274,7 @@ function App() {
     try {
       localStorage.setItem(themeKey, theme);
     } catch (err) {
-      console.error('Ko‘rinish saqlanmadi:', err);
+      console.error("View not saved:", err);
     }
   }, [theme]);
 
@@ -11314,7 +11314,7 @@ function App() {
       setWinnersHistory(winners);
       setRivalTick(t => t + 1);
     } catch (err) {
-      setLeaderboardError(err?.message || "Reytingni yuklab bo‘lmadi.");
+      setLeaderboardError(err?.message || "Failed to load rating.");
     } finally {
       setLeaderboardLoading(false);
     }
@@ -11663,23 +11663,23 @@ function App() {
     if (lesson?.isGrade9Test) {
       const status = getGrade9TestStatus();
       if (!status.isOpen) {
-        alert(`⏳ ${status.message}\n\nSinov muddati: ${status.windowLabel}`);
+        alert(`⏳ ${status.message}\\n\\nTrial period: ${status.windowLabel}`);
         return;
       }
     }
     if (lesson?.weeklyGated) {
       const win = WorldService.getWeeklyExamWindowStatus();
       if (!win.isOpen) {
-        alert(`⏳ Ushbu haftalik imtihon hozir yopiq! Ochilishiga: ${win.opensInText} (${win.windowLabel}).`);
+        alert(`⏳ This week's exam is now closed! To open: ${win.opensInText} (${win.windowLabel}).`);
         return;
       }
       const lock = WorldService.getWeeklyExamLessonLock(latest, win.weekKey, lesson.id);
       if (lock?.status === 'kicked') {
-        alert("🚨 Anti-Cheat: Sayt/oynadan chiqilgani uchun bu haftalik urinishingiz yopilgan!");
+        alert("🚨 Anti-Cheat: Your attempt for this week has been closed due to site/window exit!");
         return;
       }
       if (lock?.status === 'completed') {
-        alert("✅ Siz bu haftalik imtihonni allaqachon topshirgansiz! Keyingi hafta yana ochiladi.");
+        alert("✅ You have already passed this week's exam! It will reopen next week.");
         return;
       }
     }
@@ -11689,7 +11689,7 @@ function App() {
     const pendingMistakes = (latest.mistakesBank || []).length;
     if (!isTestLesson && pendingMistakes >= 10) {
       sound.playWarningAlarm();
-      alert(`🚨 Review bo‘limida ${pendingMistakes} ta xato yig‘ilib qoldi! Yangi darsga kirishdan oldin Review testini yeching.`);
+      alert(`🚨 in the Review section ${pendingMistakes} error has accumulated! Take the Review test before starting a new lesson.`);
       setActiveTab("review");
       return;
     }
@@ -11697,7 +11697,7 @@ function App() {
       sound.playWarningAlarm();
     }
     if (!isTestLesson && (latest.hearts ?? 5) <= 0) {
-      if (confirm("Jonlaringiz tugagan! Jonlarni 5 ❤️ ga bepul tiklab darsni boshlaymizmi?")) {
+      if (confirm("Your lives are gone! Shall we start the lesson by restoring souls to 5 ❤️ for free?")) {
         await handleRefillHearts();
       } else {
         return;
@@ -11771,8 +11771,8 @@ function App() {
     if (!quiz.questions.length) return;
     const quizLesson = {
       id: 'glossary-quiz',
-      title: 'Lug‘at Testi',
-      subtitle: `${quiz.questions.length} ta so‘z • +${quiz.xp} XP`,
+      title: "Vocabulary Test",
+      subtitle: `${quiz.questions.length} ta word • +${quiz.xp} XP`,
       kind: 'glossary',
       forgiving: true,
       xp: quiz.xp,
@@ -11792,7 +11792,7 @@ function App() {
     const latest = profileRef.current;
     if (!latest) return;
     if (mode === 'gate' && !WorldService.getWorld1Stats(allUnitsRegistry, latest).allLessonsDone) {
-      alert("Yakuniy sinovni topshirish uchun avval Algebra Asoslari bo‘limidagi barcha 45 ta darsni tugating (yoki 10/10 Sakrash Testini tanlang).");
+      alert("To take the final test, first complete all 45 lessons in Fundamentals of Algebra (or choose the 10/10 Jump Test).");
       return;
     }
     const exam = WorldService.buildWorld1ExamSession(allUnitsRegistry, mode);
@@ -11815,7 +11815,7 @@ function App() {
     }
     const reviewLesson = {
       id: "review",
-      title: "Xatolar Ustida Ishlash (Review)",
+      title: "Mistake Review",
       xp: Math.max(10, reviewQuestions.length * 3),
       questions: reviewQuestions
     };
@@ -11855,7 +11855,7 @@ function App() {
     const units = topicId === 'en-a2-registon' ? englishA2Units : topicId === 'bio-9-sinf' ? biologyUnits : topicId === 'math-sat-math' ? satMathUnits : topicId === 'math-geometry' ? [] : allUnitsRegistry;
     const lesson = units.flatMap(u => u.lessons || []).find(l => l && l.questions && l.questions.length > 0);
     if (!lesson) {
-      alert('Bu fan uchun darslik tez orada qo‘shiladi.');
+      alert("A textbook for this subject will be added soon.");
       return;
     }
     setActiveSubject(subjectForTopic(topicId));
@@ -11875,7 +11875,7 @@ function App() {
       const updated = await BackendService.updateProfile(latest.id, patch);
       if (updated) setProfile(updated);
     } catch (err) {
-      console.error('Profil saqlanmadi:', err);
+      console.error("Profile not saved:", err);
     }
   }, []);
   if (authLoading) {
@@ -11885,7 +11885,7 @@ function App() {
       className: "w-14 h-14 rounded-2xl bg-[#2563eb] text-white font-black text-3xl flex items-center justify-center shadow-[0_4px_0_#1d4ed8] animate-bounce mb-4"
     }, "∑"), /*#__PURE__*/React.createElement("p", {
       className: "font-black text-lg text-gray-700"
-    }, "DuoMath yuklanmoqda..."));
+    }, "Loading DuoMath..."));
   }
   if (!profile) {
     return /*#__PURE__*/React.createElement(AuthScreen, {
@@ -11917,7 +11917,7 @@ function App() {
   const topicTestSection = activeSubject === 'math' && activeTopic === 'math-algebra' ? 'algebra' : activeSubject === 'math' && activeTopic === 'math-geometry' ? 'geometry' : null;
   const testHub = {
     section: topicTestSection,
-    topicName: activeTopicInfo.name || 'Bu mavzu',
+    topicName: activeTopicInfo.name || "This is the topic",
     weeklies: WEEKLY_TEST_SECTIONS.map(info => {
       const saved = weeklyResults[info.section];
       return {
@@ -11934,9 +11934,9 @@ function App() {
       onOpen: () => setActiveTab('quarter')
     },
     completed: {
-      title: 'Tugatgan darslarimdan test',
-      subtitle: 'Siz yechgan darslar savollaridan 50 tasi',
-      note: completedTestPool > 0 ? `Hovuzda ${completedTestPool} ta savol bor` : 'Avval kamida bitta darsni tugating',
+      title: "A test from my finished lessons",
+      subtitle: "50 of the lesson questions you have solved",
+      note: completedTestPool > 0 ? `In the pool ${completedTestPool} I have a question` : "Complete at least one lesson first",
       count: completedTestPool,
       onStart: completedTestPool > 0 ? () => startTest(() => buildCompletedLessonsTest(testUnits, profile.completedLessons || [], Date.now())) : null
     },
@@ -11953,12 +11953,12 @@ function App() {
     }).filter(Boolean),
     optionalSets: OPTIONAL_TEST_SETS.map(set => ({
       ...set,
-      subtitle: `${set.count} savol • ${set.section === 'geometry' ? 'Geometriya' : 'Algebra'} • majburiy emas`,
+      subtitle: `${set.count} question • ${set.section === 'geometry' ? "Geometry" : 'Algebra'} • not mandatory`,
       onStart: () => startTest(() => buildOptionalTestLesson(set.id, Date.now()))
     })),
     prepSets: PREP_TEST_SETS.map(set => ({
       ...set,
-      subtitle: `${set.count} savol • ${set.section === 'geometry' ? 'Geometriya' : 'Algebra'}`,
+      subtitle: `${set.count} question • ${set.section === 'geometry' ? "Geometry" : 'Algebra'}`,
       onStart: () => startTest(() => buildPrepTestLesson(set.id, Date.now()))
     })),
     onOpenPrep: () => setActiveTab('tests'),
@@ -11973,16 +11973,16 @@ function App() {
       if (!count) return null;
       return {
         id: `en_test_${unit.id}`,
-        title: `${unit.unitLabel || unit.title} testi`,
-        subtitle: `${Math.min(count, 10)} savol • ingliz tilida`,
+        title: `${unit.unitLabel || unit.title} test`,
+        subtitle: `${Math.min(count, 10)} question • in English`,
         count,
         onStart: () => startTest(() => buildUnitTestLesson(unit, Date.now()))
       };
     }).filter(Boolean),
     completed: {
-      title: 'Tugatgan darslarimdan test',
-      subtitle: 'O‘zingiz yechgan ingliz tili darslaridan 50 tasi',
-      note: englishCompletedPool > 0 ? `Hovuzda ${englishCompletedPool} ta savol bor` : 'Avval kamida bitta ingliz tili darsini tugating',
+      title: "A test from my finished lessons",
+      subtitle: "50 English lessons that you have solved yourself",
+      note: englishCompletedPool > 0 ? `In the pool ${englishCompletedPool} I have a question` : "Complete at least one English class first",
       count: englishCompletedPool,
       onStart: englishCompletedPool > 0 ? () => startTest(() => buildCompletedLessonsTest(englishA2Units, profile.completedLessons || [], Date.now())) : null
     }
@@ -12000,22 +12000,22 @@ function App() {
     className: "text-5xl"
   }, promotedTrophy.emoji), /*#__PURE__*/React.createElement("span", {
     className: "inline-block px-3 py-1 rounded-full bg-blue-100 text-[#1d4ed8] text-xs font-black uppercase tracking-wider"
-  }, "🎉 Yangi Kubok Darajasi (", promotedTrophy.rankIndex, "/25)"), /*#__PURE__*/React.createElement("h3", {
+  }, "🎉 New Trophy Level (", promotedTrophy.rankIndex, "/25)"), /*#__PURE__*/React.createElement("h3", {
     className: "text-2xl font-black text-gray-800"
   }, promotedTrophy.name), /*#__PURE__*/React.createElement("p", {
     className: "text-xs sm:text-sm font-bold text-gray-500"
-  }, "Olmoslaringiz ", promotedTrophy.requiredGems.toLocaleString(), " 💎 ga yetdi va kubogingiz avtomatik ravishda ko‘tarildi!"), /*#__PURE__*/React.createElement(Button3D, {
+  }, "Your diamonds ", promotedTrophy.requiredGems.toLocaleString(), " 💎 and your trophy is automatically raised!"), /*#__PURE__*/React.createElement(Button3D, {
     variant: "green",
     size: "lg",
     onClick: () => {
       setPromotedTrophy(null);
       setActiveTab("trophies");
     }
-  }, "🏅 Kuboklar Yo‘lini Ko‘rish"), /*#__PURE__*/React.createElement("button", {
+  }, "🏅 View Path of Trophies"), /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: () => setPromotedTrophy(null),
     className: "text-xs font-black text-gray-400 hover:text-gray-600"
-  }, "Yopish"))), activeSession && activeSession.isTheory && /*#__PURE__*/React.createElement(TheoryModal, {
+  }, "Close"))), activeSession && activeSession.isTheory && /*#__PURE__*/React.createElement(TheoryModal, {
     key: activeSession.sessionKey,
     lesson: activeSession.lesson,
     onComplete: handleLessonComplete,
@@ -12064,53 +12064,53 @@ function App() {
     className: "font-black text-2xl tracking-wider text-[#2563eb]"
   }, "DuoMath"), /*#__PURE__*/React.createElement("span", {
     className: "text-xs font-bold text-gray-400 uppercase tracking-widest"
-  }, isSatVocab ? 'SAT Vocab • Sattashkent' : activeSubject === 'english' ? 'Ingliz tili • A2' : activeSubject === 'biology' ? 'Biologiya • 9-sinf' : 'SAT Matematika'))), /*#__PURE__*/React.createElement("nav", {
+  }, isSatVocab ? 'SAT Vocab • Sattashkent' : activeSubject === 'english' ? "English • A2" : activeSubject === 'biology' ? "Biology • Grade 9" : "SAT Math"))), /*#__PURE__*/React.createElement("nav", {
     className: "space-y-1.5"
   }, /*#__PURE__*/React.createElement("button", {
     onClick: () => setActiveTab("learn"),
     className: `w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl font-black text-[13px] uppercase tracking-wide transition-colors ${activeTab === "learn" ? "bg-[#ddf4ff] text-[#1cb0f6] border-2 border-[#84d8ff]" : "text-gray-500 hover:bg-gray-100"}`
   }, /*#__PURE__*/React.createElement("span", {
     className: "text-xl"
-  }, "🗺️"), /*#__PURE__*/React.createElement("span", null, "O‘quv Xaritasi")), /*#__PURE__*/React.createElement("button", {
+  }, "🗺️"), /*#__PURE__*/React.createElement("span", null, "Study Map")), /*#__PURE__*/React.createElement("button", {
     onClick: () => setActiveTab("tests"),
     className: `w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl font-black text-[13px] uppercase tracking-wide transition-colors ${activeTab === "tests" ? "bg-[#ddf4ff] text-[#1cb0f6] border-2 border-[#84d8ff]" : "text-gray-500 hover:bg-gray-100"}`
   }, /*#__PURE__*/React.createElement("span", {
     className: "text-xl"
-  }, "📝"), /*#__PURE__*/React.createElement("span", null, "Testlar")), /*#__PURE__*/React.createElement("button", {
+  }, "📝"), /*#__PURE__*/React.createElement("span", null, "Tests")), /*#__PURE__*/React.createElement("button", {
     onClick: () => setActiveTab("quarter"),
     className: `w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl font-black text-[13px] uppercase tracking-wide transition-colors ${activeTab === "quarter" ? "bg-[#dbeafe] text-[#1d4ed8] border-2 border-[#2563eb]" : "text-gray-500 hover:bg-gray-100"}`
   }, /*#__PURE__*/React.createElement("span", {
     className: "text-xl"
-  }, "📅"), /*#__PURE__*/React.createElement("span", null, "Chorak test")), /*#__PURE__*/React.createElement("button", {
+  }, "📅"), /*#__PURE__*/React.createElement("span", null, "Quarter test")), /*#__PURE__*/React.createElement("button", {
     onClick: () => setActiveTab("glossary"),
     className: `w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl font-black text-[13px] uppercase tracking-wide transition-colors ${activeTab === "glossary" ? "bg-[#ddf4ff] text-[#1cb0f6] border-2 border-[#84d8ff]" : "text-gray-500 hover:bg-gray-100"}`
   }, /*#__PURE__*/React.createElement("span", {
     className: "text-xl"
-  }, "📖"), /*#__PURE__*/React.createElement("span", null, "Lug‘at & Qoidalar")), /*#__PURE__*/React.createElement("button", {
+  }, "📖"), /*#__PURE__*/React.createElement("span", null, "Vocabulary & Rules")), /*#__PURE__*/React.createElement("button", {
     onClick: () => setActiveTab("ranking"),
     className: `w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl font-black text-[13px] uppercase tracking-wide transition-colors ${activeTab === "ranking" ? "bg-[#ddf4ff] text-[#1cb0f6] border-2 border-[#84d8ff]" : "text-gray-500 hover:bg-gray-100"}`
   }, /*#__PURE__*/React.createElement("span", {
     className: "text-xl"
-  }, "🏆"), /*#__PURE__*/React.createElement("span", null, "Sinfdoshlar")), /*#__PURE__*/React.createElement("button", {
+  }, "🏆"), /*#__PURE__*/React.createElement("span", null, "Classmates")), /*#__PURE__*/React.createElement("button", {
     onClick: () => setActiveTab("trophies"),
     className: `w-full flex items-center justify-between gap-2 px-3.5 py-3 rounded-2xl font-black text-[13px] uppercase tracking-wide transition-colors ${activeTab === "trophies" ? "bg-amber-50 text-amber-600 border-2 border-amber-300" : "text-gray-500 hover:bg-gray-100"}`
   }, /*#__PURE__*/React.createElement("span", {
     className: "flex items-center gap-3"
   }, /*#__PURE__*/React.createElement("span", {
     className: "text-xl"
-  }, "🏅"), /*#__PURE__*/React.createElement("span", null, "Kuboklar")), /*#__PURE__*/React.createElement("span", {
+  }, "🏅"), /*#__PURE__*/React.createElement("span", null, "Trophies")), /*#__PURE__*/React.createElement("span", {
     className: "text-[11px] font-black px-2 py-0.5 rounded-full bg-amber-100 text-amber-700"
   }, unlockedTrophiesCount, "/", TROPHIES_CATALOG.length)), /*#__PURE__*/React.createElement("button", {
     onClick: () => setActiveTab("school"),
     className: `w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl font-black text-[13px] uppercase tracking-wide transition-colors ${activeTab === "school" ? "bg-[#dbeafe] text-[#1d4ed8] border-2 border-[#2563eb]" : "text-gray-500 hover:bg-gray-100"}`
   }, /*#__PURE__*/React.createElement("span", {
     className: "text-xl"
-  }, "🏫"), /*#__PURE__*/React.createElement("span", null, "Maktab")), /*#__PURE__*/React.createElement("button", {
+  }, "🏫"), /*#__PURE__*/React.createElement("span", null, "School")), /*#__PURE__*/React.createElement("button", {
     onClick: () => setActiveTab("settings"),
     className: `w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl font-black text-[13px] uppercase tracking-wide transition-colors ${activeTab === "settings" ? "bg-[#ddf4ff] text-[#1cb0f6] border-2 border-[#84d8ff]" : "text-gray-500 hover:bg-gray-100"}`
   }, /*#__PURE__*/React.createElement("span", {
     className: "text-xl"
-  }, "⚙️"), /*#__PURE__*/React.createElement("span", null, "Sozlamalar")), /*#__PURE__*/React.createElement("button", {
+  }, "⚙️"), /*#__PURE__*/React.createElement("span", null, "Settings")), /*#__PURE__*/React.createElement("button", {
     onClick: () => {
       if (mistakesCount > 0) sound.playWarningAlarm();
       setActiveTab("review");
@@ -12142,7 +12142,7 @@ function App() {
     className: "font-extrabold text-sm text-gray-800 truncate"
   }, profile.name), /*#__PURE__*/React.createElement("p", {
     className: "text-[11px] font-bold text-gray-400 truncate"
-  }, profile.xp, " XP • ", unlockedTrophiesCount, " kubok"))), currentTrophyObj && /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(TrophyBadgePill, {
+  }, profile.xp, " XP • ", unlockedTrophiesCount, " trophy"))), currentTrophyObj && /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(TrophyBadgePill, {
     gems: gems,
     compact: true
   })), /*#__PURE__*/React.createElement("div", {
@@ -12152,17 +12152,17 @@ function App() {
     size: "sm",
     onClick: () => setActiveTab("school"),
     className: "flex-1"
-  }, "🏫 Maktab"), /*#__PURE__*/React.createElement(Button3D, {
+  }, "🏫 School"), /*#__PURE__*/React.createElement(Button3D, {
     variant: "outline",
     size: "sm",
     onClick: () => setActiveTab("settings"),
     className: "flex-1"
-  }, "⚙️ Sozlama")), /*#__PURE__*/React.createElement(Button3D, {
+  }, "⚙️ Settings")), /*#__PURE__*/React.createElement(Button3D, {
     variant: "outline",
     size: "sm",
     onClick: handleLogout,
     className: "w-full text-red-500 border-red-200 hover:bg-red-50"
-  }, "🚪 Akkauntdan chiqish")))), /*#__PURE__*/React.createElement("main", {
+  }, "🚪 Sign out of the account")))), /*#__PURE__*/React.createElement("main", {
     className: "flex-1 min-w-0 flex flex-col pb-20 md:pb-8"
   }, /*#__PURE__*/React.createElement("header", {
     className: "sticky top-0 bg-white/95 backdrop-blur z-20 border-b-2 border-[#e8f0fe] shadow-[0_2px_14px_-8px_rgba(37,99,235,0.25)] px-3 sm:px-4 md:px-8 py-2.5 sm:py-3 flex items-center justify-between gap-2"
@@ -12190,7 +12190,7 @@ function App() {
     type: "button",
     onClick: () => setActiveTab("trophies"),
     className: "flex items-center gap-0.5 sm:gap-1 font-black text-[#1cb0f6] hover:bg-sky-50 px-1 sm:px-2 py-1 rounded-xl transition",
-    title: "Olmoslar — Kuboklar Yo‘lini ochish"
+    title: "Diamonds - Unlocking the Path of Trophies"
   }, /*#__PURE__*/React.createElement("span", {
     className: "text-lg sm:text-2xl"
   }, "💎"), /*#__PURE__*/React.createElement("span", {
@@ -12201,21 +12201,21 @@ function App() {
   }), /*#__PURE__*/React.createElement("button", {
     onClick: () => setSoundOn(!soundOn),
     className: "hidden sm:block p-1 sm:p-2 rounded-xl text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition text-sm sm:text-base",
-    title: soundOn ? "Ovozni o‘chirish" : "Ovozni yoqish"
+    title: soundOn ? "Mute" : "Turn on the sound"
   }, soundOn ? "🔊" : "🔇"))), mistakesCount > 0 && activeTab !== "review" && /*#__PURE__*/React.createElement("div", {
     className: "bg-[#ff4b4b] text-white px-4 md:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3 shadow-md"
   }, /*#__PURE__*/React.createElement("div", {
     className: "flex items-center gap-2.5 text-xs sm:text-sm font-black"
   }, /*#__PURE__*/React.createElement("span", {
     className: "text-lg animate-bounce"
-  }, "🚨"), /*#__PURE__*/React.createElement("span", null, "DIQQAT! Review da ", mistakesCount, " ta xato yechilmagan! ", mistakesCount < 10 ? "0 ga tushmaguncha qizil signal o‘chmaydi." : "10+ xato yig‘ildi — darhol yeching!")), /*#__PURE__*/React.createElement("button", {
+  }, "🚨"), /*#__PURE__*/React.createElement("span", null, "ATTENTION! In Review ", mistakesCount, " error not resolved! ", mistakesCount < 10 ? "The red signal will not go off until it drops to 0." : "10+ Bugs Collected - Solve Now!")), /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: () => {
       sound.playWarningAlarm();
       setActiveTab("review");
     },
     className: "px-3.5 py-1.5 rounded-xl bg-white text-[#cc2929] font-black text-xs uppercase tracking-wider shadow-sm hover:bg-red-50 transition alert-pulse"
-  }, "⚡ Review ni yechish (", mistakesCount, ")")), /*#__PURE__*/React.createElement("div", {
+  }, "⚡ Unlock Review (", mistakesCount, ")")), /*#__PURE__*/React.createElement("div", {
     className: "flex-1 px-4 md:px-8 py-6 max-w-4xl mx-auto w-full"
   }, activeTab === "learn" && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
     className: "md:hidden mb-4"
@@ -12228,7 +12228,7 @@ function App() {
   })), /*#__PURE__*/React.createElement(LearningPathView, {
     units: activeCourseUnits,
     hideWorlds: activeSubject !== 'math' || activeTopic === 'math-sat-math' || isSatVocab,
-    courseLabel: isSatVocab ? 'Sattashkent Vocab' : activeSubject === 'english' ? 'Ingliz tili A2' : activeSubject === 'biology' ? 'Biologiya 9-sinf' : undefined,
+    courseLabel: isSatVocab ? 'Sattashkent Vocab' : activeSubject === 'english' ? "English language A2" : activeSubject === 'biology' ? "Biology • Grade 9" : undefined,
     unlockedLessons: profile.unlockedLessons || ["1-1"],
     completedLessons: profile.completedLessons || [],
     onStartLesson: startLessonSession,
@@ -12250,7 +12250,7 @@ function App() {
   })), activeTab === "glossary" && /*#__PURE__*/React.createElement(GlossaryView, {
     units: glossaryUnits,
     onStartQuiz: startGlossaryQuizSession,
-    heading: isSatVocab ? 'SAT Vocab Lug‘ati' : activeSubject === 'biology' ? 'Biologiya Lug‘ati' : activeSubject === 'english' ? 'Ingliz tili Lug‘ati' : 'Matematik Lug‘at'
+    heading: isSatVocab ? "SAT Vocab" : activeSubject === 'biology' ? "Biology Vocabulary" : activeSubject === 'english' ? "English Vocabulary" : "Math Vocabulary"
   }), activeTab === "tests" && /*#__PURE__*/React.createElement(TestCenterView, {
     tests: testHub
   }), activeTab === "quarter" && /*#__PURE__*/React.createElement(QuarterTestView, {
@@ -12299,24 +12299,24 @@ function App() {
     className: `shrink-0 flex-1 flex flex-col items-center py-1 px-1.5 font-black text-[10px] ${activeTab === "learn" ? "text-[#1cb0f6]" : "text-gray-400"}`
   }, /*#__PURE__*/React.createElement("span", {
     className: "text-lg"
-  }, "🗺️"), /*#__PURE__*/React.createElement("span", null, "Xarita")), /*#__PURE__*/React.createElement("button", {
+  }, "🗺️"), /*#__PURE__*/React.createElement("span", null, "Map")), /*#__PURE__*/React.createElement("button", {
     onClick: () => setActiveTab("tests"),
     className: `shrink-0 flex-1 flex flex-col items-center py-1 px-1.5 font-black text-[10px] ${activeTab === "tests" ? "text-[#1cb0f6]" : "text-gray-400"}`
   }, /*#__PURE__*/React.createElement("span", {
     className: "text-lg"
-  }, "📝"), /*#__PURE__*/React.createElement("span", null, "Testlar")), /*#__PURE__*/React.createElement("button", {
+  }, "📝"), /*#__PURE__*/React.createElement("span", null, "Tests")), /*#__PURE__*/React.createElement("button", {
     onClick: () => setActiveTab("school"),
     className: `shrink-0 flex-1 flex flex-col items-center py-1 px-1.5 font-black text-[10px] ${activeTab === "school" ? "text-[#2563eb]" : "text-gray-400"}`
   }, /*#__PURE__*/React.createElement("span", {
     className: "text-lg"
-  }, "🏫"), /*#__PURE__*/React.createElement("span", null, "Maktab")), /*#__PURE__*/React.createElement("button", {
+  }, "🏫"), /*#__PURE__*/React.createElement("span", null, "School")), /*#__PURE__*/React.createElement("button", {
     onClick: () => setMobileMoreOpen(v => !v),
     className: `shrink-0 flex-1 flex flex-col items-center py-1 px-1.5 font-black text-[10px] relative ${mobileMoreOpen ? "text-[#1cb0f6]" : "text-gray-400"}`
   }, /*#__PURE__*/React.createElement("span", {
     className: "text-lg leading-none"
   }, "☰"), /*#__PURE__*/React.createElement("span", {
     className: "mt-0.5"
-  }, "Yana"), mistakesCount > 0 && /*#__PURE__*/React.createElement("span", {
+  }, "More"), mistakesCount > 0 && /*#__PURE__*/React.createElement("span", {
     className: "absolute top-0.5 right-2 w-2 h-2 rounded-full bg-[#ff4b4b]"
   }))), mobileMoreOpen && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
     className: "md:hidden fixed inset-0 bg-black/30 z-20",
@@ -12327,7 +12327,7 @@ function App() {
     className: "flex items-center justify-between mb-3"
   }, /*#__PURE__*/React.createElement("p", {
     className: "text-sm font-black text-gray-800"
-  }, "Bo‘limlar"), /*#__PURE__*/React.createElement("button", {
+  }, "Sections"), /*#__PURE__*/React.createElement("button", {
     onClick: () => setMobileMoreOpen(false),
     className: "w-8 h-8 rounded-full bg-gray-100 text-gray-500 font-black"
   }, "✕")), /*#__PURE__*/React.createElement("div", {
@@ -12335,19 +12335,19 @@ function App() {
   }, [{
     id: 'quarter',
     icon: '📅',
-    label: 'Chorak test'
+    label: "Quarter test"
   }, {
     id: 'glossary',
     icon: '📖',
-    label: 'Lug‘at'
+    label: "Vocabulary"
   }, {
     id: 'ranking',
     icon: '🏆',
-    label: 'Reyting'
+    label: "Leaderboard"
   }, {
     id: 'trophies',
     icon: '🏅',
-    label: 'Kuboklar'
+    label: "Trophies"
   }, {
     id: 'review',
     icon: '🔁',
@@ -12355,7 +12355,7 @@ function App() {
   }, {
     id: 'settings',
     icon: '⚙️',
-    label: 'Sozlama'
+    label: "Settings"
   }].map(item => /*#__PURE__*/React.createElement("button", {
     key: item.id,
     onClick: () => {
@@ -12369,7 +12369,7 @@ function App() {
   }, item.icon), /*#__PURE__*/React.createElement("span", null, item.label)))))));
 }
 
-// Xatoni ushlab, foydalanuvchiga tushunarli xabar ko‘rsatamiz
+// Catch the error and show a clear message to the user
 class AppErrorBoundary extends React.Component {
   constructor(props) {
     super(props);
@@ -12383,7 +12383,7 @@ class AppErrorBoundary extends React.Component {
     };
   }
   componentDidCatch(error, info) {
-    console.error('DuoMath xatosi:', error, info);
+    console.error('DuoMath error:', error, info);
   }
   render() {
     if (this.state.failed) {
@@ -12393,12 +12393,12 @@ class AppErrorBoundary extends React.Component {
         className: "w-16 h-16 rounded-2xl bg-[#ff4b4b] text-white font-black text-3xl flex items-center justify-center mb-4"
       }, "!"), /*#__PURE__*/React.createElement("h1", {
         className: "text-xl font-black text-gray-800"
-      }, "Nimadir buzildi"), /*#__PURE__*/React.createElement("p", {
+      }, "Something went wrong"), /*#__PURE__*/React.createElement("p", {
         className: "text-sm font-bold text-gray-500 mt-2 max-w-sm"
-      }, "Sahifani qayta yuklang. Muammo qaytalanisa, akkauntdan chiqib qayta kiring."), /*#__PURE__*/React.createElement("button", {
+      }, "Reload the page. If the problem repeats, sign out and sign in again."), /*#__PURE__*/React.createElement("button", {
         onClick: () => window.location.reload(),
         className: "mt-5 px-5 py-3 rounded-2xl bg-[#2563eb] text-white font-black shadow-[0_4px_0_#1d4ed8]"
-      }, "Qayta yuklash"));
+      }, "Reload"));
     }
     return this.props.children;
   }

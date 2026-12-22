@@ -72,11 +72,11 @@ export function SchoolView({ profile, onOpenTopic, onStartLesson }) {
   const openLesson = (subjectId) => {
     const link = getSubjectLink(subjectName(subjectId));
     if (!link) {
-      alert('Bu fan uchun darslik hali qo‘shilmagan. Tez orada qo‘shiladi.');
+      alert("No textbook has been added for this subject yet. Will be added soon.");
       return;
     }
     if (!link.hasLessons) {
-      alert('Bu fan uchun darslik tez orada qo‘shiladi. Hozir testini yechishingiz mumkin.');
+      alert("A textbook for this subject will be added soon. You can solve the test now.");
       return;
     }
     onStartLesson(link.topicId);
@@ -85,7 +85,7 @@ export function SchoolView({ profile, onOpenTopic, onStartLesson }) {
   const openTest = (subjectId) => {
     const link = getSubjectLink(subjectName(subjectId));
     if (!link) {
-      alert('Bu fan uchun test hali qo‘shilmagan. Tez orada qo‘shiladi.');
+      alert("Test for this subject has not been added yet. Will be added soon.");
       return;
     }
     onOpenTopic(link.topicId, 'tests');
@@ -94,34 +94,34 @@ export function SchoolView({ profile, onOpenTopic, onStartLesson }) {
   return (
     <div className="space-y-6 pb-16">
       <header className="space-y-1">
-        <h1 className="text-2xl sm:text-3xl font-black text-gray-800">🏫 Maktab rejimi</h1>
+        <h1 className="text-2xl sm:text-3xl font-black text-gray-800">🏫 School mode</h1>
         <p className="text-xs sm:text-sm font-bold text-gray-500">
-          Har kuni bahongizni kiriting. GPA va qaysi fan sust yoki kuchli ekanini sayt o‘zi hisoblaydi.
+          Enter your grade each day. The site calculates GPA and which subject is weak or strong.
         </p>
       </header>
 
       {/* GPA kartalari */}
       <section className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <div className="bg-white border-2 border-gray-200 rounded-2xl p-4">
-          <p className="text-[10px] font-black uppercase tracking-wider text-gray-400">Bu oy GPA</p>
+          <p className="text-[10px] font-black uppercase tracking-wider text-gray-400">GPA this month</p>
           <p className={`text-3xl font-black ${gpaTone(monthGpa)}`}>{gpaText(monthGpa)}</p>
-          <p className="text-[11px] font-bold text-gray-400">{monthGpa ? '5.00 shkalada' : 'Hali baho yo‘q'}</p>
+          <p className="text-[11px] font-bold text-gray-400">{monthGpa ? "5.00 on a scale" : "No rating yet"}</p>
         </div>
         <div className="bg-white border-2 border-gray-200 rounded-2xl p-4">
-          <p className="text-[10px] font-black uppercase tracking-wider text-gray-400">Chorak GPA</p>
+          <p className="text-[10px] font-black uppercase tracking-wider text-gray-400">Quarterly GPA</p>
           <p className={`text-3xl font-black ${gpaTone(quarterGpa)}`}>{gpaText(quarterGpa)}</p>
-          <p className="text-[11px] font-bold text-gray-400">{quarterGpa ? '5.00 shkalada' : 'Hali baho yo‘q'}</p>
+          <p className="text-[11px] font-bold text-gray-400">{quarterGpa ? "5.00 on a scale" : "No rating yet"}</p>
         </div>
         <div className="bg-white border-2 border-gray-200 rounded-2xl p-4">
-          <p className="text-[10px] font-black uppercase tracking-wider text-gray-400">Baho kiritildi</p>
+          <p className="text-[10px] font-black uppercase tracking-wider text-gray-400">A rating has been entered</p>
           <p className="text-3xl font-black text-gray-800">{data.grades.length}</p>
-          <p className="text-[11px] font-bold text-gray-400">jami baho</p>
+          <p className="text-[11px] font-bold text-gray-400">total score</p>
         </div>
       </section>
 
       {/* Bugungi baholar */}
       <section className="bg-white border-2 border-gray-200 rounded-2xl p-4 space-y-3">
-        <h2 className="text-sm font-black text-gray-800">📅 Baho kiritish</h2>
+        <h2 className="text-sm font-black text-gray-800">📅 Enter rating</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <label className="text-[11px] font-black uppercase tracking-wider text-gray-400">
             Sana
@@ -148,7 +148,7 @@ export function SchoolView({ profile, onOpenTopic, onStartLesson }) {
           </label>
         </div>
         <div className="flex items-center gap-2 flex-wrap">
-          <span className="text-[11px] font-black uppercase tracking-wider text-gray-400">Baho:</span>
+          <span className="text-[11px] font-black uppercase tracking-wider text-gray-400">Grade:</span>
           {GRADES.map((value) => (
             <button
               key={value}
@@ -165,7 +165,7 @@ export function SchoolView({ profile, onOpenTopic, onStartLesson }) {
         {todayGrades.length > 0 && (
           <div className="space-y-1.5">
             <p className="text-[11px] font-black uppercase tracking-wider text-gray-400">
-              {gradeDate} kuni kiritilgan baholar
+              {gradeDate} grades entered on
             </p>
             {todayGrades.map((g) => (
               <div
@@ -191,21 +191,21 @@ export function SchoolView({ profile, onOpenTopic, onStartLesson }) {
       {/* Fan reytingi */}
       <section className="bg-white border-2 border-gray-200 rounded-2xl p-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-sm font-black text-gray-800">📊 Fan reytingi (chorak)</h2>
+          <h2 className="text-sm font-black text-gray-800">📊 Science rating (quarter)</h2>
           {weakest && (
             <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-red-100 text-[#cc2929] border border-red-300">
-              ⚠️ Sust: {weakest.name}
+              ⚠️ Slow: {weakest.name}
             </span>
           )}
           {strongest && weakest && strongest.id !== weakest.id && (
             <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-blue-100 text-[#1d4ed8] border border-blue-300">
-              💪 Kuchli: {strongest.name}
+              💪 Strong: {strongest.name}
             </span>
           )}
         </div>
 
         {stats.length === 0 ? (
-          <p className="text-xs font-bold text-gray-400">Hali baho yo‘q. Yuqorida birinchi bahoni kiriting.</p>
+          <p className="text-xs font-bold text-gray-400">No rating yet. Enter the first estimate above.</p>
         ) : (
           <div className="space-y-2">
             {stats.map((row, index) => (
@@ -233,7 +233,7 @@ export function SchoolView({ profile, onOpenTopic, onStartLesson }) {
 
       {/* Uy ishlari */}
       <section className="bg-white border-2 border-gray-200 rounded-2xl p-4 space-y-3">
-        <h2 className="text-sm font-black text-gray-800">📚 Uy ishlari</h2>
+        <h2 className="text-sm font-black text-gray-800">📚 Housework</h2>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
           <select
             value={hwSubject}
@@ -250,7 +250,7 @@ export function SchoolView({ profile, onOpenTopic, onStartLesson }) {
             type="text"
             value={hwTitle}
             onChange={(e) => setHwTitle(e.target.value)}
-            placeholder="Vazifa: masalan 2-bob, 15-mashq"
+            placeholder="Task: for example, Chapter 2, Exercise 15"
             className="px-3 py-2 rounded-xl border-2 border-gray-200 font-bold text-sm text-gray-700 bg-white"
           />
           <div className="flex gap-2">
@@ -271,7 +271,7 @@ export function SchoolView({ profile, onOpenTopic, onStartLesson }) {
         </div>
 
         {pendingHomework.length === 0 && doneHomework.length === 0 && (
-          <p className="text-xs font-bold text-gray-400">Hali vazifa yo‘q.</p>
+          <p className="text-xs font-bold text-gray-400">There is no task yet.</p>
         )}
 
         <div className="space-y-2">
@@ -281,7 +281,7 @@ export function SchoolView({ profile, onOpenTopic, onStartLesson }) {
                 <div className="min-w-0">
                   <p className="text-xs font-black text-gray-800">{h.title}</p>
                   <p className="text-[11px] font-bold text-gray-400">
-                    {subjectName(h.subjectId)} • muddat: {h.due}
+                    {subjectName(h.subjectId)} • term: {h.due}
                   </p>
                 </div>
                 <button
@@ -298,7 +298,7 @@ export function SchoolView({ profile, onOpenTopic, onStartLesson }) {
                   onClick={() => openLesson(h.subjectId)}
                   className="px-3 py-1.5 rounded-xl font-black text-[11px] text-white bg-[#1cb0f6] shadow-[0_3px_0_#1899d6] active:translate-y-1 active:shadow-none"
                 >
-                  📖 O‘rganish
+                  📖 Learning
                 </button>
                 <button
                   type="button"
@@ -312,7 +312,7 @@ export function SchoolView({ profile, onOpenTopic, onStartLesson }) {
                   onClick={() => update(SchoolService.toggleHomework(data, h.id))}
                   className="px-3 py-1.5 rounded-xl font-black text-[11px] text-gray-600 border-2 border-gray-200"
                 >
-                  ✅ Bajarildi
+                  ✅ Completed
                 </button>
               </div>
             </div>
@@ -321,7 +321,7 @@ export function SchoolView({ profile, onOpenTopic, onStartLesson }) {
 
         {doneHomework.length > 0 && (
           <div className="space-y-1.5">
-            <p className="text-[11px] font-black uppercase tracking-wider text-gray-400">Bajarilgan</p>
+            <p className="text-[11px] font-black uppercase tracking-wider text-gray-400">Completed</p>
             {doneHomework.map((h) => (
               <div
                 key={h.id}
@@ -333,7 +333,7 @@ export function SchoolView({ profile, onOpenTopic, onStartLesson }) {
                   onClick={() => update(SchoolService.toggleHomework(data, h.id))}
                   className="text-[11px] font-black text-[#1899d6]"
                 >
-                  Qaytarish
+                  Reset
                 </button>
               </div>
             ))}
@@ -343,9 +343,9 @@ export function SchoolView({ profile, onOpenTopic, onStartLesson }) {
 
       {/* Fanlar boshqaruvi */}
       <section className="bg-white border-2 border-gray-200 rounded-2xl p-4 space-y-3">
-        <h2 className="text-sm font-black text-gray-800">🧩 Fanlar</h2>
+        <h2 className="text-sm font-black text-gray-800">🧩 Sciences</h2>
         <p className="text-[11px] font-bold text-gray-400">
-          Fan qo‘shish va o‘chirish. O‘chirilgan fanning eski baholari saqlanadi.
+          Add and remove fans. The old grades of the deleted subject are kept.
         </p>
         <div className="flex gap-2">
           <input
@@ -355,7 +355,7 @@ export function SchoolView({ profile, onOpenTopic, onStartLesson }) {
             onKeyDown={(e) => {
               if (e.key === 'Enter') submitSubject();
             }}
-            placeholder="Yangi fan nomi"
+            placeholder="New science name"
             className="flex-1 px-3 py-2 rounded-xl border-2 border-gray-200 font-bold text-sm text-gray-700 bg-white"
           />
           <button
@@ -377,7 +377,7 @@ export function SchoolView({ profile, onOpenTopic, onStartLesson }) {
                 type="button"
                 onClick={() => update(SchoolService.removeSubject(data, s.id))}
                 className="text-red-500"
-                title="Fan o‘chirish"
+                title="Fan off"
               >
                 ✖
               </button>

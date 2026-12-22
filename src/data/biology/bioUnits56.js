@@ -7,137 +7,137 @@ import { bio } from './bioHelpers.js';
 
 export const bioUnit5 = {
   id: 'bio5',
-  unitLabel: 'V bo‘lim',
+  unitLabel: "Section V",
   emoji: '⚛️',
-  title: 'Genetika asoslari',
-  titleUz: 'Mendel qonunlari, irsiyat va o‘zgaruvchanlik',
-  desc: '43–59-§: irsiyat, Mendel qonunlari, meyozning sitologik asoslari, jins genetikasi, mutatsiyalar, odam genetikasi (Kitob 103–140-betlar)',
+  title: "Basics of genetics",
+  titleUz: "Mendel's laws, heredity and variation",
+  desc: "§ 43–59: heredity, Mendelian laws, cytological basis of meiosis, sex genetics, mutations, human genetics (Book pages 103–140)",
   color: 'green',
   bannerBg: 'bg-gradient-to-r from-[#2563eb] to-[#1e40af]',
   lessons: [
     {
       id: 'bio5-t',
-      title: 'Tushuntirish: Mendel qonunlari va irsiyat',
-      subtitle: 'Nazariya • avval o‘qing',
+      title: "Explanation: Mendel's laws and heredity",
+      subtitle: "Theory • read first",
       kind: 'theory',
       xp: 10,
       questions: [],
       sections: [
         {
-          heading: 'Asosiy tushunchalar',
-          text: 'Genetika irsiyat va o‘zgaruvchanlikni o‘rganadi. Irsiyat — belgi va xususiyatlarni avlodlarga o‘tkazish xossasi.',
+          heading: "Basic concepts",
+          text: "Genetics is the study of heredity and variation. Heredity is the property of passing traits and characteristics to generations.",
           bullets: [
-            'Gen — belgi uchun javob beruvchi irsiy omil',
-            'Genotip — organizmning barcha genlari, fenotip — ko‘rinadigan belgilar',
-            'Dominant belgi — F1 da namoyon bo‘ladi (katta harf A)',
-            'Retsessiv belgi — F1 da yashiringan (kichik harf a)',
-            'Gomozigota — AA yoki aa, geterozigota — Aa'
+            "A gene is a hereditary factor responsible for a trait",
+            "Genotype - all genes of an organism, phenotype - visible signs",
+            "Dominant character — appears in F1 (capital letter A)",
+            "Recessive trait — hidden in F1 (lower case a)",
+            "Homozygous — AA or aa, heterozygous — Aa"
           ]
         },
         {
-          heading: 'Mendel qonunlari',
-          text: 'G. Mendel xushbo‘y no‘xat o‘simligida 7 juft belgini kuzatgan va gibridologik usuldan foydalangan.',
+          heading: "Mendel's laws",
+          text: "G. Mendel observed 7 pairs of characters in the sweet pea plant and used the hybridological method.",
           bullets: [
-            'I qonun — birinchi bo‘g‘in duragaylarining bir xilligi (dominantlik)',
-            'II qonun — ajralish qonuni: F2 da 3:1 nisbatda ajralish',
-            'III qonun — belgilarning mustaqil taqsimlanishi: diduragayda 9:3:3:1',
-            'Chala dominantlik — oraliq (pushti) irsiylanish',
-            'Tahliliy chatishtirish — geterozigotani retsessiv gomozigota bilan chatishtirish (1:1)'
+            "Law I — homogeneity (dominance) of hybrids of the first syllable",
+            "Law II is the law of segregation: 3:1 segregation in F2",
+            "Law III — independent distribution of symbols: 9:3:3:1 in diduragai",
+            "Under-dominance — intermediate (pink) inheritance",
+            "Analytical crossing - crossing of a heterozygote with a recessive homozygote (1:1)"
           ]
         },
         {
-          heading: 'Xromosoma va jins genetikasi',
-          text: 'Genlar xromosomalarda joylashgan. Bir xromosomadagi genlar birikkan holda irsiylanadi (T. Morgan).',
+          heading: "Chromosome and gender genetics",
+          text: "Genes are located on chromosomes. Genes on one chromosome are inherited together (T. Morgan).",
           bullets: [
-            'Odam: 46 xromosoma — 44 autosoma + 2 jinsiy xromosoma',
-            'Ayol — XX (gomogametali), erkak — XY (geterogametali)',
-            'Jinsni otadan kelgan X yoki Y spermatozoid belgilaydi',
-            'Jinsga birikkan kasalliklar: gemofiliya, daltonizm (X xromosomada)'
+            "Man: 46 chromosomes — 44 autosomes + 2 sex chromosomes",
+            "Female - XX (homogametic), male - XY (heterogametic)",
+            "Sex is determined by X or Y sperm from the father",
+            "Sex-linked diseases: hemophilia, color blindness (on the X chromosome)"
           ]
         },
         {
-          heading: 'O‘zgaruvchanlik',
-          text: 'O‘zgaruvchanlik irsiy (genotipik) va irsiy bo‘lmagan (fenotipik) bo‘ladi.',
+          heading: "Variability",
+          text: "Variation is genetic (genotypic) and non-heritable (phenotypic).",
           bullets: [
-            'Mutatsiya — irsiy materialning o‘zgarishi, ko‘pincha retsessiv',
-            'Generativ mutatsiya — jinsiy hujayralarda, naslga o‘tadi',
-            'Somatik mutatsiya — tana hujayralarida, naslga o‘tmaydi',
-            'Modifikatsion o‘zgaruvchanlik — muhit ta’sirida, naslga o‘tmaydi',
-            'Reaksiya normasi — belgining muhit ta’sirida o‘zgarish chegarasi'
+            "A mutation is a change in genetic material, often recessive",
+            "Generative mutation is transmitted to the offspring in germ cells",
+            "Somatic mutation - in body cells, not transmitted to offspring",
+            "Modification variation is influenced by the environment and is not inherited",
+            "The reaction norm is the limit of change of the sign under the influence of the environment"
           ]
         }
       ]
     },
     {
       id: 'bio5-1',
-      title: 'Irsiyat tushunchalari va Mendel I–II',
-      subtitle: '1-bosqich • Test',
+      title: "Concepts of heredity and Mendel I–II",
+      subtitle: "Stage 1 • Test",
       kind: 'lesson',
       forgiving: true,
       sessionSize: 12,
       xp: 20,
       questions: [
-        bio('bio5_1_q1', 'Genetika nimani o‘rganadi?', 'irsiyat va o‘zgaruvchanlikni', ['hujayra tuzilishini', 'fotosintezni', 'seleksiyani'], 'Genetika — irsiyat va o‘zgaruvchanlik haqidagi fan.'),
-        bio('bio5_1_q2', 'F1 da namoyon bo‘ladigan belgi qanday ataladi?', 'dominant belgi', ['retsessiv belgi', 'gomozigota', 'modifikatsiya'], 'Dominant belgi birinchi bo‘g‘inda namoyon bo‘ladi.'),
-        bio('bio5_1_q3', 'Geterozigota organizm qanday yoziladi?', 'Aa', ['AA', 'aa', 'AABB'], 'Geterozigotada har xil allellar: Aa.'),
-        bio('bio5_1_q4', 'Mendel qaysi o‘simlikda tajriba o‘tkazgan?', 'xushbo‘y no‘xat', ['g‘o‘za', 'bug‘doy', 'makkajo‘xori'], 'Mendel xushbo‘y no‘xatning 7 juft belgisini o‘rgangan.'),
-        bio('bio5_1_q5', 'Mendelning birinchi qonuni nima deyiladi?', 'birinchi bo‘g‘in duragaylarining bir xilligi qonuni', ['ajralish qonuni', 'mustaqil taqsimlanish qonuni', 'gametalar sofligi qonuni'], 'F1 duragaylari bir xil — dominantlik qonuni.'),
-        bio('bio5_1_q6', 'Geterozigotalarni chatishtirishda F2 da qanday nisbat olinadi?', '3 : 1', ['9 : 3 : 3 : 1', '1 : 1', '1 : 2 : 1 fenotip bo‘yicha'], 'Fenotip bo‘yicha 3:1, genotip bo‘yicha 1:2:1.'),
-        bio('bio5_1_q7', 'Chala dominantlikda F1 da qanday belgi namoyon bo‘ladi?', 'oraliq (pushti) belgi', ['faqat dominant belgi', 'faqat retsessiv belgi', 'belgi umuman chiqmaydi'], 'Chala dominantlikda oraliq irsiylanish kuzatiladi.'),
-        bio('bio5_1_q8', 'Gametalar sofligi gipotezasining mazmuni nima?', 'duragayda irsiy omillar aralashmaydi, gametaga bittasi o‘tadi', ['genlar doim qo‘shilib ketadi', 'gametada faqat dominant gen bo‘ladi', 'gametalar diploid bo‘ladi'], 'Har bir gametaga juftdan faqat bitta allel o‘tadi.'),
-        bio('bio5_1_q9', '«Genetika» atamasini fanga kim kiritgan?', 'V. Betson', ['G. Mendel', 'T. Morgan', 'N.I. Vavilov'], '1906-yilda angliyalik olim V. Betson kiritgan.'),
-        bio('bio5_1_q10', 'Mendel qonunlarini 1900-yilda qayta kashf etgan olimlar kimlar?', 'G. de-Friz, E. Chermak, K. Korrens', ['R. Guk, M. Shleyden, T. Shvann', 'J. Uotson va F. Krik', 'Morgan va Navashin'], '1900-yil genetika fani asos solingan yil hisoblanadi.'),
-        bio('bio5_1_q11', 'Qanday chatishtirishda F2 da fenotip bo‘yicha 3:1 ajralish olinadi?', 'geterozigotalarni o‘zaro chatishtirishda (Aa × Aa)', ['gomozigotani gomozigota bilan chatishtirishda', 'geterozigotani retsessiv bilan chatishtirishda', 'mahalliy navlarni ekishda'], 'Aa × Aa natijasida F2 fenotipi 3:1, genotipi 1:2:1 bo‘ladi.'),
-        bio('bio5_1_q12', 'Allel genlar deb nimaga aytiladi?', 'bir belgini belgilovchi juft genlarga', ['turli belgilarni belgilovchi genlarga', 'xromosomalar juftiga', 'gametalar yig‘indisiga'], 'No‘xat doni rangi genlari juft genlar — allel genlar.')
+        bio('bio5_1_q1', "What does genetics study?", "heredity and variability", ["cell structure", "photosynthesis", "selection"], "Genetics is the science of heredity and variation."),
+        bio('bio5_1_q2', "What is the name of the symbol that appears in F1?", "dominant sign", ["recessive trait", "homozygous", "modification"], "The dominant character appears in the first syllable."),
+        bio('bio5_1_q3', "How is a heterozygous organism spelled?", 'Aa', ['AA', 'aa', 'AABB'], "Different alleles in a heterozygote: Aa."),
+        bio('bio5_1_q4', "What plant did Mendel experiment with?", "sweet peas", ["cotton", "wheat", "corn"], "Mendel studied 7 pairs of traits of sweet peas."),
+        bio('bio5_1_q5', "What is Mendel's first law?", "the law of homogeneity of hybrids of the first term", ["divorce law", "law of independent distribution", "the law of gamete purity"], "F1 hybrids are identical - the law of dominance."),
+        bio('bio5_1_q6', "What is the F2 ratio when crossing heterozygotes?", '3 : 1', ['9 : 3 : 3 : 1', '1 : 1', "1 : 2 : 1 according to phenotype"], "3:1 according to phenotype, 1:2:1 according to genotype."),
+        bio('bio5_1_q7', "What is the sign of premature dominance in F1?", "intermediate (pink) symbol", ["only dominant sign", "only a recessive trait", "the icon does not appear at all"], "Intermediate inheritance is observed in Chala dominance."),
+        bio('bio5_1_q8', "What is the content of the gamete purity hypothesis?", "in a hybrid, genetic factors do not mix, only one is transferred to the gamete", ["genes are always added", "a gamete contains only a dominant gene", "gametes are diploid"], "Only one allele from a pair is passed to each gamete."),
+        bio('bio5_1_q9', "Who introduced the term \"genetics\" to science?", "W. Bateson", ['G. Mendel', 'T. Morgan', 'N.I. Vavilov'], "Introduced in 1906 by the English scientist W. Bateson."),
+        bio('bio5_1_q10', "Who are the scientists who rediscovered Mendel's laws in 1900?", "G. de-Fries, E. Chermak, K. Correns", ["R. Hook, M. Schleiden, T. Schwann", "J. Watson and F. Crick", "Morgan and Navashin"], "1900 is the year of the foundation of the science of genetics."),
+        bio('bio5_1_q11', "In what cross will a 3:1 segregation in phenotype be obtained in the F2?", "in crossbreeding of heterozygotes (Aa × Aa)", ["when crossing a homozygote with a homozygote", "when crossing a heterozygote with a recessive", "when planting local varieties"], "As a result of Aa × Aa, the F2 phenotype is 3:1, and the genotype is 1:2:1."),
+        bio('bio5_1_q12', "What are allele genes?", "to a pair of genes specifying a character", ["to genes that determine different traits", "to a pair of chromosomes", "to the sum of gametes"], "The pea color genes are paired genes - allelic genes.")
       ]
     },
     {
       id: 'bio5-2',
-      title: 'Diduragay chatishtirish va o‘zgaruvchanlik',
-      subtitle: '2-bosqich • Test',
+      title: "Interbreeding and variation",
+      subtitle: "Stage 2 • Test",
       kind: 'lesson',
       forgiving: true,
       sessionSize: 12,
       xp: 20,
       questions: [
-        bio('bio5_2_q1', 'Diduragay chatishtirishda F2 da qanday nisbat kuzatiladi?', '9 : 3 : 3 : 1', ['3 : 1', '1 : 1', '1 : 2 : 1'], 'Ikki juft belgi bo‘yicha ajralish 9:3:3:1.'),
-        bio('bio5_2_q2', 'Tahliliy chatishtirish nimani aniqlaydi?', 'geterozigota organizmning genotipini', ['dominantlik darajasini', 'mutatsiya sonini', 'xromosoma sonini'], 'Geterozigotani retsessiv gomozigota bilan chatishtirib genotip aniqlanadi.'),
-        bio('bio5_2_q3', 'Bir xromosomadagi genlar qanday irsiylanadi?', 'birikkan holda', ['mustaqil', 'faqat dominant holda', 'faqat retsessiv holda'], 'Bir xromosomadagi genlar birikkan holda o‘tadi (Morgan).'),
-        bio('bio5_2_q4', 'Odamda jinsiy xromosomalar qanday?', 'ayolda XX, erkakda XY', ['ayolda XY, erkakda XX', 'ikkalasida ham XX', 'ikkalasida ham XY'], 'Ayol gomogametali (XX), erkak geterogametali (XY).'),
-        bio('bio5_2_q5', 'Bolaning jinsini nima belgilaydi?', 'otadan kelgan X yoki Y spermatozoid', ['onadan kelgan tuxum hujayra', 'xromosoma soni', 'muhit harorati'], 'Tuxum hujayrada faqat X bo‘ladi, jinsni spermatozoid belgilaydi.'),
-        bio('bio5_2_q6', 'Mutatsiya deb nimaga aytiladi?', 'irsiy materialning o‘zgarishiga', ['muhit ta’siridagi o‘zgarishga', 'hujayra bo‘linishiga', 'oqsil sinteziga'], 'Mutatsiya — DNK (gen, xromosoma) darajasidagi o‘zgarish.'),
-        bio('bio5_2_q7', 'Modifikatsion o‘zgaruvchanlik naslga o‘tadimi?', 'yo‘q, o‘tmaydi', ['ha, doim o‘tadi', 'faqat o‘simliklarda o‘tadi', 'faqat hayvonlarda o‘tadi'], 'Modifikatsiya muhit ta’sirida bo‘lib, irsiylanmaydi.'),
-        bio('bio5_2_q8', 'Reaksiya normasi nima?', 'belgining muhit ta’sirida o‘zgarish chegarasi', ['mutatsiya chastotasi', 'xromosoma uzunligi', 'genlar soni'], 'Reaksiya normasi — organizmning moslashuv chegarasi.'),
-        bio('bio5_2_q9', 'Diduragay chatishtirishda F2 nechta fenotipik guruhga ajraladi?', '4 ta', ['2 ta', '3 ta', '8 ta'], 'Fenotip bo‘yicha 9:3:3:1 — to‘rt guruh.'),
-        bio('bio5_2_q10', 'Genlarning birikkan holda irsiylanishini kim aniqlagan?', 'T. Morgan', ['G. Mendel', 'N.I. Vavilov', 'S.G. Navashin'], 'T. Morgan va uning shogirdlari aniqlagan.'),
-        bio('bio5_2_q11', 'Ayol organizmi qanday jinsiy hujayralar hosil qiladi?', 'faqat X xromosomali', ['X va Y xromosomali', 'faqat Y xromosomali', 'XX va XY xromosomali'], 'Ayolda XX bo‘lgani uchun tuxum hujayra faqat X olib yuradi.'),
-        bio('bio5_2_q12', 'Irsiy o‘zgaruvchanlikning ikki turi qaysilar?', 'mutatsion va kombinativ', ['modifikatsion va fenotipik', 'somatik va modifikatsion', 'faqat mutatsion'], 'Irsiy o‘zgaruvchanlik mutatsion va kombinativ bo‘ladi.')
+        bio('bio5_2_q1', "What ratio is observed in the F2 in a diduragay cross?", '9 : 3 : 3 : 1', ['3 : 1', '1 : 1', '1 : 2 : 1'], "Separation of two pairs of characters is 9:3:3:1."),
+        bio('bio5_2_q2', "What does analytical hybridization determine?", "the genotype of a heterozygous organism", ["level of dominance", "number of mutations", "chromosome number"], "The genotype is determined by crossing a heterozygote with a recessive homozygote."),
+        bio('bio5_2_q3', "How are genes on one chromosome inherited?", "together", ["independent", "only dominantly", "only recessively"], "Genes on one chromosome are passed on together (Morgan)."),
+        bio('bio5_2_q4', "What are sex chromosomes in humans?", "XX in a woman, XY in a man", ["XY in a woman, XX in a man", "both have XX", "XY in both"], "Female homogametic (XX), male heterogametic (XY)."),
+        bio('bio5_2_q5', "What determines the sex of a child?", "X or Y sperm from the father", ["an egg cell from the mother", "chromosome number", "ambient temperature"], "There is only X in the egg cell, the sex is determined by the spermatozoa."),
+        bio('bio5_2_q6', "What is mutation?", "to the change of genetic material", ["to environmental changes", "to cell division", "to protein synthesis"], "Mutation is a change at the level of DNA (gene, chromosome)."),
+        bio('bio5_2_q7', "Is modification variation inherited?", "no, it won't pass", ["yes, it will always pass", "passes only in plants", "it passes only in animals"], "The modification is environmental and not hereditary."),
+        bio('bio5_2_q8', "What is the reaction rate?", "the limit of change of the character under the influence of the environment", ["mutation frequency", "chromosome length", "number of genes"], "The reaction rate is the adaptation limit of the organism."),
+        bio('bio5_2_q9', "How many phenotypic groups does the F2 divide into in a diduragay cross?", '4 ta', ['2 ta', '3 ta', '8 ta'], "Phenotype 9:3:3:1 — four groups."),
+        bio('bio5_2_q10', "Who discovered that genes are inherited together?", 'T. Morgan', ['G. Mendel', 'N.I. Vavilov', 'S.G. Navashin'], "T. Morgan and his students identified."),
+        bio('bio5_2_q11', "What kind of sex cells does the female body produce?", "X-chromosomal only", ["X and Y chromosomes", "only with a Y chromosome", "XX and XY chromosomes"], "Since the female has XX, the egg cell carries only X."),
+        bio('bio5_2_q12', "What are the two types of genetic variation?", "mutational and combinatorial", ["modification and phenotypic", "somatic and modification", "only mutation"], "Hereditary variation is mutational and combinatorial.")
       ]
     },
     {
       id: 'bio5-3',
-      title: 'V bo‘lim sinovi',
-      subtitle: 'Yakuniy sinov • 15 savol',
+      title: "Section V test",
+      subtitle: "Final test • 15 questions",
       kind: 'chest',
       forgiving: true,
       sessionSize: 15,
       xp: 35,
       questions: [
-        bio('bio5_3_q1', 'Fenotip nima?', 'organizmning ko‘rinadigan belgilari yig‘indisi', ['barcha genlar yig‘indisi', 'xromosomalar soni', 'mutatsiyalar soni'], 'Fenotip — tashqi va ichki ko‘rinadigan belgilar.'),
-        bio('bio5_3_q2', 'Gemofiliya qanday irsiylanadi?', 'X xromosomaga birikkan holda', ['Y xromosomaga birikkan holda', 'avtosoma orqali', 'faqat onadan qizlarga'], 'Gemofiliya va daltonizm X xromosomaga birikkan retsessiv belgilar.'),
-        bio('bio5_3_q3', 'Daun sindromi qanday kasallik?', 'xromosoma sonining o‘zgarishi bilan bog‘liq', ['faqat oziqlanish bilan bog‘liq', 'virusli kasallik', 'immunitet kasalligi'], 'Daun, Klaynfelter, Shershevskiy-Terner — xromosoma kasalliklari.'),
-        bio('bio5_3_q4', 'Irsiy kasalliklarni o‘rganishda qaysi usul shajaralarni tahlil qiladi?', 'geneologik usul', ['biokimyoviy usul', 'sitologik usul', 'statistik usul'], 'Geneologik usul nasl-shajara bo‘yicha irsiyatni o‘rganadi.'),
-        bio('bio5_3_q5', 'Qandli diabetda qaysi gormon yetishmaydi?', 'insulin', ['adrenalin', 'tiroksin', 'testosteron'], 'Me’da osti bezi insulin kam ajratsa, qondagi qand miqdori ortadi.'),
-        bio('bio5_3_q6', 'Generativ mutatsiya qayerda yuz beradi?', 'jinsiy hujayralarda', ['teri hujayralarida', 'mushak hujayralarida', 'qon hujayralarida'], 'Jinsiy hujayradagi mutatsiya naslga o‘tadi.'),
-        bio('bio5_3_q7', 'Pleyotropiya nima?', 'bitta genning bir nechta belgiga ta’siri', ['bir belgining bir nechta gen bilan aniqlanishi', 'genlarning almashinuvi', 'xromosoma sonining ortishi'], 'Pleyotropiya — bitta gen ko‘p belgilarga ta’sir qiladi.'),
-        bio('bio5_3_q8', 'Allel bo‘lmagan genlarning bir belgiga o‘xshash ta’siri nima deb ataladi?', 'polimeriya', ['komplementarlik', 'krossingover', 'dominantlik'], 'Polimer ta’sirda bir nechta gen bir belgini kuchaytirib ta’sir qiladi.'),
-        bio('bio5_3_q9', 'Genotip nima?', 'organizmning barcha genlari yig‘indisi', ['tashqi belgilar yig‘indisi', 'xromosomalar soni', 'bir belgining o‘zgarishi'], 'Genotip — irsiy omillar (genlar) yig‘indisi.'),
-        bio('bio5_3_q10', 'Kombinativ o‘zgaruvchanlik nima hisobiga yuzaga keladi?', 'genlarning qayta birikishi (krossingover, mustaqil taqsimlanish) hisobiga', ['muhit ta’sirida', 'suv miqdori o‘zgarishi hisobiga', 'oziqlanish hisobiga'], 'Kombinativ o‘zgaruvchanlikda yangi gen birikmalari hosil bo‘ladi.'),
-        bio('bio5_3_q11', 'Daltonizm qanday irsiylanadi?', 'X xromosomaga birikkan retsessiv belgi sifatida', ['Y xromosomaga birikkan holda', 'faqat onadan qizlarga', 'avtosoma orqali dominant'], 'Daltonizm va gemofiliya X xromosomaga birikkan retsessiv belgilar.'),
-        bio('bio5_3_q12', 'Klaynfelter sindromida xromosoma to‘plami qanday bo‘ladi?', 'XXY', ['XO', 'XXX', 'XYY'], 'Klaynfelter — XXY, Shershevskiy-Terner — XO.'),
-        bio('bio5_3_q13', 'Biokimyoviy usul nimani aniqlashga yordam beradi?', 'moddalar almashinuvidagi buzilishlarni', ['xromosoma tuzilishini', 'nasl-shajarani', 'mutatsiya sonini'], 'Biokimyoviy usul ferment va metabolizm buzilishlarini topadi.'),
-        bio('bio5_3_q14', 'Sitologik usul nimani o‘rganadi?', 'xromosomalar sonini va tuzilishini', ['belgilarning rivojlanishini', 'qon guruhlarini', 'oqsil tarkibini'], 'Sitologik usulda xromosomalar mikroskopda tekshiriladi.'),
-        bio('bio5_3_q15', 'Egizaklar usuli qanday savolga javob beradi?', 'genotip va muhitning belgiga ta’sirini aniqlaydi', ['xromosoma sonini aniqlaydi', 'nav yaratishga yordam beradi', 'mutatsiya keltiradi'], 'Bir xil egizaklarni taqqoslab, muhit ta’siri o‘rganiladi.')
+        bio('bio5_3_q1', "What is a phenotype?", "the totality of visible signs of an organism", ["the sum of all genes", "number of chromosomes", "number of mutations"], "Phenotype - external and internal signs."),
+        bio('bio5_3_q2', "How is hemophilia inherited?", "Attached to the X chromosome", ["Attached to the Y chromosome", "via an autosome", "only from mother to daughters"], "Hemophilia and color blindness are recessive traits linked to the X chromosome."),
+        bio('bio5_3_q3', "What is Down syndrome?", "associated with changes in the number of chromosomes", ["only related to nutrition", "viral disease", "immune disease"], "Down, Klinefelter, Shershevsky-Turner - chromosomal diseases."),
+        bio('bio5_3_q4', "Which method of studying genetic diseases analyzes family trees?", "geneological method", ["biochemical method", "cytological method", "statistical method"], "The genealogical method studies heredity by genealogy."),
+        bio('bio5_3_q5', "Which hormone is deficient in diabetes?", 'insulin', ['adrenalin', "thyroxine", "testosterone"], "If the pancreas secretes less insulin, the amount of sugar in the blood increases."),
+        bio('bio5_3_q6', "Where does generative mutation occur?", "in germ cells", ["in skin cells", "in muscle cells", "in blood cells"], "A mutation in a germ cell is passed on to the offspring."),
+        bio('bio5_3_q7', "What is pleiotropy?", "effect of one gene on several traits", ["determination of one trait by more than one gene", "exchange of genes", "an increase in the number of chromosomes"], "Pleiotropy — one gene affects many traits."),
+        bio('bio5_3_q8', "What is the effect of non-allelic genes on the same trait called?", "polymer", ["complementarity", "crossover", "dominance"], "In the polymorphic effect, several genes amplify one trait."),
+        bio('bio5_3_q9', "What is a genotype?", "the sum of all the genes of an organism", ["sum of external characters", "number of chromosomes", "change of one sign"], "Genotype is a set of genetic factors (genes)."),
+        bio('bio5_3_q10', "What causes combinatorial variability?", "due to the recombination of genes (crossover, independent distribution).", ["under the influence of the environment", "due to the change in the amount of water", "at the expense of nutrition"], "New combinations of genes are formed in combinatorial variation."),
+        bio('bio5_3_q11', "How is color blindness inherited?", "As a recessive trait linked to the X chromosome", ["Attached to the Y chromosome", "only from mother to daughters", "autosomal dominant"], "Color blindness and hemophilia are recessive traits linked to the X chromosome."),
+        bio('bio5_3_q12', "What is the chromosome set in Klinefelter syndrome?", 'XXY', ['XO', 'XXX', 'XYY'], "Klinefelter — XXY, Shershevsky-Turner — XO."),
+        bio('bio5_3_q13', "What does the biochemical method help to determine?", "disorders in metabolism", ["chromosome structure", "genealogy", "number of mutations"], "The biochemical method detects enzyme and metabolic disorders."),
+        bio('bio5_3_q14', "What does the cytological method study?", "the number and structure of chromosomes", ["character development", "blood groups", "protein content"], "In the cytological method, chromosomes are examined under a microscope."),
+        bio('bio5_3_q15', "What question does the twins method answer?", "determines the effect of genotype and environment on the character", ["determines the number of chromosomes", "helps to create variety", "causes mutation"], "Environmental effects are studied by comparing identical twins.")
       ]
     }
   ]
@@ -145,135 +145,135 @@ export const bioUnit5 = {
 
 export const bioUnit6 = {
   id: 'bio6',
-  unitLabel: 'VI bo‘lim',
+  unitLabel: "Section VI",
   emoji: '🌾',
-  title: 'Seleksiya asoslari',
-  titleUz: 'Nav va zotlar, seleksiya usullari',
-  desc: '60–64-§: kelib chiqish markazlari, sun’iy tanlash, duragaylash, poliploidiya, o‘zbekistonlik seleksionerlar (Kitob 141–148-betlar)',
+  title: "Basis of selection",
+  titleUz: "Varieties and breeds, selection methods",
+  desc: "§ 60-64: centers of origin, artificial selection, hybridization, polyploidy, Uzbek breeders (Book pages 141-148)",
   color: 'blue',
   bannerBg: 'bg-gradient-to-r from-[#1cb0f6] to-[#0c8ecb]',
   lessons: [
     {
       id: 'bio6-t',
-      title: 'Tushuntirish: Seleksiya va nav yaratish',
-      subtitle: 'Nazariya • avval o‘qing',
+      title: "Explanation: Breeding and breeding",
+      subtitle: "Theory • read first",
       kind: 'theory',
       xp: 10,
       questions: [],
       sections: [
         {
-          heading: 'Seleksiya nima',
-          text: 'Seleksiya — odam tomonidan foydali belgilarga ega yangi nav, zot va shtamm yaratish fani va amaliyoti.',
+          heading: "What is selection?",
+          text: "Breeding is the science and practice of creating new varieties, breeds, and strains with beneficial traits by humans.",
           bullets: [
-            'Nav — odam yaratgan o‘simliklar populatsiyasi',
-            'Zot — odam yaratgan hayvonlar populatsiyasi',
-            'Shtamm — mikroorganizmlarning sun’iy populatsiyasi',
-            'Har bir nav va zot o‘z reaksiya normasiga ega'
+            "A variety is a population of plants created by humans",
+            "A breed is a population of animals created by humans",
+            "A strain is an artificial population of microorganisms",
+            "Each variety and breed has its own reaction norm"
           ]
         },
         {
-          heading: 'Kelib chiqish markazlari',
-          text: 'N.I. Vavilov madaniy o‘simliklarning kelib chiqish markazlarini aniqladi.',
+          heading: "Centers of origin",
+          text: "N.I. Vavilov identified the centers of origin of cultivated plants.",
           bullets: [
-            'Dastlab 7 ta, hozir 12 tagacha markaz aniqlangan',
-            'Abissiniya (Efiopiya) — arpa, banan, kofe',
-            'Markaziy Amerika — makkajo‘xori, loviya, qalampir, kakao',
-            'Janubiy Amerika — kartoshka, ananas, tamaki'
+            "Initially 7, now up to 12 centers have been identified",
+            "Abyssinia (Ethiopia) - barley, bananas, coffee",
+            "Central America - corn, beans, pepper, cocoa",
+            "South America — potatoes, pineapples, tobacco"
           ]
         },
         {
-          heading: 'Seleksiya usullari',
-          text: 'Asosiy usullar — sun’iy tanlash va duragaylash:',
+          heading: "Selection methods",
+          text: "The main methods are artificial selection and hybridization:",
           bullets: [
-            'Sun’iy tanlash: ommaviy va individual',
-            'Duragaylash: yaqin (bir tur ichida) va uzoq (turlararo)',
-            'Geterozis — birinchi avlod duragayining kuchli rivojlanishi',
-            'Poliploidiya — xromosoma sonini sun’iy ko‘paytirish (hosildorlik ortadi)',
-            'Mutagenez — sun’iy mutatsiyalar hosil qilish'
+            "Artificial selection: public and individual",
+            "Hybridization: proximate (within species) and distant (interspecies)",
+            "Heterosis is the strong development of the first generation hybrid",
+            "Polyploidy - artificial increase in the number of chromosomes (increases fertility)",
+            "Mutagenesis is the creation of artificial mutations"
           ]
         },
         {
-          heading: 'O‘zbekiston seleksiyasi',
-          text: 'Mamlakatimizda g‘o‘za, bug‘doy va meva navlari yaratilgan.',
+          heading: "Selection of Uzbekistan",
+          text: "Cotton, wheat and fruit varieties have been created in our country.",
           bullets: [
-            'Bug‘doyning «Ulug‘bek-600» va «Sanzor» navlari',
-            'Akademik J.A. Musayev — g‘o‘za genetik kolleksiyasi',
-            'Xalq seleksioneri Rizamat ota',
-            'Mikroorganizmlar seleksiyasi — dori, oqsil, metallarni ajratishda ishlatiladi'
+            "\"Ulugbek-600\" and \"Sanzor\" varieties of wheat",
+            "Academician J.A. Musayev - cotton genetic collection",
+            "People's breeder Mr. Rizamat",
+            "Microorganism selection is used in the separation of drugs, proteins, and metals"
           ]
         }
       ]
     },
     {
       id: 'bio6-1',
-      title: 'Nav, zot va kelib chiqish markazlari',
-      subtitle: '1-bosqich • Test',
+      title: "Variety, breed and centers of origin",
+      subtitle: "Stage 1 • Test",
       kind: 'lesson',
       forgiving: true,
       sessionSize: 12,
       xp: 20,
       questions: [
-        bio('bio6_1_q1', 'Seleksiya nimani o‘rganadi va yaratadi?', 'yangi nav, zot va shtammlar yaratishni', ['hujayra tuzilishini', 'genetik kodni', 'fotosintezni'], 'Seleksiya — foydali belgili nav, zot, shtamm yaratish.'),
-        bio('bio6_1_q2', 'Nav nima?', 'odam yaratgan o‘simliklar populatsiyasi', ['yovvoyi o‘simlik turi', 'hayvonlar guruhi', 'mikroorganizm turi'], 'Nav — madaniy o‘simliklarning sun’iy populatsiyasi.'),
-        bio('bio6_1_q3', 'Madaniy o‘simliklarning kelib chiqish markazlarini kim aniqlagan?', 'N.I. Vavilov', ['G. Mendel', 'T. Morgan', 'I. Michurin'], 'Vavilov 7 ta markazni aniqlagan, hozir 12 ta.'),
-        bio('bio6_1_q4', 'Kartoshka qaysi markazdan kelib chiqqan?', 'Janubiy Amerika', ['Abissiniya', 'Markaziy Amerika', 'O‘rta yer dengizi'], 'Janubiy Amerika — kartoshka, ananas, tamaki vatani.'),
-        bio('bio6_1_q5', 'Makkajo‘xori qaysi markazga mansub?', 'Markaziy Amerika', ['Abissiniya', 'Janubiy Amerika', 'Hindiston'], 'Markaziy Amerika — makkajo‘xori, loviya, qalampir, kakao.'),
-        bio('bio6_1_q6', 'Zot va nav nimasi bilan tavsiflanadi?', 'o‘z reaksiya normasiga ega bo‘ladi', ['yovvoyi tabiatda yashaydi', 'irsiyatsiz bo‘ladi', 'faqat bir yil yashaydi'], 'Har bir zot va nav o‘z reaksiya normasiga ega.'),
-        bio('bio6_1_q7', 'Mikroorganizmlarning sun’iy populatsiyasi nima deb ataladi?', 'shtamm', ['nav', 'zot', 'populyatsiya'], 'Shtamm — mikroorganizmlarning sun’iy populatsiyasi.'),
-        bio('bio6_1_q8', 'Tovuqning oq leggorn zoti nimasi bilan mashhur?', 'ko‘p tuxum berishi', ['go‘shtining ko‘pligi', 'katta o‘lchami', 'yovvoyiligi'], 'Oq leggorn — tuxumdor zot.'),
-        bio('bio6_1_q9', 'Madaniy o‘simliklarning kelib chiqish markazlari hozir nechta?', '12 ta', ['7 ta', '5 ta', '20 ta'], 'Vavilov dastlab 7 ta, keyin 12 tagacha markazni aniqladi.'),
-        bio('bio6_1_q10', 'Loviya qaysi markazga mansub?', 'Markaziy Amerika', ['Abissiniya', 'Janubiy Amerika', 'Hindiston'], 'Markaziy Amerika — makkajo‘xori, loviya, qalampir, kakao.'),
-        bio('bio6_1_q11', 'Xalq seleksioneri sifatida tanilgan inson kim?', 'Rizamat ota', ['J.A. Musayev', 'N.I. Vavilov', 'S.G. Navashin'], 'Rizamat ota xalq seleksioneri sifatida mashhur.'),
-        bio('bio6_1_q12', 'Zot nima?', 'odam yaratgan hayvonlar populatsiyasi', ['yovvoyi hayvonlar guruhi', 'o‘simlik navi', 'mikroorganizm shtammi'], 'Zot — sun’iy yaratilgan hayvonlar populatsiyasi.')
+        bio('bio6_1_q1', "What does selection learn and create?", "to create new varieties, breeds and strains", ["cell structure", "the genetic code", "photosynthesis"], "Breeding is the creation of a variety, breed, strain with useful characteristics."),
+        bio('bio6_1_q2', "What is the variety?", "man-made plant population", ["wild plant species", "group of animals", "type of microorganism"], "A variety is an artificial population of cultivated plants."),
+        bio('bio6_1_q3', "Who identified the centers of origin of cultivated plants?", 'N.I. Vavilov', ['G. Mendel', 'T. Morgan', 'I. Michurin'], "Vavilov identified 7 centers, now there are 12."),
+        bio('bio6_1_q4', "Where did the potato come from?", "South America", ["Abyssinia", "Central America", "Mediterranean Sea"], "South America is the homeland of potatoes, pineapples and tobacco."),
+        bio('bio6_1_q5', "What center does corn belong to?", "Central America", ["Abyssinia", "South America", "India"], "Central America - corn, beans, pepper, cocoa."),
+        bio('bio6_1_q6', "What is the breed and variety defined by?", "will have its own reaction norm", ["lives in the wild", "it will be without heredity", "lives only one year"], "Each breed and variety has its own reaction norm."),
+        bio('bio6_1_q7', "What is an artificial population of microorganisms called?", "strain", ["variety", "breed", "population"], "A strain is an artificial population of microorganisms."),
+        bio('bio6_1_q8', "What is the white leghorn chicken breed famous for?", "lays many eggs", ["abundance of meat", "large size", "wildness"], "White Leghorn is an egg-laying breed."),
+        bio('bio6_1_q9', "How many centers of origin of cultivated plants are there now?", '12 ta', ['7 ta', '5 ta', '20 ta'], "Vavilov first identified 7, then up to 12 centers."),
+        bio('bio6_1_q10', "What center does the bean belong to?", "Central America", ["Abyssinia", "South America", "India"], "Central America - corn, beans, pepper, cocoa."),
+        bio('bio6_1_q11', "Who is the person known as the people's breeder?", "Thank you father", ['J.A. Musayev', 'N.I. Vavilov', 'S.G. Navashin'], "Father Rizamat is famous as a national breeder."),
+        bio('bio6_1_q12', "What is a breed?", "human-created animal populations", ["a group of wild animals", "plant variety", "strain of microorganism"], "A breed is an artificially created population of animals.")
       ]
     },
     {
       id: 'bio6-2',
-      title: 'Seleksiya usullari',
-      subtitle: '2-bosqich • Test',
+      title: "Selection methods",
+      subtitle: "Stage 2 • Test",
       kind: 'lesson',
       forgiving: true,
       sessionSize: 12,
       xp: 20,
       questions: [
-        bio('bio6_2_q1', 'Seleksiyaning asosiy usullari qaysilar?', 'sun’iy tanlash va duragaylash', ['fotosintez va nafas olish', 'mitoz va meyoz', 'diffuziya va osmos'], 'Seleksiya tanlash va duragaylashga asoslanadi.'),
-        bio('bio6_2_q2', 'Geterozis nima?', 'birinchi avlod duragayining kuchli rivojlanishi', ['irsiy kasallik', 'mutatsiya turi', 'xromosoma sonining kamayishi'], 'Geterozis — duragay quvvati (gibrid kuchi).'),
-        bio('bio6_2_q3', 'Poliploidiya nima?', 'xromosomalar sonining sun’iy ko‘payishi', ['xromosomalar sonining kamayishi', 'genlarning birikishi', 'mutatsiya yo‘qolishi'], 'Poliploid o‘simliklar yirik va hosildor bo‘ladi.'),
-        bio('bio6_2_q4', 'Qaysi o‘simliklarning poliploid navlari keng tarqalgan?', 'beda, qand lavlagi, javdar', ['g‘o‘za va sholi', 'kartoshka va makkajo‘xori', 'olma va nok'], 'Beda, qand lavlagi, javdar, grechixa, moyli o‘simliklar.'),
-        bio('bio6_2_q5', 'Uzoq duragaylash nima?', 'turlararo yoki avlodlararo chatishtirish', ['bir turning ichida chatishtirish', 'faqat o‘z-o‘zi bilan chatishtirish', 'sun’iy mutatsiya'], 'Uzoq duragaylash — har xil turlarni chatishtirish.'),
-        bio('bio6_2_q6', 'Sun’iy mutatsiyalar seleksiyada nima uchun ishlatiladi?', 'genetik xilma-xillikni oshirish uchun', ['irsiyatni yo‘q qilish uchun', 'hujayrani bo‘lish uchun', 'navni quritish uchun'], 'Mutagenez seleksionerga yangi material beradi.'),
-        bio('bio6_2_q7', 'Mikroorganizmlar seleksiyasi qaysi sohada qo‘llanadi?', 'dori, oqsil olish va rudalarni boyitishda', ['faqat oziq-ovqatda', 'faqat qurilishda', 'faqat to‘qimachilikda'], 'Mikroorganizmlar tibbiyot, metallurgiya va ozuqa ishlab chiqarishda ishlatiladi.'),
-        bio('bio6_2_q8', 'Individual tanlash nimaga asoslanadi?', 'alohida organizmlarni belgisiga qarab tanlashga', ['butun populatsiyani tanlashga', 'chatishtirmaslikka', 'mutatsiya kutishga'], 'Individual tanlashda har bir organizm alohida baholanadi.'),
-        bio('bio6_2_q9', 'Ommaviy tanlash nimaga asoslanadi?', 'butun populatsiyani belgisiga qarab tanlashga', ['faqat bitta organizmni tanlashga', 'duragaylashga', 'poliploidiya hosil qilishga'], 'Ommaviy tanlashda bir xil belgili ko‘p individlar ajratiladi.'),
-        bio('bio6_2_q10', 'Yaqin duragaylash nima?', 'bir tur ichidagi formalarni chatishtirish', ['har xil turlarni chatishtirish', 'sun’iy mutatsiya hosil qilish', 'faqat o‘z-o‘zi bilan chatishtirish'], 'Yaqin duragaylash bir tur ichida olib boriladi.'),
-        bio('bio6_2_q11', 'Geterozis qaysi avlodda kuchli namoyon bo‘ladi?', 'birinchi (F1) avlodda', ['ikkinchi (F2) avlodda', 'faqat keyingi avlodlarda', 'nomalum'], 'Geterozis F1 da kuchli bo‘lib, keyingi avlodda susayadi.'),
-        bio('bio6_2_q12', 'Mutagenez nima?', 'sun’iy mutatsiyalar hosil qilish', ['tabiiy tanlanish', 'duragaylash', 'vegetativ ko‘paytirish'], 'Mutagenez rentgen, ultrabinafsha va kimyoviy moddalar bilan olib boriladi.')
+        bio('bio6_2_q1', "What are the main methods of selection?", "artificial selection and hybridization", ["photosynthesis and respiration", "mitosis and meiosis", "diffusion and osmosis"], "Breeding is based on selection and hybridization."),
+        bio('bio6_2_q2', "What is heterosis?", "strong development of the first generation hybrid", ["hereditary disease", "type of mutation", "a decrease in the number of chromosomes"], "Heterosis - hybrid power (hybrid power)."),
+        bio('bio6_2_q3', "What is polyploidy?", "artificial increase in the number of chromosomes", ["decrease in the number of chromosomes", "fusion of genes", "loss mutation"], "Polyploid plants are large and productive."),
+        bio('bio6_2_q4', "What are the most common polyploid varieties of plants?", "alfalfa, sugar beet, rye", ["cotton and rice", "potatoes and corn", "apple and pear"], "Alfalfa, sugar beet, rye, buckwheat, oil plants."),
+        bio('bio6_2_q5', "What is long hybridization?", "interspecific or intergenerational hybridization", ["interbreeding within the same species", "only self-breeding", "artificial mutation"], "Long range hybridization is the crossing of different species."),
+        bio('bio6_2_q6', "Why are artificial mutations used in selection?", "to increase genetic diversity", ["to destroy heredity", "to divide the cell", "to dry the variety"], "Mutagenesis gives the breeder new material."),
+        bio('bio6_2_q7', "In which field is selection of microorganisms used?", "in obtaining medicine, protein and beneficiating ores", ["only in food", "only in construction", "only in textiles"], "Microorganisms are used in medicine, metallurgy and food production."),
+        bio('bio6_2_q8', "What is the basis of individual selection?", "to select individual organisms based on their characteristics", ["to select the entire population", "not to confuse", "to wait for the mutation"], "In individual selection, each organism is evaluated individually."),
+        bio('bio6_2_q9', "What is mass selection based on?", "to select the entire population based on its sign", ["to select only one organism", "hybridization", "to form polyploidy"], "In mass selection, many individuals with the same characteristics are separated."),
+        bio('bio6_2_q10', "What is close hybridization?", "hybridization of forms within the same species", ["crossbreeding different species", "creation of artificial mutation", "only self-breeding"], "Close hybridization is carried out within a species."),
+        bio('bio6_2_q11', "In which generation is heterosis strongly manifested?", "in the first (F1) generation", ["in the second (F2) generation", "only in later generations", "unknown"], "Heterosis is strong in F1 and decreases in the next generation."),
+        bio('bio6_2_q12', "What is mutagenesis?", "creation of artificial mutations", ["natural selection", "Hybridization", "vegetative propagation"], "Mutagenesis is carried out by X-rays, ultraviolet rays and chemicals.")
       ]
     },
     {
       id: 'bio6-3',
-      title: 'VI bo‘lim sinovi',
-      subtitle: 'Yakuniy sinov • 15 savol',
+      title: "Section VI test",
+      subtitle: "Final test • 15 questions",
       kind: 'chest',
       forgiving: true,
       sessionSize: 15,
       xp: 35,
       questions: [
-        bio('bio6_3_q1', '«Ulug‘bek-600» va «Sanzor» nima?', 'O‘zbekistonda yaratilgan serhosil bug‘doy navlari', ['g‘o‘za navlari', 'mikroorganizm shtammlari', 'hayvon zotlari'], 'Bu navlar mamlakatimiz sharoitiga moslab yaratilgan.'),
-        bio('bio6_3_q2', 'G‘o‘za genetik kolleksiyasini yaratishda kim katta hissa qo‘shgan?', 'akademik J.A. Musayev', ['S.G. Navashin', 'N.I. Vavilov', 'R. Guk'], 'J.A. Musayev va uning shogirdlari g‘o‘za seleksiyasida ishlagan.'),
-        bio('bio6_3_q3', 'Toza liniya (nav) qanday organizmlar populatsiyasi?', 'odam tomonidan sun’iy yaratilgan', ['tabiiy tanlanish natijasida hosil bo‘lgan', 'faqat yovvoyi', 'viruslardan hosil bo‘lgan'], 'Nav — sun’iy yaratilgan, barqaror xossalarga ega populatsiya.'),
-        bio('bio6_3_q4', 'Abissiniya (Efiopiya) markazi qaysi o‘simliklarning vatani?', 'arpa, banan, kofe', ['kartoshka, ananas', 'makkajo‘xori, loviya', 'g‘o‘za, bug‘doy'], 'Abissiniya markazi — arpa, banan, kofe daraxti.'),
-        bio('bio6_3_q5', 'Seleksiyada tanlash nimaga qaratilgan?', 'foydali xo‘jalik belgilarini mustahkamlashga', ['belgilarni yo‘qotishga', 'irsiyatni buzishga', 'xromosoma sonini kamaytirishga'], 'Tanlash foydali belgilarni saqlab, keraksizlarini chiqarib tashlaydi.'),
-        bio('bio6_3_q6', 'Poliploidiya natijasida o‘simliklarda nima kuzatiladi?', 'yiriklik va yuqori hosildorlik', ['maydalanish', 'mutatsiyaning yo‘qolishi', 'xromosoma yo‘qolishi'], 'Poliploid o‘simliklar organik moddani faol sintez qiladi.'),
-        bio('bio6_3_q7', 'O‘simliklarning yangi navlari bilan tanishtirish qanday tadbir orqali o‘tkaziladi?', 'ekskursiya', ['imtihon', 'laboratoriya', 'diktant'], '64-§ — ekskursiya, yangi navlarni o‘rganish.'),
-        bio('bio6_3_q8', 'Mikroorganizmlar yordamida rudalardan nima ajratib olinadi?', 'metallar', ['suv', 'shakar', 'kraxmal'], 'Mikroorganizmlar metallurgiyada metallarni ajratib olishda qo‘llanadi.'),
-        bio('bio6_3_q9', 'Seleksiyaning nazariy asoslarini kim yaratgan?', 'N.I. Vavilov', ['G. Mendel', 'R. Guk', 'S.G. Navashin'], 'N.I. Vavilov kelib chiqish markazlari ta’limotini yaratgan.'),
-        bio('bio6_3_q10', 'Nav va zot o‘rtasidagi asosiy farq nimada?', 'nav — o‘simlik, zot — hayvon populatsiyasi', ['nav — yovvoyi, zot — madaniy', 'ikkisi bir xil', 'zot faqat mikroorganizmlarda bo‘ladi'], 'Nav o‘simliklarga, zot hayvonlarga, shtamm mikroorganizmlarga taalluqli.'),
-        bio('bio6_3_q11', 'Sun’iy tanlashning ikki turi qaysilar?', 'ommaviy va individual', ['yaqin va uzoq', 'mutatsion va kombinativ', 'tabiiy va sun’iy'], 'Tanlash ommaviy yoki individual bo‘ladi.'),
-        bio('bio6_3_q12', 'Duragaylashning ikki turi qaysilar?', 'yaqin va uzoq', ['ommaviy va individual', 'quruq va ho‘l', 'sun’iy va tabiiy'], 'Duragaylash bir tur ichida yoki turlararo bo‘ladi.'),
-        bio('bio6_3_q13', 'Mikroorganizmlar seleksiyasida nima yaratiladi?', 'shtamm', ['nav', 'zot', 'duragay'], 'Mikroorganizmlarda yangi shtamm yaratiladi.'),
-        bio('bio6_3_q14', '«Sanzor» nomi qaysi ekinga tegishli?', 'bug‘doy', ['g‘o‘za', 'sholi', 'makkajo‘xori'], '«Sanzor» va «Ulug‘bek-600» — bug‘doy navlari.'),
-        bio('bio6_3_q15', 'Kartoshka, ananas va tamaki qaysi markazdan kelib chiqqan?', 'Janubiy Amerika', ['Abissiniya', 'Markaziy Amerika', 'O‘rta yer dengizi'], 'Janubiy Amerika markazi — kartoshka, ananas, tamaki.')
+        bio('bio6_3_q1', "What are \"Ulugbek-600\" and \"Sanzor\"?", "High-yielding wheat varieties created in istan", ["cotton varieties", "strains of microorganisms", "animal breeds"], "These varieties are adapted to the conditions of our country."),
+        bio('bio6_3_q2', "Who contributed to the creation of the cotton genetic collection?", "Academician J.A. Musayev", ['S.G. Navashin', 'N.I. Vavilov', "R. Hook"], "J.A. Musayev and his students worked in cotton selection."),
+        bio('bio6_3_q3', "A pure line (variety) is a population of organisms of what kind?", "artificially created by man", ["formed as a result of natural selection", "only wild", "formed by viruses"], "A breed is an artificially created population with stable properties."),
+        bio('bio6_3_q4', "What plants are native to the center of Abyssinia (Ethiopia)?", "barley, banana, coffee", ["potato, pineapple", "corn, beans", "cotton, wheat"], "The center of Abyssinia is barley, banana, coffee tree."),
+        bio('bio6_3_q5', "What is the purpose of selection in selection?", "to strengthen profitable economic signs", ["to lose the characters", "to break heredity", "to reduce the number of chromosomes"], "Selection preserves useful characters and excludes unnecessary ones."),
+        bio('bio6_3_q6', "What is observed in plants as a result of polyploidy?", "large size and high productivity", ["crushing", "loss of mutation", "chromosome loss"], "Polyploid plants actively synthesize organic matter."),
+        bio('bio6_3_q7', "What event is used to introduce new varieties of plants?", "excursion", ["exam", "laboratory", "dictation"], "§ 64 - excursion, study of new varieties."),
+        bio('bio6_3_q8', "What is extracted from ores using microorganisms?", "metals", ['suv', "sugar", "starch"], "Microorganisms are used to extract metals in metallurgy."),
+        bio('bio6_3_q9', "Who created the theoretical foundations of selection?", 'N.I. Vavilov', ['G. Mendel', "R. Hook", 'S.G. Navashin'], "N.I. Vavilov created the doctrine of centers of origin."),
+        bio('bio6_3_q10', "What is the main difference between breed and breed?", "variety - plant, breed - animal population", ["variety - wild, breed - cultivated", "the two are the same", "breed exists only in microorganisms"], "Varieties apply to plants, breeds of animals, strains of microorganisms."),
+        bio('bio6_3_q11', "What are the two types of artificial selection?", "public and individual", ["near and far", "mutational and combinatorial", "natural and artificial"], "Selection can be public or individual."),
+        bio('bio6_3_q12', "What are the two types of hybridization?", "near and far", ["public and individual", "dry and wet", "artificial and natural"], "Hybridization can be within a species or between species."),
+        bio('bio6_3_q13', "What is created in the selection of microorganisms?", "strain", ["variety", "breed", "hybrid"], "A new strain is created in microorganisms."),
+        bio('bio6_3_q14', "What crop does the name \"Sanzor\" belong to?", "wheat", ["cotton", "rice", "corn"], "\"Sanzor\" and \"Ulugbek-600\" are wheat varieties."),
+        bio('bio6_3_q15', "Potatoes, pineapples and tobacco originated from which center?", "South America", ["Abyssinia", "Central America", "Mediterranean Sea"], "Central South America — potatoes, pineapples, tobacco.")
       ]
     }
   ]

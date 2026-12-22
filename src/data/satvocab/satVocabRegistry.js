@@ -44,11 +44,11 @@ function buildVocabQuestions(set) {
       type: EXERCISE_TYPES.SAT_MC,
       lessonId: `${set.id}-2`,
       question: `Which word means «${item.definition}»?`,
-      questionUz: `«${item.definition}» ma’nosini bildiruvchi so‘zni tanlang:`,
+      questionUz: `«${item.definition}» choose the word meaning:`,
       mathPlain: true,
       math: null,
       options: makeVocabOptions(item.word, wordDistractors),
-      explanation: `«${item.word}» — ${item.definition}. Antonim: ${item.antonym}.`
+      explanation: `«${item.word}» — ${item.definition}. Antonym: ${item.antonym}.`
     });
 
     questions.push({
@@ -56,11 +56,11 @@ function buildVocabQuestions(set) {
       type: EXERCISE_TYPES.SAT_MC,
       lessonId: `${set.id}-2`,
       question: `What does «${item.word}» mean?`,
-      questionUz: `«${item.word}» so‘zi nimani anglatadi?`,
+      questionUz: `«${item.word}What does the word mean?`,
       mathPlain: true,
       math: null,
       options: makeVocabOptions(item.definition, defDistractors),
-      explanation: `«${item.word}» — ${item.definition}. Antonim: ${item.antonym}.`
+      explanation: `«${item.word}» — ${item.definition}. Antonym: ${item.antonym}.`
     });
   });
 
@@ -87,23 +87,23 @@ function buildGlossaryQuestions(set) {
 
 function vocabTheorySections(set, index) {
   const bullets = set.words.map(
-    (w) => `${w.word} — ${w.definition} (antonim: ${w.antonym})`
+    (w) => `${w.word} — ${w.definition} (antonym: ${w.antonym})`
   );
   return [
     {
-      heading: 'Bu bob nima haqida?',
-      text: `Bu — Sattashkent Vocabook kitobining ${set.book} to‘plamidan ${set.pages}-betlar. Bobda ${set.words.length} ta SAT so‘zi bor. Har bir so‘z uchun izoh (definition) va qarama-qarshi ma’no (antonym) beriladi.`
+      heading: "What is this chapter about?",
+      text: `This is from Sattashkent Vocabook ${set.book} from the collection ${set.pages}-pages. In chapter ${set.words.length} There is a word SAT. A definition and an antonym are given for each word.`
     },
     {
-      heading: 'Qanday o‘rganamiz?',
-      text: 'Avval so‘zlar ro‘yxatini o‘qing. Keyin «So‘z testi» darsida izohga mos so‘zni tanlaysiz. Javob variantlari ingliz tilida qoladi. Oxirida «Lug‘at mashqi» darsida so‘z va izohni juftlaysiz.'
+      heading: "How do we learn?",
+      text: "Read the word list first. Then in the \"Word Test\" lesson, you choose the word that matches the explanation. Answer options remain in English. At the end of the \"Vocabulary exercise\" lesson, you will match the word and the explanation."
     },
     {
-      heading: 'Tilni almashtirish',
-      text: 'Agar darajangiz past bo‘lsa, o‘ng yuqori burchakdagi EN / UZ tugmasini bosing. Savol o‘zbekcha bo‘ladi, javoblar esa ingliz tilida qoladi. Testdan keyin til yana inglizchaga qaytadi.'
+      heading: "Change language",
+      text: "If your level is low, click the EN / US button in the upper right corner. The question will be , and the answers will be in English. After the test, the language will switch back to English."
     },
     {
-      heading: `Bob ${index + 1} so‘zlari (${set.words.length} ta)`,
+      heading: `Bob ${index + 1} words (${set.words.length} ta)`,
       bullets
     }
   ];
@@ -118,14 +118,14 @@ function buildVocabUnit(set, index) {
     unitLabel: `Chapter ${index + 1}`,
     title: `Chapter ${index + 1}: ${set.title}`,
     titleUz: `Bob ${index + 1} — ${set.title}`,
-    desc: `${set.book} • ${set.pages}-betlar • ${set.words.length} ta so‘z`,
+    desc: `${set.book} • ${set.pages}-pages • ${set.words.length} a word`,
     color: theme.color,
     bannerBg: theme.bannerBg,
     lessons: [
       {
         id: `${set.id}-1`,
-        title: `Bob ${index + 1}: So‘zlar ro‘yxati`,
-        subtitle: '1-bosqich • Nazariya',
+        title: `Bob ${index + 1}: List of words`,
+        subtitle: "Stage 1 • Theory",
         kind: 'theory',
         xp: 10,
         alwaysUnlocked: index === 0,
@@ -133,8 +133,8 @@ function buildVocabUnit(set, index) {
       },
       {
         id: `${set.id}-2`,
-        title: `Bob ${index + 1}: So‘z testi`,
-        subtitle: '2-bosqich • Test • 10 savol',
+        title: `Bob ${index + 1}: Word test`,
+        subtitle: "Stage 2 • Test • 10 questions",
         kind: 'vocab',
         sessionSize: 10,
         xp: 30,
@@ -144,8 +144,8 @@ function buildVocabUnit(set, index) {
       },
       {
         id: `${set.id}-3`,
-        title: `Bob ${index + 1}: Lug‘at mashqi`,
-        subtitle: '3-bosqich • Juftlash • 5 savol',
+        title: `Bob ${index + 1}: Vocabulary exercise`,
+        subtitle: "Stage 3 • Pairing • 5 questions",
         kind: 'glossary',
         sessionSize: 5,
         xp: 15,

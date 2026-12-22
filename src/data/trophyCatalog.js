@@ -5,7 +5,7 @@ export const DEFAULT_AVATARS = ['🦊', '🦁', '🦉', '🐼', '🐨', '🐯', 
 export const TROPHY_TIERS = {
   mis: {
     key: 'mis',
-    label: 'Mis Kuboklari',
+    label: "Copper Cups",
     badgeBg: 'bg-orange-50 border-orange-300 text-orange-800',
     cardAccent: 'border-orange-200 hover:border-orange-400',
     glow: 'from-orange-100 to-amber-50',
@@ -15,7 +15,7 @@ export const TROPHY_TIERS = {
   },
   bronza: {
     key: 'bronza',
-    label: 'Bronza Kuboklari',
+    label: "Bronze Cups",
     badgeBg: 'bg-amber-100 border-amber-400 text-amber-900',
     cardAccent: 'border-amber-200 hover:border-amber-400',
     glow: 'from-amber-100 to-orange-50',
@@ -25,7 +25,7 @@ export const TROPHY_TIERS = {
   },
   kumush: {
     key: 'kumush',
-    label: 'Kumush Kuboklari',
+    label: "Silver Cups",
     badgeBg: 'bg-slate-100 border-slate-400 text-slate-800',
     cardAccent: 'border-slate-300 hover:border-slate-500',
     glow: 'from-slate-100 to-gray-50',
@@ -35,7 +35,7 @@ export const TROPHY_TIERS = {
   },
   oltin: {
     key: 'oltin',
-    label: 'Oltin Kuboklari',
+    label: "Gold Cups",
     badgeBg: 'bg-yellow-100 border-yellow-400 text-yellow-900',
     cardAccent: 'border-yellow-300 hover:border-yellow-500',
     glow: 'from-yellow-100 to-amber-50',
@@ -45,7 +45,7 @@ export const TROPHY_TIERS = {
   },
   yoqut: {
     key: 'yoqut',
-    label: 'Yoqut Kuboklari',
+    label: "Ruby Cups",
     badgeBg: 'bg-rose-100 border-rose-400 text-rose-900',
     cardAccent: 'border-rose-200 hover:border-rose-400',
     glow: 'from-rose-100 to-red-50',
@@ -55,7 +55,7 @@ export const TROPHY_TIERS = {
   },
   zumrad: {
     key: 'zumrad',
-    label: 'Zumrad Kuboklari',
+    label: "Emerald Cups",
     badgeBg: 'bg-blue-100 border-blue-400 text-blue-900',
     cardAccent: 'border-blue-200 hover:border-blue-400',
     glow: 'from-blue-100 to-blue-50',
@@ -65,7 +65,7 @@ export const TROPHY_TIERS = {
   },
   feruza: {
     key: 'feruza',
-    label: 'Feruza Kubogi',
+    label: "Feruza Cup",
     badgeBg: 'bg-cyan-100 border-cyan-400 text-cyan-900',
     cardAccent: 'border-cyan-200 hover:border-cyan-400',
     glow: 'from-cyan-100 to-sky-50',
@@ -75,7 +75,7 @@ export const TROPHY_TIERS = {
   },
   olmos: {
     key: 'olmos',
-    label: 'Olmos Kuboklari',
+    label: "Diamond Cups",
     badgeBg: 'bg-sky-100 border-sky-400 text-sky-900',
     cardAccent: 'border-sky-300 hover:border-sky-500',
     glow: 'from-sky-100 to-indigo-50',
@@ -85,7 +85,7 @@ export const TROPHY_TIERS = {
   },
   afsona: {
     key: 'afsona',
-    label: 'Afsonaviy Kuboklar',
+    label: "Legendary Trophies",
     badgeBg: 'bg-purple-100 border-purple-400 text-purple-900',
     cardAccent: 'border-purple-300 hover:border-purple-500',
     glow: 'from-purple-100 via-fuchsia-50 to-amber-50',
@@ -105,7 +105,7 @@ export const TROPHIES_CATALOG = [
     shape: 'cup',
     emoji: '🥉',
     requiredGems: 60,
-    desc: '60 💎 olmos yig‘ilganda avtomatik beriladigan ilk mis kubogi'
+    desc: "60 💎 The first copper trophy that is automatically awarded when collecting diamonds"
   },
   {
     id: 'mis_sayqal',
@@ -115,7 +115,7 @@ export const TROPHIES_CATALOG = [
     shape: 'star',
     emoji: '🪙',
     requiredGems: 140,
-    desc: 'Yaltiroq ishlangan tirishqoqlik nishoni'
+    desc: "A shiny badge of diligence"
   },
   {
     id: 'mis_qalqon',
@@ -125,39 +125,39 @@ export const TROPHIES_CATALOG = [
     shape: 'shield',
     emoji: '🛡️',
     requiredGems: 240,
-    desc: 'Qiyin misollardan qo‘rqmaydigan o‘quvchi qalqoni'
+    desc: "A shield for the student who is not afraid of difficult examples"
   },
   {
     id: 'mis_usta',
     rankIndex: 4,
-    name: 'Katta Mis kubogi',
+    name: "Large Copper Cup",
     tierKey: 'mis',
     shape: 'chalice',
     emoji: '🏺',
     requiredGems: 360,
-    desc: 'Matematika yo‘lidagi qat’iyat va sabr ramzi'
+    desc: "A symbol of perseverance and patience in mathematics"
   },
 
   // 2. Bronza Darajasi (4 ta)
   {
     id: 'bronza_kichik',
     rankIndex: 5,
-    name: 'Kichik Bronza kubogi',
+    name: "Small Bronze Cup",
     tierKey: 'bronza',
     shape: 'cup',
     emoji: '🥉',
     requiredGems: 500,
-    desc: 'Mustahkam algebra poydevori egasining ilk bronza yutug‘i'
+    desc: "The first bronze achievement of the owner of solid algebra foundation"
   },
   {
     id: 'bronza_jangchi',
     rankIndex: 6,
-    name: 'G‘ayratli Bronza',
+    name: "Enthusiastic Bronze",
     tierKey: 'bronza',
     shape: 'shield',
     emoji: '⚔️',
     requiredGems: 700,
-    desc: 'Har kuni muntazam mashq qiladigan faol o‘quvchi nishoni'
+    desc: "Badge of an active student who exercises regularly every day"
   },
   {
     id: 'bronza_yulduz',
@@ -167,7 +167,7 @@ export const TROPHIES_CATALOG = [
     shape: 'star',
     emoji: '🌟',
     requiredGems: 950,
-    desc: 'Sinfdoshlar orasida ajralib turuvchi porloq nishon'
+    desc: "A bright badge that stands out among classmates"
   },
   {
     id: 'bronza_oliy',
@@ -177,7 +177,7 @@ export const TROPHIES_CATALOG = [
     shape: 'crown',
     emoji: '🏅',
     requiredGems: 1250,
-    desc: 'Asosiy mavzularni zabt etgan ustozona bronza kubok'
+    desc: "A bronze trophy for the master who conquered the main subjects"
   },
 
   // 3. Kumush Darajasi (4 ta — asosiy Kumush kubok = 2,000 💎)
@@ -189,17 +189,17 @@ export const TROPHIES_CATALOG = [
     shape: 'star',
     emoji: '🥈',
     requiredGems: 1600,
-    desc: 'Kumush bosqichga ko‘tarilgan bilimdon belgisi'
+    desc: "A scholar mark that has risen to the silver level"
   },
   {
     id: 'kumush_asosiy',
     rankIndex: 10,
-    name: 'Yaltiroq Kumush kubok',
+    name: "Shiny Silver Cup",
     tierKey: 'kumush',
     shape: 'cup',
     emoji: '🥈',
     requiredGems: 2000,
-    desc: '2,000 💎 olmosga erishiladigan mashhur Kumush kubok!'
+    desc: "2,000 💎 Diamonds, the famous Silver Cup!"
   },
   {
     id: 'kumush_qadah',
@@ -209,7 +209,7 @@ export const TROPHIES_CATALOG = [
     shape: 'chalice',
     emoji: '🍸',
     requiredGems: 2500,
-    desc: 'Yuqori aniqlik va tezkor fikrlash mahorati ramzi'
+    desc: "A symbol of high accuracy and quick thinking skills"
   },
   {
     id: 'kumush_oliy',
@@ -219,19 +219,19 @@ export const TROPHIES_CATALOG = [
     shape: 'crown',
     emoji: '🩶',
     requiredGems: 3100,
-    desc: 'Sinf yetakchilari safiga qo‘shilgan o‘quvchi nishoni'
+    desc: "Badge of a student who joined the ranks of class leaders"
   },
 
   // 4. Oltin Darajasi (4 ta)
   {
     id: 'oltin_kichik',
     rankIndex: 13,
-    name: 'Kichik Oltin kubok',
+    name: "Small Gold Cup",
     tierKey: 'oltin',
     shape: 'cup',
     emoji: '🥇',
     requiredGems: 3800,
-    desc: 'Oltin darajaga qo‘yilgan ilk shohona qadam'
+    desc: "The first royal step to the gold level"
   },
   {
     id: 'oltin_toj',
@@ -241,7 +241,7 @@ export const TROPHIES_CATALOG = [
     shape: 'crown',
     emoji: '👑',
     requiredGems: 4800,
-    desc: 'Matematika maydonining sof oltin toji'
+    desc: "The pure gold crown of the field of mathematics"
   },
   {
     id: 'oltin_zafar',
@@ -251,7 +251,7 @@ export const TROPHIES_CATALOG = [
     shape: 'shield',
     emoji: '🏆',
     requiredGems: 6000,
-    desc: 'Barcha boblar bo‘yicha yuqori natija ko‘rsatgan g‘olib ramzi'
+    desc: "The symbol of the winner who showed a high result in all chapters"
   },
   {
     id: 'oltin_buyuk',
@@ -261,7 +261,7 @@ export const TROPHIES_CATALOG = [
     shape: 'chalice',
     emoji: '✨',
     requiredGems: 7500,
-    desc: 'Eng kuchli o‘quvchilar safida porlaydigan oliy kubok'
+    desc: "The highest trophy that shines among the strongest students"
   },
 
   // 5. Yoqut va Zumrad Darajasi (4 ta)
@@ -273,7 +273,7 @@ export const TROPHIES_CATALOG = [
     shape: 'diamond',
     emoji: '♦️',
     requiredGems: 9200,
-    desc: 'Olovli intilish va tuganmas matonat ramzi'
+    desc: "A symbol of fiery desire and inexhaustible perseverance"
   },
   {
     id: 'yoqut_shohona',
@@ -283,7 +283,7 @@ export const TROPHIES_CATALOG = [
     shape: 'chalice',
     emoji: '❤️‍🔥',
     requiredGems: 11500,
-    desc: 'Haftalik va oylik musobaqalar chempioniga xos noyob kubok'
+    desc: "A unique trophy for the champion of weekly and monthly competitions"
   },
   {
     id: 'zumrad_yulduz',
@@ -293,7 +293,7 @@ export const TROPHIES_CATALOG = [
     shape: 'star',
     emoji: '❇️',
     requiredGems: 14000,
-    desc: 'Haqiqiy ilm gavhari va donolik nishoni'
+    desc: "A true gem of knowledge and a badge of wisdom"
   },
   {
     id: 'zumrad_ziyo',
@@ -303,7 +303,7 @@ export const TROPHIES_CATALOG = [
     shape: 'cup',
     emoji: '💚',
     requiredGems: 17000,
-    desc: 'Algebra va SAT masalalari bilimdoni faxriy unvoni'
+    desc: "Algebra and SAT problems expert title"
   },
 
   // 6. Feruza, Olmos va Afsonaviy Daraja (5 ta)
@@ -315,7 +315,7 @@ export const TROPHIES_CATALOG = [
     shape: 'shield',
     emoji: '💠',
     requiredGems: 20500,
-    desc: 'Teran fikr va tiniq mantiq egalari uchun maxsus kubok'
+    desc: "A special cup for the owners of deep thought and clear logic"
   },
   {
     id: 'olmos_tiniq',
@@ -325,7 +325,7 @@ export const TROPHIES_CATALOG = [
     shape: 'diamond',
     emoji: '💎',
     requiredGems: 25000,
-    desc: 'Mukammal aniqlik va porloq aql ramzi'
+    desc: "A symbol of perfect clarity and brilliant intelligence"
   },
   {
     id: 'olmos_xorazmiy',
@@ -335,7 +335,7 @@ export const TROPHIES_CATALOG = [
     shape: 'crown',
     emoji: '📜',
     requiredGems: 32000,
-    desc: 'Algebra asoschisi sharafiga atalgan oliy mukofot'
+    desc: "The highest award named after the founder of algebra"
   },
   {
     id: 'afsona_toj',
@@ -345,7 +345,7 @@ export const TROPHIES_CATALOG = [
     shape: 'crown',
     emoji: '🔱',
     requiredGems: 42000,
-    desc: 'DuoMath tarixidagi eng yorqin rekordlar belgisi'
+    desc: "The brightest record mark in the history of DuoMath"
   },
   {
     id: 'afsona_mutlaq',
@@ -355,7 +355,7 @@ export const TROPHIES_CATALOG = [
     shape: 'chalice',
     emoji: '🌠',
     requiredGems: 55000,
-    desc: 'Eng oliy, noyob va mutlaq chempionlar kubogi!'
+    desc: "The ultimate, unique and absolute champions trophy!"
   }
 ];
 
@@ -435,9 +435,9 @@ function formatCountdownMs(ms) {
   const days = Math.floor(totalMinutes / (60 * 24));
   const hours = Math.floor((totalMinutes % (60 * 24)) / 60);
   const mins = totalMinutes % 60;
-  if (days > 0) return `${days} kun ${hours} soat`;
-  if (hours > 0) return `${hours} soat ${mins} daqiqa`;
-  return `${Math.max(1, mins)} daqiqa`;
+  if (days > 0) return `${days} day ${hours} hour`;
+  if (hours > 0) return `${hours} hour ${mins} minute`;
+  return `${Math.max(1, mins)} minute`;
 }
 
 export function getCompetitionCountdowns(nowMs = Date.now()) {

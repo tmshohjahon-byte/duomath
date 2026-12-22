@@ -58,12 +58,12 @@ export function SettingsView({
   return (
     <div className="space-y-6 pb-16 max-w-3xl">
       <header className="space-y-1">
-        <h1 className="text-2xl sm:text-3xl font-black text-gray-800">⚙️ Sozlamalar</h1>
-        <p className="text-xs sm:text-sm font-bold text-gray-500">Til, ko‘rinish, ovoz va akkaunt shu yerda.</p>
+        <h1 className="text-2xl sm:text-3xl font-black text-gray-800">⚙️ Settings</h1>
+        <p className="text-xs sm:text-sm font-bold text-gray-500">Language, appearance, sound and account are here.</p>
       </header>
 
       <section className="bg-white border-2 border-gray-200 rounded-2xl px-4 py-1">
-        <SettingRow title="Savol tili" note="Test va darsdagi topshiriq tili (EN / UZ)">
+        <SettingRow title="Question language" note="Language of tests and assignments in class (EN / UZ)">
           <div className="flex gap-1.5">
             <Choice active={vocabLang !== 'uz'} onClick={() => onChangeVocabLang('en')}>
               🇬🇧 EN
@@ -74,7 +74,7 @@ export function SettingsView({
           </div>
         </SettingRow>
 
-        <SettingRow title="Test oynasi tili" note="Test savollari va tugmalari tili">
+        <SettingRow title="Test window language" note="Language of test questions and buttons">
           <div className="flex gap-1.5">
             <Choice active={testLang === 'en'} onClick={() => onChangeTestLang('en')}>
               ENG
@@ -85,40 +85,40 @@ export function SettingsView({
           </div>
         </SettingRow>
 
-        <SettingRow title="Ko‘rinish" note="Yorug‘ yoki tungi rejim">
+        <SettingRow title="Appearance" note="Light or night mode">
           <div className="flex gap-1.5">
             <Choice active={theme !== 'dark'} onClick={() => onChangeTheme('light')}>
-              ☀️ Yorug‘
+              ☀️ Light
             </Choice>
             <Choice active={theme === 'dark'} onClick={() => onChangeTheme('dark')}>
-              🌙 Tungi
+              🌙 Night
             </Choice>
           </div>
         </SettingRow>
 
-        <SettingRow title="Ovoz" note="To‘g‘ri va xato javob tovushlari">
+        <SettingRow title="Sound" note="Correct and incorrect response sounds">
           <Choice active={!!soundOn} onClick={onToggleSound}>
-            {soundOn ? '🔊 Yoniq' : '🔇 O‘chiq'}
+            {soundOn ? "🔊 On" : "🔇 Off"}
           </Choice>
         </SettingRow>
       </section>
 
       <section className="bg-white border-2 border-gray-200 rounded-2xl p-4 space-y-3">
-        <h2 className="text-sm font-black text-gray-800">🏫 Maktab rejimi</h2>
+        <h2 className="text-sm font-black text-gray-800">🏫 School mode</h2>
         <p className="text-[11px] font-bold text-gray-400">
-          Kunlik baholar, GPA, fan reytingi va uy ishlari shu rejimda.
+          Daily grades, GPA, subject rating and homework are in this mode.
         </p>
         <button
           type="button"
           onClick={onOpenSchool}
           className="px-4 py-2.5 rounded-xl font-black text-[11px] uppercase tracking-wider text-white bg-[#2563eb] shadow-[0_4px_0_#1d4ed8] active:translate-y-1 active:shadow-none"
         >
-          🏫 Maktab rejimini ochish
+          🏫 Open school mode
         </button>
       </section>
 
       <section className="bg-white border-2 border-gray-200 rounded-2xl p-4 space-y-3">
-        <h2 className="text-sm font-black text-gray-800">👤 Akkaunt</h2>
+        <h2 className="text-sm font-black text-gray-800">👤 Account</h2>
         <div className="space-y-2">
           <label className="block text-[11px] font-black uppercase tracking-wider text-gray-400">
             Ism
@@ -158,7 +158,7 @@ export function SettingsView({
           onClick={onLogout}
           className="w-full px-4 py-2.5 rounded-xl font-black text-[11px] uppercase tracking-wider text-red-500 border-2 border-red-200 hover:bg-red-50"
         >
-          🚪 Akkauntdan chiqish
+          🚪 Sign out of the account
         </button>
       </section>
     </div>

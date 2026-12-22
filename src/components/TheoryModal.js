@@ -31,7 +31,7 @@ export function TheoryModal({ lesson, onComplete, onClose }) {
         </button>
         <div className="min-w-0">
           <p className="text-[10px] font-black uppercase tracking-widest text-[#1cb0f6]">
-            📘 Nazariya • testdan oldin
+            📘 Theory • before the test
           </p>
           <h2 className="text-sm sm:text-base font-black text-gray-800 truncate">{lesson?.title}</h2>
         </div>
@@ -67,9 +67,9 @@ export function TheoryModal({ lesson, onComplete, onClose }) {
           ))}
 
           <div className="bg-[#eef9ff] border-2 border-[#b9e6fe] rounded-3xl p-4">
-            <p className="text-sm font-black text-[#0b7fb3]">📝 Tayyormisiz? Keyingi qadam — test.</p>
+            <p className="text-sm font-black text-[#0b7fb3]">📝 Are you ready? The next step is testing.</p>
             <p className="text-xs font-bold text-gray-600 mt-1 leading-relaxed">
-              Xato javob bersangiz ham dars to‘xtamaydi: to‘g‘ri javob ko‘rsatiladi va siz davom etasiz.
+              Even if you answer incorrectly, the lesson will not stop: the correct answer will be displayed and you will continue.
             </p>
           </div>
         </div>
@@ -78,10 +78,10 @@ export function TheoryModal({ lesson, onComplete, onClose }) {
       <div className="bg-white border-t-2 border-[#e5e5e5] p-4 shrink-0">
         <div className="max-w-2xl mx-auto flex flex-col sm:flex-row gap-2">
           <Button3D variant="green" size="lg" className="flex-1" onClick={handleAck}>
-            ✅ Tushundim — testga o‘tish
+            ✅ I understand - go to the test
           </Button3D>
           <Button3D variant="white" size="lg" onClick={onClose}>
-            ← Xaritaga qaytish
+            ← Back to the map
           </Button3D>
         </div>
       </div>

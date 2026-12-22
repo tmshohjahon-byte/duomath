@@ -35,7 +35,7 @@ export function loadSchool(userId) {
       homework: Array.isArray(parsed?.homework) ? parsed.homework : []
     };
   } catch (err) {
-    console.error('Maktab ma’lumoti o‘qilmadi:', err);
+    console.error("School information not read:", err);
     return emptyState();
   }
 }
@@ -45,7 +45,7 @@ export function saveSchool(userId, data) {
   try {
     localStorage.setItem(schoolKey(userId), JSON.stringify(data));
   } catch (err) {
-    console.error('Maktab ma’lumoti saqlanmadi:', err);
+    console.error("School information not saved:", err);
   }
 }
 

@@ -24,7 +24,7 @@ function WrongExplanationCard({ question, selectedOption, en = false }) {
       <div className="flex items-center gap-2">
         <span className="text-xl leading-none">💡</span>
         <h4 className="font-black text-sm sm:text-base uppercase tracking-wider text-[#b37400]">
-          {en ? 'Explanation and correct solution' : 'Misol Tushuntirishi va To‘g‘ri Yechim'}
+          {en ? 'Explanation and correct solution' : "Example Explanation and Correct Solution"}
         </h4>
       </div>
 
@@ -32,14 +32,14 @@ function WrongExplanationCard({ question, selectedOption, en = false }) {
         <div className="space-y-2 text-sm">
           {question.math && (
             <div className="p-2.5 bg-white rounded-xl border border-amber-200 flex items-center gap-2 flex-wrap">
-              <span className="text-xs font-black text-gray-500 uppercase">{en ? 'Given:' : 'Berilgan:'}</span>
+              <span className="text-xs font-black text-gray-500 uppercase">{en ? 'Given:' : "Given:"}</span>
               <SafeMath tex={question.math} className="text-blue-700 font-extrabold" />
             </div>
           )}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             {pickedOpt && (
               <div className="p-2.5 bg-[#fff0f0] border border-[#ffb8b8] rounded-xl">
-                <span className="block text-[11px] font-black uppercase text-[#cc2929]">{en ? 'Your answer:' : 'Sizning javobingiz:'}</span>
+                <span className="block text-[11px] font-black uppercase text-[#cc2929]">{en ? 'Your answer:' : "Your answer:"}</span>
                 <div className="font-bold text-[#cc2929] mt-0.5">
                   {pickedOpt.isPlainText ? pickedOpt.text : <SafeMath tex={pickedOpt.text} />}
                 </div>
@@ -47,7 +47,7 @@ function WrongExplanationCard({ question, selectedOption, en = false }) {
             )}
             {correctOpt && (
               <div className="p-2.5 bg-[#eff6ff] border border-[#93c5fd] rounded-xl">
-                <span className="block text-[11px] font-black uppercase text-[#1d4ed8]">{en ? 'Correct answer:' : 'To‘g‘ri javob:'}</span>
+                <span className="block text-[11px] font-black uppercase text-[#1d4ed8]">{en ? 'Correct answer:' : "Correct answer:"}</span>
                 <div className="font-bold text-[#1d4ed8] mt-0.5">
                   {correctOpt.isPlainText ? correctOpt.text : <SafeMath tex={correctOpt.text} />}
                 </div>
@@ -61,12 +61,12 @@ function WrongExplanationCard({ question, selectedOption, en = false }) {
         <div className="space-y-2">
           {selectedOption && (
             <p className="text-xs font-bold text-[#cc2929]">
-              {en ? 'You picked:' : 'Siz tanladingiz:'} <SafeMath tex={selectedOption} />
+              {en ? 'You picked:' : "You have chosen:"} <SafeMath tex={selectedOption} />
             </p>
           )}
           <div className="p-3 bg-[#eff6ff] border border-[#93c5fd] rounded-xl flex flex-col items-center">
             <span className="text-[11px] font-black uppercase text-[#1d4ed8] self-start mb-1">
-              {en ? 'Complete formula:' : 'To‘liq to‘g‘ri formula:'}
+              {en ? 'Complete formula:' : "The exact formula is:"}
             </span>
             <SafeMath tex={completedFormula} inline={false} className="text-lg font-extrabold text-[#1d4ed8]" />
           </div>
@@ -86,7 +86,7 @@ function WrongExplanationCard({ question, selectedOption, en = false }) {
       {question.explanation && (
         <div className="p-3 bg-white rounded-xl border border-amber-200">
           <span className="block text-[11px] font-black uppercase text-[#b37400] mb-0.5">
-            {en ? 'Step-by-step explanation:' : 'Qadam-baqadam izoh:'}
+            {en ? 'Step-by-step explanation:' : "Step by step explanation:"}
           </span>
           <p className="text-sm font-bold text-gray-700 leading-relaxed">{question.explanation}</p>
         </div>
@@ -161,7 +161,7 @@ export function LessonModal({
 
     const onVisibilityChange = () => {
       if (document.visibilityState === 'hidden') {
-        triggerKick("Boshqa tabga yoki boshqa ilovaga o‘tdingiz");
+        triggerKick("You've switched to another tab or app");
       }
     };
 
@@ -169,13 +169,13 @@ export function LessonModal({
       if (blurTimer) clearTimeout(blurTimer);
       blurTimer = setTimeout(() => {
         if (!document.hasFocus() || document.visibilityState === 'hidden') {
-          triggerKick("Imtihon oynasidan chiqib ketdingiz");
+          triggerKick("You left the exam window");
         }
       }, 150);
     };
 
     const onPageHide = () => {
-      triggerKick("Sahifadan chiqib ketdingiz");
+      triggerKick("You have left the page");
     };
 
     document.addEventListener('visibilitychange', onVisibilityChange);
@@ -381,36 +381,36 @@ export function LessonModal({
           🛡️
         </div>
         <span className="text-xs font-black uppercase tracking-widest bg-red-100 text-[#cc2929] px-3 py-1 rounded-full mb-3">
-          Qat’iy Nazorat • Anti-Cheat Faol
+          Strict Control • Anti-Cheat Active
         </span>
         <h2 className="text-2xl sm:text-3xl font-black text-gray-800 mb-2">
           {lesson.title}
         </h2>
         <p className="text-sm font-bold text-gray-500 max-w-md mb-5">
-          Haftalik 5 soatlik imtihon qoidalari bilan tanishing — boshlangandan so‘ng saytdan chiqish taqiqlanadi:
+          Familiarize yourself with the rules of the weekly 5-hour exam - it is forbidden to leave the site after it starts:
         </p>
 
         <div className="w-full max-w-md bg-red-50 border-2 border-red-200 rounded-2xl p-4 text-left space-y-2.5 mb-6 text-xs sm:text-sm font-bold text-gray-700">
           <p className="flex items-start gap-2">
             <span className="shrink-0">🚫</span>
-            <span>Boshqa tabga o‘tsangiz, brauzerni minimallashtirsangiz yoki ChatGPT / Telegram / Kalkulyator kabi ilovaga chiqsangiz — <strong>testdan darhol chiqarilasiz!</strong></span>
+            <span>If you switch to another tab, minimize the browser or go to an application like ChatGPT / Telegram / Calculator — <strong>you will be removed from the test immediately!</strong></span>
           </p>
           <p className="flex items-start gap-2">
             <span className="shrink-0">🔒</span>
-            <span>Chiqarib yuborilgan taqdirda ushbu haftalik 5 soatlik urinishingiz yopiladi va qayta kira olmaysiz.</span>
+            <span>In case of expulsion, your 5-hour attempt for this week will be closed and you will not be able to re-enter.</span>
           </p>
           <p className="flex items-start gap-2">
             <span className="shrink-0">📝</span>
-            <span>Jami {initialTotal} ta qiyin savol. Tayyor bo‘lsangiz boshlang!</span>
+            <span>Jami {initialTotal} a difficult question. Get started when you're ready!</span>
           </p>
         </div>
 
         <div className="w-full max-w-sm space-y-3">
           <Button3D variant="green" size="lg" onClick={() => setAntiCheatArmed(true)}>
-            🛡️ Tushundim — Imtihonni Boshlash
+            🛡️ Got it - Start Exam
           </Button3D>
           <Button3D variant="outline" size="lg" onClick={onClose}>
-            ← Orqaga qaytish
+            ← Go back
           </Button3D>
         </div>
       </div>
@@ -425,30 +425,30 @@ export function LessonModal({
           🚨
         </div>
         <span className="text-xs font-black uppercase tracking-widest bg-[#ff4b4b] text-white px-3 py-1 rounded-full mb-3">
-          Anti-Cheating • Test To‘xtatildi
+          Anti-Cheating • Test Stopped
         </span>
         <h2 className="text-3xl font-black text-[#cc2929] mb-2">
-          Imtihondan Chiqarildingiz!
+          You failed the exam!
         </h2>
         <p className="text-gray-600 font-bold max-w-md mb-5">
-          Sabab: <span className="text-gray-900 font-black">{kickedOut.reason}</span>. Imtihon vaqtida saytdan chiqish taqiqlanganligi sababli bu haftalik urinishingiz bekor qilindi.
+          Reason: <span className="text-gray-900 font-black">{kickedOut.reason}</span>. Your attempt for this week has been canceled because you are not allowed to leave the site during the exam.
         </p>
 
         <div className="bg-gray-50 border-2 border-gray-200 rounded-2xl px-6 py-4 mb-6 flex items-center gap-6">
           <div>
-            <span className="block text-[10px] font-black uppercase text-gray-400">Ishlangan</span>
+            <span className="block text-[10px] font-black uppercase text-gray-400">Solved</span>
             <span className="text-2xl font-black text-gray-700">{kickedOut.answeredCount} / {initialTotal}</span>
           </div>
           <div className="h-8 w-0.5 bg-gray-200" />
           <div>
-            <span className="block text-[10px] font-black uppercase text-gray-400">Olingan XP</span>
+            <span className="block text-[10px] font-black uppercase text-gray-400">Earned XP</span>
             <span className="text-2xl font-black text-[#ff4b4b]">0 XP</span>
           </div>
         </div>
 
         <div className="w-full max-w-sm">
           <Button3D variant="red" size="lg" onClick={onClose}>
-            🗺️ Asosiy sahifaga qaytish
+            🗺️ Back to main page
           </Button3D>
         </div>
       </div>
@@ -462,15 +462,15 @@ export function LessonModal({
         <div className="w-24 h-24 rounded-full bg-[#ffdfe0] border-4 border-[#ffb8b8] text-5xl flex items-center justify-center mb-5 shadow-sm">
           💔
         </div>
-        <h2 className="text-3xl font-black text-[#ff4b4b] mb-2">Jonlaringiz tugadi!</h2>
+        <h2 className="text-3xl font-black text-[#ff4b4b] mb-2">Your lives are gone!</h2>
         <p className="text-gray-600 font-bold max-w-md mb-5">
-          Darsni davom ettirish uchun jonlarni tiklang yoki o‘quv xaritasiga qaytib qoidalar bilan tanishing.
+          Recover souls to continue the lesson or go back to the lesson map to read the rules.
         </p>
 
         {answerStatus === "wrong" && currentQ?.explanation && (
           <div className="max-w-md w-full bg-[#fff5f5] border-2 border-[#ffc9c9] rounded-2xl p-4 mb-6 text-left">
             <p className="text-xs font-black uppercase tracking-wider text-[#e03131] mb-1">
-              So‘nggi xato izohi:
+              Last error comment:
             </p>
             <p className="text-sm font-bold text-gray-700">{currentQ.explanation}</p>
           </div>
@@ -479,11 +479,11 @@ export function LessonModal({
         <div className="w-full max-w-sm space-y-3">
           {onRefillHearts && (
             <Button3D variant="green" size="lg" onClick={handleRefillAndContinue}>
-              ❤️ Jonlarni bepul tiklash (5 ❤️)
+              ❤️ Recover souls for free (5 ❤️)
             </Button3D>
           )}
           <Button3D variant="outline" size="lg" onClick={onClose}>
-            🗺️ Darsdan chiqish
+            🗺️ Leaving the class
           </Button3D>
         </div>
       </div>
@@ -499,27 +499,27 @@ export function LessonModal({
           {isJumpFail ? "⚡" : "🛡️"}
         </div>
         <span className="text-xs font-black uppercase tracking-widest bg-[#ffdfe0] text-[#cc2929] px-3 py-1 rounded-full mb-3">
-          {isJumpFail ? "10/10 Sakrash Sharti Bajarilmadi" : "Yakuniy Sinovdan O‘tilmadi"}
+          {isJumpFail ? "10/10 Jump Condition Failed" : "Final Exam Failed"}
         </span>
         <h2 className="text-3xl font-black text-gray-800 mb-2">
-          {isJumpFail ? "Xato ketdi — sakrash to‘xtatildi!" : "Biroz kamlik qildi!"}
+          {isJumpFail ? "Error - jump aborted!" : "It was a little short!"}
         </h2>
         <p className="text-gray-600 font-bold max-w-md mb-6">
           {isJumpFail
-            ? `Sakrash imtihonida keyingi bo‘limni ochish uchun 10 ta savolning barchasini (10/10 — 0 xato) to‘g‘ri yechish shart. Siz ${examFailed.correct} ta to‘g‘ri javobdan keyin xato qildingiz.`
-            : `Keyingi bo‘limni ochish uchun kamida ${examFailed.required}/${examFailed.total} to‘g‘ri javob kerak. Sizning natijangiz: ${examFailed.correct}/${examFailed.total}. Avvalgi darslarni takrorlab yana urinib ko‘ring!`}
+            ? `All 10 questions (10/10 — 0 mistakes) must be answered correctly to unlock the next section in the jumping test. You ${examFailed.correct} You made a mistake after one correct answer.`
+            : `At least to open the next section ${examFailed.required}/${examFailed.total} correct answer is required. Your result: ${examFailed.correct}/${examFailed.total}. Review the earlier lessons and try again!`}
         </p>
 
         <div className="bg-gray-50 border-2 border-gray-200 rounded-2xl px-6 py-4 mb-6 flex items-center gap-6">
           <div>
-            <span className="block text-[10px] font-black uppercase text-gray-400">Sizning natija</span>
+            <span className="block text-[10px] font-black uppercase text-gray-400">Your result</span>
             <span className="text-2xl font-black text-[#ff4b4b]">
               {examFailed.correct} / {examFailed.total}
             </span>
           </div>
           <div className="h-8 w-0.5 bg-gray-200" />
           <div>
-            <span className="block text-[10px] font-black uppercase text-gray-400">Talab qilinadi</span>
+            <span className="block text-[10px] font-black uppercase text-gray-400">Required</span>
             <span className="text-2xl font-black text-[#2563eb]">
               {examFailed.required} / {examFailed.total}
             </span>
@@ -529,11 +529,11 @@ export function LessonModal({
         <div className="w-full max-w-sm space-y-3">
           {onPlayAnotherRound && (
             <Button3D variant="blue" size="lg" onClick={onPlayAnotherRound}>
-              🔄 Yangi 10 savol bilan qayta urinish
+              🔄 Retry with 10 new questions
             </Button3D>
           )}
           <Button3D variant="outline" size="lg" onClick={onClose}>
-            🗺️ Darslarga qaytish
+            🗺️ Back to lessons
           </Button3D>
         </div>
       </div>
@@ -552,25 +552,25 @@ export function LessonModal({
         </div>
         <h2 className="text-3xl font-black text-[#2563eb] mb-2">
           {unlockedNewWorld
-            ? "Tabriklaymiz! Yangi Bo‘lim Ochildi!"
+            ? "Congratulations! New Section Opened!"
             : isReviewMode
-            ? "Review Yakunlandi!"
+            ? "Review Completed!"
             : enTest
             ? "Test finished!"
-            : "Dars Yakunlandi!"}
+            : "Lesson Completed!"}
         </h2>
         <p className="text-gray-500 font-bold mb-2">
           {unlockedNewWorld
-            ? "Siz sinovdan muvaffaqiyatli o‘tdingiz! Endi «Chuqur Algebra & SAT Pro» bo‘limi siz uchun to‘liq ochiq."
+            ? "You have passed the test! The Deep Algebra & SAT Pro section is now fully open to you."
             : isReviewMode
-            ? `Ajoyib! Siz ${initialTotal} ta xato savolni qayta ishlab tozaladingiz.`
+            ? `Great! You ${initialTotal} You have reworked the wrong question.`
             : enTest
             ? `You answered ${initialTotal} questions in «${lesson.title}».`
-            : `Siz ${lesson.title} darsidagi ${initialTotal} ta mashqni bajardingiz!`}
+            : `You ${lesson.title} in class ${initialTotal} you did the exercise!`}
         </p>
         {poolSize > initialTotal && (
           <p className="text-xs font-extrabold text-[#1cb0f6] bg-blue-50 px-3 py-1 rounded-full mb-5">
-            Mavzu hovuzida {poolSize} ta savol bor — keyingisida yangilari tushadi!
+            In the topic pool {poolSize} there is a question - the next one will have new ones!
           </p>
         )}
 
@@ -581,11 +581,11 @@ export function LessonModal({
             <p className="text-xl sm:text-2xl font-black text-amber-600">+{lesson.xp}</p>
           </div>
           <div className="bg-sky-50 border-2 border-sky-200 p-3.5 rounded-2xl">
-            <span className="text-[11px] uppercase font-black text-[#1cb0f6]">{enTest ? 'Gems' : 'Olmos'}</span>
+            <span className="text-[11px] uppercase font-black text-[#1cb0f6]">{enTest ? 'Gems' : "Diamonds"}</span>
             <p className="text-xl sm:text-2xl font-black text-[#1cb0f6]">+{gemsEarned} 💎</p>
           </div>
           <div className="bg-blue-50 border-2 border-blue-200 p-3.5 rounded-2xl">
-            <span className="text-[11px] uppercase font-black text-blue-500">{enTest ? 'Accuracy' : 'Aniqlik'}</span>
+            <span className="text-[11px] uppercase font-black text-blue-500">{enTest ? 'Accuracy' : "Accuracy"}</span>
             <p className="text-xl sm:text-2xl font-black text-blue-600">{accuracy}%</p>
           </div>
         </div>
@@ -601,37 +601,37 @@ export function LessonModal({
           >
             <div className="flex items-center justify-between gap-2">
               <span className="text-[11px] font-black uppercase tracking-wider text-gray-500">
-                🏁 Haftalik Liga Poygasi
+                🏁 Weekly League Race
               </span>
               <span className="text-xs font-black px-2 py-0.5 rounded-full bg-white border border-gray-200 text-gray-700">
-                #{raceOutcome.newRank}-o‘rin
+                #{raceOutcome.newRank}-place
               </span>
             </div>
 
             {raceOutcome.overtaken && raceOutcome.overtaken.length > 0 ? (
               <p className="text-sm font-black text-[#1d4ed8]">
-                🚀 Qoyil! Siz {raceOutcome.overtaken.slice(0, 2).map(u => `${u.avatar} ${u.name}`).join(', ')}
-                {raceOutcome.overtaken.length > 2 ? ` va yana ${raceOutcome.overtaken.length - 2} kishi` : ''}dan o‘zib ketib,{' '}
-                {raceOutcome.newRank}-o‘ringa ko‘tarildingiz!
+                🚀 Love it! You {raceOutcome.overtaken.slice(0, 2).map(u => `${u.avatar} ${u.name}`).join(', ')}
+                {raceOutcome.overtaken.length > 2 ? ` and again ${raceOutcome.overtaken.length - 2} people` : ''}overtaking{' '}
+                {raceOutcome.newRank}- you have been promoted!
               </p>
             ) : raceOutcome.newRank === 1 ? (
               <p className="text-sm font-black text-[#1d4ed8]">
-                👑 Siz 1-o‘rindasiz!
+                👑 You are number 1!
                 {raceOutcome.secondPlace
-                  ? ` ${raceOutcome.secondPlace.avatar} ${raceOutcome.secondPlace.name} dan +${raceOutcome.secondPlace.xpLead} XP oldindasiz!`
+                  ? ` ${raceOutcome.secondPlace.avatar} ${raceOutcome.secondPlace.name} dan +${raceOutcome.secondPlace.xpLead} XP ahead!`
                   : ''}
               </p>
             ) : (
               <p className="text-sm font-black text-[#0369a1]">
-                📊 Siz hozir {raceOutcome.newRank}-o‘rindasiz — poygada faol oldinga intilyapsiz!
+                📊 You are now {raceOutcome.newRank}- you are in place - you are actively moving forward in the race!
               </p>
             )}
 
             {raceOutcome.nextTarget && (
               <p className="text-xs font-bold text-gray-600">
-                🎯 Keyingi o‘rin ({raceOutcome.nextTarget.rank}-o‘rin — {raceOutcome.nextTarget.avatar}{' '}
-                {raceOutcome.nextTarget.name}) uchun yana{' '}
-                <span className="font-black text-[#1cb0f6]">{raceOutcome.nextTarget.xpNeeded} XP</span> kerak!
+                🎯 Next place ({raceOutcome.nextTarget.rank}- place - {raceOutcome.nextTarget.avatar}{' '}
+                {raceOutcome.nextTarget.name}) again for{' '}
+                <span className="font-black text-[#1cb0f6]">{raceOutcome.nextTarget.xpNeeded} XP</span> must!
               </p>
             )}
 
@@ -641,7 +641,7 @@ export function LessonModal({
                 onClick={onOpenLeaderboard}
                 className="text-xs font-black text-[#1cb0f6] hover:underline pt-0.5 inline-block"
               >
-                🏆 Umumiy reytingni ko‘rish →
+                🏆 View overall rating →
               </button>
             )}
           </div>
@@ -650,16 +650,16 @@ export function LessonModal({
         <div className="w-full max-w-sm space-y-3">
           {unlockedNewWorld && onOpenWorld2 && (
             <Button3D variant="green" size="lg" onClick={onOpenWorld2}>
-              🔥 «Chuqur Algebra & SAT Pro» ga O‘tish
+              🔥 Jump to Deep Algebra & SAT Pro
             </Button3D>
           )}
           {!unlockedNewWorld && onPlayAnotherRound && (
             <Button3D variant="blue" size="lg" onClick={onPlayAnotherRound}>
-              🔄 Yana {initialTotal} ta yangi savol
+              🔄 More {initialTotal} a new question
             </Button3D>
           )}
           <Button3D variant={unlockedNewWorld ? "outline" : "green"} size="lg" onClick={onClose}>
-            {enTest ? 'Continue' : 'Davom Etish'}
+            {enTest ? 'Continue' : "Continue"}
           </Button3D>
         </div>
       </div>
@@ -674,7 +674,7 @@ export function LessonModal({
           onClick={() => {
             if (isAntiCheat) {
               setShowInDomExitConfirm(true);
-            } else if (confirm(enTest ? "Leave the test? Your current result will not be saved." : "Darsdan chiqmoqchimisiz? Joriy natijalar saqlanmaydi.")) {
+            } else if (confirm(enTest ? "Leave the test? Your current result will not be saved." : "Do you want to leave class? Current results are not saved.")) {
               onClose();
             }
           }}
@@ -687,20 +687,20 @@ export function LessonModal({
           <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
             <div className="bg-white rounded-3xl border-2 border-red-200 max-w-sm w-full p-6 text-center space-y-4 shadow-2xl">
               <div className="text-3xl">⚠️</div>
-              <h3 className="text-lg font-black text-gray-800">Imtihondan chiqmoqchimisiz?</h3>
+              <h3 className="text-lg font-black text-gray-800">Do you want to leave the exam?</h3>
               <p className="text-xs font-bold text-gray-500">
-                Diqqat! Imtihon boshlangandan keyin tark etsangiz, bu haftalik urinishingiz bekor qilinadi va qayta kira olmaysiz!
+                Attention! If you leave after the exam has started, your attempt for this week will be canceled and you will not be able to re-enter!
               </p>
               <div className="flex gap-2">
                 <Button3D variant="outline" size="sm" onClick={() => setShowInDomExitConfirm(false)} className="flex-1">
-                  Davom etish
+                  Continue
                 </Button3D>
                 <Button3D
                   variant="red"
                   size="sm"
                   onClick={() => {
                     onAntiCheatKick?.(lesson.id, {
-                      reason: "Imtihondan muddatidan oldin chiqib ketdingiz",
+                      reason: "You left the exam early",
                       answeredCount: statsRef.current.total,
                       correctCount: statsRef.current.correct
                     });
@@ -708,7 +708,7 @@ export function LessonModal({
                   }}
                   className="flex-1"
                 >
-                  Ha, chiqish
+                  Yes, exit
                 </Button3D>
               </div>
             </div>
@@ -724,7 +724,7 @@ export function LessonModal({
         {isAntiCheat && (
           <span
             className="hidden sm:inline-block text-[10px] font-black px-2 py-1 rounded-xl bg-red-50 text-[#cc2929] border border-red-200 whitespace-nowrap"
-            title="Sayt/oynadan chiqsangiz imtihon bekor qilinadi"
+            title="Exiting the site/window will cancel the exam"
           >
             🛡️ Anti-Cheat
           </span>
@@ -740,7 +740,7 @@ export function LessonModal({
               ? 'bg-purple-50 text-purple-700 border-purple-200'
               : 'bg-amber-50 text-amber-700 border-amber-300'
           }`}>
-            {isJumpStrict ? '⚡ 10/10 Shart' : '🏆 Sinov: ≥8/10'}
+            {isJumpStrict ? "⚡ 10/10 Condition" : "🏆 Test: ≥8/10"}
           </span>
         ) : (
           <div className="flex items-center gap-1 font-black text-red-500 text-lg">
@@ -755,7 +755,7 @@ export function LessonModal({
         {currentQ?.isRetry && (
           <div className="mb-4 inline-flex items-center gap-2 self-start bg-amber-50 border-2 border-amber-200 text-amber-700 px-3 py-1 rounded-xl text-xs font-black uppercase tracking-wider">
             <span>🔁</span>
-            <span>Xatolar ustida ishlash — qayta mashq</span>
+            <span>Working on mistakes is rehearsing</span>
           </div>
         )}
 
@@ -822,7 +822,7 @@ export function LessonModal({
                 </span>
                 <div>
                   <p className="font-black text-xl text-[#2563eb]">
-                    {enTest ? 'Correct!' : 'Ajoyib! To‘g‘ri javob!'}
+                    {enTest ? 'Correct!' : "Great! Correct answer!"}
                   </p>
                   {currentQ?.explanation && (
                     <p className="text-xs font-bold text-gray-600 mt-0.5">{currentQ.explanation}</p>
@@ -839,12 +839,12 @@ export function LessonModal({
                 <div>
                   <p className="font-black text-xl text-[#ff4b4b]">
                     {isJumpStrict
-                      ? "Xato ketdi! Sakrash testi uchun 10/10 shart."
+                      ? "Error gone! 10/10 for the jump test."
                       : isExamMode
-                      ? "Xato javob! Keyingi imtihon savoliga o‘tamiz."
+                      ? "Wrong answer! Let's move on to the next exam question."
                       : enTest
                       ? "Wrong answer. The question comes back at the end."
-                      : "Xato javob! Dars oxirida qayta chiqadi."}
+                      : "Wrong answer! It comes out again at the end of the lesson."}
                   </p>
                   {currentQ?.explanation && (
                     <p className="text-xs font-bold text-gray-700 mt-0.5">{currentQ.explanation}</p>
@@ -862,7 +862,7 @@ export function LessonModal({
               onClick={handleCheck}
               className="ml-auto shrink-0"
             >
-              {enTest ? 'Check' : 'Tekshirish'}
+              {enTest ? 'Check' : "Check"}
             </Button3D>
           ) : (
             <Button3D
@@ -872,8 +872,8 @@ export function LessonModal({
               className="ml-auto shrink-0"
             >
               {isJumpStrict && answerStatus === "wrong"
-                ? (enTest ? "See result" : "Natijani ko‘rish")
-                : (enTest ? "Continue" : "Davom Etish")}
+                ? (enTest ? "See result" : "View the result")
+                : (enTest ? "Continue" : "Continue")}
             </Button3D>
           )}
         </div>

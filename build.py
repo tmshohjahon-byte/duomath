@@ -234,7 +234,7 @@ def bundle():
 
     # Mount app code (xato bo‘lsa oq ekran o‘rniga tushunarli xabar)
     combined.append('''
-// Xatoni ushlab, foydalanuvchiga tushunarli xabar ko‘rsatamiz
+// Catch the error and show a clear message to the user
 class AppErrorBoundary extends React.Component {
   constructor(props) {
     super(props);
@@ -244,22 +244,22 @@ class AppErrorBoundary extends React.Component {
     return { failed: true };
   }
   componentDidCatch(error, info) {
-    console.error('DuoMath xatosi:', error, info);
+    console.error('DuoMath error:', error, info);
   }
   render() {
     if (this.state.failed) {
       return (
         <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-[#eff6ff] via-white to-[#e8f6ff] p-6 text-center">
           <div className="w-16 h-16 rounded-2xl bg-[#ff4b4b] text-white font-black text-3xl flex items-center justify-center mb-4">!</div>
-          <h1 className="text-xl font-black text-gray-800">Nimadir buzildi</h1>
+          <h1 className="text-xl font-black text-gray-800">Something went wrong</h1>
           <p className="text-sm font-bold text-gray-500 mt-2 max-w-sm">
-            Sahifani qayta yuklang. Muammo qaytalanisa, akkauntdan chiqib qayta kiring.
+            Reload the page. If the problem repeats, sign out and sign in again.
           </p>
           <button
             onClick={() => window.location.reload()}
             className="mt-5 px-5 py-3 rounded-2xl bg-[#2563eb] text-white font-black shadow-[0_4px_0_#1d4ed8]"
           >
-            Qayta yuklash
+            Reload
           </button>
         </div>
       );
